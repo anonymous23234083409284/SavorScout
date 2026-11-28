@@ -42,14 +42,13 @@ Learned from **58 TikToks** posted 2026-11-01 to 2026-11-17. The model explains 
 
 ## What drives completion (share of the video watched)
 
-Median completion: **22%** of the video, across 43 videos with a known length.
+Median completion: **23%** of the video, across 50 videos with a known length.
 
-- a countdown of named schools (vs. the first week's videos): **+17.5 points** (likely)
-- a 'how to tell' tip (vs. the first week's videos): **+6.0 points** (unclear)
-- a 'part 2' of an earlier hit: **-14.4 points** (unclear)
-- grouping by university system (UC, Cal State): **+6.3 points** (unclear)
-- grouping by city: **-6.3 points** (unclear)
-- ranking by busiest food street (vs. walkable count): **+5.7 points** (unclear)
+- a countdown of named schools (vs. the first week's videos): **+18.8 points** (likely)
+- a 'how to tell' tip (vs. the first week's videos): **+6.2 points** (unclear)
+- a 'part 2' of an earlier hit: **-7.5 points** (unclear)
+- grouping by university system (UC, Cal State): **+4.2 points** (unclear)
+- posting on a weekend: **-2.0 points** (unclear)
 
 ## What works in the niche: TikTok (180 videos, 161 accounts, 2026-11-11)
 

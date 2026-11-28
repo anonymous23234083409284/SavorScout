@@ -1,0 +1,124 @@
+{
+ "tiktok": [
+  {
+   "video": "ovc-countdown",
+   "at": "2026-12-09T13:50:00-05:00",
+   "text": "Lindenwood is 2nd \ud83d\udc40 Which OVC school has the most restaurants within a 10-minute walk? Send this to your friend at another OVC school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#easternillinois #lindenwood #southeastmissouristate #collegelife #collegefood"
+  },
+  {
+   "video": "ut-countdown",
+   "at": "2026-12-09T16:50:00-05:00",
+   "text": "UTEP is 2nd \ud83d\udc40 Which UT System university has the most restaurants within a 10-minute walk? Send this to your friend at another UT System school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#utaustin #utep #utrgv #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "ovc-countdown": {
+   "type": "ranking",
+   "title": "OVC schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "All 9 OVC schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Eastern Illinois",
+     32
+    ],
+    [
+     "2",
+     "Lindenwood",
+     26
+    ],
+    [
+     "3",
+     "Southeast Missouri State",
+     24
+    ],
+    [
+     "4",
+     "Morehead State",
+     15
+    ],
+    [
+     "5",
+     "UT Martin",
+     12
+    ],
+    [
+     "6",
+     "Tennessee State",
+     10
+    ],
+    [
+     "7",
+     "Southern Indiana",
+     5
+    ],
+    [
+     "7",
+     "Western Illinois",
+     5
+    ],
+    [
+     "9",
+     "SIU Edwardsville",
+     0
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "ut-countdown": {
+   "type": "ranking",
+   "title": "UT System universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "All 9 UT System universities. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UT Austin",
+     115
+    ],
+    [
+     "2",
+     "UTEP",
+     47
+    ],
+    [
+     "3",
+     "UTRGV",
+     42
+    ],
+    [
+     "4",
+     "UT Arlington",
+     35
+    ],
+    [
+     "5",
+     "Stephen F. Austin",
+     34
+    ],
+    [
+     "6",
+     "UT Permian Basin",
+     28
+    ],
+    [
+     "7",
+     "UTSA",
+     16
+    ],
+    [
+     "8",
+     "UT Dallas",
+     10
+    ],
+    [
+     "9",
+     "UT Tyler",
+     5
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

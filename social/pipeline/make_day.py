@@ -8,7 +8,7 @@ TikTok captions, posting times and share-card specs. Only the soundtracks
 repeat: music.py's library rotates, least recently used first.
 
     python make_day.py sounds <dir>              # fetch the soundtrack library from the media branch
-    python make_day.py build <date> <sounds dir> <rank maps dir>
+    python make_day.py build <date> <sounds dir> <rank maps dir> [video id]   (with an id: only that video)
     python make_day.py qa <date>                 # contact sheets: every clip at start, middle, end
     python make_day.py render <date>
     python make_day.py cards <date>
@@ -67,7 +67,9 @@ def sounds(dest):
     print(f"{len(lib['tracks'])} tracks in {dest}")
 
 
-def build(date, sounds_dir, rank_dir):
+def build(date, sounds_dir, rank_dir, only=None):
+    """Build the batch's videos; with `only` (a video id), rebuild just that one and keep the others (Nov 28: finishing
+    a partly filled day without redoing the videos already rendered)."""
     wdir, out, _ = paths(date)
     os.makedirs(out, exist_ok=True)
     # One build at a time: clips are kept unique across batches by reading the other batches' picks, so two
@@ -109,7 +111,8 @@ def build(date, sounds_dir, rank_dir):
                     continue
                 used |= set(d) if name == "rejected-clips.json" else set(clip_ids(d))
     json.dump(sorted(used), open(used_path, "w"))
-    subprocess.run([sys.executable, os.path.join(HERE, "reel.py"), os.path.join(wdir, "videos.json"), sounds_dir, rank_dir], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "reel.py"), os.path.join(wdir, "videos.json"), sounds_dir, rank_dir]
+                   + ([only] if only else []), check=True)
 
 
 def qa(date):
@@ -593,7 +596,7 @@ if __name__ == "__main__":
     if cmd == "sounds":
         sounds(sys.argv[2])
     elif cmd == "build":
-        build(sys.argv[2], sys.argv[3], sys.argv[4])
+        build(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else None)
     elif cmd == "qa":
         qa(sys.argv[2])
     elif cmd == "render":

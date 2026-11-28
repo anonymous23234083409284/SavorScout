@@ -1,8 +1,10 @@
 {
- "date": "2026-12-09",
+ "date": "2026-12-10",
  "pin": [
-  "conf:caa|w|countdown",
-  "conf:big-sky|w|countdown"
+  "conf:mw|w|countdown",
+  "conf:southland|w|countdown",
+  "conf:swac|w|countdown",
+  "system:passhe|w|countdown"
  ],
  "boost": [],
  "note": "2026-11-29: week built ahead on Nov 21 (owner: countdowns only, consistent posting). Pinned: state:NJ|w|countdown, group:public-ivies|w|countdown, city:New York-NY|w|countdown, state:CA|w|countdown"

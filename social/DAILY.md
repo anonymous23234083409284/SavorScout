@@ -98,6 +98,30 @@ a run (`STATS_CAP`). Keep each day well under 600 requests: about 3 per post (on
 - **`crawl.py record` keys video lengths by id and date.** Keyed by id alone, each re-used id (pa-countdown on
   Nov 22 and Dec 7) overwrote the earlier video's length; re-running it restored 12 lost lengths.
 
+## Lessons from the Nov 28 run
+
+- **Six more groups are in `NEW_GROUPS`** (2026-27 members, checked Nov 28; the comment above them names who is
+  missing from our data): OVC (all 9), UT System (all 9, Stephen F. Austin included), Mountain West (8 of 10),
+  Southland (11 of 12), SWAC (7 of 12) and PASSHE (9 of 10). With the Big West and Summit League they filled Dec 9,
+  9b and 10.
+- **A direction letter with only a suffix is a street name:** "N St" is North Street. Said as "Busiest food street:
+  Street." it broke a line; `lab.street_label` now shows "North St" and the voice says "North Street".
+- **New pronunciations** (`tts.SAY_AS`, local voice): SWAC "Swack", FAMU "Fam-you", UTEP "You-tep", PASSHE
+  "Pass-ee". Acronyms of 2-5 capitals are otherwise spelled out (OVC, UTRGV, UNLV), which is right for those.
+- **Finishing a partly filled main day:** script the pinned groups into a scratch folder with `lab.py script <date>
+  --out ../batches/_fill-<date>`, keep the pinned videos, append them to `batches/<date>/videos.json` and
+  `posts.json` at the open slot times, and drop the lab's own picks from `experiments.json`. Then build only the new
+  videos (`make_day.py build <date> <sounds> <rankmaps> <video id>`), so the videos already rendered keep their clips
+  and renders. Slot times can move a minute or two so the b batch fits: two b posts need main-slot gaps of 180+
+  minutes (Dec 9's third slot moved from 18:18 to 18:20).
+- **Fresh groups left for Dec 10b-11b:** Chicago and South Carolina (Dec 11 or later; College of Charleston tops
+  the CAA on Dec 9, so South Carolina is better on Dec 12+), then Nashville (Dec 12+: Vanderbilt topped Tennessee on
+  Dec 6), the University of Louisiana System (Dec 13+: it shares 5 schools with the Southland on Dec 10) and New York
+  (shares schools with SUNY, CUNY and New York City). Los Angeles is out: our data files CSUN under Northridge, so a
+  "Los Angeles colleges" list would leave out a school that is in the city. Still to check before adding: Florida's
+  State University System (12), the Texas A&M System (12), and repeating a ranking that ran 14+ days earlier (the
+  lab allows it, but repeats did far worse).
+
 ## The daily mix (from Nov 18): countdowns only, with a girl-voice hook
 
 The owner's direction on Nov 18: stop the meme format. No skits, no meme videos and no meme-based

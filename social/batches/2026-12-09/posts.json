@@ -9,6 +9,16 @@
    "video": "big-sky-countdown",
    "at": "2026-12-09T15:20:00-05:00",
    "text": "Northern Arizona is 2nd \ud83d\udc40 Which Big Sky school has the most restaurants within a 10-minute walk? Send this to your friend at another Big Sky school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#portlandstate #northernarizona #utahtech #collegelife #collegefood"
+  },
+  {
+   "video": "big-west-countdown",
+   "at": "2026-12-09T18:20:00-05:00",
+   "text": "UC Santa Barbara is 12th \ud83d\udc40 Which Big West school has the most restaurants within a 10-minute walk? Send this to your friend at another Big West school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#csun #calstatefullerton #ucirvine #collegelife #collegefood"
+  },
+  {
+   "video": "summit-countdown",
+   "at": "2026-12-09T21:17:00-05:00",
+   "text": "South Dakota is 2nd \ud83d\udc40 Which Summit League school has the most restaurants within a 10-minute walk? Send this to your friend at another Summit League school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#umkc #southdakota #stthomas #collegelife #collegefood"
   }
  ],
  "twitter": [],
@@ -141,6 +151,122 @@
      "11",
      "Montana",
      9
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "big-west-countdown": {
+   "type": "ranking",
+   "title": "Big West schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "All 12 Big West schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "CSUN",
+     79
+    ],
+    [
+     "2",
+     "Cal State Fullerton",
+     37
+    ],
+    [
+     "2",
+     "UC Irvine",
+     37
+    ],
+    [
+     "4",
+     "Sac State",
+     31
+    ],
+    [
+     "5",
+     "UC San Diego",
+     29
+    ],
+    [
+     "6",
+     "UC Riverside",
+     12
+    ],
+    [
+     "7",
+     "Long Beach State",
+     11
+    ],
+    [
+     "7",
+     "Utah Valley",
+     11
+    ],
+    [
+     "9",
+     "Cal Baptist",
+     9
+    ],
+    [
+     "10",
+     "CSU Bakersfield",
+     7
+    ],
+    [
+     "11",
+     "Cal Poly",
+     4
+    ],
+    [
+     "12",
+     "UC Santa Barbara",
+     2
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "summit-countdown": {
+   "type": "ranking",
+   "title": "Summit League schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "All 8 Summit League schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UMKC",
+     38
+    ],
+    [
+     "2",
+     "South Dakota",
+     25
+    ],
+    [
+     "3",
+     "St. Thomas",
+     15
+    ],
+    [
+     "4",
+     "Oral Roberts",
+     14
+    ],
+    [
+     "5",
+     "South Dakota State",
+     12
+    ],
+    [
+     "6",
+     "North Dakota State",
+     7
+    ],
+    [
+     "7",
+     "North Dakota",
+     6
+    ],
+    [
+     "8",
+     "Nebraska Omaha",
+     0
     ]
    ],
    "source": "Data: Overture Maps"

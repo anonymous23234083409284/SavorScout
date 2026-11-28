@@ -1,0 +1,492 @@
+{
+ "date": "2026-12-10",
+ "videos": [
+  {
+   "id": "mw-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "san-jose-state-university",
+     "text": "Which Mountain West school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UC Davis.",
+     "say": "Which Mountain West school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "8 of the 10 Mountain West schools",
+     "rows": [
+      [
+       "8",
+       "Wyoming",
+       "14"
+      ],
+      [
+       "7",
+       "Nevada",
+       "19"
+      ],
+      [
+       "6",
+       "Hawaii",
+       "32"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Wyoming, with 14. Nevada, 19. Hawaii, 32."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UC Davis",
+     "count": 43,
+     "sub": "Busiest food street: G St",
+     "map": "university-of-california-davis",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UC Davis. 43. Busiest food street: G Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UTEP",
+     "count": 47,
+     "sub": "Busiest food street: Mesa St",
+     "map": "the-university-of-texas-at-el-paso",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UTEP. 47. Busiest food street: Mesa Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "New Mexico",
+     "count": 69,
+     "sub": "Busiest food street: Central Ave",
+     "map": "university-of-new-mexico-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: New Mexico. 69. Busiest food street: Central Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UNLV",
+     "count": 85,
+     "sub": "Busiest food street: Maryland Pkwy",
+     "map": "university-of-nevada-las-vegas",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UNLV. 85. Busiest food street: Maryland Parkway."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "SJSU",
+     "count": 140,
+     "sub": "Busiest food street: Santa Clara St",
+     "map": "san-jose-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: SJSU. 140."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Mountain West school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:mw",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:mw|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-120"
+  },
+  {
+   "id": "southland-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "the-university-of-texas-rio-grande-valley",
+     "text": "Which Southland school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Southland school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 8,
+     "style": "list",
+     "title": "11 of the 12 Southland schools",
+     "rows": [
+      [
+       "11",
+       "Nicholls State",
+       "2"
+      ],
+      [
+       "10",
+       "Lamar",
+       "6"
+      ],
+      [
+       "8",
+       "Texas A&M-Corpus Christi",
+       "9"
+      ],
+      [
+       "8",
+       "Southeastern Louisiana",
+       "9"
+      ],
+      [
+       "7",
+       "University of New Orleans",
+       "10"
+      ],
+      [
+       "6",
+       "Northwestern State",
+       "11"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Nicholls State, with just 2. Pack a lunch. Lamar, 6. Texas A&M-Corpus Christi, 9."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "East Texas A&M",
+     "count": 15,
+     "sub": "Busiest food street: Live Oak St",
+     "map": "texas-a-and-m-university-commerce",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: East Texas A&M. 15. Busiest food street: Live Oak Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "McNeese State",
+     "count": 17,
+     "sub": "Busiest food street: Ryan St",
+     "map": "mcneese-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: McNeese State. 17. Busiest food street: Ryan Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Stephen F. Austin",
+     "count": 34,
+     "sub": "Tied with Incarnate Word for 2nd. Busiest food street: North St",
+     "map": "stephen-f-austin-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Stephen F. Austin. 34."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Incarnate Word",
+     "count": 34,
+     "sub": "Tied with Stephen F. Austin for 2nd. Busiest food street: Broadway",
+     "map": "university-of-the-incarnate-word",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 2: Incarnate Word. 34."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UTRGV",
+     "count": 42,
+     "sub": "Busiest food street: University Dr",
+     "map": "the-university-of-texas-rio-grande-valley",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UTRGV. 42."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Southland school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:southland",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:southland|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-123"
+  },
+  {
+   "id": "swac-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "florida-agricultural-and-mechanical-university",
+     "text": "Which SWAC school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which SWAC school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "7 of the 12 SWAC schools",
+     "rows": [
+      [
+       "7",
+       "Prairie View A&M",
+       "1"
+      ],
+      [
+       "6",
+       "Alabama A&M",
+       "2"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Prairie View A&M, with just 1. Pack a lunch. Alabama A&M, 2."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Southern University",
+     "count": 4,
+     "sub": "Busiest food street: Scenic Hwy",
+     "map": "southern-university-and-a-and-m-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Southern University. Just 4. Busiest food street: Scenic Highway."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Texas Southern",
+     "count": 7,
+     "sub": "Tied with Grambling State for 3rd. Busiest food street: Blodgett St",
+     "map": "texas-southern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Texas Southern. Just 7."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Grambling State",
+     "count": 7,
+     "sub": "Tied with Texas Southern for 3rd. Busiest food street: Main St",
+     "map": "grambling-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 3: Grambling State. Just 7."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Jackson State",
+     "count": 10,
+     "sub": "Busiest food street: University Blvd",
+     "map": "jackson-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Jackson State. 10. Busiest food street: University Boulevard."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "FAMU",
+     "count": 27,
+     "sub": "Busiest food street: S Monroe St",
+     "map": "florida-agricultural-and-mechanical-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: FAMU. 27. More than the next three combined."
+    }
+   ],
+   "lab": {
+    "key": "conf:swac",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:swac|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-126"
+  },
+  {
+   "id": "passhe-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "indiana-university-of-pennsylvania-main-campus",
+     "text": "Which PASSHE university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which PASSHE university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 6,
+     "style": "list",
+     "title": "9 of the 10 PASSHE universities",
+     "rows": [
+      [
+       "9",
+       "Millersville",
+       "7"
+      ],
+      [
+       "7",
+       "Slippery Rock",
+       "8"
+      ],
+      [
+       "7",
+       "Shippensburg",
+       "8"
+      ],
+      [
+       "6",
+       "PennWest",
+       "11"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Millersville, with just 7. Slippery Rock, 8. Shippensburg, 8. PennWest, 11."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "West Chester",
+     "count": 20,
+     "sub": "Busiest food street: Gay St",
+     "map": "west-chester-university-of-pennsylvania",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: West Chester. 20. Busiest food street: Gay Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Kutztown",
+     "count": 23,
+     "sub": "Busiest food street: Main St",
+     "map": "kutztown-university-of-pennsylvania",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Kutztown. 23. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "East Stroudsburg",
+     "count": 25,
+     "sub": "Busiest food street: Crystal St",
+     "map": "east-stroudsburg-university-of-pennsylvania",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: East Stroudsburg. 25. Busiest food street: Crystal Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Commonwealth University",
+     "count": 38,
+     "sub": "Busiest food street: Main St",
+     "map": "commonwealth-university-of-pennsylvania",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Commonwealth University. 38. Busiest food street: Main Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "IUP",
+     "count": 44,
+     "sub": "Busiest food street: Philadelphia St",
+     "map": "indiana-university-of-pennsylvania-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: IUP. 44."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another PASSHE school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "system:passhe",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "system:passhe|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-129"
+  }
+ ]
+}

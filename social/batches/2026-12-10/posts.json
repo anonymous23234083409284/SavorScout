@@ -1,0 +1,235 @@
+{
+ "tiktok": [
+  {
+   "video": "mw-countdown",
+   "at": "2026-12-10T12:23:00-05:00",
+   "text": "UC Davis is 5th \ud83d\udc40 Which Mountain West school has the most restaurants within a 10-minute walk? Send this to your friend at another Mountain West school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#sjsu #unlv #newmexico #collegelife #collegefood"
+  },
+  {
+   "video": "southland-countdown",
+   "at": "2026-12-10T15:17:00-05:00",
+   "text": "Incarnate Word is tied for 2nd \ud83d\udc40 Which Southland school has the most restaurants within a 10-minute walk? Send this to your friend at another Southland school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#utrgv #incarnateword #stephenfaustin #collegelife #collegefood"
+  },
+  {
+   "video": "swac-countdown",
+   "at": "2026-12-10T18:19:00-05:00",
+   "text": "Jackson State is 2nd \ud83d\udc40 Which SWAC school has the most restaurants within a 10-minute walk? Send this to your friend at another SWAC school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#famu #jacksonstate #gramblingstate #collegelife #collegefood"
+  },
+  {
+   "video": "passhe-countdown",
+   "at": "2026-12-10T21:19:00-05:00",
+   "text": "Commonwealth University is 2nd \ud83d\udc40 Which PASSHE university has the most restaurants within a 10-minute walk? Send this to your friend at another PASSHE school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#iup #commonwealthuniversity #eaststroudsburg #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "mw-countdown": {
+   "type": "ranking",
+   "title": "Mountain West schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "8 of the 10 Mountain West schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "SJSU",
+     140
+    ],
+    [
+     "2",
+     "UNLV",
+     85
+    ],
+    [
+     "3",
+     "New Mexico",
+     69
+    ],
+    [
+     "4",
+     "UTEP",
+     47
+    ],
+    [
+     "5",
+     "UC Davis",
+     43
+    ],
+    [
+     "6",
+     "Hawaii",
+     32
+    ],
+    [
+     "7",
+     "Nevada",
+     19
+    ],
+    [
+     "8",
+     "Wyoming",
+     14
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "southland-countdown": {
+   "type": "ranking",
+   "title": "Southland schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "11 of the 12 Southland schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UTRGV",
+     42
+    ],
+    [
+     "2",
+     "Incarnate Word",
+     34
+    ],
+    [
+     "2",
+     "Stephen F. Austin",
+     34
+    ],
+    [
+     "4",
+     "McNeese State",
+     17
+    ],
+    [
+     "5",
+     "East Texas A&M",
+     15
+    ],
+    [
+     "6",
+     "Northwestern State",
+     11
+    ],
+    [
+     "7",
+     "University of New Orleans",
+     10
+    ],
+    [
+     "8",
+     "Southeastern Louisiana",
+     9
+    ],
+    [
+     "8",
+     "Texas A&M-Corpus Christi",
+     9
+    ],
+    [
+     "10",
+     "Lamar",
+     6
+    ],
+    [
+     "11",
+     "Nicholls State",
+     2
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "swac-countdown": {
+   "type": "ranking",
+   "title": "SWAC schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "7 of the 12 SWAC schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "FAMU",
+     27
+    ],
+    [
+     "2",
+     "Jackson State",
+     10
+    ],
+    [
+     "3",
+     "Grambling State",
+     7
+    ],
+    [
+     "3",
+     "Texas Southern",
+     7
+    ],
+    [
+     "5",
+     "Southern University",
+     4
+    ],
+    [
+     "6",
+     "Alabama A&M",
+     2
+    ],
+    [
+     "7",
+     "Prairie View A&M",
+     1
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "passhe-countdown": {
+   "type": "ranking",
+   "title": "PASSHE universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "9 of the 10 PASSHE universities. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "IUP",
+     44
+    ],
+    [
+     "2",
+     "Commonwealth University",
+     38
+    ],
+    [
+     "3",
+     "East Stroudsburg",
+     25
+    ],
+    [
+     "4",
+     "Kutztown",
+     23
+    ],
+    [
+     "5",
+     "West Chester",
+     20
+    ],
+    [
+     "6",
+     "PennWest",
+     11
+    ],
+    [
+     "7",
+     "Shippensburg",
+     8
+    ],
+    [
+     "7",
+     "Slippery Rock",
+     8
+    ],
+    [
+     "9",
+     "Millersville",
+     7
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

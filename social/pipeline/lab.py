@@ -95,7 +95,7 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
           "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
 
 # Short names already used on screen, where the generic rules would read badly.
-EXTRA_NAMES = {"saint-louis-university": "Saint Louis University", "university-of-st-thomas": "St. Thomas", "california-baptist-university": "Cal Baptist", "northern-arizona-university": "Northern Arizona",
+EXTRA_NAMES = {"saint-louis-university": "Saint Louis University", "university-of-the-incarnate-word": "Incarnate Word", "the-university-of-texas-permian-basin": "UT Permian Basin", "stephen-f-austin-state-university": "Stephen F. Austin", "pennsylvania-western-university": "PennWest", "university-of-st-thomas": "St. Thomas", "california-baptist-university": "Cal Baptist", "northern-arizona-university": "Northern Arizona",
                "university-of-north-carolina-at-pembroke": "UNC Pembroke", "suny-at-albany": "UAlbany",
                "university-at-buffalo": "University at Buffalo", "farmingdale-state-college": "Farmingdale State",
                "university-of-rochester": "Rochester", "carnegie-mellon-university": "Carnegie Mellon",
@@ -138,7 +138,7 @@ RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
 # Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
 # "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
-EXTRA_NAMES.update({"university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "Texas A&M-Commerce", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+EXTRA_NAMES.update({"university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
     "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
     "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
     "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
@@ -423,8 +423,7 @@ NEW_GROUPS = [
       "university-of-california-berkeley", "university-of-california-los-angeles"]),
     # Nov 23: more conferences so 8 countdowns a day can run without repeating a ranking.
     # Nov 25: memberships updated for 2026-27 (the July 1, 2026 realignment). Full members only, never football-only
-    # affiliates. The Mountain West is left out until Air Force and Grand Canyon are in the data (a list without
-    # them would be wrong); Tulsa (American) and Portland and Saint Mary's (WCC) are not in the data, so those titles
+    # affiliates. The Mountain West (added Nov 28 as "8 of the 10", without Air Force and Grand Canyon); Tulsa (American) and Portland and Saint Mary's (WCC) are not in the data, so those titles
     # say "n of the N". Check memberships again each July.
     # Nov 27: mid-major conferences, 2026-27 full members (checked Nov 27). Members missing from our data are
     # left out and the title says "n of the N": MVC (Drake, Evansville, Valparaiso), Horizon (IU Indianapolis),
@@ -515,6 +514,43 @@ NEW_GROUPS = [
      ["university-of-missouri-kansas-city", "university-of-north-dakota", "north-dakota-state-university-main-campus",
       "university-of-nebraska-at-omaha", "oral-roberts-university", "university-of-south-dakota", "south-dakota-state-university",
       "university-of-st-thomas"]),
+    # Nov 28: 2026-27 full members, checked Nov 28. OVC: 9 after Tennessee Tech (to the SoCon) and Little Rock left on
+    # July 1, 2026. Southland: 12 (Houston Christian is not in our data). SWAC: 12 (Alabama State, Alcorn State,
+    # Bethune-Cookman, Mississippi Valley State and Arkansas-Pine Bluff are not). Mountain West: 10 (Air Force and Grand
+    # Canyon are not). UT System: the 9 universities on the system's own list, Stephen F. Austin included (joined 2023).
+    # PASSHE: Pennsylvania's 10 state-owned universities (Cheyney is not in our data).
+    ("conf:ovc", "conference", "Which OVC school", "OVC schools", "All {n} OVC schools",
+     "Send this to your friend at another OVC school.", "OVC school",
+     ["eastern-illinois-university", "lindenwood-university", "morehead-state-university",
+      "southern-illinois-university-edwardsville", "southeast-missouri-state-university", "university-of-southern-indiana",
+      "tennessee-state-university", "the-university-of-tennessee-martin", "western-illinois-university"]),
+    ("system:ut", "system", "Which UT System university", "UT System universities", "All {n} UT System universities",
+     "Send this to your friend at another UT System school.", "UT System university",
+     ["the-university-of-texas-at-arlington", "the-university-of-texas-at-austin", "the-university-of-texas-at-dallas",
+      "the-university-of-texas-at-el-paso", "the-university-of-texas-permian-basin", "the-university-of-texas-rio-grande-valley",
+      "the-university-of-texas-at-san-antonio", "stephen-f-austin-state-university", "the-university-of-texas-at-tyler"]),
+    ("conf:mw", "conference", "Which Mountain West school", "Mountain West schools", "{n} of the 10 Mountain West schools",
+     "Send this to your friend at another Mountain West school.", "Mountain West school",
+     ["university-of-nevada-reno", "university-of-new-mexico-main-campus", "san-jose-state-university",
+      "university-of-nevada-las-vegas", "university-of-wyoming", "university-of-hawaii-at-manoa",
+      "university-of-california-davis", "the-university-of-texas-at-el-paso"]),
+    ("conf:southland", "conference", "Which Southland school", "Southland schools", "{n} of the 12 Southland schools",
+     "Send this to your friend at another Southland school.", "Southland school",
+     ["university-of-the-incarnate-word", "lamar-university", "mcneese-state-university", "university-of-new-orleans",
+      "nicholls-state-university", "northwestern-state-university-of-louisiana", "southeastern-louisiana-university",
+      "texas-a-and-m-university-corpus-christi", "texas-a-and-m-university-commerce",
+      "the-university-of-texas-rio-grande-valley", "stephen-f-austin-state-university"]),
+    ("conf:swac", "conference", "Which SWAC school", "SWAC schools", "{n} of the 12 SWAC schools",
+     "Send this to your friend at another SWAC school.", "SWAC school",
+     ["alabama-a-and-m-university", "florida-agricultural-and-mechanical-university", "grambling-state-university",
+      "jackson-state-university", "prairie-view-a-and-m-university", "southern-university-and-a-and-m-college",
+      "texas-southern-university"]),
+    ("system:passhe", "system", "Which PASSHE university", "PASSHE universities", "{n} of the 10 PASSHE universities",
+     "Send this to your friend at another PASSHE school.", "PASSHE university",
+     ["west-chester-university-of-pennsylvania", "kutztown-university-of-pennsylvania", "millersville-university-of-pennsylvania",
+      "slippery-rock-university-of-pennsylvania", "shippensburg-university-of-pennsylvania",
+      "east-stroudsburg-university-of-pennsylvania", "indiana-university-of-pennsylvania-main-campus",
+      "commonwealth-university-of-pennsylvania", "pennsylvania-western-university"]),
 ]
 
 def all_groups():
@@ -619,7 +655,7 @@ def all_groups():
 
 GROUP_WORDS = {"Big Ten": "conf:big-ten", "SEC": "conf:sec", "ACC": "conf:acc", "Big 12": "conf:big-12",
                "Ivy League": "conf:ivy-league", "Ivy": "conf:ivy-league", "UC": "system:uc", "Cal State": "system:csu",
-               "old Pac-12": "conf:pac12-old", "Pac-12": "conf:pac12", "UAA": "conf:uaa", "SUNY": "system:suny", "Missouri Valley": "conf:mvc", "Horizon League": "conf:horizon", "SoCon": "conf:socon", "America East": "conf:america-east", "MEAC": "conf:meac", "CAA": "conf:caa", "Big Sky": "conf:big-sky", "Big West": "conf:big-west", "Summit League": "conf:summit", "Sun Belt": "conf:sun-belt"}
+               "old Pac-12": "conf:pac12-old", "Pac-12": "conf:pac12", "UAA": "conf:uaa", "SUNY": "system:suny", "Missouri Valley": "conf:mvc", "Horizon League": "conf:horizon", "SoCon": "conf:socon", "America East": "conf:america-east", "MEAC": "conf:meac", "CAA": "conf:caa", "Big Sky": "conf:big-sky", "Big West": "conf:big-west", "Summit League": "conf:summit", "Sun Belt": "conf:sun-belt", "OVC": "conf:ovc", "UT System": "system:ut", "Mountain West": "conf:mw", "Southland": "conf:southland", "SWAC": "conf:swac", "PASSHE": "system:passhe"}
 
 
 def infer_key(v):
@@ -1239,10 +1275,22 @@ def slim(c, m):
 Q_CAMPUS = ["university campus autumn", "college students walking campus", "students on campus lawn"]
 
 
+COMPASS = {"N": "North", "S": "South", "E": "East", "W": "West"}
+
+
+def street_label(street):
+    """'N St' is North Street, not a compass letter on a nameless street: said as "Street" alone it broke the
+    Stephen F. Austin line (Nov 28). Spell the direction out when nothing but a suffix follows it."""
+    w = (street or "").split()
+    if len(w) == 2 and w[0] in COMPASS and w[1] in STREET_SAY:
+        return f"{COMPASS[w[0]]} {w[1]}"
+    return street
+
+
 def rank_scene(c, i, num, label=None):
     r, s, v = c["rows"][i]
     p = SCENE[s]
-    street = (p.get("st") or [[None]])[0][0]
+    street = street_label((p.get("st") or [[None]])[0][0])
     ties = [short(t) for rr, t, _ in c["rows"] if rr == r and t != s]
     sub = f"Busiest food street: {street}" if street else "Within half a mile of campus"
     if c["metric"] == "street":

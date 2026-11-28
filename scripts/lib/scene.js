@@ -81,10 +81,11 @@ function sceneFor(key) {
 }
 
 /* `around` reads "around campus" / "in central Waco"; `where` is the place name. */
-function sceneHtml(sc, { where, around, isCampus }) {
+function sceneHtml(sc, { where, around, isCampus, drive }) {
   if (!sc) return "";
   const radius = `${sc.r} ${sc.r === 1 ? "mile" : "miles"}`;
-  const walk = sc.w === 0
+  const walk = drive ? (sc.w ? `${fmt(sc.w)} of them within a mile` : "none of them within a mile")
+    : sc.w === 0
     ? `none of them within a ten-minute walk${isCampus ? " of the middle of campus" : ""}`
     : `${fmt(sc.w)} within a ten-minute walk (half a mile)`;
   const top = leaders(sc.top, 3);
@@ -114,7 +115,7 @@ function sceneHtml(sc, { where, around, isCampus }) {
         ${sc.ff ? `${sc.ff === 1 ? "One is a fast-food counter" : `${fmt(sc.ff)} are fast-food counters`}; the rest are sit-down restaurants, cafés, bakeries and takeaway spots.` : ""}
       </p>${sc.st && sc.st.length ? `
       <p>
-        <strong>Where to walk:</strong> ${sc.st.length === 1 ? "the street with the most places to eat" : "the streets with the most places to eat"}
+        <strong>${drive ? "Where the food is" : "Where to walk"}:</strong> ${sc.st.length === 1 ? "the street with the most places to eat" : "the streets with the most places to eat"}
         within ${radius} ${sc.st.length === 1 ? "is" : "are"} ${listSentence(sc.st.map(([st, n]) => `${esc(st)} (${fmt(n)})`))}.
       </p>` : ""}${hi}
 ${sc.top.length ? `

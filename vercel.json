@@ -65,6 +65,11 @@
       "source": "/rankings/:slug/",
       "destination": "/rankings/:slug",
       "permanent": true
+    },
+    {
+      "source": "/near/:slug/",
+      "destination": "/near/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -165,7 +170,19 @@
       "destination": "/rankings/:slug.html"
     },
     {
-      "source": "/((?!static/|eat/|type/|what-to-eat/|food/|diet/|campus/|rankings/|about/|.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/near",
+      "destination": "/near/index.html"
+    },
+    {
+      "source": "/near/",
+      "destination": "/near/index.html"
+    },
+    {
+      "source": "/near/:slug",
+      "destination": "/near/:slug.html"
+    },
+    {
+      "source": "/((?!static/|eat/|type/|what-to-eat/|food/|diet/|campus/|rankings/|about/|near/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ]

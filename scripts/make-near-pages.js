@@ -1,0 +1,426 @@
+/* Generates one page per venue at /near/<slug>: the places to eat around the
+ * big US stadiums, ballparks, arenas, airports and hospitals. Also writes a hub
+ * at /near/ and one hub per kind (/near/stadiums, /near/airports, ...).
+ *
+ * WHY VENUES
+ * Until now every page that earned search traffic was a campus or a city page,
+ * so one change in how Google treats either family would hit nearly all of the
+ * site's traffic at once. Venues are a separate family with their own searches,
+ * and the results for them are mostly directories (Semrush, 28 November 2026,
+ * scripts/research/semrush-2026-11-28.md): "restaurants near stadium" has
+ * keyword difficulty 12 and 12K monthly searches across its 1.9K keywords, and
+ * big venues have search clusters of their own ("truist park food", "target
+ * field restaurants", "restaurants near minute maid park"). "Restaurants near
+ * airport" is 1.9K a month at KD 31, "restaurants near hospital" KD 23 to 26.
+ *
+ * WHERE THE DATA COMES FROM
+ * The venues are data/near-points.json. Each point comes from the venue's own
+ * Overture Maps records: the densest cluster of records that name it (gates,
+ * suites, terminals and departments all sit at the real place), with
+ * hand-entered points where that cluster was wrong, each checked against a
+ * record of the venue within about 200 metres. The places to eat are
+ * data/near-places.json, built by fetch-nearby-places.py from the same Overture
+ * listings and with the same rules as the campus pages (open, a street address,
+ * confidence 0.7 or more, pins that agree with their ZIP code).
+ *
+ * WHAT THE PAGES DO NOT CLAIM
+ * No ratings, prices or opening hours, because the data has none. No claim
+ * about which listings are inside a venue or past airport security: the copy
+ * says the closest few may be, and to check.
+ */
+const fs = require("fs");
+const path = require("path");
+const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie } = require("./lib/page");
+const STATES = require("./data/states");
+const { spotsLd, directoryHtml } = require("./lib/nearby");
+const { sceneHtml, faq, withFaq, cravingsHtml, openNowHtml } = require("./lib/scene");
+const { CAMPUSES } = require("./lib/campuses");
+
+const WHO = "make-near-pages";
+const VENUES = require("./data/near-points.json");
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "near-places.json"), "utf8"));
+const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
+const shell = shellOrDie(WHO);
+const fmt = (n) => n.toLocaleString("en-US");
+const milesWord = (r, cap) => (r === 1 ? (cap ? "a Mile" : "a mile") : `${r} ${cap ? "Miles" : "miles"}`);
+
+/* Straight-line distance bands for the list. A venue's are a walk from its
+   door; an airport's start at its middle, among the runways, so they are in
+   miles and nobody is told to walk. */
+const walkBands = (by) => [
+  [0.25, `Right by ${by}`, "about a 5-minute walk"],
+  [0.5, "About a 10-minute walk", "a quarter to half a mile"],
+  [1.0, "A 10- to 20-minute walk", "half a mile to a mile"],
+  [2.0, "One to two miles", "a short drive, bus or bike ride"],
+  [Infinity, "Two miles or more", "a short drive"],
+];
+const AIR_BANDS = [
+  [1.0, "Within a mile", "on or beside the airport"],
+  [2.0, "One to two miles", "from the middle of the airport"],
+  [Infinity, "Two miles or more", "from the middle of the airport"],
+];
+
+/* Listings that are a supplier, not somewhere to eat ("Sysco Asian Foods").
+   Left in the counts, which are counts of listings; kept off the lists. */
+const NOT_FOOD = /\bsysco\b|\bfood ?service(s)?\b/i;
+
+const KINDS = {
+  stadium: { hub: "stadiums", crumb: "NFL stadiums", one: "stadium", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near NFL Stadiums",
+    hubIntro: (n) => `The ${n} stadiums the NFL's 32 teams play in, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near all ${n} NFL stadiums, closest first, with addresses and distances: what is a short walk from each before or after a game.` },
+  ballpark: { hub: "ballparks", crumb: "Ballparks", one: "ballpark", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near Baseball Stadiums",
+    hubIntro: (n) => `${n} ballparks, the Major League parks across the US plus George M. Steinbrenner Field in Tampa, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} baseball stadiums, from Fenway Park to Petco Park, closest first, with addresses and distances.` },
+  arena: { hub: "arenas", crumb: "Arenas", one: "arena", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near NBA and NHL Arenas",
+    hubIntro: (n) => `The ${n} US arenas where NBA and NHL teams play, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near the ${n} US arenas where NBA and NHL teams play, closest first, with addresses and distances.` },
+  airport: { hub: "airports", crumb: "Airports", one: "airport", schema: "Airport",
+    hubTitle: "Restaurants Near Major US Airports",
+    hubIntro: (n) => `${n} major US airports, each with the places to eat within 3 miles of the middle of the airport, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} major US airports, from LAX to JFK, within 3 miles of each and closest first, with addresses and distances.` },
+  hospital: { hub: "hospitals", crumb: "Hospitals", one: "hospital", schema: "Hospital",
+    hubTitle: "Restaurants Near Major Hospitals",
+    hubIntro: (n) => `${n} large hospitals and medical centers, each with the places to eat around it, closest first, for patients' families, visitors and staff.`,
+    hubDesc: (n) => `Places to eat near ${n} major US hospitals and medical centers, closest first, with addresses and distances, for visitors, families and staff.` },
+};
+const ORDER = ["stadium", "ballpark", "arena", "airport", "hospital"];
+
+/* Names these venues had until recently, which people still search by. Each
+   was the venue's name before its current one. */
+const FORMER = {
+  "daikin-park": "Minute Maid Park", "rate-field": "Guaranteed Rate Field", "huntington-bank-field": "FirstEnergy Stadium",
+  "northwest-stadium": "FedExField", "everbank-stadium": "TIAA Bank Field", "acrisure-stadium": "Heinz Field",
+  "mortgage-matchup-center": "Footprint Center", "xfinity-mobile-arena": "Wells Fargo Center", "lenovo-center": "PNC Arena",
+  "grand-casino-arena": "Xcel Energy Center", "benchmark-international-arena": "Amalie Arena",
+  "rocket-arena": "Rocket Mortgage FieldHouse", "frost-bank-center": "AT&T Center", "kia-center": "Amway Center",
+  "delta-center": "Vivint Arena", "crypto-com-arena": "Staples Center", "amerant-bank-arena": "FLA Live Arena",
+  "las-airport": "McCarran International Airport",
+};
+
+function miles(a, b) {
+  const R = 3958.8, rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const round1 = (x) => Math.round(x * 10) / 10;
+
+/* "Peña Blvd" and "Pena Blvd", "American Dream Wy" and "American Dream Way":
+   one street each, spelled two ways in the listings. */
+function mergeStreets(st) {
+  const by = new Map();
+  for (const [name, n] of st || []) {
+    const shown = name.replace(/\bWy$/, "Way");
+    const key = shown.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    if (by.has(key)) by.get(key)[1] += n;
+    else by.set(key, [shown, n]);
+  }
+  return [...by.values()].sort((a, b) => b[1] - a[1]);
+}
+
+function directory(page) {
+  const d = page.dir;
+  if (!d || d.rows.length < 3) return null;
+  return {
+    r: d.r, n: d.n, split: d.split || null,
+    rows: d.rows.filter((row) => !NOT_FOOD.test(row[0])).map(([n, c, st, loc, reg, zip, lat, lng, mi, g, chain]) =>
+      ({ n: n.split(/\s+[|•]\s+/)[0], c, st, loc, reg, zip, lat, lng, mi, ...(g ? { g } : {}), chain: !!chain })),
+  };
+}
+
+/* "the hospital" reads wrong for a clinic or a cancer center. */
+function noun(v) {
+  if (v.k === "hospital" && /Clinic|Medical Center|Cancer Center/.test(v.n)) return "the medical center";
+  return `the ${KINDS[v.k].one}`;
+}
+
+/* How the page names the venue in running text and titles: the shortest name
+   people use, e.g. "Camden Yards", "Mass General", "LAX". */
+function shortName(v) {
+  if (v.k === "airport") return v.short[0] === v.code ? v.code : `${v.short[0]} (${v.code})`;
+  return (v.short && v.short[0]) || v.n;
+}
+
+/* Every name tried with the count before any is tried without it: the count
+   is the reason to click, so a shorter name that leaves room for it wins. */
+function titleFor(v, dir) {
+  const names = v.k === "airport"
+    ? [...new Set([shortName(v), v.short[0], `${v.n} (${v.code})`, v.n])]
+    : [...new Set([v.n, ...(v.short || [])])];
+  const n = fmt(dir.n), r = milesWord(dir.r, true);
+  const options = [
+    ...(dir.n >= 12 ? names.flatMap((who) => [
+      `Restaurants Near ${who}: ${n} Places Within ${r} | Savor Scout`,
+      `Restaurants Near ${who}: ${n} Places to Eat Within ${r}`,
+      `Restaurants Near ${who}: ${n} Places Within ${r}`,
+      `Restaurants Near ${who}: ${n} Within ${r}`,
+    ]) : []),
+    ...names.flatMap((who) => [`Restaurants Near ${who}: Where to Eat Nearby | Savor Scout`,
+      `Restaurants Near ${who} | Savor Scout`, `Restaurants Near ${who}`]),
+  ];
+  return options.find((t) => t.length <= 60) || options[options.length - 1];
+}
+
+/* Names that are part of the venue itself ("The Larder at LAX", "Lumen Field
+   Concessions", a hospital cafeteria) are listed on the page but are no reason
+   to click from search, and may need a ticket or a boarding pass. */
+const IN_VENUE = /\b(concessions?|suite|club level|gate [a-z]?\d+|terminal|concourse|cafeteria|food court|hospital|medical|clinic)\b/i;
+function descFor(v, dir) {
+  const who = shortName(v);
+  const words = [v.n, ...(v.short || []), ...(v.code ? [v.code] : []), ...(FORMER[v.s] ? [FORMER[v.s]] : [])]
+    .map((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
+  const minMi = v.k === "airport" ? 1.0 : v.k === "hospital" ? 0.05 : 0.1;
+  const ok = dir.rows.filter((p) => p.mi >= minMi && !IN_VENUE.test(p.n) &&
+    !words.some((w) => w.test(p.n)));
+  const names = [...ok.filter((p) => !p.chain), ...ok.filter((p) => p.chain)].map((p) => p.n);
+  const head = dir.n <= DATA.max
+    ? `Every place to eat within ${milesWord(dir.r)} of ${who}, closest first`
+    : `${fmt(dir.n)} places to eat within ${milesWord(dir.r)} of ${who}, closest first`;
+  const tries = [];
+  for (const k of [3, 2, 1]) {
+    if (names.length < k) continue;
+    const list = k === 1 ? names[0] : `${names.slice(0, k - 1).join(", ")} and ${names[k - 1]}`;
+    tries.push(`${head}, including ${list}. With addresses and distances.`, `${head}, including ${list}.`);
+  }
+  return tries.find((d) => d.length <= 160) || `${head}.`;
+}
+
+const townKey = (name, st) => `${name.toLowerCase().replace(/\./g, "").replace(/^saint /, "st ")}|${st}`;
+const CITY_PAGE = new Map(CITIES.map((x) => [townKey(x.c, x.r), x]));
+function cityFor(v) {
+  const own = CITY_PAGE.get(townKey(v.c, v.r));
+  if (own) return { ...own, miles: round1(miles(v, own)) };
+  let best = null;
+  for (const o of CITIES) {
+    const d = miles(v, o);
+    if (!best || d < best.miles) best = { ...o, miles: round1(d) };
+  }
+  return best;
+}
+
+const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
+const HUB = { name: "Stadiums, airports & hospitals", url: `${ORIGIN}/near/` };
+const hubNode = (k) => ({ name: KINDS[k].crumb, url: `${ORIGIN}/near/${KINDS[k].hub}` });
+
+function page(v) {
+  const data = DATA.pages[v.s];
+  const dir = data && directory(data);
+  if (!dir) throw new Error(`${WHO}: no listings for ${v.s}`);
+  const K = KINDS[v.k];
+  const air = v.k === "airport";
+  const url = `${ORIGIN}/near/${v.s}`;
+  const who = shortName(v);
+  const sc = { ...data.sc, st: mergeStreets(data.sc.st) };
+  const city = cityFor(v);
+  const place = `${v.c}, ${v.r}`;
+  /* The search runs near the venue's town, which the app geocodes; the page's
+     own list is what is measured from the venue itself. */
+  const appLink = `/#near=${encodeURIComponent(place)}`;
+  const title = titleFor(v, dir);
+  const desc = descFor(v, dir);
+  const trail = [HOME, HUB, hubNode(v.k), { name: v.n, url }];
+  const former = FORMER[v.s];
+  const count = `${fmt(dir.n)} ${dir.n === 1 ? "place" : "places"} to eat within ${milesWord(dir.r)}, closest first, with addresses and distances`;
+  const lede = air
+    ? `${esc(v.n)}: ${count}. The closest are on or beside the airport, and some may be inside the terminals and
+        past security, so check before you head there.`
+    : v.k === "hospital"
+      ? `${esc(v.n)}: ${count}, for patients' families, visitors and staff.`
+      : `${esc(v.n)}${v.teams ? `, home of the ${esc(v.teams)}` : ""}: ${count}. The very closest listings can be
+        inside the ${esc(KINDS[v.k].one)} itself.`;
+
+  /* The other venues near this one (the ballpark beside the stadium, the
+     hospital down the road), the town's page, and campuses close by. */
+  const others = VENUES.filter((o) => o.s !== v.s).map((o) => ({ o, d: round1(miles(v, o)) }))
+    .filter((x) => x.d <= (air ? 12 : 8)).sort((a, b) => a.d - b.d).slice(0, 6);
+  const camps = CAMPUSES.map((c) => ({ c, d: round1(miles(v, c)) })).filter((x) => x.d <= (air ? 6 : 3))
+    .sort((a, b) => a.d - b.d).slice(0, 4);
+  const mi = (d) => `${d < 0.1 ? "under 0.1" : d} ${d === 1 ? "mile" : "miles"}`;
+
+  const facts = [
+    `<li><strong>Location</strong> — ${esc(place)}</li>`,
+    ...(v.code ? [`<li><strong>Airport code</strong> — ${esc(v.code)}</li>`] : []),
+    ...(v.teams ? [`<li><strong>Home of</strong> — ${esc(v.teams)}</li>`] : []),
+    ...(former ? [`<li><strong>Former name</strong> — ${esc(former)}</li>`] : []),
+    ...((v.aka || []).filter((a) => a !== former).length
+      ? [`<li><strong>Other names, current or former</strong> — ${(v.aka || []).filter((a) => a !== former).map(esc).join(", ")}</li>`] : []),
+    `<li><strong>Measured from</strong> — ${air ? "the middle of the airport (its reference point among the runways)" : `${esc(v.n)}'s own map point`}</li>`,
+  ];
+
+  const spots = (data.spots || []).filter((p) => !NOT_FOOD.test(p.n));
+  const qa = faq({ name: who, near: `near ${who}`, sc: air ? { ...sc, w: 0 } : sc, spots: spots.length ? spots : null });
+  /* An airport list that keeps only a few places from the terminals says so. */
+  const inner = dir.rows.filter((p) => Math.round(p.mi * 10) / 10 <= dir.split).length;
+  const split = dir.split ? {
+    heading: `Places to eat around ${who}, on the airport and off it`,
+    intro: `The ${inner} closest on or beside the airport${sc.w > inner ? `, out of ${fmt(sc.w)} within a mile` : ""}, then the
+        ${dir.rows.length - inner} closest beyond it: ${dir.rows.length} of the ${fmt(dir.n)} places within ${milesWord(dir.r)}.`,
+  } : {};
+  const list = spotsLd(dir.rows, `Places to eat near ${v.n}`);
+
+  const body = `      ${crumbHtml(trail)}
+      <h1>Restaurants near ${esc(v.n)}${v.code ? ` (${esc(v.code)})` : ""}${former ? ` (formerly ${esc(former)})` : ""}</h1>
+      <p class="lede">${lede}</p>
+      <p><a class="cta" href="${appLink}">Find somewhere to eat near ${esc(who)} &rarr;</a></p>
+${directoryHtml(dir, {
+  who, from: air ? "the middle of the airport" : noun(v), appLink, ctaText: `Ask Savor Scout near ${who}`,
+  bands: air ? AIR_BANDS : walkBands(noun(v)), max: DATA.max, route: air ? "a drive" : "a walk", ...split,
+})}
+${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
+${cravingsHtml(sc, `near ${who}`)}
+${openNowHtml(who, appLink)}
+
+      <h2>About ${esc(v.n)}</h2>
+      <ul>
+        ${facts.join("\n        ")}
+      </ul>
+      <p class="note">
+        The ${esc(K.one)}'s location is from its own records in Overture Maps open data. Every count and
+        distance on this page is from the same open listings, counted in a straight line from that point.
+      </p>
+
+      <h2>More places nearby</h2>
+      <ul class="cards">
+        ${[
+          ...(city ? [`<li class="card"><a href="/eat/${city.s}">Restaurants in ${esc(city.c)}, ${esc(city.r)}</a>` +
+            `<span class="meta">City guide</span></li>`] : []),
+          ...others.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
+            `<span class="meta">${esc(KINDS[o.k].one[0].toUpperCase() + KINDS[o.k].one.slice(1))} · ${mi(d)} away</span></li>`),
+          ...camps.map(({ c, d }) => `<li class="card"><a href="/campus/${c.s}">Near ${esc(c.a && c.a.length <= 24 ? c.a : c.n)}</a>` +
+            `<span class="meta">Campus · ${mi(d)} away</span></li>`),
+        ].join("\n        ")}
+      </ul>
+${qa ? qa.html : ""}
+      <hr>
+      <p><a href="/near/${K.hub}">All ${esc(K.crumb.toLowerCase().replace(/^nfl/, "NFL"))}</a> &middot;
+         <a href="/near/">Stadiums, airports &amp; hospitals</a> &middot;
+         ${city ? `<a href="/eat/${city.s}">${esc(city.c)}</a> &middot;` : ""}
+         <a href="/campus/">Campuses</a> &middot;
+         <a href="/">Savor Scout home</a></p>`;
+
+  const ld = JSON.stringify(withFaq({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description: desc,
+    url,
+    about: {
+      "@type": K.schema,
+      name: v.n,
+      ...(v.aka || former ? { alternateName: [...new Set([...(former ? [former] : []), ...(v.aka || [])])] } : {}),
+      ...(v.code ? { iataCode: v.code } : {}),
+      address: { "@type": "PostalAddress", addressLocality: v.c, addressRegion: v.r, addressCountry: "US" },
+      geo: { "@type": "GeoCoordinates", latitude: v.lat, longitude: v.lng },
+    },
+    ...(list ? { mainEntity: list } : {}),
+    isPartOf: { "@type": "WebSite", name: "Savor Scout", url: `${ORIGIN}/` },
+    breadcrumb: breadcrumb(trail),
+  }, qa));
+
+  return { url, title, html: render(shell, { title, desc, url, body, ld, who: WHO }), n: dir.n, r: dir.r };
+}
+
+/* ---- write ---------------------------------------------------------------- */
+
+const outDir = path.join(BUILD, "near");
+fs.mkdirSync(outDir, { recursive: true });
+const urls = [];
+const built = new Map();
+for (const v of VENUES) {
+  const p = page(v);
+  fs.writeFileSync(path.join(outDir, `${v.s}.html`), p.html);
+  urls.push({ loc: p.url, pri: "0.7", freq: "monthly" });
+  built.set(v.s, p);
+}
+
+const card = (v) => {
+  const p = built.get(v.s);
+  return `<li class="card"><a href="/near/${v.s}">${esc(v.n)}</a>` +
+    `<span class="meta">${esc(v.c)}, ${esc(v.r)} · ${fmt(p.n)} ${p.n === 1 ? "place" : "places"} within ${milesWord(p.r)}</span></li>`;
+};
+const byPlace = (a, b) => (STATES[a.r] || a.r).localeCompare(STATES[b.r] || b.r) || a.c.localeCompare(b.c) || a.n.localeCompare(b.n);
+
+/* One hub per kind, venues grouped by state. */
+for (const k of ORDER) {
+  const K = KINDS[k];
+  const vs = VENUES.filter((v) => v.k === k).sort(byPlace);
+  const url = `${ORIGIN}/near/${K.hub}`;
+  const trail = [HOME, HUB, { name: K.crumb, url }];
+  const title = `${K.hubTitle} | Savor Scout`;
+  const desc = K.hubDesc(vs.length);
+  const states = [...new Set(vs.map((v) => v.r))];
+  const body = `      ${crumbHtml(trail)}
+      <h1>${esc(K.hubTitle.replace(/^Restaurants Near/, "Restaurants near"))}</h1>
+      <p class="lede">${esc(K.hubIntro(vs.length))} Listings are from open map data, with addresses and straight-line distances.</p>
+${states.map((st) => `
+      <h2>${esc(STATES[st] || st)}</h2>
+      <ul class="cards">
+        ${vs.filter((v) => v.r === st).map(card).join("\n        ")}
+      </ul>`).join("")}
+      <hr>
+      <p>${ORDER.filter((o) => o !== k).map((o) => `<a href="/near/${KINDS[o].hub}">${esc(KINDS[o].hubTitle.replace(/^Restaurants Near /, "Near "))}</a>`).join(" &middot; ")} &middot;
+         <a href="/near/">All venues</a> &middot; <a href="/">Savor Scout home</a></p>`;
+  const ld = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description: desc,
+    url,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: vs.length,
+      itemListElement: vs.map((v, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/near/${v.s}`, name: `Restaurants near ${v.n}` })),
+    },
+    isPartOf: { "@type": "WebSite", name: "Savor Scout", url: `${ORIGIN}/` },
+    breadcrumb: breadcrumb(trail),
+  });
+  fs.writeFileSync(path.join(outDir, `${K.hub}.html`), render(shell, { title, desc, url, body, ld, who: WHO }));
+  urls.push({ loc: url, pri: "0.6", freq: "monthly" });
+}
+
+/* The hub of hubs: every venue, by kind. */
+{
+  const url = `${ORIGIN}/near/`;
+  const trail = [HOME, HUB];
+  const title = "Restaurants Near Stadiums, Arenas, Airports and Hospitals";
+  const desc = `Places to eat near ${VENUES.length} US stadiums, ballparks, arenas, airports and hospitals, closest first, ` +
+    "with addresses and distances, from open map data.";
+  const body = `      ${crumbHtml(trail)}
+      <h1>Restaurants near stadiums, arenas, airports and hospitals</h1>
+      <p class="lede">
+        Going to a game, catching a flight or visiting someone in hospital: each page below lists the places to
+        eat around one venue, closest first, with addresses and straight-line distances. ${fmt(VENUES.length)} venues
+        across the US, from open map data. No ratings or hours, because the data has none; the lists say what is there.
+      </p>
+${ORDER.map((k) => {
+    const K = KINDS[k];
+    const vs = VENUES.filter((v) => v.k === k).sort(byPlace);
+    return `
+      <h2>${esc(K.hubTitle.replace(/^Restaurants Near/, "Near"))}</h2>
+      <p>${esc(K.hubIntro(vs.length))} <a href="/near/${K.hub}">All ${vs.length}, by state</a>.</p>
+      <ul class="cards">
+        ${vs.map(card).join("\n        ")}
+      </ul>`;
+  }).join("")}
+      <hr>
+      <p><a href="/campus/">Restaurants near campus</a> &middot; <a href="/eat/">Cities</a> &middot;
+         <a href="/food/">Food guides</a> &middot; <a href="/">Savor Scout home</a></p>`;
+  const ld = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description: desc,
+    url,
+    hasPart: ORDER.map((k) => ({ "@type": "CollectionPage", name: KINDS[k].hubTitle, url: `${ORIGIN}/near/${KINDS[k].hub}` })),
+    isPartOf: { "@type": "WebSite", name: "Savor Scout", url: `${ORIGIN}/` },
+    breadcrumb: breadcrumb(trail),
+  });
+  fs.writeFileSync(path.join(outDir, "index.html"), render(shell, { title, desc, url, body, ld, who: WHO }));
+  urls.push({ loc: url, pri: "0.7", freq: "monthly" });
+}
+
+emit("near", urls);
+console.log(`${WHO}: ${VENUES.length} venue pages and ${ORDER.length + 1} hubs`);

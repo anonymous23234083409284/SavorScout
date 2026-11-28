@@ -306,6 +306,9 @@ const KICKERS = [
   [/^\/campus\/[a-z]{2}$/, "Campuses by state"],
   [/^\/campus\/$/, "Near campus"],
   [/^\/campus\//, "Restaurants near campus"],
+  [/^\/near\/$/, "Near a venue"],
+  [/^\/near\/(stadiums|ballparks|arenas|airports|hospitals)$/, "Near a venue"],
+  [/^\/near\//, "Restaurants nearby"],
   [/^\/eat\/[a-z]{2}$/, "Cities by state"],
   [/^\/eat\/$/, "Where to eat"],
   [/^\/eat\//, "City guide"],
@@ -350,7 +353,7 @@ function footer() {
       <p>One pick, not a list. Say what you're craving and Savor Scout finds one place nearby and shows you why.</p>
     </div>
     <nav class="ss-foot__nav" aria-label="Site">
-      <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">College food rankings</a><a href="/eat/">Cities</a><a href="/food/">Food guides</a></div>
+      <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">College food rankings</a><a href="/eat/">Cities</a><a href="/near/">Stadiums, airports &amp; hospitals</a><a href="/food/">Food guides</a></div>
       <div><p>Decide</p><a href="/what-to-eat/">What to eat when&hellip;</a><a href="/diet/">Dietary guides</a><a href="/type/">Food personalities</a></div>
       <div><p>Savor Scout</p><a href="/">Find a place to eat</a><a href="/about/data">Where our data comes from</a></div>
     </nav>
@@ -366,7 +369,7 @@ function footer() {
    the place already filled in, and go=1 runs the search on arrival. No script
    on this page is needed for it to work. */
 function searchForm(href) {
-  const q = new URLSearchParams(href.split("?")[1] || "");
+  const q = new URLSearchParams(href.split(/[?#]/)[1] || "");
   const near = q.get("near") || "";
   const craving = q.get("craving") || "";
   return `
@@ -399,12 +402,15 @@ function layout(body, { url, desc }) {
      first restaurant sat below the first screen of a phone (measured: 926px
      down on an 844px screen), and a page that shows no answer on arrival is
      the one people leave straight back to the results. */
-  const listFirst = /^\/campus\/[^/]{3,}(\/[^/]+)?$/.test(pathname) || /^\/eat\/[^/]{3,}$/.test(pathname);
+  const listFirst = /^\/campus\/[^/]{3,}(\/[^/]+)?$/.test(pathname) || /^\/(eat|near)\/[^/]{3,}$/.test(pathname);
   let near = "";
   let laterForm = "";
   pre = pre.replace(/<p>\s*<a class="cta"[^>]*?href="([^"]*)"[^>]*>[\s\S]*?<\/a>\s*<\/p>/, (m, href) => {
-    if (!(href === "/" || /^\/\?(?:[^"]*&)?(?:near|craving)=/.test(href))) return m;
-    near = new URLSearchParams(href.split("?")[1] || "").get("near") || "";
+    /* "/#near=…" since Nov 26 (links into the app carry the search after "#");
+       "/?near=…" before. Matching only the old form dropped the search bar,
+       and the list-first order with it, from every generated page. */
+    if (!(href === "/" || /^\/[?#](?:[^"]*&)?(?:near|craving)=/.test(href))) return m;
+    near = new URLSearchParams(href.split(/[?#]/)[1] || "").get("near") || "";
     if (listFirst) {
       laterForm = `
       <div class="ss-after">
@@ -420,7 +426,7 @@ function layout(body, { url, desc }) {
      so its description goes under the h1: the one sentence built from its
      own numbers that says what is on it. Written guides already open with
      their own. */
-  if (/^\/(campus|eat)\/[^/]{3,}$/.test(pathname) && !/class="lede"/.test(pre) && desc) {
+  if (/^\/(campus|eat|near)\/[^/]{3,}$/.test(pathname) && !/class="lede"/.test(pre) && desc) {
     pre = pre.replace("</h1>", `</h1>\n      <p class="ss-sub">${esc(desc)}</p>`);
   }
 

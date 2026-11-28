@@ -130,17 +130,19 @@ const milesWord = (r) => (r === 1 ? "a mile" : `${r} miles`);
 
 /* When there are more places within the radius than the list holds, the
    heading says the list is the closest ones. */
-function directoryHtml(dir, { who, from, appLink, ctaText }) {
+/* `heading` and `intro` replace the defaults for a list that is not simply
+   the closest places (an airport's, which keeps only a few from the terminals). */
+function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = DIR.max, route = "a walk", heading: head, intro }) {
   if (!dir) return "";
   const { rows, n, r } = dir;
-  const complete = n <= DIR.max;
-  const heading = complete
+  const complete = n <= max;
+  const heading = head || (complete
     ? `Every place to eat within ${milesWord(r)} of ${who}`
-    : `The ${rows.length} places to eat closest to ${who}`;
+    : `The ${rows.length} places to eat closest to ${who}`);
   /* Each place goes in the first band its shown distance fits (0.25 shows as
      0.3, so it sits with the other 0.3s); rows are already closest first. */
   const shownMi = (p) => Math.round(p.mi * 10) / 10;
-  const groups = BANDS.map(([hi, title, sub]) => ({ hi, title, sub, items: [] }));
+  const groups = bands.map(([hi, title, sub]) => ({ hi, title, sub, items: [] }));
   for (const p of rows) groups.find((g) => shownMi(p) <= g.hi).items.push(p);
   const shown = groups.filter((g) => g.items.length);
   const item = (p) => `<li><a href="${mapsLink(p)}" rel="nofollow noopener" target="_blank"><strong>${esc(p.n)}</strong></a>` +
@@ -148,8 +150,8 @@ function directoryHtml(dir, { who, from, appLink, ctaText }) {
     `<br><span class="addr">${esc([p.st, p.loc].filter(Boolean).join(", "))}</span></li>`;
   return `
       <h2>${esc(heading)}</h2>
-      <p>${complete ? `${rows.length} places, closest first.` : `Closest first, out of ${n.toLocaleString("en-US")} within ${milesWord(r)}.`}
-        Distances are straight-line from ${esc(from)}, so a walk runs a little longer.</p>
+      <p>${intro || (complete ? `${rows.length} places, closest first.` : `Closest first, out of ${n.toLocaleString("en-US")} within ${milesWord(r)}.`)}
+        Distances are straight-line from ${esc(from)}, so ${esc(route)} runs a little longer.</p>
 ${shown.map((g) => `      <h3>${esc(g.title)} <span class="band">· ${esc(g.sub)} (${g.items.length})</span></h3>
       <ul class="spots">
         ${g.items.map(item).join("\n        ")}
@@ -161,4 +163,4 @@ ${shown.map((g) => `      <h3>${esc(g.title)} <span class="band">· ${esc(g.sub)
       </p>`;
 }
 
-module.exports = { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml };
+module.exports = { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, mapsLink };

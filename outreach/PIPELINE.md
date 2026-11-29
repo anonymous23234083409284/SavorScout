@@ -4,26 +4,41 @@ The goal is backlinks to savorscout.net from pages people trust: student newspap
 local food writers, campus blogs and "where to eat near X" guides. Ten personal emails every
 weekday, each asking plainly for a mention with a link, none sounding like a pitch.
 
+## Current, not past (the owner's rule, Nov 29: applies to every email below)
+
+A journalist or editor having written about our topic once is **not** a reason to email them, and an old piece
+is never mentioned: they may not be writing about it now, and it reads as a form letter. Strike at what is being
+written about **now**:
+- **Gold:** they published in the last ~4 weeks on a topic our numbers speak to, and it's still live (dining
+  hall changes, food prices, finals week, winter break, move-in, a viral campus-food story, rankings season). Lead
+  with that piece and give the number that fits it.
+- **No current match:** still send the email, but open with a timely angle from this week's news or the calendar
+  (finals, winter break, January move-in, spring break, graduation, back-to-school), never with an old article.
+  `outreach.py draft` enforces this: `--title` needs `--date` within 31 days; otherwise pass `--hook "<one current
+  sentence>"`.
+- When looking for people, search for what's being covered this week first, then find who's writing it.
+
 ## The daily routine
 
 1. `python outreach/outreach.py status`, then `python outreach/outreach.py next 10`: the next
    newspapers nobody has emailed, each with its true number.
-2. **Find one real article to mention** for each (this is what gets replies). Ask the Featured
-   connector for one 2026 article per paper about food, dining, restaurants near campus, dining
-   halls or student food costs: title, URL, author, date, and one specific checkable detail.
+2. **Find one current article to mention** for each (this is what gets replies). Ask the Featured
+   connector for an article from the **last ~4 weeks** per paper about food, dining, restaurants near
+   campus, dining halls or student food costs: title, URL, author, date, and one specific checkable
+   detail. Anything older is not mentioned (see "Current, not past"); send with a current `--hook`.
    Open nothing you can't verify: if Featured returns nothing for a paper, or the detail can't
    be confirmed by a web search of the paper's site, send the version without an article.
    Never write "I enjoyed your piece on..." about a piece that wasn't found and read.
-3. `python outreach/outreach.py draft <slug> --title "..." --author "..." --detail "..." --url "..."`
-   (leave the options off for the no-article version). Read the draft: every number in it comes
+3. `python outreach/outreach.py draft <slug> --title "..." --author "..." --detail "..." --url "..." --date YYYY-MM-DD`
+   (or `--hook "<a current angle>"` for the no-article version). Read the draft: every number in it comes
    from the rankings data, so don't add any others.
 4. **Check for a duplicate twice:** `python outreach/outreach.py seen <address>` and a Gmail
    search `in:sent to:<address>`. If either finds something, skip that target.
 5. Send with the Gmail connector (plain text, from the owner's account), then at once
    `python outreach/outreach.py log <slug> <address> "<subject>"`.
 6. When the newspapers run out, use Featured to find people instead: writers and editors who
-   published a "where to eat near <campus>" guide, a student-budget food piece or a college-town
-   restaurant roundup in the last year, with a public work address. Their addresses are personal
+   are covering campus food, student budgets or college-town restaurants **right now** (a piece in the
+   last ~4 weeks, or a live story), with a public work address. An older guide alone doesn't qualify. Their addresses are personal
    data: never write them in a committed file (`outreach.py log - <address> "<subject>"` keeps
    only a hash). Match each to the campus page or ranking that fits their article.
 7. Check replies: Gmail `in:inbox newer_than:7d`. Answer questions the same day; if someone
@@ -98,7 +113,8 @@ many near-identical questions (College Recruiter), answer at most two, each with
 The daily task "SavorScout daily journalist outreach (20)" runs at 10:43 am ET every day; the college pages
 run at 12:11 pm. Claude sends both.
 
-- **Who:** US journalists and writers whose recent work (last ~12 months) touches what our data measures:
+- **Who:** US journalists and writers who are covering, **right now** (a piece in the last ~4 weeks or a live
+  story), something our data measures (see "Current, not past"; an older piece alone isn't a reason):
   restaurants and food in college towns or big-university cities, campus dining and student life, student money
   and the cost of college, food trends and data lists, local news in a college town. Sources, in order: open
   journalist requests that take a reply email and fit (see above); one Featured run a day for journalist profiles
@@ -117,7 +133,9 @@ Subject: <a local number as the hook, e.g. "A UNC number for your campus food co
 
 Hi <first name>,
 
-I saw your <Outlet> piece "<title>", so I thought this might be useful for a future story.
+<If they wrote on it in the last ~4 weeks: "Your <Outlet> piece "<title>" this week made me think this might help.">
+<Otherwise a current hook, never an old piece: "With finals week here, students near <School> are eating out more
+than ever, so here's a number that might be useful.">
 
 I run Savor Scout, a free site that counts every place to eat within a 10-minute walk of US college campuses,
 using open map data. <one to three facts for their area or beat, from campus_numbers.py --ranks>.
@@ -230,8 +248,8 @@ Ranked by how likely someone is to say yes. Always: one personal email, the scho
    housing ("off-campus living"), and city/chamber/visitor-bureau "dining near the university" pages. Pitch: "your page
    lists places to eat near campus; ours is a free, always-current map of every one within a 10-minute walk", link the
    campus page. Highest yes-rate: it helps their readers and costs them one line. .edu links are the most valuable.
-2. **Writers who already wrote about food near that campus** (journalist matches, student papers, local news,
-   college-town food bloggers). Pitch a fresh number for a follow-up or an update to the old piece.
+2. **Writers covering food near that campus now** (journalist matches, student papers, local news, college-town
+   food bloggers). A piece from the last ~4 weeks is gold; an old piece is not mentioned (see "Current, not past").
 3. **Broken or outdated links**: on those resource pages, find dead links to closed restaurants or old guides and offer
    the campus page as the replacement. People fix broken things quickly.
 4. **Unlinked mentions**: anyone who quotes our numbers or names Savor Scout without a link gets a short thank-you

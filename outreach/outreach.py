@@ -3,7 +3,7 @@
 
     python outreach/outreach.py status
     python outreach/outreach.py next [10]         the next targets nobody has emailed, with their real numbers
-    python outreach/outreach.py draft <slug> [--title T --author A --detail D --url U --name N]
+    python outreach/outreach.py draft <slug> [--title T --author A --detail D --url U --date YYYY-MM-DD --name N] [--hook H]
                                                   the email for one target (with or without an article to mention)
     python outreach/outreach.py log <slug|-> <email> <subject>     record a sent email (do this right after sending)
     python outreach/outreach.py seen <email>      exit 0 if this address was already emailed
@@ -106,10 +106,22 @@ def fact(p):
     return line, f"https://www.savorscout.net/rankings/{r['s']}", f"https://www.savorscout.net/campus/{p['slug']}", r
 
 
-def draft(p, title=None, author=None, detail=None, url=None, name=None):
+RECENT_DAYS = 31     # the owner's rule (Nov 29): an article older than this is never the reason we write
+
+
+def draft(p, title=None, author=None, detail=None, url=None, name=None, date=None, hook=None):
+    """hook: one sentence tying the number to what's in the news now (finals week, winter break, a dining
+    story this week). Used when there's no current article; never cite an old piece instead."""
+    import datetime as dt
     line, ranking, campus, r = fact(p)
     hello = f"Hi {name}," if name else f"Hi {p['paper'].removeprefix('The ')} team,"
-    if title and detail:                       # only when a real article was found and read
+    if title and detail:
+        if not date:
+            sys.exit("--date is required with --title: only an article from the last 31 days may be mentioned (PIPELINE.md, 'Current, not past')")
+        age = (dt.date.today() - dt.date.fromisoformat(date)).days
+        if age > RECENT_DAYS:
+            sys.exit(f"that article is {age} days old: don't mention it. Send with --hook (a current angle) instead (PIPELINE.md, 'Current, not past')")
+    if title and detail:                       # only when a real, current article was found and read
         subject = f"Quick question about your \"{title}\" piece"
         opener = (f"Really enjoyed {author + chr(39) + 's' if author else 'your'} piece \"{title}\", especially {detail}.\n\n"
                   f"It got me wondering how {p['school']} compares on the basics, and I had the numbers to check.")
@@ -117,7 +129,7 @@ def draft(p, title=None, author=None, detail=None, url=None, name=None):
                f"It would give your readers something they can check for themselves.")
     else:
         subject = f"A number for your food coverage: {r['w']} places to eat within a 10-minute walk of {p['school']}"
-        opener = f"I'm writing because {p['paper']} covers student life at {p['school']}, and I have a number about it you may not have seen."
+        opener = hook or f"I'm writing because {p['paper']} covers student life at {p['school']}, and I have a number about it you may not have seen."
         ask = (f"Would you be open to mentioning it, with a link, the next time you write about eating near campus? "
                f"You're welcome to use the numbers, and I'm glad to share the data behind them.")
     body = (f"{hello}\n\n{opener}\n\n"
@@ -157,7 +169,7 @@ if __name__ == "__main__":
         p = next((x for x in pitches() if x["slug"] == a[1]), None) or sys.exit("no such school in contacts.jsonl")
         if seen(p["email"]):
             sys.exit(f"already emailed {p['paper']}: not drafting a second one")
-        s, b = draft(p, opt("--title"), opt("--author"), opt("--detail"), opt("--url"), opt("--name"))
+        s, b = draft(p, opt("--title"), opt("--author"), opt("--detail"), opt("--url"), opt("--name"), opt("--date"), opt("--hook"))
         print(json.dumps({"to": p["email"], "subject": s, "body": b}, ensure_ascii=False, indent=1))
     elif a[0] == "log" and len(a) > 3:
         if seen(a[2]):

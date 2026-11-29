@@ -9,8 +9,9 @@ import {OUT} from './Cast';
 //   wide - both of them in the room
 //   spot - a spotlight for close-ups of props (the visual gags)
 //   quad - outside on campus in daylight: June and Theo's bench
+//   street - a campus-town block in daylight: the full-body two-shot (the cast stand on the sidewalk)
 
-export type SetName = 'dorm' | 'door' | 'wide' | 'spot' | 'quad';
+export type SetName = 'dorm' | 'door' | 'wide' | 'spot' | 'quad' | 'street';
 
 const WALL_A = '#6552d6';
 const WALL_B = '#4636a6';
@@ -109,7 +110,63 @@ const Corkboard: React.FC = () => (
 	</g>
 );
 
+// A generic college-town block: shopfronts with paper awnings, a lamp, a tree, the sidewalk. The
+// cast stand on the kerb line (y = 1500) in the full-body two-shot, like a cutout show's street.
+export const STREET_FLOOR = 1500;
+const Shop: React.FC<{x: number; w: number; wall: string; awning: string; sign: string}> = ({x, w, wall, awning, sign}) => (
+	<g>
+		<rect x={x} y={470} width={w} height={1050} fill={wall} stroke={OUT} strokeWidth={9} />
+		<rect x={x - 12} y={448} width={w + 24} height={34} fill={CREAM} stroke={OUT} strokeWidth={7} />
+		{[0.22, 0.62].map((k) => (
+			<g key={k}>
+				<rect x={x + w * k} y={540} width={w * 0.2} height={170} fill="#9fd9f2" stroke={OUT} strokeWidth={7} />
+				<path d={`M ${x + w * k} 625 l ${w * 0.2} 0 M ${x + w * (k + 0.1)} 540 l 0 170`} stroke={OUT} strokeWidth={5} />
+			</g>
+		))}
+		<rect x={x + 30} y={800} width={w - 60} height={96} rx={10} fill={CREAM} stroke={OUT} strokeWidth={7} />
+		<text x={x + w / 2} y={868} textAnchor="middle" fontFamily={CAPTION} fontSize={60} fill={OUT}>{sign}</text>
+		{Array.from({length: Math.round(w / 70)}).map((_, i, all) => (
+			<path key={i} d={`M ${x + (i * w) / all.length} 930 l ${w / all.length} 0 l 0 50 q ${-w / all.length / 2} 30 ${-w / all.length} 0 Z`} fill={i % 2 ? '#fff' : awning} stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+		))}
+		<rect x={x + 34} y={1030} width={w * 0.5 - 50} height={250} fill="#9fd9f2" stroke={OUT} strokeWidth={8} />
+		<path d={`M ${x + 50} 1060 l 50 -24 M ${x + 50} 1110 l 90 -44`} stroke="#e6f7ff" strokeWidth={10} strokeLinecap="round" />
+		<rect x={x + w * 0.5 + 22} y={1080} width={w * 0.5 - 56} height={420} fill="#5a3a2a" stroke={OUT} strokeWidth={8} />
+		<circle cx={x + w * 0.5 + 44} cy={1300} r={9} fill={SAFFRON} stroke={OUT} strokeWidth={4} />
+	</g>
+);
+const StreetBack: React.FC<{f: number}> = ({f}) => {
+	const drift = (Math.floor(f / 3) * 3 * 0.5) % 1500;
+	return (
+		<g>
+			<rect x={0} y={0} width={1080} height={1920} fill="#9ad7f5" />
+			{[0, 700].map((o, i) => (
+				<g key={i} transform={`translate(${((drift + o) % 1500) - 260} ${250 + i * 170})`}>
+					<ellipse cx={0} cy={0} rx={140} ry={50} fill="#fff" stroke={OUT} strokeWidth={7} />
+					<ellipse cx={80} cy={-34} rx={86} ry={48} fill="#fff" stroke={OUT} strokeWidth={7} />
+					<ellipse cx={36} cy={8} rx={140} ry={38} fill="#fff" />
+				</g>
+			))}
+			<Shop x={-40} w={420} wall="#c9573f" awning={EMBER} sign="PIZZA" />
+			<Shop x={380} w={360} wall="#f2c14e" awning="#2f8f6a" sign="TACOS" />
+			<Shop x={740} w={400} wall="#6f8fd6" awning={CORAL} sign="NOODLES" />
+			<rect x={-10} y={1440} width={1100} height={80} fill="#d9d2c4" stroke={OUT} strokeWidth={8} />
+		</g>
+	);
+};
+const StreetFront: React.FC = () => (
+	<g>
+		<rect x={-10} y={STREET_FLOOR} width={1100} height={440} fill="#c4bcad" stroke={OUT} strokeWidth={9} />
+		{[160, 520, 880].map((x) => (
+			<path key={x} d={`M ${x} ${STREET_FLOOR} l -60 420`} stroke="#a59c8b" strokeWidth={7} />
+		))}
+		<rect x={-10} y={1760} width={1100} height={180} fill="#55525f" stroke={OUT} strokeWidth={9} />
+	</g>
+);
+
 export const SetBack: React.FC<{set: SetName; f: number; uid: string}> = ({set, f, uid}) => {
+	if (set === 'street') {
+		return <StreetBack f={f} />;
+	}
 	if (set === 'spot') {
 		return (
 			<g>
@@ -193,6 +250,9 @@ export const SetBack: React.FC<{set: SetName; f: number; uid: string}> = ({set, 
 };
 
 export const SetFront: React.FC<{set: SetName}> = ({set}) => {
+	if (set === 'street') {
+		return <StreetFront />;
+	}
 	if (set === 'spot') {
 		return null;
 	}

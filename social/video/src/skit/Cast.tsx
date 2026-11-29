@@ -34,6 +34,8 @@ const HAIR = '#2b1a45';
 const HOODIE = '#20c7b5';
 const HOODIE_SH = '#17a394';
 const MOUTH = '#4a1424';
+const PANTS = '#3a4a7c';
+const SHOE = '#f6f1e6';
 const TONGUE = '#f06f83';
 
 type MouthShape = 'smile' | 'flat' | 'firm' | 'frown' | 'smirk' | 'grin' | 'grit' | 'o' | 'wobble';
@@ -230,12 +232,21 @@ export const Milo: React.FC<{a: Acting}> = ({a}) => {
 			<Hand at={R[2]} color={P.skin} finger={a.pose === 'point' ? [R[2][0] + 54, R[2][1] - 34] : undefined} />
 		</g>
 	);
+	// Talking, the whole paper puppet bounces (the head bounces a little more), like a cutout show.
+	const hopBody = talking && beat > 0 ? -7 * a.mouth : 0;
 	return (
-		<g transform={`translate(${jx} ${jy})`}>
+		<g transform={`translate(${jx} ${jy + hopBody})`}>
+			{/* legs: stubby trousers and big shoes, seen in the full-body street shots */}
+			<g>
+				<rect x={204} y={900} width={84} height={206} fill={PANTS} stroke={OUT} strokeWidth={9} />
+				<rect x={312} y={900} width={84} height={206} fill={PANTS} stroke={OUT} strokeWidth={9} />
+				<path d="M 166 1150 Q 166 1096 236 1096 Q 290 1096 292 1150 Z" fill={SHOE} stroke={OUT} strokeWidth={9} strokeLinejoin="round" />
+				<path d="M 308 1150 Q 310 1096 364 1096 Q 434 1096 434 1150 Z" fill={SHOE} stroke={OUT} strokeWidth={9} strokeLinejoin="round" />
+			</g>
 			{/* body */}
 			<g transform={`translate(0 ${breathe + shrug})`}>
 				<ellipse cx={300} cy={560} rx={168} ry={66} fill={P.topSh} stroke={OUT} strokeWidth={9} />
-				<path d="M 96 1010 L 122 660 Q 134 574 236 556 L 364 556 Q 466 574 478 660 L 504 1010 Z" fill={P.top} stroke={OUT} strokeWidth={9} strokeLinejoin="round" />
+				<path d="M 108 966 L 122 660 Q 134 574 236 556 L 364 556 Q 466 574 478 660 L 492 966 Z" fill={P.top} stroke={OUT} strokeWidth={9} strokeLinejoin="round" />
 				<path d="M 236 556 Q 300 640 364 556" fill={P.topSh} stroke={OUT} strokeWidth={8} />
 				<path d="M 268 600 L 262 700 M 332 600 L 338 700" stroke="#fff" strokeWidth={10} strokeLinecap="round" />
 				<path d="M 214 842 L 386 842 L 372 930 L 228 930 Z" fill={P.topSh} opacity={0.55} />

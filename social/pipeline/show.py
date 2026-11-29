@@ -479,14 +479,14 @@ def compile_episode(ep, work):
             if burns:
                 prop.update(burnAt=burn_at, burnFor=burn_for)
                 events.append(("burn", (t + burn_at) / FPS - 0.1, 0.55))
-            shot.update(kind="solo", dur=dur, who=b["who"], set=b.get("set", "door"), face=b.get("face", "deadpan"), pose="paper", scan=True, prop=prop)
+            shot.update(kind="solo", dur=dur, who=b["who"], set=b.get("set") or ep.get("set") or "street", face=b.get("face", "deadpan"), pose="paper", scan=True, prop=prop)
             silent.append((t / FPS, (t + burn_at) / FPS))
             events.append(("blink", t / FPS + 0.5, 1.0))
             events.append(("blink", t / FPS + 1.1, 1.0))
         elif b.get("react"):
             dur = int(round(float(b.get("dur", 1.0)) * FPS))
             shot.update(kind="two" if b.get("two") else "solo", dur=dur, who=b["who"], face=b.get("face", "neutral"), pose=b.get("pose", "idle"),
-                        set=b.get("set") or ep.get("set") or ("wide" if b.get("two") else "door" if b["who"] == "scout" else "dorm"))
+                        set=b.get("set") or ep.get("set") or "street")
             if b.get("two"):
                 shot["left"], shot["right"] = (ep.get("cast") or ["milo", "scout"])[:2]
             if b.get("quiet", True):
@@ -507,7 +507,7 @@ def compile_episode(ep, work):
             who = b["who"]
             two = bool(b.get("two"))
             shot.update(kind="two" if two else "solo", dur=dur, who=who, face=b.get("face", "neutral"), pose=b.get("pose", "idle"),
-                        set=b.get("set") or ep.get("set") or ("wide" if two else "door" if who == "scout" else "dorm"))
+                        set=b.get("set") or ep.get("set") or "street")
             if two:
                 shot["left"], shot["right"] = (ep.get("cast") or ["milo", "scout"])[:2]
             if b.get("look"):

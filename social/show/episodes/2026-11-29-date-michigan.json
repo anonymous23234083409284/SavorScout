@@ -132,7 +132,6 @@
    "look": "cam",
    "holds": "plan",
    "burn": 0.75,
-   "set": "door",
    "fx": [
     "shake"
    ],

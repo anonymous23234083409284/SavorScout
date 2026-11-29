@@ -117,13 +117,15 @@ const BrandChip: React.FC<{site: string}> = ({site}) => {
 
 const acting = (face: Face, pose: Pose, look: Look, mouth: number, f: number, uid: string, who?: string) => ({face, pose, look, mouth, f, uid, who});
 // Scout is the flame; everyone else is a person (Cast.tsx PEOPLE).
-const Char: React.FC<{name: string; a: ReturnType<typeof acting>}> = ({name, a}) => (name === 'scout' ? <Scout a={a} /> : <Milo a={{...a, who: name}} />);
+const Char: React.FC<{name: string; a: ReturnType<typeof acting>; glow?: boolean}> = ({name, a, glow = true}) => (name === 'scout' ? <Scout a={a} glow={glow} /> : <Milo a={{...a, who: name}} />);
 
 // Where a character stands, by shot. Milo sits a little left and looks right; Scout floats a little
 // right and looks left, so cutting between them reads as two people facing each other.
 const PLACE = {
 	solo: {milo: 'translate(-56 250) scale(1.72)', scout: 'translate(170 130) scale(1.4)'},
 	two: {milo: 'translate(-70 520) scale(1.12)', scout: 'translate(500 330) scale(0.98)', person2: 'translate(470 520) scale(1.12)'},
+	// Outside on the street: both full-body on the sidewalk, feet on the kerb line, facing each other.
+	street: {milo: 'translate(-30 352) scale(1.0)', scout: 'translate(540 650) scale(0.98)', person2: 'translate(500 352) scale(1.0)'},
 };
 
 const Stage: React.FC<{s: Shot; uid: string}> = ({s, uid}) => {
@@ -135,19 +137,23 @@ const Stage: React.FC<{s: Shot; uid: string}> = ({s, uid}) => {
 	const mRaw = s.mouth ? (s.mouth[Math.min(s.mouth.length - 1, step(f, 2))] ?? 0) : 0;
 	const m = mRaw < 0.12 ? 0 : mRaw < 0.5 ? 0.45 : 0.95;
 	const cutF = `url(#${uid}cut)`;
-	const push = interpolate(f, [0, s.dur], [1.0, 1.05], clamp);
+	// A cutout show's camera doesn't drift: shots are locked off and cut hard. Only the punch-in moves.
+	const push = 1;
 	const punch = s.punchAt !== undefined && f >= s.punchAt ? 1.17 : 1;
 	const z = push * punch;
 	const decay = Math.max(0, 1 - f / 16);
 	const sx = fx.includes('shake') ? Math.sin(f * 4.7) * 16 * decay : 0;
 	const sy = fx.includes('shake') ? Math.cos(f * 6.1) * 12 * decay : 0;
-	const cut = fx.includes('cold') ? 1 : interpolate(f, [0, 4], [1.035, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+	const cut = 1;
 	const who = s.who ?? 'milo';
 	const face = s.face ?? 'neutral';
 	const pose = s.pose ?? 'idle';
 	// Reading: the eyes move left and right across the page.
 	const look: Look = s.scan ? (Math.floor(f / 9) % 2 ? 'left' : 'down') : (s.look ?? (who === (s.right ?? 'scout') ? 'left' : 'right'));
-	const enter = s.enterAt !== undefined ? spring({frame: f - s.enterAt, fps, config: {damping: 12, stiffness: 150, mass: 0.7}}) : 1;
+	// An entrance is a walk-on: the cutout slides in from the right in steps, bobbing as it goes.
+	const enter = s.enterAt !== undefined ? Math.min(1, Math.max(0, step(f - s.enterAt, 2) / 14)) : 1;
+	const walkBob = enter > 0 && enter < 1 ? (Math.floor(f / 3) % 2 ? -18 : 0) : 0;
+	const place = set === 'street' ? PLACE.street : PLACE.two;
 	const other = s.other ?? {face: 'neutral' as Face, pose: 'idle' as Pose, look: 'cam' as Look};
 	const burn = s.prop && s.prop.kind === 'plan' && s.prop.burnAt !== undefined ? Math.max(0, (f - s.prop.burnAt) / (s.prop.burnFor ?? 26)) : 0;
 	const hold = s.prop && s.prop.kind === 'plan' ? spring({frame: f, fps, config: {damping: 14, stiffness: 160, mass: 0.6}}) : 1;
@@ -173,24 +179,17 @@ const Stage: React.FC<{s: Shot; uid: string}> = ({s, uid}) => {
 					) : null}
 					{s.kind === 'two' ? (
 						<g>
-							<g transform={PLACE.two.milo} filter={cutF}>
+							<g transform={place.milo} filter={cutF}>
 								<Char name={s.left ?? 'milo'} a={who === (s.left ?? 'milo') ? acting(face, pose, look, m, f, `${uid}a`) : acting(other.face, other.pose, other.look, 0, f, `${uid}a`)} />
 							</g>
-							<g transform={`translate(${(1 - enter) * 700} ${(1 - enter) * -120})`}>
-								<g transform={(s.right ?? 'scout') === 'scout' ? PLACE.two.scout : PLACE.two.person2} filter={cutF}>
-									<Char name={s.right ?? 'scout'} a={who === (s.right ?? 'scout') ? acting(face, pose, look, m, f, `${uid}b`) : acting(other.face, other.pose, other.look, 0, f, `${uid}b`)} />
+							<g transform={`translate(${(1 - enter) * 720} ${walkBob})`}>
+								<g transform={(s.right ?? 'scout') === 'scout' ? place.scout : place.person2} filter={cutF}>
+									<Char name={s.right ?? 'scout'} glow={set !== 'street'} a={who === (s.right ?? 'scout') ? acting(face, pose, look, m, f, `${uid}b`) : acting(other.face, other.pose, other.look, 0, f, `${uid}b`)} />
 								</g>
 							</g>
-							{s.enterAt !== undefined && f >= s.enterAt && f < s.enterAt + 16
-								? Array.from({length: 9}).map((_, i) => {
-										const t = (f - s.enterAt!) / 16;
-										const ang = (i / 9) * Math.PI * 2;
-										return <path key={i} d="M 0 -26 L 7 -7 L 26 0 L 7 7 L 0 26 L -7 7 L -26 0 L -7 -7 Z" fill="#fff3c4" stroke={OUT} strokeWidth={4} transform={`translate(${800 + Math.cos(ang) * 330 * t} ${800 + Math.sin(ang) * 330 * t}) scale(${1.4 * (1 - t)})`} />;
-									})
-								: null}
 						</g>
 					) : null}
-					{s.kind !== 'insert' ? <SetFront set={set} /> : null}
+					{s.kind !== 'insert' && !(set === 'street' && s.kind === 'solo') ? <SetFront set={set} /> : null}
 					{s.kind === 'insert' && s.prop?.kind === 'balance' ? (
 						<g transform={`translate(540 900) scale(${0.7 + 0.3 * spring({frame: f, fps, config: {damping: 11, stiffness: 190, mass: 0.6}})}) rotate(${-5 + Math.sin(f / 13) * 1.2}) translate(-540 -900)`}>
 							<BalanceProp amount={s.prop.amount} rows={s.prop.rows} f={f} account={s.prop.account} label={s.prop.label} />
@@ -211,7 +210,7 @@ const Stage: React.FC<{s: Shot; uid: string}> = ({s, uid}) => {
 			</svg>
 			<Img src={staticFile('skit-paper.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, mixBlendMode: 'multiply', opacity: 0.9}} />
 			{s.title ? <TitleChip text={s.title} dur={s.dur} /> : null}
-			{s.caps ? <Captions caps={s.caps} y={s.kind === 'insert' ? 1380 : s.kind === 'two' ? 1190 : 1236} /> : null}
+			{s.caps ? <Captions caps={s.caps} y={s.kind === 'insert' ? 1380 : s.kind === 'two' ? (set === 'street' ? 1560 : 1190) : 1236} /> : null}
 		</AbsoluteFill>
 	);
 };

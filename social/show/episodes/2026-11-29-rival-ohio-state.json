@@ -28,9 +28,9 @@
   },
   {
    "who": "scout",
-   "say": "Says who?",
+   "say": "How do you know?",
    "two": true,
-   "act": "[flatly]",
+   "act": "[skeptical]",
    "face": "deadpan",
    "pose": "idle",
    "look": "left",
@@ -42,35 +42,12 @@
   },
   {
    "who": "milo",
-   "say": "A guy. In a Michigan hoodie. Very confident.",
-   "cap": "A guy. In a *Michigan hoodie.* Very confident.",
-   "act": "[shaken]",
+   "say": "A guy. In a Michigan hoodie. Very confident. He said a million. He said it twice.",
+   "cap": "A guy. In a *Michigan hoodie.* Very confident. He said *a million.* He said it *twice.*",
+   "act": "[shaken] [dramatically]",
    "face": "shock",
    "pose": "headgrab",
-   "look": "right"
-  },
-  {
-   "who": "scout",
-   "say": "Did he give a number?",
-   "two": true,
-   "act": "[calm]",
-   "face": "deadpan",
-   "pose": "idle",
-   "look": "left",
-   "other": {
-    "face": "shock",
-    "pose": "idle",
-    "look": "right"
-   }
-  },
-  {
-   "who": "milo",
-   "say": "He said a million. He said it twice.",
-   "cap": "He said *a million.* He said it *twice.*",
-   "act": "[whispering] [dramatically]",
-   "face": "shock",
-   "pose": "idle",
-   "look": "cam",
+   "look": "right",
    "hold": 0.2
   },
   {

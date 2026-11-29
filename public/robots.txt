@@ -1,5 +1,11 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
+# Nothing is blocked. From Nov 26 to Nov 29 a "Disallow: /*?" rule kept
+# crawlers off the app's /?near=… and /?craving=… URLs, but a blocked URL
+# cannot be crawled, so Google never sees that it names the homepage as its
+# canonical, and one linked from elsewhere can still be indexed as a bare
+# "blocked by robots.txt" result. Crawlable, each one folds into the homepage.
+# The site's own links put the search after "#", so they create no such URLs.
 Disallow:
 
 # Pointing at the sitemap here means crawlers find it without anyone having to

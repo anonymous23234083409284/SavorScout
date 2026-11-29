@@ -1,0 +1,64 @@
+seed,keyword,us_volume,kd,intent
+restaurants near stadium,restaurants near stadium,140,12,C
+restaurants near stadium,near the stadium,50,,
+restaurants near stadium,close to the stadium,40,,
+restaurants near stadium,food near sports illustrated stadium,40,,
+restaurants near stadium,near stadium,40,,
+restaurants near stadium,restaurants near sahlen field,40,,
+restaurants near stadium,stadium near,40,,
+restaurants near stadium,bars near nissan stadium,30,,
+restaurants near stadium,best stadium near me,30,,
+restaurants near stadium,fast food near at&t stadium,30,,
+halal food near,halal food near,720,37,C
+halal food near,halal restaurants near me now,480,41,T
+halal food near,halal near near me,70,31,T
+halal food near,open halal food near me,2400,41,T
+halal food near,top rated halal food near me open now,50,37,T
+halal food near,halal food options near me,210,39,T
+halal food near,halal food by me,70,25,C
+halal food near,halal food near my location,70,43,C
+halal food near,near me halal food restaurant,40,35,T
+halal food near,halal restaurant close to me,880,38,C
+ramen in,ramen in,90,58,I
+ramen in,ramen noodle place,1300,50,C
+ramen in,ramen noodle restaurant,1000,57,C
+ramen in,ramen by me,480,34,C
+ramen in,near ramen shop,40,44,C
+ramen in,ramen cafe,390,42,T
+ramen in,ramen near m,880,55,T
+ramen in,authentic ramen noodle restaurant,70,41,C
+ramen in,romaine noodles restaurant near me,50,34,T
+ramen in,ramen ramen,720,46,I
+date night restaurants,date night restaurants,9900,13,C
+date night restaurants,date night resturants,880,9,C
+date night restaurants,date nite restaurants,50,8,C
+date night restaurants,restaurants for date night,590,11,C
+date night restaurants,restaurant for date night,390,13,C
+date night restaurants,restaurants date night,260,19,C
+date night restaurants,date night dinner restaurants,140,28,C
+date night restaurants,best restaurants for date night,90,18,C
+date night restaurants,dinner date restaurants,880,10,C
+late night food,late night food,14800,15,C
+late night food,dine in late night food,50,12,C
+late night food,late nite food,720,18,C
+late night food,late night grub,480,12,C
+late night food,latenight eats,320,,I
+late night food,food late night,260,9,IC
+late night food,late noght eats,50,13,C
+late night food,late open food,33100,30,C
+late night food,good late night food,90,16,I
+late night food,late night food near me,33100,22,T
+restaurants near airport,restaurants near airport,1900,31,C
+restaurants near airport,restaurant close to airport,170,31,C
+restaurants near airport,restaurants by airport,210,36,C
+restaurants near airport,food near the airport near me,90,26,T
+restaurants near airport,restaurant near the airport,50,26,C
+restaurants near airport,food near airport open now,50,26,C
+restaurants near airport,places to eat near airport,390,30,C
+restaurants near airport,restaurants by the airport,170,30,C
+restaurants near airport,nice restaurants near airport,90,29,C
+restaurants near airport,restaurants near airport road,110,24,C
+restaurants near hospital,restaurants near hospital,110,26,C
+restaurants near hospital,food near hospital,70,23,IC
+restaurants near hospital,restaurants near me $$$,1000,44,T
+restaurants near hospital,food reservations near me,210,44,T

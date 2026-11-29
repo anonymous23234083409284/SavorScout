@@ -14,8 +14,10 @@ under release/ when refreshing, and update the date in scripts/lib/nearby.js.
 
 Also writes scripts/data/campus-places.json (every place within a campus
 page's radius, closest first), scripts/data/food-scene.json (per-page food scene, per-guide
-rankings) and scripts/data/campus-cuisine.json (the campus x cuisine pages;
-batch size and the minimum-listings gate are in data/niche-config.json).
+rankings), scripts/data/campus-cuisine.json (the campus x cuisine pages;
+batch size and the minimum-listings gate are in data/niche-config.json) and
+scripts/data/near-places.json (the stadium, arena, airport and hospital pages
+listed in data/near-points.json).
 """
 import json, math, os, re, sys, time
 from collections import Counter
@@ -276,9 +278,10 @@ def guide_of(p):
         return g
     return "coffee" if p["cat"] == "cafe" else None
 
-def pick(lat, lng, radii):
+def pick_spots(lat, lng, radii, min_d=0):
+    # min_d: an airport page's picks start past the terminals, where someone who has landed can go.
     for radius in radii:
-        cands = near(lat, lng, radius)
+        cands = [c for c in near(lat, lng, radius) if c[0] > min_d]
         if len(cands) >= 3:
             break
     # Local before chains, a listed website before none (the clearest sign a
@@ -314,7 +317,7 @@ def pick(lat, lng, radii):
 
 result, short = {}, 0
 for key, lat, lng, radii in targets:
-    got = pick(lat, lng, radii)
+    got = pick_spots(lat, lng, radii)
     if len(got) >= 3:
         result[key] = got
     else:
@@ -746,3 +749,69 @@ print("campus directory", len(directory), "campuses,", sum(len(v["rows"]) for v 
 with open(os.path.join(REPO, "scripts", "data", "campus-places.json"), "w") as f:
     json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
                "pages": directory}, f, separators=(",", ":"), ensure_ascii=False)
+
+
+# ---------------------------------------------------------------------------
+# Venue pages: /near/<slug>, "restaurants near" a stadium, ballpark, arena,
+# airport or hospital (scripts/data/near-points.json). Written to
+# scripts/data/near-places.json. The same places and rules as a campus page,
+# so a venue page's count, its list and its picks come from one set of
+# listings and agree with each other.
+#
+# Stadiums, arenas and hospitals are about what is walkable: a mile, or three
+# for a venue out by the highway with almost nothing within a mile (the same
+# rule as a campus on the edge of town). An airport sits in the middle of its
+# runways, so its radius starts at three miles and nobody is told to walk.
+# The closest fifty to an airport's middle are often all terminal concessions
+# (at LAX every one of them), which is no answer for someone outside looking for
+# a meal. So an airport's list keeps at most 15 places within a mile, the ones
+# on or beside the airport, and fills the rest from beyond it, closest first. A
+# theme park is measured from its middle (Disney's from the castle), so the same
+# goes for the restaurants inside its gates, at half a mile. "split" marks a list
+# built that way and "n_in" counts the places inside that distance.
+# Page: {"sc": scene, "spots": [...], "dir": {"r", "n", "rows", "split"?, "n_in"?}}
+# ---------------------------------------------------------------------------
+with open(os.path.join(REPO, "scripts", "data", "near-points.json")) as f:
+    VENUES = json.load(f)
+venue_pages = {}
+for v in VENUES:
+    air = v["k"] == "airport"
+    split_at = {"airport": 1.0, "themepark": 0.5}.get(v["k"])
+    radii, walk = {"airport": ((3.0, 5.0, 8.0), 1.0), "themepark": ((1.0, 3.0, 5.0, 8.0), 1.0)}.get(
+        v["k"], ((1.0, 2.0, 4.0), 0.5))
+    if split_at:
+        # The first radius with 20 places past the split: three miles for most airports, farther where
+        # that holds little beyond the airport itself (Denver's runways and concourses fill most of it);
+        # a mile for a park in town, more for one out in the country.
+        r0 = next((x for x in radii if sum(1 for d, p in near(v["lat"], v["lng"], x) if d > split_at) >= 20), radii[-1])
+        radii = tuple(x for x in radii if x >= r0)
+    sc = scene_at(v["lat"], v["lng"], radii, walk)
+    if not sc:
+        print("venue without a scene:", v["s"], file=sys.stderr)
+        continue
+    r = 3.0 if not split_at and sc["r"] < 3 and sc["n"] < 25 and sc["n3"] >= 25 and sc["n3"] >= 2 * sc["n"] else sc["r"]
+    found = near(v["lat"], v["lng"], r)
+    seen, rows = set(), []
+    for d, p in sorted(found, key=lambda x: (round(x[0], 3), x[1]["n"])):
+        key = (norm(p["n"]), norm(p["st"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        name = STORE_NO.sub("", p["n"]).strip() or p["n"]
+        rows.append([name, p["lab"] or "", p["st"], p["loc"], p["reg"], p["zip"], p["lat"], p["lng"],
+                     round(d, 2), p["g"] or "", 1 if p["chain"] or name != p["n"] else 0])
+    page_dir = {"r": r, "n": len(found), "rows": rows[:DIRECTORY_MAX]}
+    if split_at and len(rows) > DIRECTORY_MAX:
+        inner = [x for x in rows if round(x[8], 1) <= split_at]   # as the page shows it: 1.04 reads "1.0"
+        outer = [x for x in rows if round(x[8], 1) > split_at]
+        k_out = min(len(outer), DIRECTORY_MAX - min(len(inner), 15))
+        page_dir = {"r": r, "n": len(found), "rows": inner[:DIRECTORY_MAX - k_out] + outer[:k_out],
+                    "split": split_at, "n_in": len(inner)}
+    spots = pick_spots(v["lat"], v["lng"], radii, split_at) if split_at else []
+    if len(spots) < 3:
+        spots = pick_spots(v["lat"], v["lng"], radii)
+    venue_pages[v["s"]] = {"sc": sc, "spots": spots, "dir": page_dir}
+print("venue pages", len(venue_pages), "of", len(VENUES), file=sys.stderr)
+with open(os.path.join(REPO, "scripts", "data", "near-places.json"), "w") as f:
+    json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
+               "pages": venue_pages}, f, separators=(",", ":"), ensure_ascii=False)

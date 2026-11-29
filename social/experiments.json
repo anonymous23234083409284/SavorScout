@@ -99,17 +99,25 @@
    "video": "houston-tx-countdown",
    "experiment": "g_city",
    "what": "countdown: Houston colleges with 5,000+ students by w (#1 UH-Downtown 114, tease Rice (4th))",
-   "status": "posted",
+   "status": "retry",
    "predicted": 2787,
-   "note": "Tease changed by hand from UH (2nd) to Rice (4th): clearer to non-locals and better known; school names spelled out (University of Houston, UH-Downtown, UH-Clear Lake)."
+   "note": "Tease changed by hand from UH (2nd) to Rice (4th): clearer to non-locals and better known; school names spelled out (University of Houston, UH-Downtown, UH-Clear Lake).",
+   "views": 954,
+   "watch_s": 9.2,
+   "shares": 1,
+   "scored": "2026-11-17"
   },
   {
    "date": "2026-11-12",
    "video": "20-countdown",
    "experiment": "g_famous",
    "what": "countdown: 20 famous American universities by w (#1 NYU 1462, tease Harvard (7th))",
-   "status": "posted",
-   "predicted": 4637
+   "status": "promote",
+   "predicted": 4637,
+   "views": 8582,
+   "watch_s": 11.58,
+   "shares": 63,
+   "scored": "2026-11-17"
   },
   {
    "date": "2026-11-12",
@@ -124,38 +132,275 @@
    "video": "uc-part2",
    "experiment": "part2",
    "what": "part2: All 9 UC campuses by mile (#1 UC Berkeley 428, tease UCLA (2nd))",
-   "status": "posted",
-   "predicted": 4342
+   "status": "retry",
+   "predicted": 4342,
+   "views": 792,
+   "watch_s": 7.74,
+   "shares": 5,
+   "scored": "2026-11-17"
   },
   {
    "date": "2026-11-13",
    "video": "unc-duke-rivalry",
    "experiment": "rivalry",
    "what": "rivalry: UNC vs Duke, restaurants within a 10-minute walk (87 vs 9)",
-   "status": "posted",
-   "note": "Swapped by hand for the lab's New York short (odd #1, and shorts looked weak in competitor data)."
+   "status": "retry",
+   "note": "Swapped by hand for the lab's New York short (odd #1, and shorts looked weak in competitor data).",
+   "views": 922,
+   "watch_s": 7.64,
+   "shares": 2,
+   "scored": "2026-11-17"
   },
   {
    "date": "2026-11-14",
    "video": "nyc-countdown",
    "experiment": "g_city",
    "what": "countdown: 11 New York City colleges by w (#1 Touro 1,478, tease Columbia 9th)",
-   "status": "posted",
-   "note": "Swapped by hand for California (31-row list, duplicate names)."
+   "status": "drop",
+   "note": "Swapped by hand for California (31-row list, duplicate names).",
+   "views": 457,
+   "watch_s": 8.83,
+   "shares": 0,
+   "scored": "2026-11-18"
   },
   {
    "date": "2026-11-14",
    "video": "ivy-league-countdown",
    "experiment": "metric_street",
    "what": "countdown: Ivy League by busiest food street (#1 Columbia 144)",
-   "status": "posted"
+   "status": "drop",
+   "views": 462,
+   "watch_s": 6.55,
+   "shares": 1,
+   "scored": "2026-11-18"
   },
   {
    "date": "2026-11-14",
    "video": "pa-part2",
    "experiment": "part2",
    "what": "part 2: big Pennsylvania universities by busiest food street (#1 Drexel 70; Penn 4th to 2nd)",
-   "status": "posted"
+   "status": "drop",
+   "views": 363,
+   "watch_s": 5.43,
+   "shares": 0,
+   "scored": "2026-11-18"
+  },
+  {
+   "date": "2026-11-18",
+   "video": "20-part2",
+   "experiment": "metric_street",
+   "what": "countdown: 20 famous American universities by busiest food street (#1 NYU 190, tease Harvard (4th))",
+   "status": "posted",
+   "predicted": 3094,
+   "note": "Scripted by the lab as a part 2; reframed by hand as a standalone countdown on Nov 17 because both part 2s with numbers underperformed (UC 792, Pennsylvania 362). Predicted views were for the part 2."
+  },
+  {
+   "date": "2026-11-19",
+   "video": "sec-short",
+   "experiment": "short",
+   "what": "short: All 16 SEC schools by w (#1 Vanderbilt 129, tease Alabama (11th))",
+   "status": "posted",
+   "predicted": 3865
+  },
+  {
+   "date": "2026-11-19",
+   "video": "ut-short",
+   "experiment": "short",
+   "what": "short: Utah universities with 10,000+ students by w (#1 BYU 29, tease Utah (4th))",
+   "status": "posted",
+   "predicted": 2201
+  },
+  {
+   "date": "2026-11-19",
+   "video": "ca-short",
+   "experiment": "short",
+   "what": "short: California universities with 10,000+ students by w (#1 UC Berkeley 277, tease Stanford (15th))",
+   "status": "posted",
+   "predicted": 5065
+  },
+  {
+   "date": "2026-11-19",
+   "video": "rivalry-yale-rivalry",
+   "experiment": "rivalry",
+   "what": "rivalry: Yale vs Harvard",
+   "status": "posted",
+   "predicted": 400
+  },
+  {
+   "date": "2026-11-19",
+   "video": "rivalry-usc-rivalry",
+   "experiment": "rivalry",
+   "what": "rivalry: USC vs UCLA",
+   "status": "posted",
+   "predicted": 427
+  },
+  {
+   "date": "2026-11-20",
+   "video": "rivalry-alabama-rivalry",
+   "experiment": "rivalry",
+   "what": "rivalry: Alabama vs Auburn",
+   "status": "posted",
+   "predicted": 398
+  },
+  {
+   "date": "2026-11-21",
+   "video": "rivalry-florida-state-rivalry",
+   "experiment": "rivalry",
+   "what": "rivalry: Florida State vs Florida",
+   "status": "posted",
+   "predicted": 394
+  },
+  {
+   "date": "2026-11-21",
+   "video": "rivalry-uga-rivalry",
+   "experiment": "rivalry",
+   "what": "rivalry: UGA vs Georgia Tech",
+   "status": "posted",
+   "predicted": 295
+  },
+  {
+   "date": "2026-11-22",
+   "video": "washington-dc-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Washington colleges with 5,000+ students by w (#1 GW 280, tease Georgetown (3rd))",
+   "status": "posted",
+   "predicted": 976
+  },
+  {
+   "date": "2026-11-23",
+   "video": "chicago-il-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Chicago colleges with 5,000+ students by w (#1 DePaul 488, tease UChicago (9th))",
+   "status": "posted",
+   "predicted": 742
+  },
+  {
+   "date": "2026-11-23",
+   "video": "guess-harvard-guess",
+   "experiment": "guess",
+   "what": "guess the campus: Harvard, Penn, USC",
+   "status": "posted",
+   "predicted": 149
+  },
+  {
+   "date": "2026-11-23",
+   "video": "ca-short",
+   "experiment": "short",
+   "what": "short: California universities with 10,000+ students by w (#1 UC Berkeley 277, tease Stanford (15th))",
+   "status": "posted",
+   "predicted": 4043
+  },
+  {
+   "date": "2026-11-23",
+   "video": "baltimore-md-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Baltimore colleges with 5,000+ students by w (#1 Maryland, Baltimore 111, tease Johns Hopkins (2nd))",
+   "status": "posted",
+   "predicted": 827
+  },
+  {
+   "date": "2026-11-23",
+   "video": "flagships-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "status": "posted",
+   "predicted": 4866
+  },
+  {
+   "date": "2026-11-23",
+   "video": "hbcu-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 20 HBCUs by w (#1 Howard 77)",
+   "status": "posted",
+   "predicted": 2014
+  },
+  {
+   "date": "2026-11-23",
+   "video": "boston-ma-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Boston colleges with 5,000+ students by w (#1 Suffolk 592)",
+   "status": "posted",
+   "predicted": 564
+  },
+  {
+   "date": "2026-11-24",
+   "video": "tech-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "status": "posted",
+   "predicted": 3460
+  },
+  {
+   "date": "2026-11-25",
+   "video": "jesuit-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th))",
+   "status": "posted",
+   "predicted": 2669
+  },
+  {
+   "date": "2026-12-05",
+   "video": "20-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 20 famous American universities by w (#1 NYU 1462, tease Harvard (7th))",
+   "status": "posted",
+   "predicted": 7081
+  },
+  {
+   "date": "2026-12-05",
+   "video": "houston-tx-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Houston colleges with 5,000+ students by w (#1 UH-Downtown 114, tease Houston (2nd))",
+   "status": "posted",
+   "predicted": 866
+  },
+  {
+   "date": "2026-12-05",
+   "video": "philadelphia-pa-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Philadelphia colleges with 5,000+ students by w (#1 Thomas Jefferson 562, tease Penn (3rd))",
+   "status": "posted",
+   "predicted": 1041
+  },
+  {
+   "date": "2026-12-06",
+   "video": "public-ivies-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: The 9 original Public Ivies by w (#1 UC Berkeley 277, tease UCLA (7th))",
+   "status": "posted",
+   "predicted": 5050
+  },
+  {
+   "date": "2026-12-07",
+   "video": "new-york-ny-countdown",
+   "experiment": "g_city",
+   "what": "countdown: New York colleges with 5,000+ students by w (#1 Touro 1478, tease Columbia (9th))",
+   "status": "posted",
+   "predicted": 850
+  },
+  {
+   "date": "2026-12-01",
+   "video": "mid-atlantic-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: DC, Maryland, Delaware and New Jersey universities with 20,000+ students by w (#1 GW 280, tease Johns Hopkins (3rd))",
+   "status": "posted",
+   "predicted": 3956
+  },
+  {
+   "date": "2026-12-01",
+   "video": "plains-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: Great Plains universities with 20,000+ students by w (#1 Iowa 132, tease Kansas (6th))",
+   "status": "posted",
+   "predicted": 3500
+  },
+  {
+   "date": "2026-12-01",
+   "video": "pnw-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
+   "status": "posted",
+   "predicted": 3288
   }
  ]
 }

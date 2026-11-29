@@ -1,47 +1,142 @@
 # The daily batch
 
-Every day SavorScout posts **4 TikTok videos, 4 X threads and 4 Threads
-posts**, all new: researched and written for that day, never a template
-cycled from before. The one thing that repeats is the soundtrack. The library on
-the `social-media` branch (`sounds/`) rotates, least recently used first.
+Every day SavorScout posts **6 short videos** (countdowns) to TikTok, YouTube Shorts and Instagram Reels
+through Buffer, all new. No X or Threads (retired Nov 22). The one thing that repeats is the soundtrack. The
+library on the `social-media` branch (`sounds/`) rotates, least recently used first.
 
-A scheduled Claude session runs this every afternoon and schedules the next
-day. These are its steps. A person can run them the same way.
+A scheduled Claude session runs this every afternoon. These are its steps. A person can run them the same way.
 
-## The show (from Nov 15): the format the owner wants
+## Posting is automatic. The owner never posts by hand.
 
-The owner's direction: comedy first, the site last. Short animated skits with our cast (Milo and
-Scout) or no-face videos (a narrator over memes), built so they'd be shared with no product in
-them, with one or two lines for SavorScout at the end. Countdowns are the fallback, not the goal.
+The owner said so on Nov 26. Never hand over videos, cards or posting sheets (`make_day.py handoff` is retired).
+If Buffer can't be used, hold the batch and re-slot it to the next empty day in the queue: move
+`social/batches/<date>`, `social/out/batches/<date>`, `social/out/rankmaps/<date>` and the hook takes
+(`social/show/takes/cd-<date>-*`), change "date" in videos.json and the post times in posts.json, and re-date the
+videos' rows in experiments.json and lab/videos.jsonl, so the 14-day no-repeat rule counts them on the day they post.
+That is what happened to Nov 26-29: never posted, so on Nov 26 they became the 4 main videos of Dec 4-7.
 
-Everything needed is written down:
-- `social/show/BIBLE.md`: the cast, what makes a line funny, the corny test, how to write, voice,
-  build and judge an episode.
-- `social/show/FORMATS.md`: the shapes that work (found on TikTok by `hook_hunter.py`), the
-  trojan-horse rules, the Cluely case study, and the weekly routine.
-- `social/show/gold/`: finished scripts to match (`four-dollars`, `no-way`, `five-stages`).
+Each day is 6 videos: 4 in `<date>` and 2 in `<date>b`, posted between the main times and at least 90 minutes
+from every other post. Each run schedules every built batch whose posts are still in the future and that has no
+`scheduled.json`, so the next few days are always in Buffer; a time that has passed is never scheduled.
+`make_day.py publish` no longer needs card images.
 
-Each day, for as many of the day's videos as the voice budget allows (at least one):
-1. Pick a shape from FORMATS.md section 3 and a situation; write the episode as
-   `social/show/episodes/<date>-<name>.json` (BIBLE.md section 7). Every line is ours: never copy
-   a hunted script. Give it a `"caption"` (the viewer's own situation, no pitch).
-2. `python social/pipeline/show.py lint <file>`; fix until it passes; score it with the rubric in
-   BIBLE.md section 8 and rewrite the weakest beat until it's 8 of 10.
-3. Voice it with the ElevenLabs connector (BIBLE.md section 10: `show.py lines`, generate one
-   take per character, `show.py takes`). Check `account_get_usage` first: an episode costs
-   500-950 characters. If ElevenLabs isn't connected or the month's characters are gone, build
-   with the local voice (`tts.py check`) and say so in the report.
-4. `python social/pipeline/show.py build <file> --render`; look at a frame from every shot (the
-   opening frame shows the problem, no caption cut off, the right set behind each character).
-5. `python social/pipeline/show.py batch <date>s <files...>`; then
-   `python social/pipeline/make_day.py publish <date>s <sounds dir> --dry-run`, publish, and
-   `make_day.py verify <date>s`. The show batch posts at the day's TikTok times, so a day with
-   show episodes needs that many fewer countdowns: drop the weakest countdowns from the lab's
-   plan, or skip the countdown batch entirely when four episodes are ready.
-6. Once a week: `python social/pipeline/hook_hunter.py hunt`, read the new scripts, update
-   FORMATS.md (its section 5).
+## Buffer was out of API requests until Mon Nov 30, 9:18 am ET
 
-Never ship an episode that fails lint or scores under 8; a countdown is better than a bad skit.
+Buffer allows 3,000 API requests per 30 days (150 per 15 minutes, 600 per day). The old stats pull asked
+about every post ever made (~190 requests a run) and used the month up on Nov 21. Until the reset, do not
+call Buffer at all (no `stats`, `publish`, `verify` or `update`): build, render and keep the stock. From Nov 30,
+publish through Buffer again; `stats` asks only about posts still gaining views and never more than 25 requests
+a run (`STATS_CAP`). Keep each day well under 600 requests: about 3 per post (one per channel) plus the reads.
+
+## Lessons from the Nov 25 run (read before building)
+
+- **Which schools count.** `four_year()` in lab.py decides who is in a state, region or city list. Community
+  colleges whose names don't say so ("College of Southern Nevada", "College of DuPage", City Colleges of
+  Chicago, FSC Jacksonville) are listed in `TWO_YEAR_SLUGS`; "University and ... College" names (LSU,
+  Southern University) count as four-year. When a list shows a "College of ..." school or misses a big
+  university, fix the rule, then re-check every built video that is not posted yet.
+- **Conference lists are 2026-27 full members** (Texas State and Gonzaga are in the new Pac-12, Louisiana
+  Tech in the Sun Belt, UMass in the MAC, Delaware and Missouri State in Conference USA). Check memberships
+  again every July. Leave a conference out while a member is missing from the data (the Mountain West:
+  Air Force, Grand Canyon), or say "n of the N" in the title.
+- **A "b" batch posts between the main slots, at least 90 minutes from every other post that day.** Only a
+  gap of 180+ minutes fits one; check all six times before saving posts.json.
+- **Re-scripting a date:** delete its videos.json and posts.json first. `lab.py script --force` counts the
+  old file as "used in the last 14 days" and quietly picks other rankings.
+- **Rebuilding one finished video:** pin its `"track"` and each footage scene's `"clip"` (ids from
+  `out/batches/<batch>/reels.json`) first, or the rebuild picks a new soundtrack that can clash with another
+  video that day. Then `python reel.py ../batches/<batch>/videos.json /tmp/sounds ../out/rankmaps/<batch> <id>`
+  and `node render.mjs ../out/batches/<batch>/manifest.json <id>` (from social/video). Do it before any later
+  day's render: `make_day.py render` prunes render inputs more than 3 days older than the date it renders.
+- **Spoken "St."**: write "Saint" in `say` lines ("Saint Cloud State", "Saint Germain Street"); the street
+  expander reads "St" as "Street".
+
+## Lessons from the Nov 26 run
+
+- **Lists of 13 or 14 schools now show every row.** They used to be cut to 12 under an "All 18 ACC schools"
+  title, silently dropping the place just below the countdown (SMU in the ACC, UNC Charlotte in North
+  Carolina). `reel.list_size` shrinks the type for 13-14 rows so the list ends where 12 rows did. After any
+  change to a list, check that the list's positions run straight into the countdown's (…7, 6, then #5).
+- **Ids repeat across dates** ("20-countdown" ran Nov 12 and again Dec 5). `lab.batch_of()` matches a post
+  to the latest batch with its id on or before the day it went out. Matching by id alone had scored the
+  Dec 5 video with Nov 12's numbers and trained the model on the wrong scripts for 7 posts.
+- **Online-only schools stay out of walking rankings** (`ONLINE_ONLY`: Penn State World Campus, UA
+  Grantham, Thomas Edison State, Empire State, Franklin). Long names get a short form in `EXTRA_NAMES`.
+  A non-flagship must never shorten to a bare state name ("University of North Carolina at Pembroke"
+  read as "North Carolina"); scan for that when adding schools.
+- **Ties are said as ties:** "Tied for dead last: Wake Forest and Notre Dame, with just 6 each" and
+  "Also number 3: Mizzou. 98."
+- **New groups before repeats.** The Ivy League's first video had 4,448 views, the re-run 10 days later 462.
+  Before pinning a grouping, search every batch for it (`grep -l '"conf:sec"' social/batches/*/videos.json`);
+  a state's `state:` and `state5k:` lists count as one grouping (`lab.grouping()`), and the hand-off batches
+  of Nov 22-25 count too. Already run: SEC, ACC, Big Ten, Big 12 (Nov 19-20), UC (Nov 13, 21), Ivy League,
+  Big East, DC, Boston, Georgia, Alabama, Michigan. New on Nov 26: SUNY and the UAA (`NEW_GROUPS`).
+- **Spread schools across a day.** Before pinning a b batch, check its schools against the same day's
+  main videos (a conference that shares 4 schools with the day's famous-20 list goes on another day).
+- **One build at a time.** `make_day.py build` now takes a lock (`social/out/.build.lock`) and a second build
+  exits: two at once can pick the same clip and race on shared downloads. Renders can run beside a build.
+
+## Lessons from the Nov 27 run
+
+- **Seven mid-major conferences are in `NEW_GROUPS`** (2026-27 full members, checked Nov 27): Missouri Valley,
+  Horizon, SoCon, America East, MEAC, CAA, Big Sky. Members missing from our data are named in the comment
+  above them, and those titles say "n of the N". They run Dec 8-9.
+- **A partial group with no list on screen puts its title in the hook's sub-line** ("5 of the 8 MEAC
+  schools"), so a 5-school countdown never reads as the whole conference (`lab._video_spec`).
+- **Respell acronyms in the ElevenLabs prompt only, never in the script**: "Mee-ack" (MEAC), "So-Con",
+  "C-A-A". `cdvoice.py cut-hooks` saves each cut under the script's own line, in order, so the screen still
+  says MEAC. Four hooks per take cut cleanly (8 hooks in two takes, 749 characters).
+- **Fresh groups left after Dec 9:** the Big West (all 12 in our data; it shares 4 campuses with the UC
+  videos of Nov 13 and 21) and the Summit League (all 8), both added Nov 27 with their 2026-27 members;
+  South Carolina (4 schools; College of Charleston is #1 in the CAA on Dec 9, so Dec 11 or later), Chicago
+  (8; DePaul is #1, as in Illinois on Dec 4, so Dec 11 or later) and New York (26 universities: only the
+  bottom 12 fit, and it shares schools with SUNY Dec 5b, CUNY Dec 4b and New York City Dec 7). Every other
+  grouping in `lab.all_groups()` has run (the Sun Belt ran Dec 2b). Weak options: SWAC (7 of 12 in our data),
+  ASUN (4 of 8), Patriot League (4 of 10). Check the Southland, OVC, Big South, UAC and MAAC next.
+- **A caption names a shared place as shared:** "Northern Illinois is tied for 2nd" (`lab.posts_for`).
+  Three captions already written were fixed by hand (Nov 30 Great Lakes, Dec 6 A-10, Dec 8 Horizon).
+- **`crawl.py record` keys video lengths by id and date.** Keyed by id alone, each re-used id (pa-countdown on
+  Nov 22 and Dec 7) overwrote the earlier video's length; re-running it restored 12 lost lengths.
+
+## Lessons from the Nov 28 run
+
+- **Six more groups are in `NEW_GROUPS`** (2026-27 members, checked Nov 28; the comment above them names who is
+  missing from our data): OVC (all 9), UT System (all 9, Stephen F. Austin included), Mountain West (8 of 10),
+  Southland (11 of 12), SWAC (7 of 12) and PASSHE (9 of 10). With the Big West and Summit League they filled Dec 9,
+  9b and 10.
+- **A direction letter with only a suffix is a street name:** "N St" is North Street. Said as "Busiest food street:
+  Street." it broke a line; `lab.street_label` now shows "North St" and the voice says "North Street".
+- **New pronunciations** (`tts.SAY_AS`, local voice): SWAC "Swack", FAMU "Fam-you", UTEP "You-tep", PASSHE
+  "Pass-ee". Acronyms of 2-5 capitals are otherwise spelled out (OVC, UTRGV, UNLV), which is right for those.
+- **Finishing a partly filled main day:** script the pinned groups into a scratch folder with `lab.py script <date>
+  --out ../batches/_fill-<date>`, keep the pinned videos, append them to `batches/<date>/videos.json` and
+  `posts.json` at the open slot times, and drop the lab's own picks from `experiments.json`. Then build only the new
+  videos (`make_day.py build <date> <sounds> <rankmaps> <video id>`), so the videos already rendered keep their clips
+  and renders. Slot times can move a minute or two so the b batch fits: two b posts need main-slot gaps of 180+
+  minutes (Dec 9's third slot moved from 18:18 to 18:20).
+- **Fresh groups left for Dec 10b-11b:** Chicago and South Carolina (Dec 11 or later; College of Charleston tops
+  the CAA on Dec 9, so South Carolina is better on Dec 12+), then Nashville (Dec 12+: Vanderbilt topped Tennessee on
+  Dec 6), the University of Louisiana System (Dec 13+: it shares 5 schools with the Southland on Dec 10) and New York
+  (shares schools with SUNY, CUNY and New York City). Los Angeles is out: our data files CSUN under Northridge, so a
+  "Los Angeles colleges" list would leave out a school that is in the city. Still to check before adding: Florida's
+  State University System (12), the Texas A&M System (12), and repeating a ranking that ran 14+ days earlier (the
+  lab allows it, but repeats did far worse).
+
+## The daily mix (from Nov 18): countdowns only, with a girl-voice hook
+
+The owner's direction on Nov 18: stop the meme format. No skits, no meme videos and no meme-based
+"where to eat near X" search videos (they lean on Klipy memes). Each day:
+
+1. **Four countdowns** from the lab (steps 0-5 below), 30-60 s each. Prefer famous schools, university
+   systems, big states and rivalries (rivalry week is Nov 27-28); no part 2s. Improve the countdown
+   itself: sharper hooks, a surprise named in the hook ("Hint: it's not X"), head-to-head rivalries.
+2. **The hook in the ElevenLabs social-media girl voice** on every countdown: `python social/pipeline/cdvoice.py hooks <date>`
+   prints each opening line; generate each once with the ElevenLabs connector (voice "Laura - Enthusiast,
+   Quirky Attitude", FGY2WhTYpPnrIDTdsKH5, eleven_v4, one take, ~80-110 characters), download it, then
+   `python social/pipeline/cdvoice.py hook <date> <id> <file>`, then build. The rest of each countdown is read by
+   the local voice. If ElevenLabs refuses (the free tier was briefly disabled for "unusual activity" on
+   Nov 18), build with the local voice and say so in the report.
+3. The show bank (`social/show/`) and search videos stay parked; do not post them unless the owner asks.
 
 ## 0. Read the numbers first, then ask the lab
 

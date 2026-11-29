@@ -1,0 +1,540 @@
+{
+ "date": "2026-12-09",
+ "videos": [
+  {
+   "id": "caa-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "college-of-charleston",
+     "text": "Which CAA school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which CAA school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 9,
+     "style": "list",
+     "title": "12 of the 13 CAA schools",
+     "rows": [
+      [
+       "12",
+       "Monmouth",
+       "1"
+      ],
+      [
+       "11",
+       "Stony Brook",
+       "6"
+      ],
+      [
+       "10",
+       "Campbell",
+       "7"
+      ],
+      [
+       "9",
+       "Towson",
+       "13"
+      ],
+      [
+       "7",
+       "NC A&T",
+       "15"
+      ],
+      [
+       "7",
+       "Elon",
+       "15"
+      ],
+      [
+       "6",
+       "UNC Wilmington",
+       "22"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Monmouth, with just 1. Pack a lunch. Stony Brook, 6. Campbell, 7."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Hofstra",
+     "count": 28,
+     "sub": "Busiest food street: Front St",
+     "map": "hofstra-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Hofstra. 28. Busiest food street: Front Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "William & Mary",
+     "count": 41,
+     "sub": "Busiest food street: Richmond Rd",
+     "map": "william-and-mary",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: William & Mary. 41. Busiest food street: Richmond Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Northeastern",
+     "count": 133,
+     "sub": "Busiest food street: Boylston St",
+     "map": "northeastern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Northeastern. 133. Busiest food street: Boylston Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Drexel",
+     "count": 135,
+     "sub": "Busiest food street: Chestnut St",
+     "map": "drexel-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Drexel. 135. Busiest food street: Chestnut Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "College of Charleston",
+     "count": 180,
+     "sub": "Busiest food street: King St",
+     "map": "college-of-charleston",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: College of Charleston. 180."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another CAA school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:caa",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:caa|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-102"
+  },
+  {
+   "id": "big-sky-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "portland-state-university",
+     "text": "Which Big Sky school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Big Sky school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 8,
+     "style": "list",
+     "title": "All 11 Big Sky schools",
+     "rows": [
+      [
+       "11",
+       "Montana",
+       "9"
+      ],
+      [
+       "10",
+       "Eastern Washington",
+       "10"
+      ],
+      [
+       "9",
+       "Weber State",
+       "11"
+      ],
+      [
+       "8",
+       "Montana State",
+       "15"
+      ],
+      [
+       "7",
+       "Southern Utah",
+       "17"
+      ],
+      [
+       "6",
+       "Idaho",
+       "19"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Montana, with just 9. Eastern Washington, 10. Weber State, 11."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Idaho State",
+     "count": 20,
+     "sub": "Busiest food street: 5th Ave",
+     "map": "idaho-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Idaho State. 20. Busiest food street: 5th Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Northern Colorado",
+     "count": 26,
+     "sub": "Busiest food street: 8th Ave",
+     "map": "university-of-northern-colorado",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Northern Colorado. 26. Busiest food street: 8th Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Utah Tech",
+     "count": 27,
+     "sub": "Busiest food street: Red Cliffs Dr",
+     "map": "utah-tech-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Utah Tech. 27. Busiest food street: Red Cliffs Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Northern Arizona",
+     "count": 51,
+     "sub": "Busiest food street: S Milton Rd",
+     "map": "northern-arizona-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Northern Arizona. 51. Busiest food street: Milton Road."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Portland State",
+     "count": 119,
+     "sub": "Busiest food street: 6th Ave",
+     "map": "portland-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Portland State. 119. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Big Sky school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:big-sky",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:big-sky|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-105"
+  },
+  {
+   "id": "big-west-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "california-state-university-northridge",
+     "text": "Which Big West school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UC Santa Barbara.",
+     "say": "Which Big West school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 9,
+     "style": "list",
+     "title": "All 12 Big West schools",
+     "rows": [
+      [
+       "12",
+       "UC Santa Barbara",
+       "2"
+      ],
+      [
+       "11",
+       "Cal Poly",
+       "4"
+      ],
+      [
+       "10",
+       "CSU Bakersfield",
+       "7"
+      ],
+      [
+       "9",
+       "Cal Baptist",
+       "9"
+      ],
+      [
+       "7",
+       "Utah Valley",
+       "11"
+      ],
+      [
+       "7",
+       "Long Beach State",
+       "11"
+      ],
+      [
+       "6",
+       "UC Riverside",
+       "12"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: UC Santa Barbara, with just 2. Pack a lunch. Cal Poly, 4. CSU Bakersfield, 7."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UC San Diego",
+     "count": 29,
+     "sub": "Busiest food street: Villa La Jolla Dr",
+     "map": "university-of-california-san-diego",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UC San Diego. 29. Busiest food street: Villa La Jolla Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Sac State",
+     "count": 31,
+     "sub": "Busiest food street: Folsom Blvd",
+     "map": "california-state-university-sacramento",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Sac State. 31. Busiest food street: Folsom Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UC Irvine",
+     "count": 37,
+     "sub": "Tied with Cal State Fullerton for 2nd. Busiest food street: Campus Dr",
+     "map": "university-of-california-irvine",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UC Irvine. 37."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Cal State Fullerton",
+     "count": 37,
+     "sub": "Tied with UC Irvine for 2nd. Busiest food street: State College Blvd",
+     "map": "california-state-university-fullerton",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 2: Cal State Fullerton. 37."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "CSUN",
+     "count": 79,
+     "sub": "Busiest food street: Reseda Blvd",
+     "map": "california-state-university-northridge",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: CSUN. 79."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Big West school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:big-west",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:big-west|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-108"
+  },
+  {
+   "id": "summit-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-missouri-kansas-city",
+     "text": "Which Summit League school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Summit League school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "All 8 Summit League schools",
+     "rows": [
+      [
+       "8",
+       "Nebraska Omaha",
+       "0"
+      ],
+      [
+       "7",
+       "North Dakota",
+       "6"
+      ],
+      [
+       "6",
+       "North Dakota State",
+       "7"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Nebraska Omaha. Zero. Pack a lunch. North Dakota, 6. North Dakota State, 7."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "South Dakota State",
+     "count": 12,
+     "sub": "Busiest food street: 6th St",
+     "map": "south-dakota-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: South Dakota State. 12. Busiest food street: 6th Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Oral Roberts",
+     "count": 14,
+     "sub": "Busiest food street: Lewis Ave",
+     "map": "oral-roberts-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Oral Roberts. 14. Busiest food street: Lewis Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "St. Thomas",
+     "count": 15,
+     "sub": "Busiest food street: Grand Ave",
+     "map": "university-of-st-thomas",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: St. Thomas. 15. Busiest food street: Grand Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "South Dakota",
+     "count": 25,
+     "sub": "Busiest food street: E Cherry St",
+     "map": "university-of-south-dakota",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: South Dakota. 25. Busiest food street: Cherry Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UMKC",
+     "count": 38,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-missouri-kansas-city",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UMKC. 38."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Summit League school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:summit",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:summit|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-111"
+  }
+ ]
+}

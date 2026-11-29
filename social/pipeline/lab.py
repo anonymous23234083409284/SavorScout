@@ -50,6 +50,8 @@ DATA = os.path.join(ROOT, "scripts", "data")
 LAB = os.path.join(SOCIAL, "lab")
 BATCHES = os.path.join(SOCIAL, "batches")
 SITE = "https://www.savorscout.net"
+# Every caption points viewers at the site (Nov 25: social is what drives visits).
+CTA_LINE = "Every place to eat near your campus: savorscout.net (link in bio)"
 NY = ZoneInfo("America/New_York")
 
 
@@ -93,7 +95,20 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
           "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
 
 # Short names already used on screen, where the generic rules would read badly.
-EXTRA_NAMES = {"fashion-institute-of-technology": "FIT", "cuny-bernard-m-baruch-college": "Baruch", "cuny-john-jay-college-of-criminal-justice": "John Jay", "cuny-city-college": "City College", "the-new-school": "The New School",
+EXTRA_NAMES = {"saint-louis-university": "Saint Louis University", "university-of-the-incarnate-word": "Incarnate Word", "the-university-of-texas-permian-basin": "UT Permian Basin", "stephen-f-austin-state-university": "Stephen F. Austin", "pennsylvania-western-university": "PennWest", "university-of-st-thomas": "St. Thomas", "california-baptist-university": "Cal Baptist", "northern-arizona-university": "Northern Arizona",
+               "university-of-north-carolina-at-pembroke": "UNC Pembroke", "suny-at-albany": "UAlbany",
+               "university-at-buffalo": "University at Buffalo", "farmingdale-state-college": "Farmingdale State",
+               "university-of-rochester": "Rochester", "carnegie-mellon-university": "Carnegie Mellon",
+               "university-of-new-haven": "University of New Haven", "university-of-hartford": "University of Hartford", "southern-arkansas-university-main-campus": "Southern Arkansas", "university-of-alabama-in-huntsville": "UAH", "west-chester-university-of-pennsylvania": "West Chester",
+               "east-stroudsburg-university-of-pennsylvania": "East Stroudsburg", "indiana-university-of-pennsylvania-main-campus": "IUP",
+               "kutztown-university-of-pennsylvania": "Kutztown", "millersville-university-of-pennsylvania": "Millersville",
+               "shippensburg-university-of-pennsylvania": "Shippensburg", "slippery-rock-university-of-pennsylvania": "Slippery Rock",
+               "commonwealth-university-of-pennsylvania": "Commonwealth University", "purdue-university-fort-wayne": "Purdue Fort Wayne",
+               "purdue-university-northwest": "Purdue Northwest", "fairleigh-dickinson-university-metropolitan-campus": "Fairleigh Dickinson",
+               "ramapo-college-of-new-jersey": "Ramapo", "william-paterson-university-of-new-jersey": "William Paterson",
+               "concordia-university-chicago": "Concordia Chicago", "concordia-university-wisconsin": "Concordia Wisconsin",
+               "new-york-institute-of-technology": "NYIT",
+               "university-of-delaware": "Delaware", "cuny-new-york-city-college-of-technology": "City Tech", "cuny-brooklyn-college": "Brooklyn College", "cuny-york-college": "York College", "cuny-lehman-college": "Lehman College", "cuny-queens-college": "Queens College", "college-of-staten-island-cuny": "College of Staten Island", "university-of-washington-bothell-campus": "UW Bothell", "university-of-washington-tacoma-campus": "UW Tacoma", "university-of-new-orleans": "University of New Orleans", "northwestern-state-university-of-louisiana": "Northwestern State", "louisiana-state-university-shreveport": "LSU Shreveport", "southern-university-and-a-and-m-college": "Southern University", "university-of-the-pacific": "Pacific", "louisiana-state-university-and-agricultural-and-mechanical-college": "LSU", "university-of-southern-mississippi": "Southern Miss", "bowling-green-state-university-main-campus": "Bowling Green", "middle-tennessee-state-university": "Middle Tennessee", "saint-cloud-state-university": "St. Cloud State", "fashion-institute-of-technology": "FIT", "cuny-bernard-m-baruch-college": "Baruch", "cuny-john-jay-college-of-criminal-justice": "John Jay", "cuny-city-college": "City College", "the-new-school": "The New School",
                "rutgers-university-newark": "Rutgers-Newark", "new-jersey-institute-of-technology": "NJIT",
                "the-university-of-tennessee-chattanooga": "UT Chattanooga", "university-of-the-cumberlands": "Cumberlands",
                "university-of-massachusetts-lowell": "UMass Lowell", "university-of-massachusetts-boston": "UMass Boston", "university-of-massachusetts-dartmouth": "UMass Dartmouth", "university-of-massachusetts-amherst": "UMass Amherst",
@@ -119,6 +134,57 @@ EXTRA_NAMES = {"fashion-institute-of-technology": "FIT", "cuny-bernard-m-baruch-
 }
 RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
+
+
+# Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
+# "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
+EXTRA_NAMES.update({"university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+    "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
+    "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
+    "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
+    "california-state-university-dominguez-hills": "CSU Dominguez Hills", "california-state-university-east-bay": "Cal State East Bay",
+    "california-state-university-los-angeles": "Cal State LA", "california-state-university-monterey-bay": "CSU Monterey Bay",
+    "california-state-university-northridge": "CSUN", "california-state-university-sacramento": "Sac State",
+    "california-state-university-san-bernardino": "CSU San Bernardino", "california-state-university-san-marcos": "CSU San Marcos",
+    "california-state-university-stanislaus": "Stanislaus State", "california-state-polytechnic-university-humboldt": "Cal Poly Humboldt",
+    "california-state-polytechnic-university-pomona": "Cal Poly Pomona", "california-polytechnic-state-university-san-luis-obispo": "Cal Poly",
+    "san-diego-state-university": "SDSU", "san-jose-state-university": "SJSU", "san-francisco-state-university": "SF State",
+    "sonoma-state-university": "Sonoma State",
+    "university-of-wisconsin-milwaukee": "UW-Milwaukee", "university-of-wisconsin-eau-claire": "UW-Eau Claire",
+    "university-of-wisconsin-green-bay": "UW-Green Bay", "university-of-wisconsin-la-crosse": "UW-La Crosse",
+    "university-of-wisconsin-oshkosh": "UW-Oshkosh", "university-of-wisconsin-platteville": "UW-Platteville",
+    "university-of-wisconsin-river-falls": "UW-River Falls", "university-of-wisconsin-stevens-point": "UW-Stevens Point",
+    "university-of-wisconsin-whitewater": "UW-Whitewater", "university-of-wisconsin-stout": "UW-Stout",
+    "university-of-missouri-kansas-city": "UMKC", "university-of-missouri-st-louis": "UMSL",
+    "missouri-university-of-science-and-technology": "Missouri S&T", "washington-university-in-st-louis": "WashU",
+    "missouri-state-university-springfield": "Missouri State",
+    "university-of-north-carolina-at-greensboro": "UNC Greensboro", "university-of-north-carolina-wilmington": "UNC Wilmington",
+    "north-carolina-a-and-t-state-university": "NC A&T", "north-carolina-central-university": "NC Central",
+    "university-of-virginia-main-campus": "UVA",
+    "university-of-maryland-baltimore": "UMaryland Baltimore", "university-of-maryland-baltimore-county": "UMBC",
+    "loyola-university-maryland": "Loyola Maryland", "the-catholic-university-of-america": "Catholic University",
+    "florida-agricultural-and-mechanical-university": "FAMU", "prairie-view-a-and-m-university": "Prairie View A&M",
+    "southern-university-and-a-and-m-college": "Southern University", "alabama-a-and-m-university": "Alabama A&M",
+    "grambling-state-university": "Grambling State", "winston-salem-state-university": "Winston-Salem State",
+    "massachusetts-institute-of-technology": "MIT", "rensselaer-polytechnic-institute": "RPI", "worcester-polytechnic-institute": "WPI",
+    "stevens-institute-of-technology": "Stevens", "michigan-technological-university": "Michigan Tech",
+    "colorado-school-of-mines": "Colorado School of Mines", "rochester-institute-of-technology": "RIT",
+    "illinois-institute-of-technology": "Illinois Tech", "louisiana-tech-university": "Louisiana Tech",
+    "tennessee-technological-university": "Tennessee Tech", "florida-institute-of-technology": "Florida Tech",
+    "loyola-marymount-university": "LMU", "loyola-university-chicago": "Loyola Chicago", "university-of-san-francisco": "University of San Francisco",
+    "seattle-university": "Seattle U", "saint-joseph-s-university": "Saint Joseph's", "university-of-detroit-mercy": "Detroit Mercy",
+    "university-of-connecticut": "UConn", "st-john-s-university-new-york": "St. John's", "university-of-mississippi": "Ole Miss",
+    "university-of-alaska-fairbanks": "Alaska Fairbanks", "university-of-hawaii-at-manoa": "Hawaii", "university-at-buffalo": "University at Buffalo",
+    "university-of-nevada-reno": "Nevada", "university-of-new-hampshire-main-campus": "New Hampshire",
+    "university-of-new-mexico-main-campus": "New Mexico", "university-of-massachusetts-amherst": "UMass Amherst",
+    "university-of-maryland-college-park": "Maryland", "william-and-mary": "William & Mary", "miami-university-oxford": "Miami (Ohio)",
+    "brigham-young-university-idaho": "BYU-Idaho", "savannah-college-of-art-and-design": "SCAD", "emerson-college": "Emerson",
+    "berklee-college-of-music": "Berklee", "maryville-university-of-saint-louis": "Maryville",
+    "university-of-houston-downtown": "UH-Downtown", "university-of-houston-clear-lake": "UH-Clear Lake",
+    "southern-illinois-university-carbondale": "SIU Carbondale", "southern-illinois-university-edwardsville": "SIU Edwardsville",
+    "case-western-reserve-university": "Case Western", "university-of-akron-main-campus": "Akron", "george-washington-university": "GW", "virginia-commonwealth-university": "VCU",
+    "university-of-dayton": "Dayton", "university-of-rhode-island": "Rhode Island",
+})
 
 def short(slug):
     for table in (EXTRA_NAMES, RANK_NAMES, NAMES):
@@ -203,17 +269,35 @@ CALENDAR = [
 
 TWO_YEAR = re.compile(r"Community|Technical|Junior|Digital|Online|Global|Medical|Health Science|Graduate|"
                       r"Seminary|System$|Area |Lone Star|Pikes Peak|Front Range|Harold Washington|Lake County", re.I)
-FOUR_YEAR_COLLEGE = re.compile(r"^(Boston|Dartmouth|Emerson|Hunter|Brooklyn|Queens|Barnard|Lehman|John Jay|City|Berklee|"
+FOUR_YEAR_COLLEGE = re.compile(r"^(Farmingdale|Boston|Dartmouth|Emerson|Hunter|Brooklyn|Queens|Barnard|Lehman|John Jay|City|Berklee|"
                                r"Ithaca|Babson|Bentley|Spelman|Morehouse|Bard|Davidson|Middlebury|Williams|Amherst|"
                                r"Wellesley|Bowdoin|Oberlin|Vassar|Swarthmore|Pomona|Hamilton|Colby|Bates|Skidmore|"
                                r"Kenyon|Grinnell|Carleton|Macalester|Dickinson|Bryn Mawr|Haverford|Smith|Occidental|"
                                r"Reed|Whitman|Trinity|Simmons) College|^College of |CUNY|Baruch", re.I)
 
 
+# Nov 25: community colleges whose names don't say so (they slipped into "universities" lists), and the
+# "University and ... College" names (LSU, Southern University) that the "...College" rule wrongly dropped.
+TWO_YEAR_SLUGS = {
+    "college-of-alameda", "college-of-central-florida", "college-of-dupage", "college-of-san-mateo",
+    "college-of-southern-idaho", "college-of-southern-maryland", "college-of-southern-nevada", "college-of-the-canyons",
+    "college-of-the-desert", "college-of-the-mainland", "college-of-the-sequoias", "college-of-western-idaho",
+    "city-college-of-san-francisco", "city-colleges-of-chicago-harry-s-truman-college", "city-colleges-of-chicago-malcolm-x-college",
+    "city-colleges-of-chicago-richard-j-daley-college", "city-colleges-of-chicago-wilbur-wright-college",
+    "county-college-of-morris", "rowan-college-at-burlington-county", "rowan-college-of-south-jersey-gloucester-campus",
+    "ucnj-union-college-of-union-county-new-jersey", "pierce-college-district",
+    "florida-state-college-at-jacksonville", "seminole-state-college-of-florida", "state-college-of-florida-manatee-sarasota",
+    "lamar-institute-of-technology"}
+
+
 def four_year(slug):
+    if slug in TWO_YEAR_SLUGS:
+        return False
     n = CAMP.get(slug, {}).get("n", "")
     if TWO_YEAR.search(n):
         return False
+    if re.search(r"\bUniversity and\b.*College$", n):
+        return True
     if re.search(r"College( System)?$", n) and not FOUR_YEAR_COLLEGE.search(n):
         return False
     return True
@@ -263,10 +347,211 @@ def ranking(members, metric):
 
 # Mostly-online universities: their enrollment puts them in "10,000+ students" lists, but their address is an
 # office, so "restaurants within a 10-minute walk of campus" means nothing for them.
-ONLINE_ONLY = {"university-of-the-people", "western-governors-university", "national-university", "excelsior-university",
+ONLINE_ONLY = {"wichita-state-university-campus-of-applied-sciences-and-technology", "embry-riddle-aeronautical-university-worldwide", "northcentral-university", "northeastern-university-professional-programs",  # (and duplicate campus listings)
+                "university-of-the-people", "western-governors-university", "national-university", "excelsior-university",
                "southern-new-hampshire-university", "university-of-phoenix-arizona", "purdue-university-global",
-               "capella-university", "walden-university", "american-public-university-system"}
+               "capella-university", "walden-university", "american-public-university-system",
+               # Nov 26: online arms that showed up in the 5,000+ state lists (World Campus sits on Penn State's address)
+               "pennsylvania-state-university-world-campus", "university-of-arkansas-grantham", "thomas-edison-state-university",
+               "empire-state-university", "franklin-university"}
 
+
+
+NEW_GROUPS = [
+    ("group:flagships", "famous", "Which state flagship university", "State flagship universities", "{n} state flagship universities",
+     "Send this to a friend at their state's flagship.", "state flagship",
+     ["the-university-of-alabama", "university-of-alaska-fairbanks", "university-of-arizona", "university-of-arkansas",
+      "university-of-california-berkeley", "university-of-colorado-boulder", "university-of-connecticut", "university-of-delaware",
+      "university-of-florida", "university-of-georgia", "university-of-hawaii-at-manoa", "university-of-idaho",
+      "university-of-illinois-urbana-champaign", "indiana-university-bloomington", "university-of-iowa", "university-of-kansas",
+      "university-of-kentucky", "louisiana-state-university-and-agricultural-and-mechanical-college", "university-of-maine",
+      "university-of-maryland-college-park", "university-of-massachusetts-amherst", "university-of-michigan-ann-arbor",
+      "university-of-minnesota-twin-cities", "university-of-mississippi", "university-of-missouri-columbia", "the-university-of-montana",
+      "university-of-nebraska-lincoln", "university-of-nevada-reno", "university-of-new-hampshire-main-campus",
+      "rutgers-university-new-brunswick", "university-of-new-mexico-main-campus", "university-at-buffalo",
+      "university-of-north-carolina-at-chapel-hill", "university-of-north-dakota", "ohio-state-university-main-campus",
+      "university-of-oklahoma-norman-campus", "university-of-oregon", "pennsylvania-state-university-main-campus",
+      "university-of-rhode-island", "university-of-south-carolina-columbia", "university-of-south-dakota",
+      "the-university-of-tennessee-knoxville", "the-university-of-texas-at-austin", "university-of-utah", "university-of-vermont",
+      "university-of-virginia-main-campus", "university-of-washington-seattle-campus", "west-virginia-university",
+      "university-of-wisconsin-madison", "university-of-wyoming"]),
+    ("conf:big-east", "conference", "Which Big East school", "Big East schools", "{n} of the 11 Big East schools",
+     "Send this to your friend at another Big East school.", "Big East school",
+     ["university-of-connecticut", "villanova-university", "georgetown-university", "marquette-university", "creighton-university",
+      "xavier-university", "butler-university", "st-john-s-university-new-york", "seton-hall-university", "depaul-university"]),
+    ("group:hbcu", "famous", "Which HBCU", "HBCUs", "{n} HBCUs",
+     "Send this to your friend at another HBCU.", "HBCU",
+     ["howard-university", "florida-agricultural-and-mechanical-university", "north-carolina-a-and-t-state-university",
+      "prairie-view-a-and-m-university", "southern-university-and-a-and-m-college", "jackson-state-university",
+      "morgan-state-university", "tennessee-state-university", "grambling-state-university", "north-carolina-central-university",
+      "alabama-a-and-m-university", "texas-southern-university", "delaware-state-university", "norfolk-state-university",
+      "bowie-state-university", "virginia-state-university", "fayetteville-state-university", "winston-salem-state-university",
+      "albany-state-university", "central-state-university"]),
+    ("group:jesuit", "famous", "Which Jesuit university", "Jesuit universities", "{n} Jesuit universities",
+     "Send this to your friend at another Jesuit school.", "Jesuit university",
+     ["georgetown-university", "boston-college", "fordham-university", "marquette-university", "gonzaga-university",
+      "santa-clara-university", "loyola-marymount-university", "loyola-university-chicago", "loyola-university-maryland",
+      "saint-louis-university", "university-of-san-francisco", "seattle-university", "saint-joseph-s-university",
+      "fairfield-university", "regis-university", "university-of-detroit-mercy", "creighton-university", "xavier-university"]),
+    ("group:tech", "famous", "Which tech school", "Tech schools", "{n} tech schools",
+     "Send this to your friend at another tech school.", "tech school",
+     ["massachusetts-institute-of-technology", "carnegie-mellon-university", "rensselaer-polytechnic-institute",
+      "worcester-polytechnic-institute", "stevens-institute-of-technology", "california-polytechnic-state-university-san-luis-obispo",
+      "michigan-technological-university", "colorado-school-of-mines", "rochester-institute-of-technology",
+      "illinois-institute-of-technology", "louisiana-tech-university", "tennessee-technological-university",
+      "florida-institute-of-technology", "texas-tech-university", "virginia-polytechnic-institute-and-state-university",
+      "georgia-institute-of-technology-main-campus", "new-jersey-institute-of-technology"]),
+    ("system:csu", "system", "Which Cal State campus", "Cal State campuses", "{n} Cal State campuses",
+     "Send this to your friend at another Cal State.", "Cal State campus",
+     ["california-state-university-bakersfield", "california-state-university-channel-islands", "california-state-university-chico",
+      "california-state-university-dominguez-hills", "california-state-university-east-bay", "california-state-university-fresno",
+      "california-state-university-fullerton", "california-state-university-long-beach", "california-state-university-los-angeles",
+      "california-state-university-monterey-bay", "california-state-university-northridge", "california-state-university-sacramento",
+      "california-state-university-san-bernardino", "california-state-university-san-marcos", "california-state-university-stanislaus",
+      "california-state-polytechnic-university-humboldt", "california-state-polytechnic-university-pomona",
+      "california-polytechnic-state-university-san-luis-obispo", "san-diego-state-university", "san-jose-state-university",
+      "san-francisco-state-university", "sonoma-state-university"]),
+    ("conf:a-10", "conference", "Which Atlantic 10 school", "Atlantic 10 schools", "{n} of the 14 Atlantic 10 schools",
+     "Send this to your friend at another A-10 school.", "Atlantic 10 school",
+     ["university-of-dayton", "duquesne-university", "fordham-university", "george-mason-university", "george-washington-university",
+      "loyola-university-chicago", "university-of-rhode-island", "saint-joseph-s-university", "saint-louis-university",
+      "virginia-commonwealth-university"]),
+    ("group:public-ivies", "famous", "Which Public Ivy", "The original Public Ivies", "The {n} original Public Ivies",
+     "Send this to your friend at another Public Ivy.", "Public Ivy",
+     ["william-and-mary", "miami-university-oxford", "university-of-michigan-ann-arbor", "university-of-north-carolina-at-chapel-hill",
+      "the-university-of-texas-at-austin", "university-of-virginia-main-campus", "university-of-vermont",
+      "university-of-california-berkeley", "university-of-california-los-angeles"]),
+    # Nov 23: more conferences so 8 countdowns a day can run without repeating a ranking.
+    # Nov 25: memberships updated for 2026-27 (the July 1, 2026 realignment). Full members only, never football-only
+    # affiliates. The Mountain West (added Nov 28 as "8 of the 10", without Air Force and Grand Canyon); Tulsa (American) and Portland and Saint Mary's (WCC) are not in the data, so those titles
+    # say "n of the N". Check memberships again each July.
+    # Nov 27: mid-major conferences, 2026-27 full members (checked Nov 27). Members missing from our data are
+    # left out and the title says "n of the N": MVC (Drake, Evansville, Valparaiso), Horizon (IU Indianapolis),
+    # SoCon (Furman, The Citadel, VMI, Wofford), America East (Bryant), MEAC (Coppin State, UMES, SC State), CAA (Hampton).
+    ("conf:mvc", "conference", "Which Missouri Valley school", "Missouri Valley schools", "{n} of the 11 Missouri Valley schools",
+     "Send this to your friend at another Missouri Valley school.", "Missouri Valley school",
+     ["belmont-university", "bradley-university", "illinois-state-university", "indiana-state-university",
+      "murray-state-university", "university-of-northern-iowa", "southern-illinois-university-carbondale",
+      "university-of-illinois-chicago"]),
+    ("conf:horizon", "conference", "Which Horizon League school", "Horizon League schools", "{n} of the 12 Horizon League schools",
+     "Send this to your friend at another Horizon League school.", "Horizon League school",
+     ["cleveland-state-university", "university-of-detroit-mercy", "university-of-wisconsin-green-bay",
+      "university-of-wisconsin-milwaukee", "northern-kentucky-university", "oakland-university", "purdue-university-fort-wayne",
+      "robert-morris-university", "wright-state-university-main-campus", "youngstown-state-university",
+      "northern-illinois-university"]),
+    ("conf:socon", "conference", "Which SoCon school", "SoCon schools", "{n} of the 11 Southern Conference schools",
+     "Send this to your friend at another SoCon school.", "SoCon school",
+     ["the-university-of-tennessee-chattanooga", "east-tennessee-state-university", "mercer-university",
+      "university-of-north-carolina-at-greensboro", "samford-university", "western-carolina-university",
+      "tennessee-technological-university"]),
+    ("conf:america-east", "conference", "Which America East school", "America East schools", "{n} of the 9 America East schools",
+     "Send this to your friend at another America East school.", "America East school",
+     ["binghamton-university", "university-of-maine", "university-of-new-hampshire-main-campus",
+      "new-jersey-institute-of-technology", "suny-at-albany", "university-of-massachusetts-lowell",
+      "university-of-maryland-baltimore-county", "university-of-vermont"]),
+    ("conf:meac", "conference", "Which MEAC school", "MEAC schools", "{n} of the 8 MEAC schools",
+     "Send this to your friend at another MEAC school.", "MEAC school",
+     ["delaware-state-university", "howard-university", "morgan-state-university", "norfolk-state-university",
+      "north-carolina-central-university"]),
+    ("conf:caa", "conference", "Which CAA school", "CAA schools", "{n} of the 13 CAA schools",
+     "Send this to your friend at another CAA school.", "CAA school",
+     ["campbell-university", "college-of-charleston", "drexel-university", "elon-university", "hofstra-university",
+      "monmouth-university", "north-carolina-a-and-t-state-university", "northeastern-university", "stony-brook-university",
+      "towson-university", "university-of-north-carolina-wilmington", "william-and-mary"]),
+    ("conf:big-sky", "conference", "Which Big Sky school", "Big Sky schools", "All {n} Big Sky schools",
+     "Send this to your friend at another Big Sky school.", "Big Sky school",
+     ["eastern-washington-university", "university-of-idaho", "idaho-state-university", "the-university-of-montana",
+      "montana-state-university", "northern-arizona-university", "university-of-northern-colorado",
+      "portland-state-university", "weber-state-university", "southern-utah-university", "utah-tech-university"]),
+    # Nov 26: SUNY campuses with 5,000+ students, and the UAA (eight private research universities).
+    ("system:suny", "system", "Which SUNY campus", "SUNY campuses", "{n} SUNY campuses with 5,000+ students",
+     "Send this to your friend at another SUNY school.", "SUNY campus",
+     ["stony-brook-university", "university-at-buffalo", "binghamton-university", "suny-at-albany", "farmingdale-state-college",
+      "fashion-institute-of-technology", "suny-brockport", "suny-buffalo-state-university", "suny-cortland", "suny-oneonta",
+      "state-university-of-new-york-at-new-paltz", "state-university-of-new-york-at-oswego"]),
+    ("conf:uaa", "conference", "Which UAA university", "UAA universities", "All {n} UAA universities",
+     "Send this to your friend at another UAA school.", "UAA university",
+     ["brandeis-university", "carnegie-mellon-university", "case-western-reserve-university", "emory-university",
+      "new-york-university", "university-of-rochester", "university-of-chicago", "washington-university-in-st-louis"]),
+    # Nov 26: CUNY's senior colleges (Medgar Evers is not in the data, so the title says "n of the 11").
+    ("system:cuny", "system", "Which CUNY college", "CUNY senior colleges", "{n} of CUNY's 11 senior colleges",
+     "Send this to your friend at another CUNY college.", "CUNY senior college",
+     ["cuny-bernard-m-baruch-college", "cuny-brooklyn-college", "cuny-city-college", "cuny-hunter-college",
+      "cuny-john-jay-college-of-criminal-justice", "cuny-lehman-college", "cuny-new-york-city-college-of-technology",
+      "cuny-queens-college", "college-of-staten-island-cuny", "cuny-york-college"]),
+    ("conf:pac12", "conference", "Which Pac-12 school", "Pac-12 schools", "All {n} schools in the new Pac-12",
+     "Send this to your friend at another Pac-12 school.", "Pac-12 school",
+     ["boise-state-university", "colorado-state-university-fort-collins", "california-state-university-fresno", "gonzaga-university",
+      "oregon-state-university", "san-diego-state-university", "texas-state-university", "utah-state-university",
+      "washington-state-university"]),
+    ("conf:aac", "conference", "Which American Conference school", "American Conference schools", "{n} of the 13 American Conference schools",
+     "Send this to your friend at another American Conference school.", "American Conference school",
+     ["university-of-north-carolina-at-charlotte", "east-carolina-university", "florida-atlantic-university", "university-of-memphis", "university-of-north-texas", "rice-university", "university-of-south-florida", "temple-university", "tulane-university-of-louisiana", "university-of-alabama-at-birmingham", "the-university-of-texas-at-san-antonio", "wichita-state-university"]),
+    ("conf:mac", "conference", "Which MAC school", "MAC schools", "All {n} MAC schools",
+     "Send this to your friend at another MAC school.", "MAC school",
+     ["university-of-akron-main-campus", "ball-state-university", "bowling-green-state-university-main-campus", "university-at-buffalo", "central-michigan-university", "eastern-michigan-university", "kent-state-university-at-kent", "university-of-massachusetts-amherst", "miami-university-oxford", "ohio-university-main-campus", "university-of-toledo", "western-michigan-university"]),
+    ("conf:sun-belt", "conference", "Which Sun Belt school", "Sun Belt schools", "All {n} Sun Belt schools",
+     "Send this to your friend at another Sun Belt school.", "Sun Belt school",
+     ["appalachian-state-university", "arkansas-state-university", "coastal-carolina-university", "georgia-southern-university", "georgia-state-university", "james-madison-university", "university-of-louisiana-at-lafayette", "university-of-louisiana-at-monroe", "louisiana-tech-university", "marshall-university", "old-dominion-university", "university-of-south-alabama", "university-of-southern-mississippi", "troy-university"]),
+    ("conf:cusa", "conference", "Which Conference USA school", "Conference USA schools", "All {n} Conference USA schools",
+     "Send this to your friend at another Conference USA school.", "Conference USA school",
+     ["university-of-delaware", "florida-international-university", "jacksonville-state-university", "kennesaw-state-university", "liberty-university", "middle-tennessee-state-university", "missouri-state-university-springfield", "new-mexico-state-university-main-campus", "sam-houston-state-university", "western-kentucky-university"]),
+    ("conf:wcc", "conference", "Which West Coast Conference school", "West Coast Conference schools", "{n} of the 10 West Coast Conference schools",
+     "Send this to your friend at another West Coast Conference school.", "West Coast Conference school",
+     ["university-of-denver", "loyola-marymount-university", "pepperdine-university", "university-of-san-diego", "university-of-san-francisco", "santa-clara-university", "seattle-university", "university-of-the-pacific"]),
+    # Nov 27 (for Dec 9 on): 2026-27 full members, checked Nov 27, all in our data. Big West: Hawaii and UC Davis
+    # left for the Mountain West on July 1, 2026; California Baptist, Sacramento State and Utah Valley joined (12).
+    # Summit League: Denver left for the WCC, leaving 8.
+    ("conf:big-west", "conference", "Which Big West school", "Big West schools", "All {n} Big West schools",
+     "Send this to your friend at another Big West school.", "Big West school",
+     ["california-polytechnic-state-university-san-luis-obispo", "california-state-university-bakersfield",
+      "california-state-university-fullerton", "california-state-university-northridge", "california-state-university-long-beach",
+      "university-of-california-irvine", "university-of-california-riverside", "university-of-california-san-diego",
+      "university-of-california-santa-barbara", "california-baptist-university", "california-state-university-sacramento",
+      "utah-valley-university"]),
+    ("conf:summit", "conference", "Which Summit League school", "Summit League schools", "All {n} Summit League schools",
+     "Send this to your friend at another Summit League school.", "Summit League school",
+     ["university-of-missouri-kansas-city", "university-of-north-dakota", "north-dakota-state-university-main-campus",
+      "university-of-nebraska-at-omaha", "oral-roberts-university", "university-of-south-dakota", "south-dakota-state-university",
+      "university-of-st-thomas"]),
+    # Nov 28: 2026-27 full members, checked Nov 28. OVC: 9 after Tennessee Tech (to the SoCon) and Little Rock left on
+    # July 1, 2026. Southland: 12 (Houston Christian is not in our data). SWAC: 12 (Alabama State, Alcorn State,
+    # Bethune-Cookman, Mississippi Valley State and Arkansas-Pine Bluff are not). Mountain West: 10 (Air Force and Grand
+    # Canyon are not). UT System: the 9 universities on the system's own list, Stephen F. Austin included (joined 2023).
+    # PASSHE: Pennsylvania's 10 state-owned universities (Cheyney is not in our data).
+    ("conf:ovc", "conference", "Which OVC school", "OVC schools", "All {n} OVC schools",
+     "Send this to your friend at another OVC school.", "OVC school",
+     ["eastern-illinois-university", "lindenwood-university", "morehead-state-university",
+      "southern-illinois-university-edwardsville", "southeast-missouri-state-university", "university-of-southern-indiana",
+      "tennessee-state-university", "the-university-of-tennessee-martin", "western-illinois-university"]),
+    ("system:ut", "system", "Which UT System university", "UT System universities", "All {n} UT System universities",
+     "Send this to your friend at another UT System school.", "UT System university",
+     ["the-university-of-texas-at-arlington", "the-university-of-texas-at-austin", "the-university-of-texas-at-dallas",
+      "the-university-of-texas-at-el-paso", "the-university-of-texas-permian-basin", "the-university-of-texas-rio-grande-valley",
+      "the-university-of-texas-at-san-antonio", "stephen-f-austin-state-university", "the-university-of-texas-at-tyler"]),
+    ("conf:mw", "conference", "Which Mountain West school", "Mountain West schools", "{n} of the 10 Mountain West schools",
+     "Send this to your friend at another Mountain West school.", "Mountain West school",
+     ["university-of-nevada-reno", "university-of-new-mexico-main-campus", "san-jose-state-university",
+      "university-of-nevada-las-vegas", "university-of-wyoming", "university-of-hawaii-at-manoa",
+      "university-of-california-davis", "the-university-of-texas-at-el-paso"]),
+    ("conf:southland", "conference", "Which Southland school", "Southland schools", "{n} of the 12 Southland schools",
+     "Send this to your friend at another Southland school.", "Southland school",
+     ["university-of-the-incarnate-word", "lamar-university", "mcneese-state-university", "university-of-new-orleans",
+      "nicholls-state-university", "northwestern-state-university-of-louisiana", "southeastern-louisiana-university",
+      "texas-a-and-m-university-corpus-christi", "texas-a-and-m-university-commerce",
+      "the-university-of-texas-rio-grande-valley", "stephen-f-austin-state-university"]),
+    ("conf:swac", "conference", "Which SWAC school", "SWAC schools", "{n} of the 12 SWAC schools",
+     "Send this to your friend at another SWAC school.", "SWAC school",
+     ["alabama-a-and-m-university", "florida-agricultural-and-mechanical-university", "grambling-state-university",
+      "jackson-state-university", "prairie-view-a-and-m-university", "southern-university-and-a-and-m-college",
+      "texas-southern-university"]),
+    ("system:passhe", "system", "Which PASSHE university", "PASSHE universities", "{n} of the 10 PASSHE universities",
+     "Send this to your friend at another PASSHE school.", "PASSHE university",
+     ["west-chester-university-of-pennsylvania", "kutztown-university-of-pennsylvania", "millersville-university-of-pennsylvania",
+      "slippery-rock-university-of-pennsylvania", "shippensburg-university-of-pennsylvania",
+      "east-stroudsburg-university-of-pennsylvania", "indiana-university-of-pennsylvania-main-campus",
+      "commonwealth-university-of-pennsylvania", "pennsylvania-western-university"]),
+]
 
 def all_groups():
     out, seen = [], set()
@@ -297,6 +582,12 @@ def all_groups():
                     title=f"{len(FAMOUS_20)} famous American universities", desc=f"{len(FAMOUS_20)} famous American universities",
                     cta="Send this to a friend at one of these schools.", members=FAMOUS_20, noun1="school on the list",
                     link=f"{SITE}/rankings/", region="famous"))
+    # More groupings in the countdown format (Nov 21), so a week can run without repeating a ranking.
+    for key, kind, which, head, title, cta, noun1, members in NEW_GROUPS:
+        members = [m for m in members if m in SCENE]
+        out.append(dict(key=key, kind=kind, which=which, head=head, title=title.format(n=len(members)),
+                        desc=title.format(n=len(members)), cta=cta, members=members, noun1=noun1,
+                        link=f"{SITE}/rankings/", region=key))
     by_state, by_city = {}, {}
     for s, c in CAMP.items():
         if s not in SCENE or not four_year(s) or s in ONLINE_ONLY:
@@ -315,6 +606,41 @@ def all_groups():
                         title=f"{name} universities with 10,000+ students", desc=f"Every {name} university with 10,000+ students",
                         cta=f"Send this to your friend at another {name} school.", members=members, noun1=f"big {name} university",
                         link=f"{SITE}/campus/{st.lower()}", region=key, place=STATES[st]))
+    # Nov 23: regions and "5,000+ students" state lists, more distinct rankings for the daily stock.
+    REGIONS = {"region:new-england": ("New England", ["CT", "MA", "RI", "NH", "VT", "ME"]),
+               "region:pnw": ("Pacific Northwest", ["WA", "OR", "ID"]),
+               "region:mountain": ("Rocky Mountain and Southwest", ["CO", "UT", "NV", "AZ", "NM", "WY", "MT"]),
+               "region:deep-south": ("Deep South", ["AL", "MS", "LA", "GA", "SC"]),
+               "region:plains": ("Great Plains", ["KS", "NE", "OK", "IA", "ND", "SD"]),
+               "region:mid-atlantic": ("Mid-Atlantic", ["NJ", "DE", "MD", "DC"]),
+               "region:great-lakes": ("Great Lakes", ["MI", "OH", "IN", "WI"])}
+    for key, (name, sts) in REGIONS.items():
+        members = [s for s, c in CAMP.items() if c.get("r") in sts and s in SCENE and four_year(s)
+                   and s not in ONLINE_ONLY and c.get("sz", 0) >= 5]
+        if len(members) >= 5:
+            d = dict(key=key, kind="famous", which=f"Which big {name} university", head=f"Big {name} universities",
+                     title=f"{name} universities with 20,000+ students", desc=f"Every {name} university with 20,000+ students",
+                     cta=f"Send this to your friend at another {name} school.", members=members, noun1=f"big {name} university",
+                     link=f"{SITE}/rankings/", region=key)
+            if key == "region:mid-atlantic":   # Nov 24: it leaves out NY and PA, so say exactly which places it covers
+                d.update(which="Which big university in DC, Maryland, Delaware or New Jersey",
+                         head="Big universities in DC, Maryland, Delaware and New Jersey",
+                         title="DC, Maryland, Delaware and New Jersey universities with 20,000+ students",
+                         desc="Every DC, Maryland, Delaware and New Jersey university with 20,000+ students",
+                         cta="Send this to your friend at another school in the area.", noun1="big university in the area")
+            out.append(d)
+    by_state5 = {}
+    for s, c in CAMP.items():
+        if s in SCENE and four_year(s) and s not in ONLINE_ONLY and c.get("sz", 0) >= 3:
+            by_state5.setdefault(c["r"], []).append(s)
+    for st, members in by_state5.items():
+        if st not in STATES or len(members) < 6 or len(members) == len(by_state.get(st, [])):
+            continue
+        name = STATES[st]
+        out.append(dict(key=f"state5k:{st}", kind="state", which=f"Which {name} college", head=f"{name} colleges",
+                        title=f"{name} colleges with 5,000+ students", desc=f"Every {name} college with 5,000+ students",
+                        cta=f"Send this to your friend at another {name} school.", members=members, noun1=f"{name} college",
+                        link=f"{SITE}/campus/{st.lower()}", region=f"state:{st}", place=name))
     for (city, st), members in by_city.items():
         if len(members) < 5:
             continue
@@ -329,7 +655,7 @@ def all_groups():
 
 GROUP_WORDS = {"Big Ten": "conf:big-ten", "SEC": "conf:sec", "ACC": "conf:acc", "Big 12": "conf:big-12",
                "Ivy League": "conf:ivy-league", "Ivy": "conf:ivy-league", "UC": "system:uc", "Cal State": "system:csu",
-               "old Pac-12": "conf:pac12-old"}
+               "old Pac-12": "conf:pac12-old", "Pac-12": "conf:pac12", "UAA": "conf:uaa", "SUNY": "system:suny", "Missouri Valley": "conf:mvc", "Horizon League": "conf:horizon", "SoCon": "conf:socon", "America East": "conf:america-east", "MEAC": "conf:meac", "CAA": "conf:caa", "Big Sky": "conf:big-sky", "Big West": "conf:big-west", "Summit League": "conf:summit", "Sun Belt": "conf:sun-belt", "OVC": "conf:ovc", "UT System": "system:ut", "Mountain West": "conf:mw", "Southland": "conf:southland", "SWAC": "conf:swac", "PASSHE": "system:passhe"}
 
 
 def infer_key(v):
@@ -345,6 +671,33 @@ def infer_key(v):
         return GROUP_WORDS[g], metric
     st = {v2: k for k, v2 in STATES.items()}.get(g)
     return (f"state:{st}", metric) if st else (None, metric)
+
+
+def sent_day(post):
+    """The day (Eastern) a post went out."""
+    return dt.datetime.fromisoformat(post["sent"].replace("Z", "+00:00")).astimezone(NY).date().isoformat()
+
+
+def batch_dates(history=None):
+    """Video id -> the batch dates that have a video with that id."""
+    out = {}
+    for r in history if history is not None else past_videos():
+        out.setdefault(r["id"], []).append(r["date"])
+    return out
+
+
+def batch_of(post, dates):
+    """The batch date a post belongs to: the latest date on or before the day it went out that has a video
+    with its id. Ids repeat across dates (Dec 5's '20-countdown' re-runs Nov 12's), and matching by id alone
+    let a Nov 12 post score and train as a video that had not gone out yet (found Nov 26)."""
+    day = sent_day(post)
+    have = dates.get(post.get("what"), [])
+    earlier = [d for d in have if d <= day]
+    if earlier:
+        return max(earlier)
+    soon = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()   # posted a day early (Nov 1-2)
+    early = [d for d in have if d <= soon]
+    return min(early) if early else None
 
 
 def past_videos():
@@ -437,14 +790,15 @@ def tiktok_rows():
     """Training rows: every TikTok at least a day old, matched to its script."""
     stats = jload(os.path.join(SOCIAL, "stats.json"), {})
     pulled = dt.datetime.fromisoformat(stats.get("pulled", dt.datetime.now(dt.timezone.utc).isoformat()))
-    vids = {r["id"]: r for r in past_videos()}
+    history = past_videos()
+    vids, dates = {(r["id"], r["date"]): r for r in history}, batch_dates(history)
     snaps = load_snapshots()
     lengths = {}
     if os.path.exists(os.path.join(LAB, "videos.jsonl")):
         for line in open(os.path.join(LAB, "videos.jsonl")):
             if line.strip():
                 d = json.loads(line)
-                lengths[d["id"]] = d["duration_s"]
+                lengths[(d["id"], d.get("date"))] = d["duration_s"]
     rows = []
     for p in stats.get("posts", []):
         if p.get("service", "").lower() != "tiktok" or p.get("views") is None or not p.get("what"):
@@ -457,12 +811,13 @@ def tiktok_rows():
         at72 = snap_at(snaps.get(p["what"], []), sent, 3.0)
         if at72:
             views, age = at72, 3.0
-        r = vids.get(p["what"])
+        day = batch_of(p, dates)
+        r = vids.get((p["what"], day))
         f = (features_of(r["video"], r["at"], r["format"], r["key"], r["metric"]) if r
              else {**{n: 0.0 for n, _ in FEATS}, "fame_mean": 1.0})
         f["log_age"] = math.log2(max(age, 0.5))
         rows.append({"id": p["what"], "sent": p["sent"], "views": views, "watch": watch, "shares": shares,
-                     "duration": lengths.get(p["what"]), "f": f, "key": r["key"] if r else None,
+                     "duration": lengths.get((p["what"], day)), "f": f, "key": r["key"] if r else None,
                      "format": r["format"] if r else "other"})
     # School features only mean something for videos that show schools. For the
     # rest, fill in the average of those that do, so "how famous" is learned
@@ -736,8 +1091,17 @@ def comparable_all(g, metric):
 
 def past_hits(min_views=1500):
     stats = jload(os.path.join(SOCIAL, "stats.json"), {})
-    views = {p["what"]: p.get("views") or 0 for p in stats.get("posts", []) if p.get("service", "").lower() == "tiktok"}
-    return {r["key"] for r in past_videos() if r["key"] and views.get(r["id"], 0) >= min_views}
+    history = past_videos()
+    dates = batch_dates(history)
+    views = {(p["what"], batch_of(p, dates)): p.get("views") or 0 for p in stats.get("posts", [])
+             if p.get("service", "").lower() == "tiktok" and p.get("what")}
+    return {r["key"] for r in history if r["key"] and views.get((r["id"], r["date"]), 0) >= min_views}
+
+
+def grouping(key):
+    """'state5k:AL' and 'state:AL' are one grouping for novelty: their top schools are the same (Nov 26: Dec 7's
+    Alabama 5,000+ list had the same top three as Nov 25's big-Alabama list, and the lab let it through)."""
+    return re.sub(r"^state5k:", "state:", key or "")
 
 
 def adjustments(c, date, history):
@@ -748,13 +1112,13 @@ def adjustments(c, date, history):
         age = (d - dt.date.fromisoformat(h["date"])).days
         if age < 0 or age > 14:
             continue
-        if h["key"] and h["key"] == c["key"]:
+        if h["key"] and grouping(h["key"]) == grouping(c["key"]):
             if h["metric"] == c["metric"] and (c["format"] != "part2" or h["format"] == "part2"):
                 return None                # never the same ranking twice in two weeks (a part 2 once)
             if c["format"] != "part2":
                 adj -= 0.25
                 why.append(f"same grouping {age}d ago (-0.25)")
-        if age <= 3 and c.get("group") and h["key"] and h["key"].split(":")[0] == "state" and c["group"]["region"] == h["key"]:
+        if age <= 3 and c.get("group") and h["key"] and grouping(h["key"]).split(":")[0] == "state" and grouping(c["group"]["region"]) == grouping(h["key"]):
             adj -= 0.15
             why.append("same state in the last 3 days (-0.15)")
         if age <= 2 and c["format"] not in ("countdown",) and h["format"] == c["format"]:
@@ -831,7 +1195,7 @@ def plan(date, seed=None, draws=300):
             print(f"pinned {pid} isn't a candidate today (used recently, or more than one new thing); skipped")
             continue
         c, slot = cands[i], "proven" if is_cd[i] else "experiment"
-        if sum(1 for x in chosen if x["slot"] == slot) < 2:
+        if len(chosen) < 4:                    # the day's research may pin more than two of one slot
             c["sample"], c["slot"] = float(s[i]), slot
             chosen.append(c)
             used_keys.add(c["key"]), used_tops.add(c["rows"][0][1]), used_kinds.add(c["kind"])
@@ -839,7 +1203,7 @@ def plan(date, seed=None, draws=300):
     for slot, pool, strict in (("proven", is_cd, True), ("proven", is_cd, False), ("experiment", is_ex, True)):
         order = sorted([i for i in range(len(cands)) if pool[i]], key=lambda i: -s[i])
         picked = sum(1 for c in chosen if c["slot"] == slot)
-        if picked >= 2:
+        if picked >= 2 or len(chosen) >= 4:
             continue
         for i in order:
             c = cands[i]
@@ -911,10 +1275,22 @@ def slim(c, m):
 Q_CAMPUS = ["university campus autumn", "college students walking campus", "students on campus lawn"]
 
 
+COMPASS = {"N": "North", "S": "South", "E": "East", "W": "West"}
+
+
+def street_label(street):
+    """'N St' is North Street, not a compass letter on a nameless street: said as "Street" alone it broke the
+    Stephen F. Austin line (Nov 28). Spell the direction out when nothing but a suffix follows it."""
+    w = (street or "").split()
+    if len(w) == 2 and w[0] in COMPASS and w[1] in STREET_SAY:
+        return f"{COMPASS[w[0]]} {w[1]}"
+    return street
+
+
 def rank_scene(c, i, num, label=None):
     r, s, v = c["rows"][i]
     p = SCENE[s]
-    street = (p.get("st") or [[None]])[0][0]
+    street = street_label((p.get("st") or [[None]])[0][0])
     ties = [short(t) for rr, t, _ in c["rows"] if rr == r and t != s]
     sub = f"Busiest food street: {street}" if street else "Within half a mile of campus"
     if c["metric"] == "street":
@@ -929,7 +1305,7 @@ def rank_scene(c, i, num, label=None):
     return sc
 
 
-ACRONYMS = {"the-university-of-tennessee-knoxville": "Tennessee", "washington-state-university": "WSU", "university-of-kansas": "KU", "kansas-state-university": "K-State",
+ACRONYMS = {"texas-a-and-m-university-college-station": "Texas A&M", "the-university-of-tennessee-knoxville": "Tennessee", "washington-state-university": "WSU", "university-of-kansas": "KU", "kansas-state-university": "K-State",
             "university-of-houston": "UH", "university-of-houston-downtown": "UH-Downtown",
             "university-of-houston-clear-lake": "UH-Clear Lake", "oklahoma-state-university-main-campus": "Oklahoma State"}
 
@@ -942,6 +1318,7 @@ def tease_name(slug, g):
         if slug in ACRONYMS:
             return ACRONYMS[slug]
         full = re.sub(r"\s*-\s*(Main Campus|Campus Immersion)$", "", CAMP.get(slug, {}).get("n", n))
+        full = re.sub(r"^The (University of )", r"\1", full)    # "it's not the University of Alabama", not "The"
         return "the " + full if full.startswith("University of ") else full
     return n
 
@@ -1048,24 +1425,32 @@ def narrate(spec):
             before = {short(s_): r for r, s_, _ in ranking(g["members"], "w")}
     counts = [sc.get("count") for sc in scenes if sc["style"] == "rank"]
     top, second = (counts[-1], counts[-2]) if len(counts) >= 2 else (None, None)
+    prev_num = None
     for sc in scenes:
         if sc["style"] == "list" and sc.get("rows"):
             rows = sc["rows"]
             r0 = rows[0]
             n0 = int(str(r0[2]).replace(",", "") or 0) if str(r0[2]).replace(",", "").isdigit() else None
-            line = f"Dead last: {r0[1]}, with {'just ' if n0 is not None and 0 < n0 < 10 else ''}{r0[2]}."
-            if n0 == 0:
-                line = f"Dead last: {r0[1]}. Zero."
+            just = 'just ' if n0 is not None and 0 < n0 < 10 else ''
+            tied = [r for r in rows if r[0] == r0[0]]       # Nov 26: a tie at the bottom is said as one
+            if len(tied) == 1:
+                line = f"Dead last: {r0[1]}. Zero." if n0 == 0 else f"Dead last: {r0[1]}, with {just}{r0[2]}."
+            elif len(tied) <= 3:
+                names = ", ".join(r[1] for r in tied[:-1]) + " and " + tied[-1][1]
+                line = f"Tied for dead last: {names}. Zero." if n0 == 0 else f"Tied for dead last: {names}, with {just}{r0[2]} each."
+            else:
+                line = f"{len(tied)} schools tie for dead last, with {'zero' if n0 == 0 else just + str(r0[2])}."
             if n0 is not None and n0 <= 5:
                 line += " Pack a lunch."
-            rest = rows[1:]
+            rest = rows[len(tied):]
             if len(rest) <= 4:
-                line += " " + " ".join(f"{r[1]}, {r[2]}." for r in rest)
+                line += (" " + " ".join(f"{r[1]}, {r[2]}." for r in rest)) if rest else ""
             else:
                 hinted = next((r for r in rest if tease and r[1] == tease), None)
                 if hinted:
                     rank = int(hinted[0]) if str(hinted[0]).isdigit() else None
-                    line += f" {rest[0][1]}, {rest[0][2]}. And {tease}? Only {ORDINAL.get(rank, hinted[0])}." if rank else ""
+                    lead = "" if hinted is rest[0] else f" {rest[0][1]}, {rest[0][2]}."
+                    line += f"{lead} And {tease}? Only {ORDINAL.get(rank, hinted[0])}." if rank else ""
                 else:
                     line += f" {rest[0][1]}, {rest[0][2]}. {rest[1][1]}, {rest[1][2]}."
             sc["say"] = line.strip()
@@ -1094,6 +1479,9 @@ def narrate(spec):
                     sc["say"] += f" Up from {ORDINAL.get(was, was)} last time."
                 elif street:
                     sc["say"] += f" Busiest food street: {street}."
+            if num and num == prev_num:      # the second of a tie: "Also number 3: Mizzou. 98."
+                sc["say"] = re.sub(r"^(And n|N)umber", "Also number", sc["say"], count=1)
+            prev_num = num
         elif sc["style"] == "end":
             key = spec.get("lab", {}).get("key") or ""
             if spec["lab"].get("metric") == "street":      # a street ranking names each street aloud
@@ -1102,9 +1490,8 @@ def narrate(spec):
                     if r["style"] == "rank" and m_ and isinstance(r.get("count"), int):
                         lead = r["say"].split(":")[0]
                         r["say"] = f"{lead}: {r['text']}. {street_say('Busiest food street: ' + m_.group(1))}, with {r['count']} places."
-            kind = "city" if key == "state:DC" else key.split(":")[0]
-            nxt = {"city": "city", "state": "state", "conf": "conference", "system": "system", "famous": "group of schools"}.get(kind)
-            sc["say"] = "Did we rank your school right? Tell us in the comments." + (f" And which {nxt} should we rank next?" if nxt else "")
+            # Nov 25: the 70-visit days came from social, so the last line sends viewers to the site.
+            sc["say"] = "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
     return True
 
 
@@ -1134,9 +1521,18 @@ def _video_spec(c, vid):
         while top_n < len(rows) and top_n < 7 and rows[top_n][0] <= top_n:   # keep ties together
             top_n += 1
         rest = rows[top_n:]
+        if (not rest or c["format"] == "short") and re.search(r"\bof the \d+\b", g.get("title") or ""):
+            # Nov 27: with no list on screen, the hook's sub-line is the only place that can say "5 of the 8
+            # MEAC schools"; without it the video reads as the whole conference.
+            scenes[0]["sub"] = g["title"]
         if rest and c["format"] != "short":
-            scenes.append({"beats": max(4, min(16, len(rest) + 2)), "style": "list", "title": g["title"],
-                           "rows": [[str(r), short(s), str(v)] for r, s, v in reversed(rest)], "q": Q_CAMPUS})
+            # Up to 14 rows fit on screen (reel.list_size shrinks the type past 12); a longer list shows only
+            # its bottom 12 (Nov 21: 50 state flagships). Nov 26: 13 or 14 rows used to be cut to 12 under an
+            # "All 18 ACC schools" title, silently dropping the place just below the countdown.
+            shown = list(reversed(rest)) if len(rest) <= 14 else list(reversed(rest))[:12]
+            title = g["title"] if len(rest) <= 14 else f"{g['title']}: the bottom {len(shown)}"
+            scenes.append({"beats": max(4, min(16, len(shown) + 2)), "style": "list", "title": title,
+                           "rows": [[str(r), short(s), str(v)] for r, s, v in shown], "q": Q_CAMPUS})
         for i in reversed(range(top_n)):
             scenes.append(rank_scene(c, i, str(rows[i][0])))
         end = {"beats": 6, "style": "end", "text": "Did we rank your school right? *Comment below.*", "sub": g["cta"]}
@@ -1211,7 +1607,10 @@ def posts_for(c, vid):
     method = METRICS[metric]["method"]
     if c["format"] in ("countdown", "short", "part2"):
         tease = c.get("tease")
-        lead = f"{tease_name(tease[0], g)} is {ordinal(tease[1])}" if tease else f"{short(rows[1][1])} is {ordinal(rows[1][0])}"
+
+        def place(r):   # Nov 27: "Northern Illinois is 2nd" hid that Youngstown State shares 2nd
+            return f"tied for {ordinal(r)}" if sum(1 for x in rows if x[0] == r) > 1 else ordinal(r)
+        lead = f"{tease_name(tease[0], g)} is {place(tease[1])}" if tease else f"{short(rows[1][1])} is {place(rows[1][0])}"
         mv = mover(c)
         if mv:
             lead = f"{tease_name(mv[0], g)} jumps from {ordinal(mv[1])} to {ordinal(mv[2])}"
@@ -1221,7 +1620,7 @@ def posts_for(c, vid):
         lst = "\n".join(f"{r}. {short(s)}: {v}" for r, s, v in rows[:14])
         inline = ", ".join(f"{short(s)} {v}" for r, s, v in rows[:14])
         more = "" if len(rows) <= 14 else f" (top 14 of {len(rows)})"
-        tiktok = f"{lead} 👀 {q} {g['cta']}\n\n{hashtags([s for _, s, _ in rows])}"
+        tiktok = f"{lead} 👀 {q} {g['cta']}\n\n{CTA_LINE}\n\n{hashtags([s for _, s, _ in rows])}"
         x = [f"{c['head']}\n\n{g['desc']}{more}:", lst, f"{method}\n\nLook up any campus, with the closest places first: {g['link']}"]
         threads = [f"{c['head']} {g['desc']}{more}:\n\n{inline}.\n\nDid your campus land where you expected?",
                    f"Look up any campus, with the closest places first: {g['link']}"]
@@ -1295,8 +1694,10 @@ def cmd_script(date, force=False, out_dir=None):
         posts["threads"].append({"id": f"t-{vid}", "at": times["threads"][i], "card": vid, "topic": p["topic"], "thread": p["threads"]})
         posts["cards"][vid] = p["card"]
         if c.get("slot") == "experiment":
-            exps.setdefault("results", []).append({"date": date, "video": vid, "experiment": "+".join(c["novel"]) or c["format"],
-                                                   "what": describe(c), "status": "posted", "predicted": slim(c, m)["views_mid"]})
+            res = exps.setdefault("results", [])
+            res[:] = [r for r in res if (r.get("date"), r.get("video")) != (date, vid)]   # re-scripting replaces, never repeats
+            res.append({"date": date, "video": vid, "experiment": "+".join(c["novel"]) or c["format"],
+                        "what": describe(c), "status": "posted", "predicted": slim(c, m)["views_mid"]})
     jsave(os.path.join(out_dir, "videos.json"), {"date": date, "videos": videos})
     jsave(os.path.join(out_dir, "posts.json"), posts)
     if not testing:
@@ -1340,11 +1741,13 @@ def cmd_maps(date):
 def cmd_score():
     exps = jload(os.path.join(SOCIAL, "experiments.json"), {})
     stats = jload(os.path.join(SOCIAL, "stats.json"), {})
-    by = {p["what"]: p for p in stats.get("posts", []) if p.get("service", "").lower() == "tiktok" and p.get("what")}
+    dates = batch_dates()
+    by = {(p["what"], batch_of(p, dates)): p for p in stats.get("posts", [])
+          if p.get("service", "").lower() == "tiktok" and p.get("what")}
     pulled = dt.datetime.fromisoformat(stats["pulled"].replace("Z", "+00:00"))
     changed = 0
     for r in exps.get("results", []):
-        p = by.get(r.get("video"))
+        p = by.get((r.get("video"), r.get("date")))
         if r.get("status") != "posted" or not p:
             continue
         age = (pulled - dt.datetime.fromisoformat(p["sent"].replace("Z", "+00:00"))).total_seconds() / 86400

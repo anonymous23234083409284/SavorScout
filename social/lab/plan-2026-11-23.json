@@ -1,0 +1,288 @@
+{
+ "date": "2026-11-23",
+ "videos_learned_from": 58,
+ "r2_views": 0.82,
+ "chosen": [
+  {
+   "id": "conf:big-east|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 10 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd))",
+   "views_mid": 1385,
+   "views_lo": 675,
+   "views_hi": 2841,
+   "win_rate": 0.56,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); - grouping by conference (vs. state); teased Georgetown 1d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:flagships|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 4866,
+   "views_lo": 1957,
+   "views_hi": 12098,
+   "win_rate": 0.683,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + more famous schools on screen (+1 tier); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:hbcu|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 20 HBCUs by w (#1 Howard 77)",
+   "views_mid": 2014,
+   "views_lo": 665,
+   "views_hi": 6091,
+   "win_rate": 0.147,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; - more famous schools on screen (+1 tier); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "city:Boston-MA|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_city"
+   ],
+   "what": "countdown: Boston colleges with 5,000+ students by w (#1 Suffolk 592)",
+   "views_mid": 564,
+   "views_lo": 243,
+   "views_hi": 1306,
+   "win_rate": 0.003,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - grouping by city; - more famous schools on screen (+1 tier); Thanksgiving week: students heading home (+0.1)"
+  }
+ ],
+ "top": [
+  {
+   "id": "group:public-ivies|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: The 9 original Public Ivies by w (#1 UC Berkeley 277, tease UCLA (7th))",
+   "views_mid": 9960,
+   "views_lo": 1944,
+   "views_hi": 51018,
+   "win_rate": 0.75,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased UCLA 2d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:flagships|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 8543,
+   "views_lo": 1687,
+   "views_hi": 43231,
+   "win_rate": 0.827,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:public-ivies|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: The 9 original Public Ivies by street (#1 UC Berkeley 122, tease UCLA (8th))",
+   "views_mid": 8287,
+   "views_lo": 1308,
+   "views_hi": 52483,
+   "win_rate": 0.7,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased UCLA 2d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:flagships|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by street (#1 UC Berkeley 122, tease Michigan (19th))",
+   "views_mid": 8267,
+   "views_lo": 1303,
+   "views_hi": 52422,
+   "win_rate": 0.81,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:tech|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "views_mid": 5618,
+   "views_lo": 1087,
+   "views_hi": 29000,
+   "win_rate": 0.703,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:tech|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 17 tech schools by street (#1 Stevens 158, tease MIT (3rd))",
+   "views_mid": 5214,
+   "views_lo": 810,
+   "views_hi": 33521,
+   "win_rate": 0.643,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:public-ivies|w|countdown",
+   "format": "countdown",
+   "slot": null,
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: The 9 original Public Ivies by w (#1 UC Berkeley 277, tease UCLA (7th))",
+   "views_mid": 5071,
+   "views_lo": 1899,
+   "views_hi": 13536,
+   "win_rate": 0.533,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + more famous schools on screen (+1 tier); teased UCLA 2d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:flagships|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 4866,
+   "views_lo": 1957,
+   "views_hi": 12098,
+   "win_rate": 0.683,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + more famous schools on screen (+1 tier); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:jesuit|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th))",
+   "views_mid": 4586,
+   "views_lo": 842,
+   "views_hi": 24954,
+   "win_rate": 0.447,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Georgetown 1d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:public-ivies|street|countdown",
+   "format": "countdown",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street"
+   ],
+   "what": "countdown: The 9 original Public Ivies by street (#1 UC Berkeley 122, tease UCLA (8th))",
+   "views_mid": 4219,
+   "views_lo": 1121,
+   "views_hi": 15866,
+   "win_rate": 0.423,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + more famous schools on screen (+1 tier); teased UCLA 2d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "state:CA|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: California universities with 10,000+ students by w (#1 UC Berkeley 277, tease Stanford (14th))",
+   "views_mid": 4043,
+   "views_lo": 1139,
+   "views_hi": 14343,
+   "win_rate": 0.407,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + more famous schools on screen (+1 tier); teased Stanford 3d ago (-0.3); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:flagships|street|countdown",
+   "format": "countdown",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street"
+   ],
+   "what": "countdown: 50 state flagship universities by street (#1 UC Berkeley 122, tease Michigan (19th))",
+   "views_mid": 3857,
+   "views_lo": 1037,
+   "views_hi": 14338,
+   "win_rate": 0.55,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + more famous schools on screen (+1 tier); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:tech|w|countdown",
+   "format": "countdown",
+   "slot": null,
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "views_mid": 3460,
+   "views_lo": 1343,
+   "views_hi": 8915,
+   "win_rate": 0.503,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + naming the upset in the hook ('Hint: it's not X'); Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:hbcu|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 20 HBCUs by w (#1 Howard 77)",
+   "views_mid": 3429,
+   "views_lo": 589,
+   "views_hi": 19915,
+   "win_rate": 0.433,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; Thanksgiving week: students heading home (+0.1)"
+  },
+  {
+   "id": "group:jesuit|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 18 Jesuit universities by street (#1 Georgetown 92)",
+   "views_mid": 3327,
+   "views_lo": 478,
+   "views_hi": 23093,
+   "win_rate": 0.457,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; Thanksgiving week: students heading home (+0.1)"
+  }
+ ]
+}

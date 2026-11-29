@@ -8,7 +8,7 @@ TikTok captions, posting times and share-card specs. Only the soundtracks
 repeat: music.py's library rotates, least recently used first.
 
     python make_day.py sounds <dir>              # fetch the soundtrack library from the media branch
-    python make_day.py build <date> <sounds dir> <rank maps dir>
+    python make_day.py build <date> <sounds dir> <rank maps dir> [video id]   (with an id: only that video)
     python make_day.py qa <date>                 # contact sheets: every clip at start, middle, end
     python make_day.py render <date>
     python make_day.py cards <date>
@@ -21,6 +21,12 @@ Between build and render, look at the qa sheets and replace any clip that
 does not show what its caption says: reel.py repick <videos.json> <video> '{"3": [...queries]}'.
 """
 import json, os, re, subprocess, sys, urllib.request
+
+# Buffer allows 3,000 API requests per 30 days. Stats checks drained it in Nov,
+# so a run asks about at most this many posts (owner, Nov 22: lowered from 60).
+STATS_CAP = 25
+# Short-form channels every video goes to (owner, Nov 22). No X or Threads.
+SHORT_FORM = ("tiktok", "youtube", "instagram")
 from io import BytesIO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,9 +67,19 @@ def sounds(dest):
     print(f"{len(lib['tracks'])} tracks in {dest}")
 
 
-def build(date, sounds_dir, rank_dir):
+def build(date, sounds_dir, rank_dir, only=None):
+    """Build the batch's videos; with `only` (a video id), rebuild just that one and keep the others (Nov 28: finishing
+    a partly filled day without redoing the videos already rendered)."""
     wdir, out, _ = paths(date)
     os.makedirs(out, exist_ok=True)
+    # One build at a time: clips are kept unique across batches by reading the other batches' picks, so two
+    # builds at once can pick the same clip, and they race on shared downloads (Nov 26).
+    import fcntl
+    build.lock = open(os.path.join(SOCIAL, "out", ".build.lock"), "w")
+    try:
+        fcntl.flock(build.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("another make_day.py build is running; run builds one at a time")
     # Never reuse a clip the account has already posted.
     remote, _ = remote_and_slug()
     history = json.loads(host.read_file(remote, "history.json") or "{}")
@@ -71,8 +87,32 @@ def build(date, sounds_dir, rank_dir):
     # Clips rejected on review (wrong subject, a business name or logo) never come back either.
     used = set(history.get("clips", [])) | set(history.get("rejected", [])) | \
         (set(json.load(open(used_path))) if os.path.exists(used_path) else set())
+    # Batches built ahead or never published (Buffer was out of requests Nov 21-30) are not in history yet:
+    # their clips and the clips rejected on review count too, so a week built in one go never repeats footage.
+    import glob
+    def clip_ids(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("clip"), dict) and node["clip"].get("id"):
+                yield node["clip"]["id"]
+            for v in node.values():
+                yield from clip_ids(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from clip_ids(v)
+    for other in glob.glob(os.path.join(SOCIAL, "out", "batches", "*")):
+        if os.path.abspath(other) == os.path.abspath(out):
+            continue
+        for name in ("rejected-clips.json", "reels.json"):
+            f = os.path.join(other, name)
+            if os.path.exists(f):
+                try:
+                    d = json.load(open(f))
+                except ValueError:
+                    continue
+                used |= set(d) if name == "rejected-clips.json" else set(clip_ids(d))
     json.dump(sorted(used), open(used_path, "w"))
-    subprocess.run([sys.executable, os.path.join(HERE, "reel.py"), os.path.join(wdir, "videos.json"), sounds_dir, rank_dir], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "reel.py"), os.path.join(wdir, "videos.json"), sounds_dir, rank_dir]
+                   + ([only] if only else []), check=True)
 
 
 def qa(date):
@@ -95,6 +135,9 @@ def qa(date):
                 frames.append(f)
             s = spec[v["id"]]["scenes"][i]
             cols.append((f"{i}: {(s.get('text') or s.get('title', '')).replace('*', '')[:22]}", frames))
+        if not cols:                       # all map scenes, no stock footage to check
+            print(f"{v['id']}: no clips")
+            continue
         sheet = Image.new("RGB", (150 * len(cols), 267 * 3 + 30))
         d = ImageDraw.Draw(sheet)
         for c, (label, frames) in enumerate(cols):
@@ -124,8 +167,12 @@ def prune(date, keep_days=3):
 def render(date):
     _, out, _ = paths(date)
     prune(date)
+    env = dict(os.environ)          # the browser preinstalled in the cloud container, unless one is set
+    env.setdefault("REMOTION_BROWSER", "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell")
+    if not os.path.exists(env["REMOTION_BROWSER"]):
+        env.pop("REMOTION_BROWSER")
     subprocess.run(["node", os.path.join(SOCIAL, "video", "render.mjs"), os.path.join(out, "manifest.json")],
-                   cwd=os.path.join(SOCIAL, "video"), check=True)
+                   cwd=os.path.join(SOCIAL, "video"), check=True, env=env)
 
 
 def photo(spec, date):
@@ -173,7 +220,9 @@ def publish(date, sounds_dir, dry_run=False, force=False):
     posts = json.load(open(os.path.join(wdir, "posts.json")))
     reels = json.load(open(os.path.join(out, "reels.json")))
     files = {f"{v['id']}.mp4": os.path.join(out, f"{v['id']}.mp4") for v in reels["videos"]}
-    files.update({f"{n}.jpg": os.path.join(out, "cards", f"{n}.jpg") for n in posts["cards"]})
+    # Cards were only for X and Threads (retired Nov 22): host the ones that exist, never block a day on them.
+    files.update({f"{n}.jpg": c for n in posts.get("cards", {}) for c in [os.path.join(out, "cards", f"{n}.jpg")]
+                  if os.path.exists(c)})
     missing = [p for p in files.values() if not os.path.exists(p)]
     if missing:
         raise SystemExit(f"missing: {missing}")
@@ -191,7 +240,7 @@ def publish(date, sounds_dir, dry_run=False, force=False):
     history.setdefault("batches", {})[date] = {"videos": [v["id"] for v in reels["videos"]],
                                               "tracks": [v["track"] for v in reels["videos"]],
                                               "posts_planned": {k: [p.get("id") or p.get("video") for p in posts[k]]
-                                                                for k in ("tiktok", "twitter", "threads")}}
+                                                                for k in ("tiktok",)}}
     if dry_run:
         print("dry run: would publish", sorted(files), "and schedule", {k: len(v) for k, v in posts.items() if k != "cards"})
         return
@@ -202,10 +251,25 @@ def publish(date, sounds_dir, dry_run=False, force=False):
     done = []
     for p in posts["tiktok"]:
         when = dt.datetime.fromisoformat(p["at"])
-        res = buffer.create(chans["tiktok"]["id"], p["text"], when, [buffer.video(urls[p["video"] + ".mp4"], 1200)])
-        done.append({"service": "tiktok", "at": res["dueAt"], "post_id": res["id"], "what": p["video"]})
-    for service in ("twitter", "threads"):
-        for p in posts[service]:
+        for service in SHORT_FORM:
+            if service not in chans:
+                continue
+            meta = None
+            if service == "youtube":
+                title = (p.get("title") or p["text"].split("\n")[0]).strip()
+                title = (title[:88].rstrip() + " #Shorts") if "#shorts" not in title.lower() else title[:100]
+                meta = {"youtube": {"title": title, "categoryId": "26"}}
+            elif service == "instagram":
+                meta = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+            try:
+                res = buffer.create(chans[service]["id"], p["text"], when,
+                                    [buffer.video(urls[p["video"] + ".mp4"], 1200)], meta)
+            except Exception as e:   # one channel failing must not stop the others
+                print(f"  FAILED {service:9} {p['video']}: {e}")
+                continue
+            done.append({"service": service, "at": res["dueAt"], "post_id": res["id"], "what": p["video"]})
+    for service in ():   # X and Threads retired (owner, Nov 22)
+        for p in posts.get(service, []):
             when = dt.datetime.fromisoformat(p["at"])
             items = [{"text": t, "assets": []} for t in p["thread"]]
             if p.get("card"):
@@ -236,7 +300,7 @@ def verify(date):
     posts = json.load(open(os.path.join(wdir, "posts.json")))
     tz = ZoneInfo(json.load(open(os.path.join(SOCIAL, "config.json")))["timezone"])
     want = {p["video"]: p for p in posts["tiktok"]}
-    want.update({p["id"]: p for p in posts["twitter"] + posts["threads"]})
+    want.update({p["id"]: p for p in posts.get("twitter", []) + posts.get("threads", [])})
     query = """query($id: PostId!) { post(input: {id: $id}) { id status dueAt externalLink error { message } text assets { source }
       metadata { ... on TwitterPostMetadata { thread { text assets { source } } }
                  ... on ThreadsPostMetadata { topic thread { text assets { source } } } } } }"""
@@ -260,7 +324,7 @@ def verify(date):
         if when != dt.datetime.fromisoformat(w["at"]).astimezone(tz):
             issues.append("time differs")
         urls = [a["source"] for a in p["assets"] or []]
-        if s["service"] == "tiktok":
+        if s["service"] in SHORT_FORM:
             parts = 1
             # Once posted, Buffer holds the caption as TikTok returns it, line breaks flattened to spaces.
             if " ".join(p["text"].split()) != " ".join(w["text"].split()):
@@ -304,7 +368,7 @@ def update(date, names):
     tag = time.strftime("%H%M%S")
     want = {}
     for service in ("tiktok", "twitter", "threads"):
-        for p in posts[service]:
+        for p in posts.get(service, []):
             want[p.get("video") or p["id"]] = (service, p)
     drop = [n[1:] for n in names if n.startswith("-")]
     keep = [n for n in names if not n.startswith("-")]
@@ -378,30 +442,77 @@ def stats():
     tz = ZoneInfo(json.load(open(os.path.join(SOCIAL, "config.json")))["timezone"])
     remote, _ = remote_and_slug()
     history = json.loads(host.read_file(remote, "history.json") or "{}")
-    ids = {}
+    ids, due = {}, {}
     for group in ("days", "weeks", "batches"):
         for key, b in (history.get(group) or {}).items():
             for p in b.get("posts", []):
                 ids[p["post_id"]] = (p["service"], p.get("what") or key)
+                due[p["post_id"]] = p.get("at") or key
     for f in glob.glob(os.path.join(SOCIAL, "batches", "*", "scheduled.json")):
         for p in json.load(open(f)):
             ids[p["post_id"]] = (p["service"], p["what"])
+            due[p["post_id"]] = p.get("at") or ""
+    # The last pull's numbers, by post: a post Buffer won't answer for (its API allows only so many
+    # requests in a window, one per post here) keeps what it had instead of vanishing from the file.
+    try:
+        prev = json.load(open(os.path.join(SOCIAL, "stats.json")))["posts"]
+    except (FileNotFoundError, ValueError, KeyError):
+        prev = []
+    old = {r["id"]: r for r in prev if r.get("id")}
+    old_by_what = {(r["service"], r["what"]): r for r in prev}      # rows from before posts carried their id
     query = """query($id: PostId!) { post(input: {id: $id}) { id status sentAt text externalLink
       metrics { name value } } }"""
-    rows = []
-    for pid, (service, what) in ids.items():
+    rows, kept, missing, limited = [], 0, 0, False
+    # Buffer's API allows 3,000 requests per 30 days (150 per 15 min, 600 per day). Pulling every post
+    # every run used them all up by Nov 21, which stopped posting until Nov 30. So: only ask about posts
+    # whose numbers are still moving (TikTok from the last 10 days, X/Threads from the last 3), and never
+    # more than 60 requests in one run. Older posts keep their last numbers.
+    now = dt.datetime.now(dt.timezone.utc)
+    asked = 0
+    def settled(pid, service):
         try:
-            p = buffer.gql(query, {"id": pid})["post"]
-        except Exception as e:                   # a post deleted in Buffer
+            d = dt.datetime.fromisoformat(str(due.get(pid) or "")[:25].replace("Z", "+00:00"))
+            d = d if d.tzinfo else d.replace(tzinfo=tz)
+        except ValueError:
+            return True
+        return (now - d).days > (10 if service in SHORT_FORM else 3)
+    for pid in sorted(ids, key=lambda i: due.get(i) or "", reverse=True):   # newest first: they matter most
+        service, what = ids[pid]
+        p = None
+        if settled(pid, service) or asked >= STATS_CAP:
+            limited_here = True
+        else:
+            limited_here = False
+            asked += 1
+        if not limited and not limited_here:
+            try:
+                p = buffer.gql(query, {"id": pid}, retries=4)["post"]
+            except buffer.BufferError as e:
+                if "HTTP 429" in str(e):        # out of requests for now: stop asking, keep the old numbers
+                    limited = True
+                elif "not found" not in str(e).lower():
+                    print(f"  could not read {service} {what}: {str(e)[:120]}")
+            except Exception as e:               # a network hiccup
+                print(f"  could not read {service} {what}: {e}")
+        if p is None:
+            last = old.get(pid) or old_by_what.get((service, what))
+            if last:
+                rows.append({**last, "id": pid})
+                kept += 1
+            else:
+                missing += 1
             continue
-        if not p or p["status"] != "sent":
+        if p["status"] != "sent":
             continue
         m = {x["name"]: x["value"] for x in p.get("metrics") or []}
-        rows.append({"service": service, "what": what, "sent": p["sentAt"], "link": p.get("externalLink"),
+        rows.append({"id": pid, "service": service, "what": what, "sent": p["sentAt"], "link": p.get("externalLink"),
                      "text": p["text"].split("\n")[0][:90], "views": m.get("Video Views", m.get("Views", m.get("Impressions", 0))),
                      "avg_watch_s": m.get("Avg. Watch Time (sec)"), "shares": m.get("Shares", m.get("Reposts", 0)),
                      "likes": m.get("Reactions", 0), "comments": m.get("Comments", 0), "metrics": m})
     rows.sort(key=lambda r: r["sent"])
+    if limited or kept or missing:
+        print(f"Buffer's rate limit stopped the pull: {kept} posts keep their last numbers, {missing} have none yet. "
+              f"Run `make_day.py stats` again in an hour for fresh numbers.")
     with open(os.path.join(SOCIAL, "stats.json"), "w") as f:
         json.dump({"pulled": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "posts": rows}, f, indent=1)
     for service, key in (("tiktok", "avg_watch_s"), ("threads", "views"), ("twitter", "views")):
@@ -417,12 +528,75 @@ def stats():
     return rows
 
 
+def maps(date, parallel=2):
+    """Rank maps for a batch: reuses a school's map from any earlier day and renders only the missing ones."""
+    import glob, shutil
+    from concurrent.futures import ThreadPoolExecutor
+    out = subprocess.run([sys.executable, os.path.join(HERE, "lab.py"), "maps", date], capture_output=True, text=True).stdout
+    lines = [l.split() for l in out.splitlines() if re.match(r"^[a-z0-9-]+ -?[0-9.]+ -?[0-9.]+", l)]
+    dest = os.path.join(SOCIAL, "out", "rankmaps", date)
+    os.makedirs(dest, exist_ok=True)
+    todo = []
+    for slug, lat, lng, *_ in lines:
+        d = os.path.join(dest, slug)
+        if os.path.isdir(d) and os.listdir(d):
+            continue
+        prev = [p for p in glob.glob(os.path.join(SOCIAL, "out", "rankmaps", "*", slug)) if os.path.isdir(p) and os.listdir(p)]
+        if prev:
+            shutil.copytree(sorted(prev)[-1], d, dirs_exist_ok=True)
+        else:
+            todo.append((slug, lat, lng))
+    print(f"{len(lines)} maps: {len(lines) - len(todo)} reused, {len(todo)} to render")
+    def one(t):
+        slug, lat, lng = t
+        with open(os.path.join(dest, slug + ".log"), "w") as log:
+            r = subprocess.run([sys.executable, os.path.join(HERE, "rankmap.py"), slug, lat, lng, os.path.join(dest, slug)], stdout=log, stderr=log)
+        print(f"  {slug}: {'ok' if r.returncode == 0 else 'FAILED'}", flush=True)
+        return r.returncode
+    with ThreadPoolExecutor(parallel) as ex:
+        bad = sum(1 for rc in ex.map(one, todo) if rc)
+    return bad
+
+
+def handoff(date, more=()):
+    """A posting sheet for when Buffer can't be used (its API was out of requests Nov 21-30): every post
+    for the day in time order, with the file to attach and the text to paste. Writes POST-THESE.txt next
+    to the rendered videos and cards."""
+    import datetime as dt
+    out_dir = os.path.join(SOCIAL, "out", "batches", date)
+    items = []
+    for b in (date, *more):                    # several batches for one day (e.g. 2026-11-21 and 2026-11-21b)
+        items += handoff_items(json.load(open(os.path.join(SOCIAL, "batches", b, "posts.json"))))
+    lines = [f"Posts for {date[:10]} (Eastern time). Attach the file, paste the text. In a thread, each part is a reply to the one before.", ""]
+    for at, where, f, parts in sorted(items):
+        t = dt.datetime.fromisoformat(at)
+        lines += [f"=== {t:%-I:%M %p}  {where}  ·  attach {f}"]
+        for i, part in enumerate(parts):
+            lines += ([f"--- part {i + 1}"] if len(parts) > 1 else []) + [part]
+        lines += [""]
+    path = os.path.join(out_dir, "POST-THESE.txt")
+    open(path, "w").write("\n".join(lines))
+    print(path)
+
+
+def handoff_items(p):
+    items = [(x["at"], "TikTok", x["video"] + ".mp4", [x["text"]]) for x in p.get("tiktok", [])]
+    items += [(x["at"], "X", x["card"] + ".jpg (in cards/)", x["thread"]) for x in p.get("twitter", [])]
+    items += [(x["at"], "Threads", x["card"] + ".jpg (in cards/)", x["thread"]) for x in p.get("threads", [])]
+    return items
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
+    if cmd == "maps":
+        sys.exit(1 if maps(sys.argv[2]) else 0)
+    if cmd == "handoff":
+        handoff(sys.argv[2], sys.argv[3:])
+        sys.exit(0)
     if cmd == "sounds":
         sounds(sys.argv[2])
     elif cmd == "build":
-        build(sys.argv[2], sys.argv[3], sys.argv[4])
+        build(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5] if len(sys.argv) > 5 else None)
     elif cmd == "qa":
         qa(sys.argv[2])
     elif cmd == "render":

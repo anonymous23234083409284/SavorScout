@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-11b",
+ "videos": [
+  {
+   "id": "eagles-countdown",
+   "score": 70,
+   "issues": [
+    "38 s long; breakouts cluster at 6-24 s",
+    "11 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "huskies-countdown",
+   "score": 70,
+   "issues": [
+    "40 s long; breakouts cluster at 6-24 s",
+    "11 words on the opening frame; winners use 6 or fewer"
+   ]
+  }
+ ]
+}

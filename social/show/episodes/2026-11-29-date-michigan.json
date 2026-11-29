@@ -1,0 +1,192 @@
+{
+ "id": "date-michigan",
+ "format": "rescue",
+ "campus": "university-of-michigan-ann-arbor",
+ "music": "cozy",
+ "situation": "a date on a budget",
+ "games": [
+  "catastrophe",
+  "wrong name",
+  "the read and the blow-up",
+  "callback",
+  "fourth wall"
+ ],
+ "plan": {
+  "title": "DATE PLAN",
+  "lines": [
+   "7:00\nromantic walk (2 hrs)",
+   "8:00\nsplit 1 granola bar",
+   "9:00\nsay I'm not hungry"
+  ]
+ },
+ "beats": [
+  {
+   "who": "milo",
+   "say": "I told my date I know a place.",
+   "cap": "I told my date I *know a place.*",
+   "act": "[panicking]",
+   "face": "panic",
+   "pose": "phone",
+   "look": "down",
+   "title": "first date",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "milo",
+   "say": "I do not know a place.",
+   "cap": "I do *not* know a place.",
+   "act": "[trembling voice]",
+   "face": "shock",
+   "pose": "headgrab",
+   "look": "cam",
+   "fx": [
+    "shake"
+   ],
+   "hold": 0.2
+  },
+  {
+   "who": "milo",
+   "say": "Okay. Date plan. Seven: a romantic walk. Two hours.",
+   "cap": "Okay. Date plan. Seven: a romantic walk. *Two hours.*",
+   "act": "[determined]",
+   "face": "determined",
+   "pose": "paper",
+   "look": "right"
+  },
+  {
+   "insert": "plan",
+   "who": "milo",
+   "say": "Eight: we split one granola bar.",
+   "cap": "Eight: we *split* one granola bar.",
+   "act": "[determined]"
+  },
+  {
+   "who": "milo",
+   "say": "Nine: I say I'm not hungry. Very mysterious.",
+   "cap": "Nine: I say I'm not hungry. *Very mysterious.*",
+   "act": "[smoothly]",
+   "face": "smug",
+   "pose": "paper",
+   "look": "cam",
+   "punch": "mysterious",
+   "hold": 0.35
+  },
+  {
+   "who": "scout",
+   "say": "Hey. You good?",
+   "two": true,
+   "enter": true,
+   "act": "[calm]",
+   "face": "deadpan",
+   "pose": "idle",
+   "look": "left",
+   "other": {
+    "face": "shock",
+    "pose": "idle",
+    "look": "right"
+   }
+  },
+  {
+   "who": "milo",
+   "say": "Sailor Scout! Perfect timing. I have a date!",
+   "cap": "*Sailor Scout!* Perfect timing. I have a date!",
+   "act": "[gasps] [excited]",
+   "face": "happy",
+   "pose": "point",
+   "look": "right"
+  },
+  {
+   "who": "scout",
+   "say": "It's Savor—",
+   "cap": "It's *Savor—*",
+   "act": "[flatly]",
+   "face": "squint",
+   "pose": "idle",
+   "look": "left"
+  },
+  {
+   "who": "milo",
+   "say": "Saver Scout. Rate my plan. Be honest.",
+   "cap": "*Saver* Scout. Rate my plan. Be honest.",
+   "act": "[confident]",
+   "face": "smug",
+   "pose": "armsup",
+   "look": "right"
+  },
+  {
+   "who": "scout",
+   "read": "plan",
+   "dur": 2.3,
+   "burn": false
+  },
+  {
+   "who": "scout",
+   "say": "One granola bar?! For two people?!",
+   "voice": "One GRANOLA BAR?! For TWO people?!",
+   "cap": "One *GRANOLA BAR?!* For two people?!",
+   "act": "[shocked] [shouting]",
+   "face": "shock",
+   "pose": "paper",
+   "look": "cam",
+   "holds": "plan",
+   "burn": 0.75,
+   "set": "door",
+   "fx": [
+    "shake"
+   ],
+   "punch": "granola",
+   "hold": 0.55
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you.",
+   "act": "[calm]"
+  },
+  {
+   "who": "scout",
+   "say": "Pick one. Pretend you knew.",
+   "cap": "Pick one. *Pretend you knew.*",
+   "act": "[deadpan]",
+   "face": "smug",
+   "pose": "point",
+   "look": "left",
+   "hold": 0.2
+  },
+  {
+   "who": "milo",
+   "say": "Fine. But the granola bar is coming. As backup.",
+   "cap": "Fine. But the *granola bar* is coming. As backup.",
+   "act": "[sarcastic]",
+   "face": "smug",
+   "pose": "shrug",
+   "look": "right"
+  },
+  {
+   "who": "milo",
+   "say": "What? You also said you know a place?",
+   "act": "[annoyed]",
+   "face": "squint",
+   "pose": "idle",
+   "look": "cam",
+   "hold": 0.15
+  },
+  {
+   "who": "milo",
+   "say": "Fine. Savor Scout dot net. Now you know a place.",
+   "cap": "Fine. *SavorScout.net.* Now you know a place.",
+   "act": "[sighs]",
+   "face": "neutral",
+   "pose": "present",
+   "look": "cam",
+   "chip": true,
+   "hold": 0.3
+  },
+  {
+   "end": true
+  }
+ ],
+ "caption": "when you told your date you \"know a place\" and you do not know a place 💀\n\n#collegelife #firstdate #umich #collegefood #skit"
+}

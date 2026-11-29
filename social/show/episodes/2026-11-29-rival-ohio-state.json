@@ -1,0 +1,173 @@
+{
+ "id": "rival-ohio-state",
+ "format": "reveal",
+ "campus": "ohio-state-university-main-campus",
+ "music": "cozy",
+ "situation": "rivalry week",
+ "games": [
+  "escalation",
+  "the blow-up",
+  "the stat as the twist",
+  "wrong name",
+  "callback",
+  "fourth wall"
+ ],
+ "beats": [
+  {
+   "who": "milo",
+   "say": "Michigan has more restaurants than us.",
+   "cap": "Michigan has *more restaurants* than us.",
+   "act": "[devastated]",
+   "face": "panic",
+   "pose": "phone",
+   "look": "down",
+   "title": "rivalry week",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Says who?",
+   "two": true,
+   "act": "[flatly]",
+   "face": "deadpan",
+   "pose": "idle",
+   "look": "left",
+   "other": {
+    "face": "panic",
+    "pose": "phone",
+    "look": "down"
+   }
+  },
+  {
+   "who": "milo",
+   "say": "A guy. In a Michigan hoodie. Very confident.",
+   "cap": "A guy. In a *Michigan hoodie.* Very confident.",
+   "act": "[shaken]",
+   "face": "shock",
+   "pose": "headgrab",
+   "look": "right"
+  },
+  {
+   "who": "scout",
+   "say": "Did he give a number?",
+   "two": true,
+   "act": "[calm]",
+   "face": "deadpan",
+   "pose": "idle",
+   "look": "left",
+   "other": {
+    "face": "shock",
+    "pose": "idle",
+    "look": "right"
+   }
+  },
+  {
+   "who": "milo",
+   "say": "He said a million. He said it twice.",
+   "cap": "He said *a million.* He said it *twice.*",
+   "act": "[whispering] [dramatically]",
+   "face": "shock",
+   "pose": "idle",
+   "look": "cam",
+   "hold": 0.2
+  },
+  {
+   "who": "milo",
+   "say": "So I'm transferring. I already bought the hoodie.",
+   "cap": "So I'm transferring. I already bought *the hoodie.*",
+   "act": "[determined]",
+   "face": "determined",
+   "pose": "present",
+   "look": "right"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "shock",
+   "dur": 1.0
+  },
+  {
+   "who": "scout",
+   "say": "You bought a Michigan hoodie?!",
+   "voice": "You bought a MICHIGAN hoodie?!",
+   "cap": "You bought a *MICHIGAN* hoodie?!",
+   "act": "[shocked] [shouting]",
+   "face": "shock",
+   "pose": "armsup",
+   "look": "cam",
+   "set": "door",
+   "fx": [
+    "shake"
+   ],
+   "punch": "hoodie",
+   "hold": 0.55
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you.",
+   "act": "[calm]"
+  },
+  {
+   "who": "milo",
+   "say": "Is that more than a million?",
+   "act": "[hopeful]",
+   "face": "plead",
+   "pose": "chin",
+   "look": "right"
+  },
+  {
+   "who": "scout",
+   "say": "No. But you've tried three.",
+   "cap": "No. But you've tried *three.*",
+   "act": "[deadpan]",
+   "face": "smug",
+   "pose": "point",
+   "look": "left",
+   "hold": 0.2
+  },
+  {
+   "who": "milo",
+   "say": "Okay, Flavor Scout. I'm keeping the hoodie. Ironically.",
+   "cap": "Okay, *Flavor Scout.* I'm keeping the hoodie. *Ironically.*",
+   "act": "[sarcastic]",
+   "face": "smug",
+   "pose": "shrug",
+   "look": "right"
+  },
+  {
+   "who": "scout",
+   "say": "Savor.",
+   "act": "[flatly]",
+   "face": "squint",
+   "pose": "idle",
+   "look": "left"
+  },
+  {
+   "who": "milo",
+   "say": "What? You met the hoodie guy too?",
+   "act": "[annoyed]",
+   "face": "squint",
+   "pose": "idle",
+   "look": "cam",
+   "hold": 0.15
+  },
+  {
+   "who": "milo",
+   "say": "Savor Scout dot net. Check before you transfer.",
+   "cap": "*SavorScout.net.* Check before you transfer.",
+   "act": "[sighs]",
+   "face": "neutral",
+   "pose": "present",
+   "look": "cam",
+   "chip": true,
+   "hold": 0.3
+  },
+  {
+   "end": true
+  }
+ ],
+ "caption": "a guy in a michigan hoodie said they have a million restaurants. he said it twice. tag your rival\n\n#ohiostate #buckeyes #michigan #collegelife #skit"
+}

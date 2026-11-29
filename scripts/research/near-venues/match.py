@@ -8,8 +8,8 @@ import pyarrow.parquet as pq
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS
-ALL = NFL + MLB + ARENAS + AIRPORTS + HOSPITALS
+from venues import ALL
+ONLY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 else None   # e.g. convention,themepark
 # Only where the place is certain and Overture has no usable record under the current or former name.
 MANUAL = {"Mortgage Matchup Center": (33.44573, -112.07121)}
 
@@ -25,7 +25,15 @@ def km(a, b, c, d):
     x = (d - b) * p * math.cos((a + c) / 2 * p); y = (c - a) * p
     return 6371 * math.hypot(x, y)
 
-rows = [r for r in pq.read_table("/tmp/overture-us-venues.parquet").to_pylist() if r["name"]]
+# Stadiums, arenas, airports and hospitals by category (extract_venues.py); theme parks and convention centers
+# by category or name (extract_venues2.py, which repeats some rows: the same id is read once).
+rows, ids = [], set()
+for f in ("/tmp/overture-us-venues.parquet", "/tmp/overture-us-venues2.parquet"):
+    if not os.path.exists(f):
+        continue
+    for r in pq.read_table(f, columns=["id", "name", "cat", "conf", "x", "y", "addr"]).to_pylist():
+        if r["name"] and r["id"] not in ids:
+            ids.add(r["id"]); rows.append(r)
 by_state = {}
 for r in rows:
     a = (r["addr"] or [{}])[0] or {}
@@ -35,11 +43,13 @@ for r in rows:
 
 out, report = [], []
 for kind, name, loc, st, extra, aka in ALL:
+    if ONLY and kind not in ONLY:
+        continue
     names = [name] + [x for x in aka.split("|") if x]
     cores = [norm(x) for x in names]
     if kind == "hospital":   # hospital names are long; the distinctive core is enough
         cores += [norm(re.sub(r"(?i)\b(hospital|medical center|center)\b", "", x)) for x in names]
-    cores = [c for c in dict.fromkeys(cores) if len(c) >= 6]
+    cores = [c for c in dict.fromkeys(cores) if len(c) >= 5]
     if name in MANUAL:
         lat, lng = MANUAL[name]
         out.append({"kind": kind, "n": name, "c": loc, "r": st, "extra": extra, "aka": names[1:], "lat": lat, "lng": lng,
@@ -50,8 +60,8 @@ for kind, name, loc, st, extra, aka in ALL:
     if not cand:
         report.append(f"NONE   {kind:9} {name} ({loc}, {st})")
         continue
-    cell = 0.01 if kind == "airport" else 0.005
-    reach = 3.0 if kind == "airport" else 1.0
+    cell = 0.01 if kind in ("airport", "themepark") else 0.005
+    reach = 3.0 if kind == "airport" else 1.5 if kind == "themepark" else 1.0
     cnt = Counter((round(r["y"] / cell), round(r["x"] / cell)) for r in cand)
     def dens(k):
         return sum(cnt.get((k[0] + i, k[1] + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1))
@@ -71,5 +81,5 @@ for kind, name, loc, st, extra, aka in ALL:
     out.append({"kind": kind, "n": name, "c": loc, "r": st, "extra": extra, "aka": names[1:], "lat": round(lat, 6),
                 "lng": round(lng, 6), "ov": ov, "street": street, "cluster": len(members)})
 print("\n".join(report))
-json.dump(out, open(f"{HERE}/matched.json", "w"), indent=1)
+json.dump(out, open(f"{HERE}/matched{'-' + '-'.join(sorted(ONLY)) if ONLY else ''}.json", "w"), indent=1)
 print(len(out), "located of", len(ALL), file=sys.stderr)

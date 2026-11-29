@@ -765,26 +765,31 @@ with open(os.path.join(REPO, "scripts", "data", "campus-places.json"), "w") as f
 # The closest fifty to an airport's middle are often all terminal concessions
 # (at LAX every one of them), which is no answer for someone outside looking for
 # a meal. So an airport's list keeps at most 15 places within a mile, the ones
-# on or beside the airport, and fills the rest from beyond it, closest first;
-# "split" marks a list built that way.
-# Page: {"sc": scene, "spots": [...], "dir": {"r", "n", "rows", "split"?}}
+# on or beside the airport, and fills the rest from beyond it, closest first. A
+# theme park is measured from its middle (Disney's from the castle), so the same
+# goes for the restaurants inside its gates, at half a mile. "split" marks a list
+# built that way and "n_in" counts the places inside that distance.
+# Page: {"sc": scene, "spots": [...], "dir": {"r", "n", "rows", "split"?, "n_in"?}}
 # ---------------------------------------------------------------------------
 with open(os.path.join(REPO, "scripts", "data", "near-points.json")) as f:
     VENUES = json.load(f)
 venue_pages = {}
 for v in VENUES:
     air = v["k"] == "airport"
-    radii, walk = ((3.0, 5.0, 8.0), 1.0) if air else ((1.0, 2.0, 4.0), 0.5)
-    if air:
-        # Three miles, or farther where three miles holds little beyond the airport itself (Denver's
-        # runways and concourses fill most of it): the first radius with 20 places past the first mile.
-        r0 = next((x for x in radii if sum(1 for d, p in near(v["lat"], v["lng"], x) if d > 1.0) >= 20), radii[-1])
+    split_at = {"airport": 1.0, "themepark": 0.5}.get(v["k"])
+    radii, walk = {"airport": ((3.0, 5.0, 8.0), 1.0), "themepark": ((1.0, 3.0, 5.0, 8.0), 1.0)}.get(
+        v["k"], ((1.0, 2.0, 4.0), 0.5))
+    if split_at:
+        # The first radius with 20 places past the split: three miles for most airports, farther where
+        # that holds little beyond the airport itself (Denver's runways and concourses fill most of it);
+        # a mile for a park in town, more for one out in the country.
+        r0 = next((x for x in radii if sum(1 for d, p in near(v["lat"], v["lng"], x) if d > split_at) >= 20), radii[-1])
         radii = tuple(x for x in radii if x >= r0)
     sc = scene_at(v["lat"], v["lng"], radii, walk)
     if not sc:
         print("venue without a scene:", v["s"], file=sys.stderr)
         continue
-    r = 3.0 if not air and sc["r"] < 3 and sc["n"] < 25 and sc["n3"] >= 25 and sc["n3"] >= 2 * sc["n"] else sc["r"]
+    r = 3.0 if not split_at and sc["r"] < 3 and sc["n"] < 25 and sc["n3"] >= 25 and sc["n3"] >= 2 * sc["n"] else sc["r"]
     found = near(v["lat"], v["lng"], r)
     seen, rows = set(), []
     for d, p in sorted(found, key=lambda x: (round(x[0], 3), x[1]["n"])):
@@ -796,12 +801,13 @@ for v in VENUES:
         rows.append([name, p["lab"] or "", p["st"], p["loc"], p["reg"], p["zip"], p["lat"], p["lng"],
                      round(d, 2), p["g"] or "", 1 if p["chain"] or name != p["n"] else 0])
     page_dir = {"r": r, "n": len(found), "rows": rows[:DIRECTORY_MAX]}
-    if air and len(rows) > DIRECTORY_MAX:
-        inner = [x for x in rows if round(x[8], 1) <= 1.0]   # as the page shows it: 1.04 reads "1.0"
-        outer = [x for x in rows if round(x[8], 1) > 1.0]
+    if split_at and len(rows) > DIRECTORY_MAX:
+        inner = [x for x in rows if round(x[8], 1) <= split_at]   # as the page shows it: 1.04 reads "1.0"
+        outer = [x for x in rows if round(x[8], 1) > split_at]
         k_out = min(len(outer), DIRECTORY_MAX - min(len(inner), 15))
-        page_dir = {"r": r, "n": len(found), "rows": inner[:DIRECTORY_MAX - k_out] + outer[:k_out], "split": 1.0}
-    spots = pick_spots(v["lat"], v["lng"], radii, 1.0) if air else []
+        page_dir = {"r": r, "n": len(found), "rows": inner[:DIRECTORY_MAX - k_out] + outer[:k_out],
+                    "split": split_at, "n_in": len(inner)}
+    spots = pick_spots(v["lat"], v["lng"], radii, split_at) if split_at else []
     if len(spots) < 3:
         spots = pick_spots(v["lat"], v["lng"], radii)
     venue_pages[v["s"]] = {"sc": sc, "spots": spots, "dir": page_dir}

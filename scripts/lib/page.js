@@ -307,7 +307,7 @@ const KICKERS = [
   [/^\/campus\/$/, "Near campus"],
   [/^\/campus\//, "Restaurants near campus"],
   [/^\/near\/$/, "Near a venue"],
-  [/^\/near\/(stadiums|ballparks|arenas|airports|hospitals)$/, "Near a venue"],
+  [/^\/near\/(stadiums|ballparks|arenas|airports|hospitals|theme-parks|convention-centers)$/, "Near a venue"],
   [/^\/near\//, "Restaurants nearby"],
   [/^\/eat\/[a-z]{2}$/, "Cities by state"],
   [/^\/eat\/$/, "Where to eat"],
@@ -353,7 +353,7 @@ function footer() {
       <p>One pick, not a list. Say what you're craving and Savor Scout finds one place nearby and shows you why.</p>
     </div>
     <nav class="ss-foot__nav" aria-label="Site">
-      <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">College food rankings</a><a href="/eat/">Cities</a><a href="/near/">Stadiums, airports &amp; hospitals</a><a href="/food/">Food guides</a></div>
+      <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">College food rankings</a><a href="/eat/">Cities</a><a href="/near/">Stadiums, theme parks &amp; more</a><a href="/food/">Food guides</a></div>
       <div><p>Decide</p><a href="/what-to-eat/">What to eat when&hellip;</a><a href="/diet/">Dietary guides</a><a href="/type/">Food personalities</a></div>
       <div><p>Savor Scout</p><a href="/">Find a place to eat</a><a href="/about/data">Where our data comes from</a></div>
     </nav>

@@ -548,8 +548,9 @@ ${footer()}`);
      search in the fragment instead — /#near=…, /#craving=…, /#quiz=1. Google
      ignores everything after "#", so to a crawler each one is just a link to the
      homepage and no new URL exists to crawl; App.js reads the fragment the same
-     way it reads the query string. robots.txt also stops crawling of /?… URLs
-     Google already knows. This replace stays as a safety net for any /?… link. */
+     way it reads the query string. (robots.txt blocked /?… URLs from Nov 26 to
+     29; that came out so Google can crawl the ones it knows and see their
+     canonical.) This replace stays as a safety net for any /?… link. */
   html = html.replace(
     /<a((?:\s+[a-zA-Z-]+="[^"]*")*)\s+href="(\/\?[^"]*)"/g,
     (match, attrs, href) =>

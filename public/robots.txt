@@ -1,14 +1,12 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-# Every URL with a query string is the app's homepage with a search in it
-# (/?near=…, /?craving=…, /?quiz=1, /?ref=…). Each one correctly names the
-# homepage as its canonical, so none can rank on its own, and Google filed
-# thousands of them under "Alternate page with proper canonical tag" while
-# spending crawls on them instead of on the campus, city and guide pages. The
-# site's own links now put the search after "#", which creates no new URL;
-# this stops the crawling of the ones already discovered or shared. No page
-# meant for search results has a query string.
-Disallow: /*?
+# Nothing is blocked. From Nov 26 to Nov 29 a "Disallow: /*?" rule kept
+# crawlers off the app's /?near=… and /?craving=… URLs, but a blocked URL
+# cannot be crawled, so Google never sees that it names the homepage as its
+# canonical, and one linked from elsewhere can still be indexed as a bare
+# "blocked by robots.txt" result. Crawlable, each one folds into the homepage.
+# The site's own links put the search after "#", so they create no such URLs.
+Disallow:
 
 # Pointing at the sitemap here means crawlers find it without anyone having to
 # submit it by hand, and it is the one robots.txt directive that actively helps

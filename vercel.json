@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
   "headers": [
     {
       "source": "/static/(.*)",
@@ -21,6 +24,56 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/campus/arizona-state-university-digital-immersion",
+      "destination": "/campus/arizona-state-university-campus-immersion",
+      "permanent": true
+    },
+    {
+      "source": "/campus/pennsylvania-state-university-world-campus",
+      "destination": "/campus/pennsylvania-state-university-main-campus",
+      "permanent": true
+    },
+    {
+      "source": "/campus/university-of-florida-online",
+      "destination": "/campus/university-of-florida",
+      "permanent": true
+    },
+    {
+      "source": "/campus/university-of-maryland-global-campus",
+      "destination": "/campus/md",
+      "permanent": true
+    },
+    {
+      "source": "/campus/bryant-and-stratton-college-online",
+      "destination": "/campus/ny",
+      "permanent": true
+    },
+    {
+      "source": "/campus/austin-community-college-district",
+      "destination": "/eat/austin-tx",
+      "permanent": true
+    },
+    {
+      "source": "/campus/collin-county-community-college-district",
+      "destination": "/eat/mckinney-tx",
+      "permanent": true
+    },
+    {
+      "source": "/campus/antelope-valley-community-college-district",
+      "destination": "/eat/lancaster-ca",
+      "permanent": true
+    },
+    {
+      "source": "/campus/pierce-college-district",
+      "destination": "/eat/lakewood-wa",
+      "permanent": true
+    },
+    {
+      "source": "/campus/schoolcraft-community-college-district",
+      "destination": "/eat/livonia-mi",
+      "permanent": true
+    },
     {
       "source": "/eat/:slug/",
       "destination": "/eat/:slug",
@@ -180,10 +233,6 @@
     {
       "source": "/near/:slug",
       "destination": "/near/:slug.html"
-    },
-    {
-      "source": "/((?!static/|eat/|type/|what-to-eat/|food/|diet/|campus/|rankings/|about/|near/|.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
     }
   ]
 }

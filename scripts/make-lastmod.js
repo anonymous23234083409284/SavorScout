@@ -50,7 +50,7 @@ function walk(dir) {
     if (e.isDirectory()) {
       if (e.name === "static" || e.name === ".sitemap") continue;
       out = out.concat(walk(p));
-    } else if (e.name.endsWith(".html")) out.push(p);
+    } else if (e.name.endsWith(".html") && !(dir === BUILD && e.name === "404.html")) out.push(p);   // 404.html is no URL of the site
   }
   return out;
 }

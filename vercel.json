@@ -3,236 +3,303 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "headers": [
+  "routes": [
     {
-      "source": "/static/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "src": "^/static/(.*)$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     },
     {
-      "source": "/(favicon\\.ico|icon-\\d+\\.png|apple-touch-icon\\.png|og-card\\.jpg|og-room\\.jpg)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=86400"
-        }
-      ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/campus/arizona-state-university-digital-immersion",
-      "destination": "/campus/arizona-state-university-campus-immersion",
-      "permanent": true
+      "src": "^/(favicon\\.ico|icon-\\d+\\.png|apple-touch-icon\\.png|og-card\\.jpg|og-room\\.jpg)$",
+      "headers": {
+        "Cache-Control": "public, max-age=604800, stale-while-revalidate=86400"
+      },
+      "continue": true
     },
     {
-      "source": "/campus/pennsylvania-state-university-world-campus",
-      "destination": "/campus/pennsylvania-state-university-main-campus",
-      "permanent": true
+      "src": "^/campus/arizona-state-university-digital-immersion$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/arizona-state-university-campus-immersion"
+      }
     },
     {
-      "source": "/campus/university-of-florida-online",
-      "destination": "/campus/university-of-florida",
-      "permanent": true
+      "src": "^/campus/pennsylvania-state-university-world-campus$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/pennsylvania-state-university-main-campus"
+      }
     },
     {
-      "source": "/campus/university-of-maryland-global-campus",
-      "destination": "/campus/md",
-      "permanent": true
+      "src": "^/campus/university-of-florida-online$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/university-of-florida"
+      }
     },
     {
-      "source": "/campus/bryant-and-stratton-college-online",
-      "destination": "/campus/ny",
-      "permanent": true
+      "src": "^/campus/university-of-maryland-global-campus$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/md"
+      }
     },
     {
-      "source": "/campus/austin-community-college-district",
-      "destination": "/eat/austin-tx",
-      "permanent": true
+      "src": "^/campus/bryant-and-stratton-college-online$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ny"
+      }
     },
     {
-      "source": "/campus/collin-county-community-college-district",
-      "destination": "/eat/mckinney-tx",
-      "permanent": true
+      "src": "^/campus/austin-community-college-district$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/austin-tx"
+      }
     },
     {
-      "source": "/campus/antelope-valley-community-college-district",
-      "destination": "/eat/lancaster-ca",
-      "permanent": true
+      "src": "^/campus/collin-county-community-college-district$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/mckinney-tx"
+      }
     },
     {
-      "source": "/campus/pierce-college-district",
-      "destination": "/eat/lakewood-wa",
-      "permanent": true
+      "src": "^/campus/antelope-valley-community-college-district$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/lancaster-ca"
+      }
     },
     {
-      "source": "/campus/schoolcraft-community-college-district",
-      "destination": "/eat/livonia-mi",
-      "permanent": true
+      "src": "^/campus/pierce-college-district$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/lakewood-wa"
+      }
     },
     {
-      "source": "/eat/:slug/",
-      "destination": "/eat/:slug",
-      "permanent": true
+      "src": "^/campus/schoolcraft-community-college-district$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/livonia-mi"
+      }
     },
     {
-      "source": "/type/:slug/",
-      "destination": "/type/:slug",
-      "permanent": true
+      "src": "^/eat/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/$1"
+      }
     },
     {
-      "source": "/what-to-eat/:slug/",
-      "destination": "/what-to-eat/:slug",
-      "permanent": true
+      "src": "^/type/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/type/$1"
+      }
     },
     {
-      "source": "/food/:slug/",
-      "destination": "/food/:slug",
-      "permanent": true
+      "src": "^/what-to-eat/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/what-to-eat/$1"
+      }
     },
     {
-      "source": "/diet/:slug/",
-      "destination": "/diet/:slug",
-      "permanent": true
+      "src": "^/food/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/food/$1"
+      }
     },
     {
-      "source": "/campus/:slug/",
-      "destination": "/campus/:slug",
-      "permanent": true
+      "src": "^/diet/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/diet/$1"
+      }
     },
     {
-      "source": "/campus/:slug/:food/",
-      "destination": "/campus/:slug/:food",
-      "permanent": true
+      "src": "^/campus/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/$1"
+      }
     },
     {
-      "source": "/about/:slug/",
-      "destination": "/about/:slug",
-      "permanent": true
+      "src": "^/campus/([^/]+)/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/$1/$2"
+      }
     },
     {
-      "source": "/rankings/:slug/",
-      "destination": "/rankings/:slug",
-      "permanent": true
+      "src": "^/about/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/about/$1"
+      }
     },
     {
-      "source": "/near/:slug/",
-      "destination": "/near/:slug",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/r/:code",
-      "destination": "/room.html"
+      "src": "^/rankings/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/rankings/$1"
+      }
     },
     {
-      "source": "/eat",
-      "destination": "/eat/index.html"
+      "src": "^/near/([^/]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/$1"
+      }
     },
     {
-      "source": "/eat/",
-      "destination": "/eat/index.html"
+      "handle": "filesystem"
     },
     {
-      "source": "/eat/:slug",
-      "destination": "/eat/:slug.html"
+      "src": "^/r/([^/]+)$",
+      "dest": "/room.html",
+      "check": true
     },
     {
-      "source": "/type",
-      "destination": "/type/index.html"
+      "src": "^/eat$",
+      "dest": "/eat/index.html",
+      "check": true
     },
     {
-      "source": "/type/",
-      "destination": "/type/index.html"
+      "src": "^/eat/$",
+      "dest": "/eat/index.html",
+      "check": true
     },
     {
-      "source": "/type/:slug",
-      "destination": "/type/:slug.html"
+      "src": "^/eat/([^/]+)$",
+      "dest": "/eat/$1.html",
+      "check": true
     },
     {
-      "source": "/what-to-eat",
-      "destination": "/what-to-eat/index.html"
+      "src": "^/type$",
+      "dest": "/type/index.html",
+      "check": true
     },
     {
-      "source": "/what-to-eat/",
-      "destination": "/what-to-eat/index.html"
+      "src": "^/type/$",
+      "dest": "/type/index.html",
+      "check": true
     },
     {
-      "source": "/what-to-eat/:slug",
-      "destination": "/what-to-eat/:slug.html"
+      "src": "^/type/([^/]+)$",
+      "dest": "/type/$1.html",
+      "check": true
     },
     {
-      "source": "/food",
-      "destination": "/food/index.html"
+      "src": "^/what-to-eat$",
+      "dest": "/what-to-eat/index.html",
+      "check": true
     },
     {
-      "source": "/food/",
-      "destination": "/food/index.html"
+      "src": "^/what-to-eat/$",
+      "dest": "/what-to-eat/index.html",
+      "check": true
     },
     {
-      "source": "/food/:slug",
-      "destination": "/food/:slug.html"
+      "src": "^/what-to-eat/([^/]+)$",
+      "dest": "/what-to-eat/$1.html",
+      "check": true
     },
     {
-      "source": "/diet",
-      "destination": "/diet/index.html"
+      "src": "^/food$",
+      "dest": "/food/index.html",
+      "check": true
     },
     {
-      "source": "/diet/",
-      "destination": "/diet/index.html"
+      "src": "^/food/$",
+      "dest": "/food/index.html",
+      "check": true
     },
     {
-      "source": "/diet/:slug",
-      "destination": "/diet/:slug.html"
+      "src": "^/food/([^/]+)$",
+      "dest": "/food/$1.html",
+      "check": true
     },
     {
-      "source": "/campus",
-      "destination": "/campus/index.html"
+      "src": "^/diet$",
+      "dest": "/diet/index.html",
+      "check": true
     },
     {
-      "source": "/campus/",
-      "destination": "/campus/index.html"
+      "src": "^/diet/$",
+      "dest": "/diet/index.html",
+      "check": true
     },
     {
-      "source": "/campus/:slug",
-      "destination": "/campus/:slug.html"
+      "src": "^/diet/([^/]+)$",
+      "dest": "/diet/$1.html",
+      "check": true
     },
     {
-      "source": "/campus/:slug/:food",
-      "destination": "/campus/:slug/:food.html"
+      "src": "^/campus$",
+      "dest": "/campus/index.html",
+      "check": true
     },
     {
-      "source": "/about/:slug",
-      "destination": "/about/:slug.html"
+      "src": "^/campus/$",
+      "dest": "/campus/index.html",
+      "check": true
     },
     {
-      "source": "/rankings",
-      "destination": "/rankings/index.html"
+      "src": "^/campus/([^/]+)$",
+      "dest": "/campus/$1.html",
+      "check": true
     },
     {
-      "source": "/rankings/",
-      "destination": "/rankings/index.html"
+      "src": "^/campus/([^/]+)/([^/]+)$",
+      "dest": "/campus/$1/$2.html",
+      "check": true
     },
     {
-      "source": "/rankings/:slug",
-      "destination": "/rankings/:slug.html"
+      "src": "^/about/([^/]+)$",
+      "dest": "/about/$1.html",
+      "check": true
     },
     {
-      "source": "/near",
-      "destination": "/near/index.html"
+      "src": "^/rankings$",
+      "dest": "/rankings/index.html",
+      "check": true
     },
     {
-      "source": "/near/",
-      "destination": "/near/index.html"
+      "src": "^/rankings/$",
+      "dest": "/rankings/index.html",
+      "check": true
     },
     {
-      "source": "/near/:slug",
-      "destination": "/near/:slug.html"
+      "src": "^/rankings/([^/]+)$",
+      "dest": "/rankings/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/near$",
+      "dest": "/near/index.html",
+      "check": true
+    },
+    {
+      "src": "^/near/$",
+      "dest": "/near/index.html",
+      "check": true
+    },
+    {
+      "src": "^/near/([^/]+)$",
+      "dest": "/near/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/.*$",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

@@ -1,0 +1,265 @@
+{
+ "tiktok": [
+  {
+   "video": "chicago-il-countdown",
+   "at": "2026-12-11T12:23:00-05:00",
+   "text": "The University of Chicago is tied for 7th \ud83d\udc40 Which college in Chicago has the most restaurants within a 10-minute walk? Send this to your friend at another Chicago college.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#depaul #nationallouis #columbiacollegechicago #collegelife #collegefood"
+  },
+  {
+   "video": "uac-countdown",
+   "at": "2026-12-11T15:18:00-05:00",
+   "text": "UA Little Rock is 2nd \ud83d\udc40 Which UAC school has the most restaurants within a 10-minute walk? Send this to your friend at another UAC school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#utarlington #ualittlerock #tarletonstate #collegelife #collegefood"
+  },
+  {
+   "video": "tigers-countdown",
+   "at": "2026-12-11T18:18:00-05:00",
+   "text": "Princeton is 2nd \ud83d\udc40 Which Tigers school has the most restaurants within a 10-minute walk? Send this to a friend at another Tigers school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#mizzou #princeton #clemson #collegelife #collegefood"
+  },
+  {
+   "video": "bulldogs-countdown",
+   "at": "2026-12-11T21:18:00-05:00",
+   "text": "UGA is 2nd \ud83d\udc40 Which Bulldogs school has the most restaurants within a 10-minute walk? Send this to a friend at another Bulldogs school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#yale #uga #gonzaga #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "uac-countdown": {
+   "type": "ranking",
+   "title": "UAC schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "All 9 United Athletic Conference schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UT Arlington",
+     35
+    ],
+    [
+     "2",
+     "UA Little Rock",
+     24
+    ],
+    [
+     "3",
+     "Tarleton State",
+     20
+    ],
+    [
+     "4",
+     "Austin Peay",
+     19
+    ],
+    [
+     "4",
+     "North Alabama",
+     19
+    ],
+    [
+     "6",
+     "West Georgia",
+     18
+    ],
+    [
+     "7",
+     "Central Arkansas",
+     17
+    ],
+    [
+     "8",
+     "Eastern Kentucky",
+     15
+    ],
+    [
+     "9",
+     "Abilene Christian",
+     4
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "chicago-il-countdown": {
+   "type": "ranking",
+   "title": "Chicago colleges ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "Every Chicago college with 5,000+ students. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "DePaul",
+     488
+    ],
+    [
+     "2",
+     "National Louis",
+     482
+    ],
+    [
+     "3",
+     "Columbia College Chicago",
+     273
+    ],
+    [
+     "4",
+     "UIC",
+     85
+    ],
+    [
+     "5",
+     "Loyola Chicago",
+     72
+    ],
+    [
+     "6",
+     "Illinois Tech",
+     31
+    ],
+    [
+     "7",
+     "Northeastern Illinois",
+     25
+    ],
+    [
+     "7",
+     "UChicago",
+     25
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "tigers-countdown": {
+   "type": "ranking",
+   "title": "Tigers schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "14 schools whose teams are the Tigers. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Mizzou",
+     98
+    ],
+    [
+     "2",
+     "Princeton",
+     97
+    ],
+    [
+     "3",
+     "Clemson",
+     43
+    ],
+    [
+     "4",
+     "LSU",
+     41
+    ],
+    [
+     "5",
+     "Memphis",
+     26
+    ],
+    [
+     "6",
+     "Auburn",
+     21
+    ],
+    [
+     "7",
+     "Towson",
+     13
+    ],
+    [
+     "8",
+     "Jackson State",
+     10
+    ],
+    [
+     "8",
+     "Tennessee State",
+     10
+    ],
+    [
+     "10",
+     "Pacific",
+     9
+    ],
+    [
+     "11",
+     "Fort Hays State",
+     8
+    ],
+    [
+     "12",
+     "Grambling State",
+     7
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "bulldogs-countdown": {
+   "type": "ranking",
+   "title": "Bulldogs schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "13 schools whose teams are the Bulldogs. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Yale",
+     223
+    ],
+    [
+     "2",
+     "UGA",
+     98
+    ],
+    [
+     "3",
+     "Gonzaga",
+     38
+    ],
+    [
+     "4",
+     "Louisiana Tech",
+     21
+    ],
+    [
+     "5",
+     "Ferris State",
+     16
+    ],
+    [
+     "6",
+     "Fresno State",
+     9
+    ],
+    [
+     "7",
+     "Mississippi State",
+     8
+    ],
+    [
+     "8",
+     "Minnesota Duluth",
+     7
+    ],
+    [
+     "9",
+     "Samford",
+     5
+    ],
+    [
+     "10",
+     "Butler",
+     4
+    ],
+    [
+     "11",
+     "Alabama A&M",
+     2
+    ],
+    [
+     "12",
+     "Southwestern Oklahoma State",
+     1
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

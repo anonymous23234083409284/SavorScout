@@ -1,0 +1,154 @@
+{
+ "tiktok": [
+  {
+   "video": "capitals-countdown",
+   "at": "2026-12-10T16:48:00-05:00",
+   "text": "Ohio State is tied for 6th \ud83d\udc40 Which capital-city university has the most restaurants within a 10-minute walk? Send this to a friend at another capital-city school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#georgiastate #northeastern #vcu #collegelife #collegefood"
+  },
+  {
+   "video": "wildcats-countdown",
+   "at": "2026-12-10T19:49:00-05:00",
+   "text": "Chico State is 2nd \ud83d\udc40 Which Wildcats school has the most restaurants within a 10-minute walk? Send this to a friend at another Wildcats school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#northwestern #chicostate #arizona #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "capitals-countdown": {
+   "type": "ranking",
+   "title": "Capital-city universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "17 big universities in state capitals. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Georgia State",
+     194
+    ],
+    [
+     "2",
+     "Northeastern",
+     133
+    ],
+    [
+     "3",
+     "VCU",
+     130
+    ],
+    [
+     "4",
+     "UT Austin",
+     115
+    ],
+    [
+     "5",
+     "Nebraska",
+     102
+    ],
+    [
+     "6",
+     "Ohio State",
+     86
+    ],
+    [
+     "6",
+     "Wisconsin",
+     86
+    ],
+    [
+     "8",
+     "NC State",
+     75
+    ],
+    [
+     "9",
+     "BU",
+     61
+    ],
+    [
+     "10",
+     "Florida State",
+     50
+    ],
+    [
+     "11",
+     "South Carolina",
+     47
+    ],
+    [
+     "12",
+     "LSU",
+     41
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "wildcats-countdown": {
+   "type": "ranking",
+   "title": "Wildcats schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "12 schools whose teams are the Wildcats. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Northwestern",
+     162
+    ],
+    [
+     "2",
+     "Chico State",
+     88
+    ],
+    [
+     "3",
+     "Arizona",
+     84
+    ],
+    [
+     "4",
+     "Kentucky",
+     69
+    ],
+    [
+     "5",
+     "Kansas State",
+     52
+    ],
+    [
+     "6",
+     "New Hampshire",
+     26
+    ],
+    [
+     "7",
+     "Central Washington",
+     18
+    ],
+    [
+     "7",
+     "Wilmington",
+     18
+    ],
+    [
+     "9",
+     "Weber State",
+     11
+    ],
+    [
+     "10",
+     "Villanova",
+     7
+    ],
+    [
+     "11",
+     "Northern Michigan",
+     6
+    ],
+    [
+     "12",
+     "Abilene Christian",
+     4
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

@@ -8,7 +8,7 @@ is only sent when the variable is set.
 Clips are trimmed, cropped to 1080x1920, graded a touch warmer and re-encoded
 without audio, so the renderer only ever decodes small, uniform files.
 """
-import json, os, random, subprocess, urllib.parse, urllib.request
+import json, os, random, re, subprocess, urllib.parse, urllib.request
 
 API = "https://api.pexels.com/videos/search"
 
@@ -95,6 +95,16 @@ def pick(key, used, seconds, rng, avoid=()):
     return pick_queries(rng.sample(queries_for(key), k=len(queries_for(key))), used, seconds, rng, avoid)
 
 
+# Nov 29: "students on campus lawn" picked two clips from a "young schoolgirls" series for lists of colleges.
+# A clip whose Pexels title says it shows children is never picked.
+CHILDREN = re.compile(r"\b(school ?girls?|school ?boys?|kids?|child|children|toddlers?|teens?|teenagers?|elementary|pupils?|"
+                      r"preschool|kindergarten|high school|bab(?:y|ies)|(?:little|young) (?:girl|boy)s?)\b")
+
+
+def shows_children(v):
+    return bool(CHILDREN.search(v.get("url", "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ").lower()))
+
+
 def pick_queries(queries, used, seconds, rng, avoid=(), top=8):
     """One clip for the first of `queries` that has an unused match, most literal first."""
     for query in list(queries) + FALLBACK:
@@ -105,7 +115,7 @@ def pick_queries(queries, used, seconds, rng, avoid=(), top=8):
                 print(f"pexels search failed for {query!r}: {e}")
                 continue
             vids = [v for v in vids if v["id"] not in used and v["id"] not in avoid
-                    and v.get("duration", 0) >= seconds + 1 and best_file(v)]
+                    and v.get("duration", 0) >= seconds + 1 and best_file(v) and not shows_children(v)]
             if vids:
                 # Pexels ranks by relevance and quality; stay near the top, vary a little.
                 v = rng.choice(vids[:top])

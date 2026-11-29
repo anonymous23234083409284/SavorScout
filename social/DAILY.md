@@ -122,6 +122,42 @@ a run (`STATS_CAP`). Keep each day well under 600 requests: about 3 per post (on
   State University System (12), the Texas A&M System (12), and repeating a ranking that ran 14+ days earlier (the
   lab allows it, but repeats did far worse).
 
+## Lessons from the Nov 29 run
+
+- **Nine more groups are in `NEW_GROUPS`** (checked Nov 29; the comments above them say who is left out and why):
+  the UAC (all 9 of its 2026-27 members: the WAC renamed, plus five schools from the ASUN and Little Rock from the OVC;
+  the ASUN is no longer worth a video, with 4 of its 2026-27 members in our data), 17 big universities in state
+  capitals, six team-name lists (Tigers 14, Bulldogs 13, Wildcats 12, Eagles 11, Panthers 11, Huskies 7) and the 51
+  land-grant universities. They filled Dec 10b (capitals, Wildcats), Dec 11 (Chicago, UAC, Tigers, Bulldogs) and
+  Dec 11b (Eagles, Huskies). The MAAC (5 of 13 in our data) and the Big South (3 of 9) are too thin.
+- **Team-name lists are new; read their numbers before adding more.** Five run Dec 10b-11b. Their titles never say
+  "all" ("14 schools whose teams are the Tigers"), because many small colleges with those names are not in our data.
+  Before adding a school, check its team name (Golden Eagles are not Eagles) and that its point is its main campus.
+  Panthers is ready for Dec 13 or later: its #1 is Georgia State, which is #1 of the capitals on Dec 10b.
+- **Look at a school's point before putting it in a place-based group.** CU Denver/Anschutz is filed under Denver, but
+  its point is the Anschutz Medical Campus in Aurora, so it is not in the state-capitals list. DePaul's point is its
+  Loop campus (busiest food street Michigan Avenue), not Lincoln Park.
+- **Ties at the tease are said as ties:** "And Ohio State? Only tied for sixth." (`lab.narrate` used to say "Only
+  sixth"; no built video was affected.)
+- **A leading "St" in a street is a saint:** `lab.street_say` read St. Cloud State's "St Germain St" as "Street
+  Germain Street"; it now says "Saint Germain Street". The Dec 11b script was fixed by hand.
+- **Unconfirmed: how "National Louis" is said.** The local voice says "Louie" (Dec 11, Chicago). It may be "Lewis";
+  no source found on Nov 29 says which. If one does, add it to `tts.SAY_AS` before NLU is in another list.
+- **A clip with a big number in it fights the countdown.** A hallway with a large "5" on the wall sat behind a list of
+  places 12 to 6 (Dec 10b Wildcats); it was repicked.
+- **No children in campus footage.** "students on campus lawn" picked two clips from a Pexels series titled "young
+  schoolgirls…" for lists of colleges. `clips.shows_children` now skips any clip whose Pexels title says it shows
+  children (schoolgirls, kids, teens, young girl…). Read each clip's Pexels title in `reels.json` during QA too.
+- **`reel.py repick` with queries only avoids its own batch's clips:** one repick put Dec 11's Chicago clip into Dec 10b.
+  Pick by eye instead: a contact sheet of unused candidates, then `repick … '{"1": <Pexels id>}'`.
+- **Two b posts in one day:** Dec 11's second slot moved from 15:22 to 15:18, so the day runs 12:23, 15:18, 16:48,
+  18:18, 19:48 and 21:18, each post 90+ minutes from the next.
+- **Fresh groups left for Dec 12 on:** land-grant (Dec 12 or later, and never on the same day as the Tigers, Wildcats,
+  Bulldogs or capitals: it shares 2 to 5 schools with each), Panthers (Dec 13+), South Carolina and Nashville
+  (Dec 12+), the University of Louisiana System (Dec 13+) and New York. Still to check: Florida's State University
+  System (it overlaps the Florida list of Nov 30b) and the Texas A&M System. More team names work the same way
+  (Cougars, Bears, Aggies, Rams, Bobcats, Owls): check each school, and keep a day's lists free of shared schools.
+
 ## The daily mix (from Nov 18): countdowns only, with a girl-voice hook
 
 The owner's direction on Nov 18: stop the meme format. No skits, no meme videos and no meme-based

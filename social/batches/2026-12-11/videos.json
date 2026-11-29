@@ -1,0 +1,546 @@
+{
+ "date": "2026-12-11",
+ "videos": [
+  {
+   "id": "chicago-il-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/campus/il",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "depaul-university",
+     "text": "Which college in Chicago has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not the University of Chicago.",
+     "say": "Which college in Chicago has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "Chicago colleges with 5,000+ students",
+     "rows": [
+      [
+       "7",
+       "UChicago",
+       "25"
+      ],
+      [
+       "7",
+       "Northeastern Illinois",
+       "25"
+      ],
+      [
+       "6",
+       "Illinois Tech",
+       "31"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Tied for dead last: UChicago and Northeastern Illinois, with 25 each. Illinois Tech, 31."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Loyola Chicago",
+     "count": 72,
+     "sub": "Busiest food street: N Clark St",
+     "map": "loyola-university-chicago",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Loyola Chicago. 72. Busiest food street: Clark Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UIC",
+     "count": 85,
+     "sub": "Busiest food street: W Taylor St",
+     "map": "university-of-illinois-chicago",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UIC. 85. Busiest food street: Taylor Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Columbia College Chicago",
+     "count": 273,
+     "sub": "Busiest food street: Michigan Ave",
+     "map": "columbia-college-chicago",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Columbia College Chicago. 273. Busiest food street: Michigan Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "National Louis",
+     "count": 482,
+     "sub": "Busiest food street: Michigan Ave",
+     "map": "national-louis-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: National Louis. 482. Busiest food street: Michigan Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "DePaul",
+     "count": 488,
+     "sub": "Busiest food street: Michigan Ave",
+     "map": "depaul-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: DePaul. 488."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Chicago college.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "city:Chicago-IL",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "city:Chicago-IL|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-102"
+  },
+  {
+   "id": "uac-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "the-university-of-texas-at-arlington",
+     "text": "Which UAC school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which UAC school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 6,
+     "style": "list",
+     "title": "All 9 United Athletic Conference schools",
+     "rows": [
+      [
+       "9",
+       "Abilene Christian",
+       "4"
+      ],
+      [
+       "8",
+       "Eastern Kentucky",
+       "15"
+      ],
+      [
+       "7",
+       "Central Arkansas",
+       "17"
+      ],
+      [
+       "6",
+       "West Georgia",
+       "18"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Abilene Christian, with just 4. Pack a lunch. Eastern Kentucky, 15. Central Arkansas, 17. West Georgia, 18."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "North Alabama",
+     "count": 19,
+     "sub": "Tied with Austin Peay for 4th. Busiest food street: Court St",
+     "map": "university-of-north-alabama",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: North Alabama. 19."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Austin Peay",
+     "count": 19,
+     "sub": "Tied with North Alabama for 4th. Busiest food street: Riverside Dr",
+     "map": "austin-peay-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 4: Austin Peay. 19."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Tarleton State",
+     "count": 20,
+     "sub": "Busiest food street: W Washington St",
+     "map": "tarleton-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Tarleton State. 20. Busiest food street: Washington Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UA Little Rock",
+     "count": 24,
+     "sub": "Busiest food street: S University Ave",
+     "map": "university-of-arkansas-at-little-rock",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UA Little Rock. 24. Busiest food street: University Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UT Arlington",
+     "count": 35,
+     "sub": "Busiest food street: Abram St",
+     "map": "the-university-of-texas-at-arlington",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UT Arlington. 35."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another UAC school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:uac",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:uac|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-105"
+  },
+  {
+   "id": "tigers-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-missouri-columbia",
+     "text": "Which Tigers school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Princeton.",
+     "say": "Which Tigers school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 11,
+     "style": "list",
+     "title": "14 schools whose teams are the Tigers",
+     "rows": [
+      [
+       "14",
+       "RIT",
+       "5"
+      ],
+      [
+       "12",
+       "Texas Southern",
+       "7"
+      ],
+      [
+       "12",
+       "Grambling State",
+       "7"
+      ],
+      [
+       "11",
+       "Fort Hays State",
+       "8"
+      ],
+      [
+       "10",
+       "Pacific",
+       "9"
+      ],
+      [
+       "8",
+       "Tennessee State",
+       "10"
+      ],
+      [
+       "8",
+       "Jackson State",
+       "10"
+      ],
+      [
+       "7",
+       "Towson",
+       "13"
+      ],
+      [
+       "6",
+       "Auburn",
+       "21"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: RIT, with just 5. Pack a lunch. Texas Southern, 7. Grambling State, 7."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Memphis",
+     "count": 26,
+     "sub": "Busiest food street: S Highland St",
+     "map": "university-of-memphis",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Memphis. 26. Busiest food street: Highland Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "LSU",
+     "count": 41,
+     "sub": "Busiest food street: Highland Rd",
+     "map": "louisiana-state-university-and-agricultural-and-mechanical-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: LSU. 41. Busiest food street: Highland Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Clemson",
+     "count": 43,
+     "sub": "Busiest food street: College Ave",
+     "map": "clemson-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Clemson. 43. Busiest food street: College Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Princeton",
+     "count": 97,
+     "sub": "Busiest food street: Nassau St",
+     "map": "princeton-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Princeton. 97. Busiest food street: Nassau Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Mizzou",
+     "count": 98,
+     "sub": "Busiest food street: 9th St",
+     "map": "university-of-missouri-columbia",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by just one: Mizzou. 98."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Tigers school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:tigers",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:tigers|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-108"
+  },
+  {
+   "id": "bulldogs-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "yale-university",
+     "text": "Which Bulldogs school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UGA.",
+     "say": "Which Bulldogs school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 10,
+     "style": "list",
+     "title": "13 schools whose teams are the Bulldogs",
+     "rows": [
+      [
+       "13",
+       "Bowie State",
+       "0"
+      ],
+      [
+       "12",
+       "Southwestern Oklahoma State",
+       "1"
+      ],
+      [
+       "11",
+       "Alabama A&M",
+       "2"
+      ],
+      [
+       "10",
+       "Butler",
+       "4"
+      ],
+      [
+       "9",
+       "Samford",
+       "5"
+      ],
+      [
+       "8",
+       "Minnesota Duluth",
+       "7"
+      ],
+      [
+       "7",
+       "Mississippi State",
+       "8"
+      ],
+      [
+       "6",
+       "Fresno State",
+       "9"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Bowie State. Zero. Pack a lunch. Southwestern Oklahoma State, 1. Alabama A&M, 2.",
+     "clip": 6521486
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Ferris State",
+     "count": 16,
+     "sub": "Busiest food street: State St",
+     "map": "ferris-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Ferris State. 16. Busiest food street: State Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Louisiana Tech",
+     "count": 21,
+     "sub": "Busiest food street: W California Ave",
+     "map": "louisiana-tech-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Louisiana Tech. 21. Busiest food street: California Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Gonzaga",
+     "count": 38,
+     "sub": "Busiest food street: Division St",
+     "map": "gonzaga-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Gonzaga. 38. Busiest food street: Division Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UGA",
+     "count": 98,
+     "sub": "Busiest food street: Broad St",
+     "map": "university-of-georgia",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UGA. 98. Busiest food street: Broad Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Yale",
+     "count": 223,
+     "sub": "Busiest food street: Chapel St",
+     "map": "yale-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Yale. 223. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Bulldogs school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:bulldogs",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:bulldogs|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-111"
+  }
+ ]
+}

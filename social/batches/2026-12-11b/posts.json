@@ -1,0 +1,124 @@
+{
+ "tiktok": [
+  {
+   "video": "eagles-countdown",
+   "at": "2026-12-11T16:48:00-05:00",
+   "text": "Boston College is tied for 8th \ud83d\udc40 Which Eagles school has the most restaurants within a 10-minute walk? Send this to a friend at another Eagles school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#georgiasouthern #uwlacrosse #moreheadstate #collegelife #collegefood"
+  },
+  {
+   "video": "huskies-countdown",
+   "at": "2026-12-11T19:48:00-05:00",
+   "text": "Washington is 2nd \ud83d\udc40 Which Huskies school has the most restaurants within a 10-minute walk? Send this to a friend at another Huskies school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#northeastern #washington #northernillinois #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "eagles-countdown": {
+   "type": "ranking",
+   "title": "Eagles schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "11 schools whose teams are the Eagles. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Georgia Southern",
+     28
+    ],
+    [
+     "2",
+     "UW-La Crosse",
+     21
+    ],
+    [
+     "3",
+     "Morehead State",
+     15
+    ],
+    [
+     "4",
+     "American",
+     13
+    ],
+    [
+     "4",
+     "Eastern Michigan",
+     13
+    ],
+    [
+     "6",
+     "NC Central",
+     11
+    ],
+    [
+     "7",
+     "Eastern Washington",
+     10
+    ],
+    [
+     "8",
+     "Boston College",
+     8
+    ],
+    [
+     "8",
+     "Embry-Riddle",
+     8
+    ],
+    [
+     "10",
+     "Florida Gulf Coast",
+     7
+    ],
+    [
+     "11",
+     "Biola",
+     0
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "huskies-countdown": {
+   "type": "ranking",
+   "title": "Huskies schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "7 schools whose teams are the Huskies. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Northeastern",
+     133
+    ],
+    [
+     "2",
+     "Washington",
+     70
+    ],
+    [
+     "3",
+     "Northern Illinois",
+     42
+    ],
+    [
+     "4",
+     "St. Cloud State",
+     18
+    ],
+    [
+     "5",
+     "UConn",
+     17
+    ],
+    [
+     "6",
+     "Southern Maine",
+     12
+    ],
+    [
+     "7",
+     "Michigan Tech",
+     5
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

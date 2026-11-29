@@ -401,6 +401,30 @@
    "what": "countdown: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
    "status": "posted",
    "predicted": 3288
+  },
+  {
+   "date": "2026-12-11",
+   "video": "chicago-il-countdown",
+   "experiment": "g_city",
+   "what": "countdown: Chicago colleges with 5,000+ students by w (#1 DePaul 488, tease UChicago (7th))",
+   "status": "posted",
+   "predicted": 642
+  },
+  {
+   "date": "2026-12-11",
+   "video": "tigers-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 14 schools whose teams are the Tigers by w (#1 Mizzou 98, tease Princeton (2nd))",
+   "status": "posted",
+   "predicted": 4841
+  },
+  {
+   "date": "2026-12-11",
+   "video": "bulldogs-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 13 schools whose teams are the Bulldogs by w (#1 Yale 223, tease UGA (2nd))",
+   "status": "posted",
+   "predicted": 3183
   }
  ]
 }

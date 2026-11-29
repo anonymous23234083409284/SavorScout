@@ -138,7 +138,7 @@ RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
 # Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
 # "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
-EXTRA_NAMES.update({"university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
     "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
     "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
     "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
@@ -551,6 +551,80 @@ NEW_GROUPS = [
       "slippery-rock-university-of-pennsylvania", "shippensburg-university-of-pennsylvania",
       "east-stroudsburg-university-of-pennsylvania", "indiana-university-of-pennsylvania-main-campus",
       "commonwealth-university-of-pennsylvania", "pennsylvania-western-university"]),
+    # Nov 29. UAC: the United Athletic Conference's 9 full members for 2026-27 (the WAC renamed; Austin Peay, Central
+    # Arkansas, Eastern Kentucky, North Alabama and West Georgia came from the ASUN, Little Rock from the OVC), checked
+    # Nov 29. The ASUN is not a group: 4 of its 2026-27 members are in our data. State capitals: every university in our
+    # data in a state capital with 20,000+ students (size 5); CU Denver/Anschutz is left out because its point is the
+    # Anschutz campus in Aurora. Tigers, Bulldogs, Wildcats: four-year schools in our data whose teams have that name (many
+    # small colleges with those names are not in our data), so those titles never say "all". Land-grant: the 1862
+    # land-grant university of each state, plus MIT (Massachusetts has two); it shares 4+ schools with each of the Tigers,
+    # Wildcats and capitals lists (2 with the Bulldogs), so it never runs on the same day as them.
+    ("conf:uac", "conference", "Which UAC school", "UAC schools", "All {n} United Athletic Conference schools",
+     "Send this to your friend at another UAC school.", "UAC school",
+     ["abilene-christian-university", "austin-peay-state-university", "university-of-central-arkansas", "eastern-kentucky-university",
+      "university-of-north-alabama", "tarleton-state-university", "university-of-west-georgia",
+      "the-university-of-texas-at-arlington", "university-of-arkansas-at-little-rock"]),
+    ("group:capitals", "famous", "Which capital-city university", "Capital-city universities", "{n} big universities in state capitals",
+     "Send this to a friend at another capital-city school.", "big university in a state capital",
+     ["georgia-state-university", "northeastern-university", "virginia-commonwealth-university", "the-university-of-texas-at-austin",
+      "university-of-nebraska-lincoln", "university-of-wisconsin-madison", "ohio-state-university-main-campus",
+      "north-carolina-state-university-at-raleigh", "boston-university", "florida-state-university",
+      "university-of-south-carolina-columbia", "louisiana-state-university-and-agricultural-and-mechanical-college",
+      "georgia-institute-of-technology-main-campus", "california-state-university-sacramento",
+      "indiana-university-purdue-university-indianapolis", "university-of-utah", "boise-state-university"]),
+    ("group:tigers", "famous", "Which Tigers school", "Tigers schools", "{n} schools whose teams are the Tigers",
+     "Send this to a friend at another Tigers school.", "Tigers school",
+     ["clemson-university", "louisiana-state-university-and-agricultural-and-mechanical-college", "auburn-university",
+      "university-of-missouri-columbia", "university-of-memphis", "princeton-university", "towson-university",
+      "university-of-the-pacific", "rochester-institute-of-technology", "jackson-state-university", "tennessee-state-university",
+      "grambling-state-university", "texas-southern-university", "fort-hays-state-university"]),
+    ("group:bulldogs", "famous", "Which Bulldogs school", "Bulldogs schools", "{n} schools whose teams are the Bulldogs",
+     "Send this to a friend at another Bulldogs school.", "Bulldogs school",
+     ["university-of-georgia", "mississippi-state-university", "yale-university", "gonzaga-university", "butler-university",
+      "california-state-university-fresno", "louisiana-tech-university", "samford-university", "alabama-a-and-m-university",
+      "ferris-state-university", "university-of-minnesota-duluth", "southwestern-oklahoma-state-university",
+      "bowie-state-university"]),
+    ("group:wildcats", "famous", "Which Wildcats school", "Wildcats schools", "{n} schools whose teams are the Wildcats",
+     "Send this to a friend at another Wildcats school.", "Wildcats school",
+     ["university-of-kentucky", "university-of-arizona", "kansas-state-university", "northwestern-university", "villanova-university",
+      "university-of-new-hampshire-main-campus", "weber-state-university", "california-state-university-chico",
+      "central-washington-university", "northern-michigan-university", "abilene-christian-university", "wilmington-university"]),
+    # Huskies: Houston Christian is not in our data; Commonwealth University (Bloomsburg's Huskies, Lock Haven's Bald Eagles)
+    # is left out. Eagles: not Golden Eagles (Marquette, Southern Miss...); Coppin State, Winthrop, Mary Washington and
+    # Carson-Newman are not in our data. Panthers: its #1 is Georgia State, #1 of the capitals on Dec 10b, so not before Dec 13.
+    ("group:huskies", "famous", "Which Huskies school", "Huskies schools", "{n} schools whose teams are the Huskies",
+     "Send this to a friend at another Huskies school.", "Huskies school",
+     ["university-of-connecticut", "university-of-washington-seattle-campus", "northeastern-university", "northern-illinois-university",
+      "michigan-technological-university", "saint-cloud-state-university", "university-of-southern-maine"]),
+    ("group:eagles", "famous", "Which Eagles school", "Eagles schools", "{n} schools whose teams are the Eagles",
+     "Send this to a friend at another Eagles school.", "Eagles school",
+     ["boston-college", "eastern-michigan-university", "georgia-southern-university", "eastern-washington-university",
+      "american-university", "north-carolina-central-university", "morehead-state-university", "florida-gulf-coast-university",
+      "university-of-wisconsin-la-crosse", "embry-riddle-aeronautical-university-daytona-beach", "biola-university"]),
+    ("group:panthers", "famous", "Which Panthers school", "Panthers schools", "{n} schools whose teams are the Panthers",
+     "Send this to a friend at another Panthers school.", "Panthers school",
+     ["university-of-pittsburgh-pittsburgh-campus", "georgia-state-university", "florida-international-university",
+      "university-of-northern-iowa", "prairie-view-a-and-m-university", "university-of-wisconsin-milwaukee",
+      "eastern-illinois-university", "high-point-university", "chapman-university", "florida-institute-of-technology",
+      "adelphi-university"]),
+    ("group:land-grant", "famous", "Which land-grant university", "Land-grant universities", "{n} land-grant universities",
+     "Send this to a friend at another land-grant school.", "land-grant university",
+     ["auburn-university", "university-of-alaska-fairbanks", "university-of-arizona", "university-of-arkansas",
+      "university-of-california-berkeley", "colorado-state-university-fort-collins", "university-of-connecticut",
+      "university-of-delaware", "university-of-florida", "university-of-georgia", "university-of-hawaii-at-manoa",
+      "university-of-idaho", "university-of-illinois-urbana-champaign", "purdue-university-main-campus", "iowa-state-university",
+      "kansas-state-university", "university-of-kentucky", "louisiana-state-university-and-agricultural-and-mechanical-college",
+      "university-of-maine", "university-of-maryland-college-park", "university-of-massachusetts-amherst",
+      "massachusetts-institute-of-technology", "michigan-state-university", "university-of-minnesota-twin-cities",
+      "mississippi-state-university", "university-of-missouri-columbia", "montana-state-university",
+      "university-of-nebraska-lincoln", "university-of-nevada-reno", "university-of-new-hampshire-main-campus",
+      "rutgers-university-new-brunswick", "new-mexico-state-university-main-campus", "cornell-university",
+      "north-carolina-state-university-at-raleigh", "north-dakota-state-university-main-campus",
+      "ohio-state-university-main-campus", "oklahoma-state-university-main-campus", "oregon-state-university",
+      "pennsylvania-state-university-main-campus", "university-of-rhode-island", "clemson-university",
+      "south-dakota-state-university", "the-university-of-tennessee-knoxville", "texas-a-and-m-university-college-station",
+      "utah-state-university", "university-of-vermont", "virginia-polytechnic-institute-and-state-university",
+      "washington-state-university", "west-virginia-university", "university-of-wisconsin-madison", "university-of-wyoming"]),
 ]
 
 def all_groups():
@@ -655,7 +729,7 @@ def all_groups():
 
 GROUP_WORDS = {"Big Ten": "conf:big-ten", "SEC": "conf:sec", "ACC": "conf:acc", "Big 12": "conf:big-12",
                "Ivy League": "conf:ivy-league", "Ivy": "conf:ivy-league", "UC": "system:uc", "Cal State": "system:csu",
-               "old Pac-12": "conf:pac12-old", "Pac-12": "conf:pac12", "UAA": "conf:uaa", "SUNY": "system:suny", "Missouri Valley": "conf:mvc", "Horizon League": "conf:horizon", "SoCon": "conf:socon", "America East": "conf:america-east", "MEAC": "conf:meac", "CAA": "conf:caa", "Big Sky": "conf:big-sky", "Big West": "conf:big-west", "Summit League": "conf:summit", "Sun Belt": "conf:sun-belt", "OVC": "conf:ovc", "UT System": "system:ut", "Mountain West": "conf:mw", "Southland": "conf:southland", "SWAC": "conf:swac", "PASSHE": "system:passhe"}
+               "old Pac-12": "conf:pac12-old", "Pac-12": "conf:pac12", "UAA": "conf:uaa", "SUNY": "system:suny", "Missouri Valley": "conf:mvc", "Horizon League": "conf:horizon", "SoCon": "conf:socon", "America East": "conf:america-east", "MEAC": "conf:meac", "CAA": "conf:caa", "Big Sky": "conf:big-sky", "Big West": "conf:big-west", "Summit League": "conf:summit", "Sun Belt": "conf:sun-belt", "OVC": "conf:ovc", "UT System": "system:ut", "Mountain West": "conf:mw", "Southland": "conf:southland", "SWAC": "conf:swac", "PASSHE": "system:passhe", "UAC": "conf:uac"}
 
 
 def infer_key(v):
@@ -1388,7 +1462,9 @@ def street_say(sub):
     if not m:
         return None
     words = [w for w in m.group(1).split() if w not in ("NW", "NE", "SW", "SE", "N", "S", "E", "W")]
-    return " ".join(STREET_SAY.get(w, w) for w in words) or None
+    # Nov 29: a leading "St" is a saint ("St Germain St" -> "Saint Germain Street"), not "Street Germain Street".
+    return " ".join("Saint" if w == "St" and i == 0 and len(words) > 1 else STREET_SAY.get(w, w)
+                    for i, w in enumerate(words)) or None
 
 
 def narrate(spec):
@@ -1450,7 +1526,9 @@ def narrate(spec):
                 if hinted:
                     rank = int(hinted[0]) if str(hinted[0]).isdigit() else None
                     lead = "" if hinted is rest[0] else f" {rest[0][1]}, {rest[0][2]}."
-                    line += f"{lead} And {tease}? Only {ORDINAL.get(rank, hinted[0])}." if rank else ""
+                    # Nov 29: a shared place is said as one ("Ohio State? Only tied for sixth.")
+                    tie = "tied for " if sum(1 for r in rows if r[0] == hinted[0]) > 1 else ""
+                    line += f"{lead} And {tease}? Only {tie}{ORDINAL.get(rank, hinted[0])}." if rank else ""
                 else:
                     line += f" {rest[0][1]}, {rest[0][2]}. {rest[1][1]}, {rest[1][2]}."
             sc["say"] = line.strip()

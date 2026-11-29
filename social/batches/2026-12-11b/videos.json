@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-11",
+ "videos": [
+  {
+   "id": "eagles-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "georgia-southern-university",
+     "text": "Which Eagles school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Boston College.",
+     "say": "Which Eagles school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 8,
+     "style": "list",
+     "title": "11 schools whose teams are the Eagles",
+     "rows": [
+      [
+       "11",
+       "Biola",
+       "0"
+      ],
+      [
+       "10",
+       "Florida Gulf Coast",
+       "7"
+      ],
+      [
+       "8",
+       "Embry-Riddle",
+       "8"
+      ],
+      [
+       "8",
+       "Boston College",
+       "8"
+      ],
+      [
+       "7",
+       "Eastern Washington",
+       "10"
+      ],
+      [
+       "6",
+       "NC Central",
+       "11"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Biola. Zero. Pack a lunch. Florida Gulf Coast, 7. And Boston College? Only tied for eighth."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Eastern Michigan",
+     "count": 13,
+     "sub": "Tied with American for 4th. Busiest food street: Cross St",
+     "map": "eastern-michigan-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Eastern Michigan. 13."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "American",
+     "count": 13,
+     "sub": "Tied with Eastern Michigan for 4th. Busiest food street: Wisconsin Ave",
+     "map": "american-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 4: American. 13."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Morehead State",
+     "count": 15,
+     "sub": "Busiest food street: Main St",
+     "map": "morehead-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Morehead State. 15. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UW-La Crosse",
+     "count": 21,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-wisconsin-la-crosse",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UW-La Crosse. 21. Busiest food street: Main Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Georgia Southern",
+     "count": 28,
+     "sub": "Busiest food street: S Main St",
+     "map": "georgia-southern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Georgia Southern. 28."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Eagles school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:eagles",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:eagles|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-114"
+  },
+  {
+   "id": "huskies-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "northeastern-university",
+     "text": "Which Huskies school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Washington.",
+     "say": "Which Huskies school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "7 schools whose teams are the Huskies",
+     "rows": [
+      [
+       "7",
+       "Michigan Tech",
+       "5"
+      ],
+      [
+       "6",
+       "Southern Maine",
+       "12"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Michigan Tech, with just 5. Pack a lunch. Southern Maine, 12."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UConn",
+     "count": 17,
+     "sub": "Busiest food street: Storrs Rd",
+     "map": "university-of-connecticut",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UConn. 17. Busiest food street: Storrs Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "St. Cloud State",
+     "count": 18,
+     "sub": "Busiest food street: St Germain St",
+     "map": "saint-cloud-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Saint Cloud State. 18. Busiest food street: Saint Germain Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Northern Illinois",
+     "count": 42,
+     "sub": "Busiest food street: Lincoln Hwy",
+     "map": "northern-illinois-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Northern Illinois. 42. Busiest food street: Lincoln Highway."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Washington",
+     "count": 70,
+     "sub": "Busiest food street: University Way NE",
+     "map": "university-of-washington-seattle-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Washington. 70. Busiest food street: University Way."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Northeastern",
+     "count": 133,
+     "sub": "Busiest food street: Boylston St",
+     "map": "northeastern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Northeastern. 133. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Huskies school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:huskies",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:huskies|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-117"
+  }
+ ],
+ "batch": "2026-12-11b"
+}

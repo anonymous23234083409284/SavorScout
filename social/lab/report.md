@@ -81,9 +81,6 @@ The lab starts from these (both platforms combined, the more certain one countin
 
 ## Experiments
 
-- 2026-11-23 g_famous: countdown: 20 HBCUs by w (#1 Howard 77) -> **posted** (waiting for 3 days of numbers; predicted 2,014)
-- 2026-11-23 g_city: countdown: Boston colleges with 5,000+ students by w (#1 Suffolk 592) -> **posted** (waiting for 3 days of numbers; predicted 564)
-- 2026-11-24 g_famous: countdown: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd)) -> **posted** (waiting for 3 days of numbers; predicted 3,460)
 - 2026-11-25 g_famous: countdown: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th)) -> **posted** (waiting for 3 days of numbers; predicted 2,669)
 - 2026-12-05 g_famous: countdown: 20 famous American universities by w (#1 NYU 1462, tease Harvard (7th)) -> **posted** (waiting for 3 days of numbers; predicted 7,081)
 - 2026-12-05 g_city: countdown: Houston colleges with 5,000+ students by w (#1 UH-Downtown 114, tease Houston (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 866)
@@ -93,5 +90,8 @@ The lab starts from these (both platforms combined, the more certain one countin
 - 2026-12-01 g_famous: countdown: DC, Maryland, Delaware and New Jersey universities with 20,000+ students by w (#1 GW 280, tease Johns Hopkins (3rd)) -> **posted** (waiting for 3 days of numbers; predicted 3,956)
 - 2026-12-01 g_famous: countdown: Great Plains universities with 20,000+ students by w (#1 Iowa 132, tease Kansas (6th)) -> **posted** (waiting for 3 days of numbers; predicted 3,500)
 - 2026-12-01 g_famous: countdown: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th)) -> **posted** (waiting for 3 days of numbers; predicted 3,288)
+- 2026-12-11 g_city: countdown: Chicago colleges with 5,000+ students by w (#1 DePaul 488, tease UChicago (7th)) -> **posted** (waiting for 3 days of numbers; predicted 642)
+- 2026-12-11 g_famous: countdown: 14 schools whose teams are the Tigers by w (#1 Mizzou 98, tease Princeton (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 4,841)
+- 2026-12-11 g_famous: countdown: 13 schools whose teams are the Bulldogs by w (#1 Yale 223, tease UGA (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 3,183)
 
 _Written by social/pipeline/lab.py. Regenerated every daily run._

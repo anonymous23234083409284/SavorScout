@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-10b",
+ "videos": [
+  {
+   "id": "capitals-countdown",
+   "score": 70,
+   "issues": [
+    "41 s long; breakouts cluster at 6-24 s",
+    "11 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "wildcats-countdown",
+   "score": 70,
+   "issues": [
+    "40 s long; breakouts cluster at 6-24 s",
+    "11 words on the opening frame; winners use 6 or fewer"
+   ]
+  }
+ ]
+}

@@ -20,13 +20,13 @@ from every other post. Each run schedules every built batch whose posts are stil
 `scheduled.json`, so the next few days are always in Buffer; a time that has passed is never scheduled.
 `make_day.py publish` no longer needs card images.
 
-## Buffer was out of API requests until Mon Nov 30, 9:18 am ET
+## Buffer's API budget (it ran out Nov 21-30)
 
 Buffer allows 3,000 API requests per 30 days (150 per 15 minutes, 600 per day). The old stats pull asked
-about every post ever made (~190 requests a run) and used the month up on Nov 21. Until the reset, do not
-call Buffer at all (no `stats`, `publish`, `verify` or `update`): build, render and keep the stock. From Nov 30,
-publish through Buffer again; `stats` asks only about posts still gaining views and never more than 25 requests
-a run (`STATS_CAP`). Keep each day well under 600 requests: about 3 per post (one per channel) plus the reads.
+about every post ever made (~190 requests a run) and used the month up on Nov 21; it reset on Nov 30 at 9:18 am,
+and posting through Buffer resumed that morning. `stats` asks only about posts still gaining views and never more
+than 25 requests a run (`STATS_CAP`). Keep each day well under 600 requests: about 3 per post (one per channel)
+plus the reads. If the budget runs out again, stop calling Buffer until it resets and keep building.
 
 ## Lessons from the Nov 25 run (read before building)
 
@@ -121,6 +121,33 @@ a run (`STATS_CAP`). Keep each day well under 600 requests: about 3 per post (on
   "Los Angeles colleges" list would leave out a school that is in the city. Still to check before adding: Florida's
   State University System (12), the Texas A&M System (12), and repeating a ranking that ran 14+ days earlier (the
   lab allows it, but repeats did far worse).
+
+## Lessons from the Nov 30 restart (read first)
+
+- **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every
+  rendered video (Nov 30 to Dec 11, 72 videos), the rank maps, `reels.json`, the voice, the Python packages,
+  `social/video/node_modules` and `/tmp/sounds`. Scripts, posts, pinned tracks and pinned clips survived. Nov 30 and
+  Dec 1 were rebuilt, rendered and scheduled that morning; **Dec 2 to Dec 11 must be rebuilt** before they post
+  (`make_day.py maps`, `build`, `qa`, render, `publish`, `verify`, one day at a time, earliest first).
+- **Reinstall after a restart:** `pip install -r social/requirements.txt`; `npm ci` in `social/video`; the voice:
+  `python3 -m venv ~/.local/share/savorscout-tts/venv`, then `venv/bin/pip install kokoro-onnx soundfile`, then download
+  `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the `model-files-v1.0` release of github.com/thewh1teagle/kokoro-onnx
+  into `~/.local/share/savorscout-tts/`; `make_day.py sounds /tmp/sounds`. `tts.py check` must say "voice ready".
+- **Keep the stock in Buffer, not on disk.** A day that is scheduled survives a restart (its media is on the
+  `social-media` branch); a day that is only rendered does not. Schedule each day as soon as it is rendered, as far
+  ahead as the media branch allows: `host.py` keeps 3 days of media, so publishing day D deletes the media of day D-3
+  and earlier. Never publish more than two days past the earliest day that still has posts waiting.
+- **One `make_day.py maps` at a time.** Each map process holds about 4 GB; two maps commands at once (4 processes) were
+  killed for memory and left empty map folders (re-run the same command; it redoes only the missing ones). One command
+  renders about 20 maps in 12 minutes.
+- **Pin a soundtrack on every video before a rebuild.** A rebuild picks the least recently used track per video without
+  looking at the day's other videos: Great Lakes got Deep South's track on Nov 30.
+- **Rebuilt clips need QA again.** The rebuild re-picked three clips from one Keira Burton shoot for Dec 1 (one with
+  NYU flags in frame), a "teenage girl" clip (`clips.shows_children` now skips "teenage" and "adolescent"), and
+  Dec 1b's earlier pin was an aerial of Northern Michigan's Superior Dome in a North Carolina video. Pick by eye.
+- **Channels:** Buffer has TikTok as the only short-form channel (no YouTube or Instagram yet; X and Threads are
+  connected but never posted to). A Short's title is its hook plus #Shorts (`make_day.youtube_title`), ready for when
+  YouTube is connected. A day costs about 14 Buffer requests (2 to list channels, 6 posts, 6 read back).
 
 ## Lessons from the Nov 29 run
 

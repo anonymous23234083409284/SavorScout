@@ -123,7 +123,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-102"
   },
   {
    "id": "20-countdown",
@@ -287,7 +288,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-105"
   },
   {
    "id": "houston-tx-countdown",
@@ -382,7 +384,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-108"
   },
   {
    "id": "philadelphia-pa-countdown",
@@ -465,7 +468,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-111"
   }
  ]
 }

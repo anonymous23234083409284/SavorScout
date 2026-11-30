@@ -560,11 +560,17 @@ def maps(date, parallel=2):
     dest = os.path.join(SOCIAL, "out", "rankmaps", date)
     os.makedirs(dest, exist_ok=True)
     todo = []
+    # Nov 30: a map is done only when its map.json exists (rankmap.py writes it last). A process killed for memory
+    # left map.png half-written and no map.json, and the old "folder not empty" test counted that as done.
+    def done(path):
+        return os.path.exists(os.path.join(path, "map.json"))
     for slug, lat, lng, *_ in lines:
         d = os.path.join(dest, slug)
-        if os.path.isdir(d) and os.listdir(d):
+        if done(d):
             continue
-        prev = [p for p in glob.glob(os.path.join(SOCIAL, "out", "rankmaps", "*", slug)) if os.path.isdir(p) and os.listdir(p)]
+        if os.path.isdir(d):
+            shutil.rmtree(d)
+        prev = [p for p in glob.glob(os.path.join(SOCIAL, "out", "rankmaps", "*", slug)) if done(p)]
         if prev:
             shutil.copytree(sorted(prev)[-1], d, dirs_exist_ok=True)
         else:

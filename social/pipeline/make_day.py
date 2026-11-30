@@ -16,6 +16,8 @@ repeat: music.py's library rotates, least recently used first.
     python make_day.py verify <date>             # read every scheduled post back from Buffer
     python make_day.py stats                     # every sent post's numbers, best first (social/stats.json)
     python make_day.py update <date> <name>...   # after a fix: re-host and edit those posts in Buffer ("-name" deletes)
+    python make_day.py topup <sounds dir> [--dry-run]   # schedule every unscheduled future post, in date order,
+                                                 # until Buffer's 10-post queue is full (run twice a day)
 
 Between build and render, look at the qa sheets and replace any clip that
 does not show what its caption says: reel.py repick <videos.json> <video> '{"3": [...queries]}'.
@@ -254,11 +256,7 @@ def publish(date, sounds_dir, dry_run=False, force=False):
         for service in SHORT_FORM:
             if service not in chans:
                 continue
-            meta = None
-            if service == "youtube":
-                meta = {"youtube": {"title": youtube_title(wdir, p), "categoryId": "26"}}
-            elif service == "instagram":
-                meta = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+            meta = short_meta(service, wdir, p)
             try:
                 res = buffer.create(chans[service]["id"], p["text"], when,
                                     [buffer.video(urls[p["video"] + ".mp4"], 1200)], meta)
@@ -291,6 +289,112 @@ def publish(date, sounds_dir, dry_run=False, force=False):
         add = f"make_day.py update {date} {names}" if done else f"make_day.py publish {date} <sounds dir>"
         raise SystemExit(f"NOT SCHEDULED: {names}. Buffer refused them (see FAILED above). Once earlier posts "
                          f"have gone out and freed slots, run: {add}")
+
+
+def short_meta(service, wdir, p):
+    """Buffer metadata for one short-form post: a Short needs a title, a Reel its type; TikTok needs none."""
+    if service == "youtube":
+        return {"youtube": {"title": youtube_title(wdir, p), "categoryId": "26"}}
+    if service == "instagram":
+        return {"instagram": {"type": "reel", "shouldShareToFeed": True}}
+    return None
+
+
+def add_posts(date, names):
+    """Schedule the named videos of a partly scheduled batch (posts Buffer refused earlier: its free plan holds
+    10 scheduled posts per channel). Hosts each video under a fresh file name, creates a post on every connected
+    short-form channel that doesn't have one yet, saves scheduled.json after every post, and stops trying a
+    channel at its first refusal. Returns True when every post went in."""
+    import datetime as dt, time
+    wdir, out, _ = paths(date)
+    posts = {p["video"]: p for p in json.load(open(os.path.join(wdir, "posts.json")))["tiktok"]}
+    sched_path = os.path.join(wdir, "scheduled.json")
+    sched = json.load(open(sched_path)) if os.path.exists(sched_path) else []
+    day = json.load(open(os.path.join(wdir, "videos.json"))).get("date", date)
+    tag = time.strftime("%H%M%S")
+    files = {f"{n}-{tag}.mp4": os.path.join(out, f"{n}.mp4") for n in names}
+    missing = [f for f in files.values() if not os.path.exists(f)]
+    if missing:
+        raise SystemExit(f"missing: {missing}")
+    remote, slug = remote_and_slug()
+    urls = host.publish(remote, slug, day, files)
+    chans = buffer.channels()
+    refused = set()
+    for n in names:
+        p = posts[n]
+        when = dt.datetime.fromisoformat(p["at"])
+        for service in SHORT_FORM:
+            if service not in chans or service in refused:
+                continue
+            if any(x["what"] == n and x["service"] == service for x in sched):
+                continue
+            try:
+                res = buffer.create(chans[service]["id"], p["text"], when,
+                                    [buffer.video(urls[f"{n}-{tag}.mp4"], 1200)], short_meta(service, wdir, p))
+            except Exception as e:
+                print(f"  FAILED {service:9} {n}: {e}")
+                refused.add(service)
+                continue
+            sched.append({"service": service, "at": res["dueAt"], "post_id": res["id"], "what": n})
+            sched.sort(key=lambda x: x["at"])
+            json.dump(sched, open(sched_path, "w"), indent=1)
+            print(f"  {res['dueAt']}  {service:8} {n:24} {res['id']}")
+    return not refused
+
+
+def topup(sounds_dir, dry_run=False, margin_min=10):
+    """Keep Buffer's queue full. Its free plan holds 10 scheduled posts per channel, so at 6 posts a day the
+    queue reaches only about a day and a half ahead, and every post that goes out frees one slot (Nov 30). This
+    schedules every not-yet-scheduled future post, batch by batch in date order, until Buffer refuses one: a
+    batch with nothing scheduled goes through publish(), a partly scheduled one through add_posts(). It stops at a
+    batch that isn't rendered (rebuild it first) and reports posts whose time passed before they were scheduled.
+    Run it after posts go out: 2:37 pm and 9:37 pm ET fit the day's slots. Returns the number of posts added."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo(json.load(open(os.path.join(SOCIAL, "config.json")))["timezone"])
+    now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=margin_min)
+    today = now.astimezone(tz).date().isoformat()
+    root = os.path.join(SOCIAL, "batches")
+    batches = sorted(b for b in os.listdir(root) if re.match(r"^\d{4}-\d{2}-\d{2}b?$", b) and b[:10] >= today
+                     and os.path.exists(os.path.join(root, b, "posts.json")))
+    added = 0
+    for b in batches:
+        wdir, out, _ = paths(b)
+        sched_path = os.path.join(wdir, "scheduled.json")
+        sched = json.load(open(sched_path)) if os.path.exists(sched_path) else None
+        done = {x["what"] for x in (sched or [])}
+        todo = [p for p in json.load(open(os.path.join(wdir, "posts.json")))["tiktok"] if p["video"] not in done]
+        future = [p for p in todo if dt.datetime.fromisoformat(p["at"]) > now]
+        missed = [p["video"] for p in todo if dt.datetime.fromisoformat(p["at"]) <= now]
+        if missed:
+            print(f"{b}: never scheduled and its time has passed: {', '.join(missed)}")
+        if not future:
+            continue
+        unrendered = [p["video"] for p in future if not os.path.exists(os.path.join(out, p["video"] + ".mp4"))]
+        if unrendered:
+            print(f"{b}: not rendered ({', '.join(unrendered)}); stopping here. Build and render it, then run topup again.")
+            break
+        names = [p["video"] for p in future]
+        print(f"{b}: scheduling {', '.join(names)}" + (" (dry run)" if dry_run else ""))
+        if dry_run:
+            continue
+        before = len(done)
+        if sched is None:
+            try:
+                publish(b, sounds_dir)
+                full = True
+            except SystemExit as e:
+                print(e)
+                full = False
+        else:
+            full = add_posts(b, names)
+        after = len({x["what"] for x in json.load(open(sched_path))}) if os.path.exists(sched_path) else 0
+        added += after - before
+        if not full:
+            print(f"Buffer's queue is full; {b} and later batches wait for the next topup.")
+            break
+    print(f"topup: {added} post(s) added")
+    return added
 
 
 def youtube_title(wdir, p):
@@ -418,6 +522,15 @@ def update(date, names):
             buffer.delete(old["post_id"])
             sched.remove(old)
             print(f"  deleted {old['service']:8} {n}")
+    try:
+        _update_posts(keep, want, urls, tag, sched, chans, edit)
+    finally:   # Nov 30: a refusal mid-way used to lose the record of posts already created (a retry duplicated them)
+        sched.sort(key=lambda x: x["at"])
+        json.dump(sched, open(sched_path, "w"), indent=1)
+
+
+def _update_posts(keep, want, urls, tag, sched, chans, edit):
+    import datetime as dt
     for n in keep:
         service, p = want[n]
         when = dt.datetime.fromisoformat(p["at"])
@@ -447,8 +560,6 @@ def update(date, names):
             res = buffer.create(chans[service]["id"], text, when, assets, meta)
             sched.append({"service": service, "at": res["dueAt"], "post_id": res["id"], "what": n})
             print(f"  created {service:8} {n}")
-    sched.sort(key=lambda x: x["at"])
-    json.dump(sched, open(sched_path, "w"), indent=1)
 
 
 def stats():
@@ -640,3 +751,5 @@ if __name__ == "__main__":
         stats()
     elif cmd == "update":
         update(sys.argv[2], sys.argv[3:])
+    elif cmd == "topup":
+        topup(sys.argv[2], "--dry-run" in sys.argv)

@@ -138,12 +138,15 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   ahead as the media branch allows: `host.py` keeps 3 days of media, so publishing day D deletes the media of day D-3
   and earlier. Never publish more than two days past the earliest day that still has posts waiting.
 - **Buffer holds at most 10 scheduled posts per channel** (its free plan): "Scheduled posts limit reached. You have
-  10 scheduled posts out of 10 allowed." At 6 posts a day the queue can run only about a day and a half ahead, so
-  every run tops it up: schedule the earliest unscheduled posts first, as many as there are free slots (10 minus the
-  posts still waiting). A slot frees when a post goes out. `make_day.py publish` now says NOT SCHEDULED and names the
-  command for the rest (`make_day.py update <batch> <ids>` adds them to a partly scheduled batch); it never writes an
-  empty `scheduled.json`, which would make the next run skip the day. On Nov 30: Nov 30 (6) and Dec 1 (4) are in;
-  Dec 1b goes in after the 1:50 pm post, Dec 2 after tonight's posts, Dec 2b after Dec 1's 1:50 pm post.
+  10 scheduled posts out of 10 allowed." At 6 posts a day the queue reaches only about a day and a half ahead, and
+  every post that goes out frees one slot. **Run `python social/pipeline/make_day.py topup /tmp/sounds` at the start of
+  every daily run** (and after posts go out, e.g. 2:37 pm and 9:37 pm ET, when you can): it schedules every
+  not-yet-scheduled future post, batch by batch in date order, until Buffer refuses one (publish for a batch with
+  nothing scheduled, add_posts for a partly scheduled one), stops at a batch that isn't rendered, and reports posts
+  whose time passed before they were scheduled. `--dry-run` lists what it would schedule. A once-a-day top-up keeps
+  pace exactly (6 slots free up between runs, 6 posts go in) but leaves no margin: if a run fails, that evening's last
+  post is missed. Publish never writes an empty `scheduled.json` (the next run would skip the day) and saves it after
+  each post, so a refusal can't lose the record of posts already created (`update` crashed before saving).
 - **One `make_day.py maps` at a time.** Each map process holds about 4 GB; two maps commands at once (4 processes) were
   killed for memory and left empty map folders (re-run the same command; it redoes only the missing ones). One command
   renders about 20 maps in 12 minutes.

@@ -1379,7 +1379,7 @@ def rank_scene(c, i, num, label=None):
     return sc
 
 
-ACRONYMS = {"texas-a-and-m-university-college-station": "Texas A&M", "the-university-of-tennessee-knoxville": "Tennessee", "washington-state-university": "WSU", "university-of-kansas": "KU", "kansas-state-university": "K-State",
+ACRONYMS = {"texas-a-and-m-university-college-station": "Texas A&M", "the-university-of-tennessee-knoxville": "UT Knoxville", "washington-state-university": "WSU", "university-of-kansas": "KU", "kansas-state-university": "K-State",
             "university-of-houston": "UH", "university-of-houston-downtown": "UH-Downtown",
             "university-of-houston-clear-lake": "UH-Clear Lake", "oklahoma-state-university-main-campus": "Oklahoma State"}
 

@@ -256,9 +256,7 @@ def publish(date, sounds_dir, dry_run=False, force=False):
                 continue
             meta = None
             if service == "youtube":
-                title = (p.get("title") or p["text"].split("\n")[0]).strip()
-                title = (title[:88].rstrip() + " #Shorts") if "#shorts" not in title.lower() else title[:100]
-                meta = {"youtube": {"title": title, "categoryId": "26"}}
+                meta = {"youtube": {"title": youtube_title(wdir, p), "categoryId": "26"}}
             elif service == "instagram":
                 meta = {"instagram": {"type": "reel", "shouldShareToFeed": True}}
             try:
@@ -284,6 +282,22 @@ def publish(date, sounds_dir, dry_run=False, force=False):
     history["batches"][date]["posts"] = done
     host.publish(remote, slug, day, {}, {"history.json": json.dumps(history, indent=1)})
     json.dump(done, open(os.path.join(wdir, "scheduled.json"), "w"), indent=1)
+
+
+def youtube_title(wdir, p):
+    """A Short's title: the video's hook question ("Which UAC school has the most restaurants within a 10-minute
+    walk?") plus #Shorts, under 100 characters (owner, Nov 30). The caption's first line opened on the tease
+    ("UA Little Rock is 2nd 👀 Which...") and was cut off mid-sentence at 88 characters."""
+    hook = ""
+    try:
+        v = next(x for x in json.load(open(os.path.join(wdir, "videos.json")))["videos"] if x["id"] == p["video"])
+        hook = next((s.get("text", "") for s in v["scenes"] if s.get("style") == "hook"), "")
+    except (OSError, StopIteration, KeyError):
+        pass
+    title = " ".join((p.get("title") or hook.replace("*", "") or p["text"].split("\n")[0]).split())
+    if "#shorts" not in title.lower():
+        title = (title if len(title) <= 90 else title[:89].rsplit(" ", 1)[0] + "…") + " #Shorts"
+    return title[:99]
 
 
 def verify(date):

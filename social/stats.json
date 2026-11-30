@@ -1,5 +1,5 @@
 {
- "pulled": "2026-11-18T18:53+00:00",
+ "pulled": "2026-11-30T14:35+00:00",
  "posts": [
   {
    "service": "twitter",
@@ -3876,6 +3876,167 @@
     "Reach": 0,
     "Watch Time (min)": 0,
     "Avg. Watch Time (sec)": 0
+   }
+  },
+  {
+   "id": "6afdfb932553d428edbf3e6e",
+   "service": "tiktok",
+   "what": "big-ten-countdown",
+   "sent": "2026-11-19T17:17:48.981Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7709932835116764430?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Northwestern is 3rd \ud83d\udc40 Which Big Ten school has the most restaurants within a 10-minute wal",
+   "views": 11986,
+   "avg_watch_s": 14.83,
+   "shares": 179,
+   "likes": 498,
+   "comments": 7,
+   "metrics": {
+    "Reactions": 498,
+    "Comments": 7,
+    "Eng. Rate": 5.71,
+    "Video Views": 11986,
+    "Shares": 179,
+    "Reach": 10194,
+    "Watch Time (min)": 2948.52,
+    "Avg. Watch Time (sec)": 14.83
+   }
+  },
+  {
+   "id": "6afdfbf47d64a85c92a4d7b6",
+   "service": "tiktok",
+   "what": "near-ohio-state",
+   "sent": "2026-11-19T18:47:44.574Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7709955974924127501?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Where to eat near Ohio State: 86 places within a 10-minute walk of campus #ohiostate #food",
+   "views": 320,
+   "avg_watch_s": 4.55,
+   "shares": 0,
+   "likes": 5,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 5,
+    "Comments": 0,
+    "Eng. Rate": 1.56,
+    "Video Views": 320,
+    "Shares": 0,
+    "Reach": 293,
+    "Watch Time (min)": 25.83,
+    "Avg. Watch Time (sec)": 4.55
+   }
+  },
+  {
+   "id": "6afdfb949278850adf060dcd",
+   "service": "tiktok",
+   "what": "rivalry-yale-rivalry",
+   "sent": "2026-11-19T20:23:43.483Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7709980751676067086?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Yale vs Harvard \ud83d\udc40 Which campus has more restaurants within a 10-minute walk? Comment your ",
+   "views": 550,
+   "avg_watch_s": 5.74,
+   "shares": 0,
+   "likes": 31,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 31,
+    "Comments": 0,
+    "Eng. Rate": 5.64,
+    "Video Views": 550,
+    "Shares": 0,
+    "Reach": 478,
+    "Watch Time (min)": 54.2,
+    "Avg. Watch Time (sec)": 5.74
+   }
+  },
+  {
+   "id": "6afdfbf4f83633dc1baafc56",
+   "service": "tiktok",
+   "what": "near-ut-austin",
+   "sent": "2026-11-19T21:53:42.520Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7710003666761125134?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Where to eat near UT Austin: 115 places within a 10-minute walk of campus #utaustin #foodn",
+   "views": 178,
+   "avg_watch_s": 5.52,
+   "shares": 0,
+   "likes": 3,
+   "comments": 1,
+   "metrics": {
+    "Reactions": 3,
+    "Comments": 1,
+    "Eng. Rate": 2.25,
+    "Video Views": 178,
+    "Shares": 0,
+    "Reach": 171,
+    "Watch Time (min)": 17.38,
+    "Avg. Watch Time (sec)": 5.52
+   }
+  },
+  {
+   "id": "6afdfb9401e19856617b5034",
+   "service": "tiktok",
+   "what": "sec-countdown",
+   "sent": "2026-11-19T23:18:43.274Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7710025854729866510?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Alabama is 11th \ud83d\udc40 Which SEC school has the most restaurants within a 10-minute walk? Send ",
+   "views": 9,
+   "avg_watch_s": 6.89,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 9,
+    "Shares": 0,
+    "Reach": 7,
+    "Watch Time (min)": 1.03,
+    "Avg. Watch Time (sec)": 6.89
+   }
+  },
+  {
+   "id": "6afdfbf59278850adf063d6b",
+   "service": "tiktok",
+   "what": "near-michigan",
+   "sent": "2026-11-20T00:48:42.317Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7710049023910104334?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Where to eat near Michigan: 224 places within a 10-minute walk of campus #michigan #foodne",
+   "views": 6,
+   "avg_watch_s": 1,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 6,
+    "Shares": 0,
+    "Reach": 2,
+    "Watch Time (min)": 0.03,
+    "Avg. Watch Time (sec)": 1
+   }
+  },
+  {
+   "id": "6afdfb950f7628381fed0381",
+   "service": "tiktok",
+   "what": "rivalry-usc-rivalry",
+   "sent": "2026-11-20T02:17:42.694Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7710071877632396558?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "USC vs UCLA \ud83d\udc40 Which campus has more restaurants within a 10-minute walk? Comment your gues",
+   "views": 18,
+   "avg_watch_s": 5.28,
+   "shares": 0,
+   "likes": 1,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 1,
+    "Comments": 0,
+    "Eng. Rate": 5.56,
+    "Video Views": 18,
+    "Shares": 0,
+    "Reach": 14,
+    "Watch Time (min)": 1.58,
+    "Avg. Watch Time (sec)": 5.28
    }
   }
  ]

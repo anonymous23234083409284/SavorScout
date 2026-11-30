@@ -1,0 +1,26 @@
+[
+ {
+  "service": "tiktok",
+  "at": "2026-12-01T17:19:00.000Z",
+  "post_id": "6b0d96dce2c26961e198c00a",
+  "what": "tx-countdown"
+ },
+ {
+  "service": "tiktok",
+  "at": "2026-12-01T20:23:00.000Z",
+  "post_id": "6b0d96dda75f12a6cbe35137",
+  "what": "mid-atlantic-countdown"
+ },
+ {
+  "service": "tiktok",
+  "at": "2026-12-01T23:23:00.000Z",
+  "post_id": "6b0d96dea75f12a6cbe351b1",
+  "what": "plains-countdown"
+ },
+ {
+  "service": "tiktok",
+  "at": "2026-12-02T02:20:00.000Z",
+  "post_id": "6b0d96e0721896e09c23ece1",
+  "what": "pnw-countdown"
+ }
+]

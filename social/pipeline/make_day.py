@@ -248,7 +248,7 @@ def publish(date, sounds_dir, dry_run=False, force=False):
     day = json.load(open(os.path.join(wdir, "videos.json"))).get("date", date)
     urls = host.publish(remote, slug, day, files, {"history.json": json.dumps(history, indent=1)}, root_files)
     chans = buffer.channels()
-    done = []
+    done, failed = [], []
     for p in posts["tiktok"]:
         when = dt.datetime.fromisoformat(p["at"])
         for service in SHORT_FORM:
@@ -264,6 +264,7 @@ def publish(date, sounds_dir, dry_run=False, force=False):
                                     [buffer.video(urls[p["video"] + ".mp4"], 1200)], meta)
             except Exception as e:   # one channel failing must not stop the others
                 print(f"  FAILED {service:9} {p['video']}: {e}")
+                failed.append(p["video"])
                 continue
             done.append({"service": service, "at": res["dueAt"], "post_id": res["id"], "what": p["video"]})
     for service in ():   # X and Threads retired (owner, Nov 22)
@@ -281,7 +282,15 @@ def publish(date, sounds_dir, dry_run=False, force=False):
         print(f"  {d['at']}  {d['service']:8} {d['what']:24} {d['post_id']}")
     history["batches"][date]["posts"] = done
     host.publish(remote, slug, day, {}, {"history.json": json.dumps(history, indent=1)})
-    json.dump(done, open(os.path.join(wdir, "scheduled.json"), "w"), indent=1)
+    # Nov 30: Buffer's free plan holds 10 scheduled posts per channel, so a day can be refused whole. Never record a
+    # day as scheduled when nothing went in (the next run would skip it); say what is missing and how to add it.
+    if done:
+        json.dump(done, open(os.path.join(wdir, "scheduled.json"), "w"), indent=1)
+    if failed:
+        names = " ".join(dict.fromkeys(failed))
+        add = f"make_day.py update {date} {names}" if done else f"make_day.py publish {date} <sounds dir>"
+        raise SystemExit(f"NOT SCHEDULED: {names}. Buffer refused them (see FAILED above). Once earlier posts "
+                         f"have gone out and freed slots, run: {add}")
 
 
 def youtube_title(wdir, p):

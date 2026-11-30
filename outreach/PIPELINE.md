@@ -59,6 +59,13 @@ savorscout.net
 
 ## Rules
 
+- **Send every email with an HTML body as well as the plain one (Nov 30).** The Gmail connector rewrites every
+  link in a message into a google.com/url redirect ("https://www.google.com/url?q=https://www.savorscout.net/...
+  &ust=..."), in the plain part and in HTML hrefs; a test on Nov 30 showed every form is rewritten, even a bare
+  savorscout.net/... The redirect expires into a Google "Redirect Notice" page, and in a plain-text email it is the
+  text people copy. In an HTML part only the href changes and the visible text stays the real address, so pass
+  `htmlBody` too (the same paragraphs in `<p>`, each link as `<a href="URL">URL</a>`), for new emails and
+  follow-ups alike. Every email before midday Nov 30 went out with redirect links.
 - **No money, ever (the owner's rule, Nov 17).** Never offer payment, a fee, a sponsored post or a
   link exchange. Skip any target whose page asks for payment to be featured. If a reply asks for a
   fee, thank them, say we can't do paid placements, and leave it there.

@@ -152,6 +152,19 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **Rebuilt clips need QA again.** The rebuild re-picked three clips from one Keira Burton shoot for Dec 1 (one with
   NYU flags in frame), a "teenage girl" clip (`clips.shows_children` now skips "teenage" and "adolescent"), and
   Dec 1b's earlier pin was an aerial of Northern Michigan's Superior Dome in a North Carolina video. Pick by eye.
+- **A map is done only when its `map.json` exists.** A map process killed for memory left a half-written
+  `map.png` and no `map.json`; the old "folder not empty" check counted it done, so the retry skipped it and the build
+  died on the missing file (Rice, Dec 5). `make_day.py maps` now checks for `map.json` and redoes the rest.
+- **Rebuilt days can repeat a clip that a later, not-yet-rebuilt day has pinned.** The bookkeeping that keeps clips
+  unique across batches lives in the lost `out/` folders, so a rebuild cannot see later batches' picks. Before
+  building each later day, compare its pinned clips with every rebuilt day's `reels.json` (Dec 7's California pin was
+  Dec 5's new Massachusetts clip; Dec 7 got a new pin).
+- **Hints never name the bare state.** "Hint: it's not Tennessee." in a Tennessee ranking came from `ACRONYMS`
+  mapping UT Knoxville to plain "Tennessee" (now "UT Knoxville"); Utah's "it's not Utah" was scripted before the rule.
+  Both were fixed with `reel.py refit` (captions only) and re-rendered.
+- **Clips the rebuild picked and QA caught:** a Cyrillic "university" sign over a door (SUNY), an aerial of a stadium
+  (Houston), and a truck with a readable brand name passing through (Atlantic 10). Look at all three frames of every
+  clip, not just the first.
 - **Channels:** Buffer has TikTok as the only short-form channel (no YouTube or Instagram yet; X and Threads are
   connected but never posted to). A Short's title is its hook plus #Shorts (`make_day.youtube_title`), ready for when
   YouTube is connected. A day costs about 14 Buffer requests (2 to list channels, 6 posts, 6 read back).

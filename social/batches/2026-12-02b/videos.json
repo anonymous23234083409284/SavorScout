@@ -115,7 +115,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-132"
   },
   {
    "id": "sun-belt-countdown",
@@ -264,7 +265,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-135"
   }
  ],
  "batch": "2026-12-02b"

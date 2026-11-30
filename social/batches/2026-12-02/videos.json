@@ -113,7 +113,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-120"
   },
   {
    "id": "ok-countdown",
@@ -227,7 +228,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-123"
   },
   {
    "id": "co-countdown",
@@ -348,7 +350,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-126"
   },
   {
    "id": "mi-countdown",
@@ -507,7 +510,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-129"
   }
  ]
 }

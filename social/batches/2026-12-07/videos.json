@@ -108,7 +108,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-108"
   },
   {
    "id": "ca-countdown",
@@ -195,7 +196,7 @@
       "students on campus lawn"
      ],
      "say": "Tied for dead last: UC Santa Cruz and Pepperdine, with just 1. Pack a lunch. UC Santa Barbara, 2.",
-     "clip": 40003872
+     "clip": 35058372
     },
     {
      "beats": 7,
@@ -408,7 +409,8 @@
      "shot_target_s": 3.71,
      "voice": true
     }
-   }
+   },
+   "track": "disco-114"
   },
   {
    "id": "id-countdown",

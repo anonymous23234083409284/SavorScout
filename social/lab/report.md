@@ -1,54 +1,55 @@
 # What the lab has learned
 
-Learned from **58 TikToks** posted 2026-11-01 to 2026-11-17. The model explains about 84% of the differences in views (in-sample, so treat it as a guide). Multipliers below are on views; "clear" means the data shows it repeatedly, "likely" means it leans that way, "unclear" means not enough evidence yet.
+Learned from **66 TikToks** posted 2026-11-01 to 2026-11-20. The model explains about 60% of the differences in views (in-sample, so treat it as a guide). Multipliers below are on views; "clear" means the data shows it repeatedly, "likely" means it leans that way, "unclear" means not enough evidence yet.
 
 ## What drives views
 
-- **Countdown vs. 'how to tell' tip: x7.7 views** (clear)
-- a countdown of named schools (vs. the first week's videos): **x13.23** views (clear, seen in 32 videos)
-- ranking by busiest food street (vs. walkable count): **x0.29** views (clear, seen in 2 videos)
-- a 'how to tell' tip (vs. the first week's videos): **x1.71** views (likely, seen in 7 videos)
-- more famous schools on screen (+1 tier): **x1.94** views (likely, seen in 33 videos)
-- grouping by university system (UC, Cal State): **x1.78** views (likely, seen in 3 videos)
-- a 'part 2' of an earlier hit: **x0.48** views (likely, seen in 2 videos)
-- grouping by city: **x0.60** views (likely, seen in 2 videos)
-- a famous-schools grouping: **x2.04** views (unclear, seen in 1 videos)
-- posting on a weekend: **x1.26** views (unclear, seen in 10 videos)
-- a two-school rivalry head-to-head: **x1.93** views (unclear, seen in 1 videos)
-- punch-in cuts on the map scenes (faster pacing): **x1.93** views (unclear, seen in 1 videos)
-- posting at 6 or 9 PM (vs. noon or 3 PM): **x0.89** views (unclear, seen in 27 videos)
-- naming the upset in the hook ('Hint: it's not X'): **x1.27** views (unclear, seen in 25 videos)
-- grouping by conference (vs. state): **x0.87** views (unclear, seen in 7 videos)
-- one more school in the ranking: **x0.99** views (unclear, seen in 33 videos)
-- a spoken voiceover (vs. music only): **x0.94** views (unclear, seen in 12 videos)
-- a bigger lead for #1 (x2): **x1.03** views (unclear, seen in 33 videos)
-- a more famous school named in the tease (+1 tier): **x1.03** views (unclear, seen in 33 videos)
+- **Countdown vs. 'how to tell' tip: x6.2 views** (clear)
+- a countdown of named schools (vs. the first week's videos): **x9.16** views (clear, seen in 34 videos)
+- punch-in cuts on the map scenes (faster pacing): **x3.08** views (likely, seen in 2 videos)
+- a looping ending (no end card): **x2.70** views (likely, seen in 1 videos)
+- a 'how to tell' tip (vs. the first week's videos): **x1.47** views (unclear, seen in 7 videos)
+- a bigger lead for #1 (x2): **x1.27** views (unclear, seen in 37 videos)
+- posting on a weekend: **x1.36** views (unclear, seen in 10 videos)
+- grouping by university system (UC, Cal State): **x1.48** views (unclear, seen in 3 videos)
+- a spoken voiceover (vs. music only): **x0.73** views (unclear, seen in 16 videos)
+- a famous-schools grouping: **x1.87** views (unclear, seen in 1 videos)
+- ranking by busiest food street (vs. walkable count): **x0.61** views (unclear, seen in 2 videos)
+- a 'part 2' of an earlier hit: **x0.71** views (unclear, seen in 2 videos)
+- more famous schools on screen (+1 tier): **x1.22** views (unclear, seen in 37 videos)
+- grouping by city: **x0.77** views (unclear, seen in 2 videos)
+- naming the upset in the hook ('Hint: it's not X'): **x1.20** views (unclear, seen in 27 videos)
+- a two-school rivalry head-to-head: **x1.21** views (unclear, seen in 3 videos)
+- posting at 6 or 9 PM (vs. noon or 3 PM): **x0.93** views (unclear, seen in 29 videos)
+- a more famous school named in the tease (+1 tier): **x1.05** views (unclear, seen in 37 videos)
+- grouping by conference (vs. state): **x0.97** views (unclear, seen in 9 videos)
+- one more school in the ranking: **x1.00** views (unclear, seen in 37 videos)
 
 ## What drives watch time
 
 - a countdown of named schools (vs. the first week's videos): **+2.3 s** (clear)
-- one more school in the ranking: **+0.1 s** (likely)
+- one more school in the ranking: **+0.1 s** (clear)
 - a spoken voiceover (vs. music only): **+0.9 s** (likely)
 - grouping by conference (vs. state): **+0.7 s** (likely)
-- posting at 6 or 9 PM (vs. noon or 3 PM): **+0.4 s** (unclear)
 
 ## What drives shares
 
-- a 'how to tell' tip (vs. the first week's videos): **x0.44** (clear)
-- grouping by city: **x0.24** (clear)
-- one more school in the ranking: **x1.10** (clear)
-- grouping by university system (UC, Cal State): **x2.20** (clear)
-- a spoken voiceover (vs. music only): **x1.62** (likely)
+- a 'how to tell' tip (vs. the first week's videos): **x0.43** (clear)
+- one more school in the ranking: **x1.08** (likely)
+- grouping by city: **x0.37** (likely)
+- punch-in cuts on the map scenes (faster pacing): **x0.33** (likely)
+- grouping by university system (UC, Cal State): **x1.78** (likely)
 
 ## What drives completion (share of the video watched)
 
-Median completion: **23%** of the video, across 50 videos with a known length.
+Median completion: **22%** of the video, across 54 videos with a known length.
 
-- a countdown of named schools (vs. the first week's videos): **+18.8 points** (likely)
-- a 'how to tell' tip (vs. the first week's videos): **+6.2 points** (unclear)
-- a 'part 2' of an earlier hit: **-7.5 points** (unclear)
-- grouping by university system (UC, Cal State): **+4.2 points** (unclear)
-- posting on a weekend: **-2.0 points** (unclear)
+- a countdown of named schools (vs. the first week's videos): **+18.5 points** (likely)
+- a 'how to tell' tip (vs. the first week's videos): **+5.7 points** (unclear)
+- a looping ending (no end card): **+12.4 points** (unclear)
+- a 'part 2' of an earlier hit: **-8.0 points** (unclear)
+- a spoken voiceover (vs. music only): **-2.9 points** (unclear)
+- a two-school rivalry head-to-head: **+8.5 points** (unclear)
 
 ## What works in the niche: TikTok (180 videos, 161 accounts, 2026-11-11)
 
@@ -69,7 +70,6 @@ The lab starts from these (both platforms combined, the more certain one countin
 
 ## Not tested enough yet (the lab will try these)
 
-- a two-school rivalry head-to-head
 - a 'guess the campus' video
 - a 15-20 second top-3 cut
 - a 'part 2' of an earlier hit

@@ -223,16 +223,24 @@
    "video": "rivalry-yale-rivalry",
    "experiment": "rivalry",
    "what": "rivalry: Yale vs Harvard",
-   "status": "posted",
-   "predicted": 400
+   "status": "retry",
+   "predicted": 400,
+   "views": 550,
+   "watch_s": 5.74,
+   "shares": 0,
+   "scored": "2026-11-30"
   },
   {
    "date": "2026-11-19",
    "video": "rivalry-usc-rivalry",
    "experiment": "rivalry",
    "what": "rivalry: USC vs UCLA",
-   "status": "posted",
-   "predicted": 427
+   "status": "drop",
+   "predicted": 427,
+   "views": 18,
+   "watch_s": 5.28,
+   "shares": 0,
+   "scored": "2026-11-30"
   },
   {
    "date": "2026-11-20",

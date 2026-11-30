@@ -1,5 +1,5 @@
 {
- "date": "2026-11-25",
+ "date": "2026-11-30",
  "accounts": [
   {
    "handle": "nirbassa",
@@ -465,9 +465,9 @@
   },
   "ours": {
    "shares": 3.0,
-   "likes": 29.9,
-   "comments": 0.7,
-   "n": 42
+   "likes": 31.4,
+   "comments": 0.6,
+   "n": 45
   }
  },
  "ours_from": "2026-12-02"

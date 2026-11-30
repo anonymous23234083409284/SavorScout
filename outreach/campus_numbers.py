@@ -7,10 +7,25 @@
 For each school: its campus slug, short name, places to eat within a 10-minute walk (w), within a
 mile (n) and within three miles (n3), the busiest food streets, whether the campus page exists in
 the build, a suggested number line for the email, and the campus page URL. Use only these numbers."""
-import os, re, sys
+import os, re, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "social", "pipeline"))
 import lab  # noqa: E402
+
+
+def page_live(slug):
+    """Whether the campus page exists: in the local build when there is one, else on the live site. Nov 30: the
+    build is git-ignored and a container restart deleted it, so every school read "page=NO" though all were live.
+    Unknown addresses get a real 404 since Nov 29, so a 200 means the page is there."""
+    if os.path.isdir(os.path.join(ROOT, "build", "campus")):
+        return os.path.exists(os.path.join(ROOT, "build", "campus", f"{slug}.html"))
+    try:
+        req = urllib.request.Request(f"https://www.savorscout.net/campus/{slug}", method="HEAD",
+                                     headers={"User-Agent": "savorscout-outreach/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
 
 def norm(s):
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", s.lower()).split())
@@ -49,7 +64,7 @@ for q in [a for a in sys.argv[1:] if a != "--ranks"]:
     p = lab.SCENE.get(s, {})
     w, n, n3 = p.get("w", 0), p.get("n", 0), p.get("n3", 0)
     sts = [x for x in p.get("st", []) if x[1] >= 3 and len(x[0]) > 3][:2]
-    page = os.path.exists(os.path.join(ROOT, "build", "campus", f"{s}.html"))
+    page = page_live(s)
     if w >= 15:
         line = f"we count {w} places to eat within a 10-minute walk of campus" + (f" and {n} within a mile" if n >= 2 * w else "")
     elif n >= 15:

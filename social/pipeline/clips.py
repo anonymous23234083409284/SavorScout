@@ -101,8 +101,13 @@ CHILDREN = re.compile(r"\b(school ?girls?|school ?boys?|kids?|child|children|tod
                       r"preschool|kindergarten|high school|bab(?:y|ies)|(?:little|young) (?:girl|boy)s?)\b")
 
 
+# Nov 30: and never a clip whose title says it shows bullying (two picked for Dec 9) or face masks (dated).
+UNSUITABLE = re.compile(r"\b(bull(?:y|ying|ied|ies)|face ?masks?|masked|fight(?:ing)?)\b")
+
+
 def shows_children(v):
-    return bool(CHILDREN.search(v.get("url", "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ").lower()))
+    t = v.get("url", "").rstrip("/").rsplit("/", 1)[-1].replace("-", " ").lower()
+    return bool(CHILDREN.search(t) or UNSUITABLE.search(t))
 
 
 def pick_queries(queries, used, seconds, rng, avoid=(), top=8):

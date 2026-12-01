@@ -1,0 +1,129 @@
+{
+ "tiktok": [
+  {
+   "video": "lions-countdown",
+   "at": "2026-12-12T16:48:00-05:00",
+   "text": "Columbia is 2nd 👀 Which Lions school has the most restaurants within a 10-minute walk? Send this to a friend at another Lions school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#emerson #columbia #lindenwood #collegelife #collegefood"
+  },
+  {
+   "video": "csu-countdown",
+   "at": "2026-12-12T19:51:00-05:00",
+   "text": "Chico State is 2nd 👀 Which Cal State campus has the most restaurants within a 10-minute walk? Send this to your friend at another Cal State.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#sjsu #chicostate #csun #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "lions-countdown": {
+   "type": "ranking",
+   "title": "Lions schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "7 schools whose teams are the Lions. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Emerson",
+     408
+    ],
+    [
+     "2",
+     "Columbia",
+     214
+    ],
+    [
+     "3",
+     "Lindenwood",
+     26
+    ],
+    [
+     "4",
+     "LMU",
+     21
+    ],
+    [
+     "5",
+     "North Alabama",
+     19
+    ],
+    [
+     "6",
+     "East Texas A&M",
+     15
+    ],
+    [
+     "7",
+     "Southeastern Louisiana",
+     9
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "csu-countdown": {
+   "type": "ranking",
+   "title": "Cal State campuses ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "22 Cal State campuses. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "SJSU",
+     140
+    ],
+    [
+     "2",
+     "Chico State",
+     88
+    ],
+    [
+     "3",
+     "CSUN",
+     79
+    ],
+    [
+     "4",
+     "SF State",
+     62
+    ],
+    [
+     "5",
+     "SDSU",
+     40
+    ],
+    [
+     "6",
+     "Cal State Fullerton",
+     37
+    ],
+    [
+     "7",
+     "Sac State",
+     31
+    ],
+    [
+     "8",
+     "Cal Poly Humboldt",
+     24
+    ],
+    [
+     "9",
+     "CSU San Marcos",
+     22
+    ],
+    [
+     "10",
+     "Sonoma State",
+     18
+    ],
+    [
+     "11",
+     "CSU San Bernardino",
+     16
+    ],
+    [
+     "12",
+     "Cal State LA",
+     14
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

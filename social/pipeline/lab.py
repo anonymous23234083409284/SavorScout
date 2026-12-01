@@ -138,7 +138,7 @@ RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
 # Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
 # "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
-EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
     "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
     "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
     "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
@@ -625,6 +625,30 @@ NEW_GROUPS = [
       "south-dakota-state-university", "the-university-of-tennessee-knoxville", "texas-a-and-m-university-college-station",
       "utah-state-university", "university-of-vermont", "virginia-polytechnic-institute-and-state-university",
       "washington-state-university", "west-virginia-university", "university-of-wisconsin-madison", "university-of-wyoming"]),
+    # Four more team names (checked Dec 1): none shares a school with the land-grant list or with each other, so all four
+    # can run on the land-grant's day. Bears: Lenoir-Rhyne is not in our data; not Golden Bears (Cal, Kutztown) or Black
+    # Bears (Maine). Owls: Keene State, Bryn Mawr and MUW are not in our data. Cardinals: not Stanford (the Cardinal, a
+    # color, singular); Wesleyan (CT), North Central and Plattsburgh are not in our data. Lions: Texas A&M-Commerce is
+    # East Texas A&M since 2025 (EXTRA_NAMES); not Nittany Lions (Penn State). Southeastern Louisiana is in the UL System,
+    # so the Lions never run on the same day as a UL System list. Too thin in our data on Dec 1: Pirates (2), Hornets (3),
+    # Broncos (4), Mavericks (4), Jaguars (4), Bearcats (3), Titans (3), Falcons (3), the Patriot League (4 of 10).
+    ("group:bears", "famous", "Which Bears school", "Bears schools", "{n} schools whose teams are the Bears",
+     "Send this to a friend at another Bears school.", "Bears school",
+     ["baylor-university", "missouri-state-university-springfield", "brown-university", "university-of-northern-colorado",
+      "mercer-university", "university-of-central-arkansas", "morgan-state-university", "washington-university-in-st-louis",
+      "bridgewater-state-university"]),
+    ("group:owls", "famous", "Which Owls school", "Owls schools", "{n} schools whose teams are the Owls",
+     "Send this to a friend at another Owls school.", "Owls school",
+     ["temple-university", "rice-university", "florida-atlantic-university", "kennesaw-state-university",
+      "southern-connecticut-state-university", "westfield-state-university", "oregon-institute-of-technology"]),
+    ("group:cardinals", "famous", "Which Cardinals school", "Cardinals schools", "{n} schools whose teams are the Cardinals",
+     "Send this to a friend at another Cardinals school.", "Cardinals school",
+     ["university-of-louisville", "ball-state-university", "lamar-university", "university-of-the-incarnate-word",
+      "saginaw-valley-state-university", "the-catholic-university-of-america"]),
+    ("group:lions", "famous", "Which Lions school", "Lions schools", "{n} schools whose teams are the Lions",
+     "Send this to a friend at another Lions school.", "Lions school",
+     ["columbia-university-in-the-city-of-new-york", "loyola-marymount-university", "southeastern-louisiana-university",
+      "texas-a-and-m-university-commerce", "university-of-north-alabama", "lindenwood-university", "emerson-college"]),
 ]
 
 def all_groups():

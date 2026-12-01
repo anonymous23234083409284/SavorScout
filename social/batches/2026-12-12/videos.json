@@ -163,7 +163,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-120"
   },
   {
    "id": "bears-countdown",
@@ -279,7 +280,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-123"
   },
   {
    "id": "owls-countdown",
@@ -315,7 +317,8 @@
       "college students walking campus",
       "students on campus lawn"
      ],
-     "say": "Dead last: Westfield State. Zero. Pack a lunch. Rice, 4."
+     "say": "Dead last: Westfield State. Zero. Pack a lunch. Rice, 4.",
+     "clip": 7683453
     },
     {
      "beats": 7,
@@ -378,7 +381,8 @@
      "text": "Did we rank your school right? *Comment below.*",
      "sub": "Send this to a friend at another Owls school.",
      "reuse": 1,
-     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net.",
+     "clip": 7683453
     }
    ],
    "lab": {
@@ -393,7 +397,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-126"
   },
   {
    "id": "cardinals-countdown",
@@ -502,7 +507,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-129"
   }
  ]
 }

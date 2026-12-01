@@ -1,0 +1,282 @@
+{
+ "date": "2026-12-12",
+ "videos_learned_from": 66,
+ "r2_views": 0.6,
+ "chosen": [
+  {
+   "id": "group:land-grant|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 51 land-grant universities by w (#1 UC Berkeley 277, tease MIT (10th))",
+   "views_mid": 1819,
+   "views_lo": 498,
+   "views_hi": 6626,
+   "win_rate": 0.073,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + naming the upset in the hook ('Hint: it's not X'); teased MIT 7d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:bears|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 9 schools whose teams are the Bears by w (#1 Brown 133)",
+   "views_mid": 1449,
+   "views_lo": 359,
+   "views_hi": 5827,
+   "win_rate": 0.117,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:owls|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 7 schools whose teams are the Owls by w (#1 Temple 91)",
+   "views_mid": 1817,
+   "views_lo": 393,
+   "views_hi": 8380,
+   "win_rate": 0.27,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:cardinals|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 6 schools whose teams are the Cardinals by w (#1 Catholic University 35, tease Louisville (3rd))",
+   "views_mid": 1244,
+   "views_lo": 281,
+   "views_hi": 5495,
+   "win_rate": 0.047,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; - a bigger lead for #1 (x2); teased Louisville 6d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ],
+ "top": [
+  {
+   "id": "system:uc|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: All 9 UC campuses by w (#1 UC Berkeley 277, tease UCLA (5th))",
+   "views_mid": 4526,
+   "views_lo": 898,
+   "views_hi": 22789,
+   "win_rate": 0.443,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); teased UCLA 6d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:land-grant|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 51 land-grant universities by w (#1 UC Berkeley 277, tease MIT (10th))",
+   "views_mid": 3713,
+   "views_lo": 582,
+   "views_hi": 23651,
+   "win_rate": 0.317,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased MIT 7d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:flagships|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 3455,
+   "views_lo": 530,
+   "views_hi": 22460,
+   "win_rate": 0.4,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:owls|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 7 schools whose teams are the Owls by w (#1 Temple 91)",
+   "views_mid": 3410,
+   "views_lo": 470,
+   "views_hi": 24690,
+   "win_rate": 0.433,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:lions|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 7 schools whose teams are the Lions by w (#1 Emerson 408, tease Columbia (2nd))",
+   "views_mid": 3293,
+   "views_lo": 530,
+   "views_hi": 20413,
+   "win_rate": 0.27,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Columbia 5d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:tech|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "views_mid": 3160,
+   "views_lo": 504,
+   "views_hi": 19767,
+   "win_rate": 0.257,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased MIT 7d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:jesuit|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th))",
+   "views_mid": 2973,
+   "views_lo": 452,
+   "views_hi": 19499,
+   "win_rate": 0.357,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:bears|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 9 schools whose teams are the Bears by w (#1 Brown 133)",
+   "views_mid": 2883,
+   "views_lo": 431,
+   "views_hi": 19242,
+   "win_rate": 0.35,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:panthers|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 11 schools whose teams are the Panthers by w (#1 Georgia State 194, tease Pitt (2nd))",
+   "views_mid": 2755,
+   "views_lo": 427,
+   "views_hi": 17712,
+   "win_rate": 0.333,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state:AL|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Alabama universities with 10,000+ students by w (#1 UAB 109, tease Alabama (2nd))",
+   "views_mid": 2692,
+   "views_lo": 610,
+   "views_hi": 11862,
+   "win_rate": 0.367,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state5k:AL|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Alabama colleges with 5,000+ students by w (#1 UAB 109, tease Alabama (2nd))",
+   "views_mid": 2692,
+   "views_lo": 610,
+   "views_hi": 11862,
+   "win_rate": 0.367,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:big-east|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 10 of the 11 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd))",
+   "views_mid": 2683,
+   "views_lo": 517,
+   "views_hi": 13890,
+   "win_rate": 0.383,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "system:uc|w|countdown",
+   "format": "countdown",
+   "slot": null,
+   "new": [],
+   "what": "countdown: All 9 UC campuses by w (#1 UC Berkeley 277, tease UCLA (5th))",
+   "views_mid": 2446,
+   "views_lo": 857,
+   "views_hi": 6976,
+   "win_rate": 0.783,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + grouping by university system (UC, Cal State); teased UCLA 6d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "famous:20|mile|part2",
+   "format": "part2",
+   "slot": null,
+   "new": [
+    "part2"
+   ],
+   "what": "part2: 20 famous American universities by mile (#1 NYU 4608, tease Harvard (7th))",
+   "views_mid": 2416,
+   "views_lo": 446,
+   "views_hi": 13057,
+   "win_rate": 0.377,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:cardinals|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 6 schools whose teams are the Cardinals by w (#1 Catholic University 35, tease Louisville (3rd))",
+   "views_mid": 2374,
+   "views_lo": 347,
+   "views_hi": 16199,
+   "win_rate": 0.213,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Louisville 6d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ]
+}

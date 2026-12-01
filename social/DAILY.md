@@ -122,6 +122,30 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   State University System (12), the Texas A&M System (12), and repeating a ranking that ran 14+ days earlier (the
   lab allows it, but repeats did far worse).
 
+## Lessons from the Dec 1 run
+
+- **Four more team-name groups** (`NEW_GROUPS`, checked Dec 1): Bears (9), Owls (7), Cardinals (6) and Lions (7). None
+  shares a school with the land-grant list or with each other, so Dec 12 runs land-grant, Bears, Owls and Cardinals,
+  and Dec 12b runs Lions. Too thin in our data: Pirates (2), Hornets (3), Broncos (4), Mavericks (4), Jaguars (4),
+  Bearcats (3), Titans (3), Falcons (3), the Patriot League (4 of 10), Nashville (4 four-year schools; city lists
+  need 5) and South Carolina (4). Cougars, Rams, Bobcats and Aggies each include a land-grant school (WSU, Colorado
+  State and URI, Montana State, Texas A&M), so they never run on a land-grant day.
+- **Dec 12b's second video repeats Cal State** (last run Nov 25, 17 days earlier, so the 14-day rule allows it):
+  no other new list with 5+ schools fitted that day without sharing a school. Next fresh lists: Panthers and the UL
+  System (Dec 13+, never with the Lions: Southeastern Louisiana), then Florida's SUS (Dec 14+) and more team names.
+- **A hint outside the shown rows went unanswered.** The land-grant hook says "it's not MIT", but MIT (tied for 10th)
+  is neither in the bottom-12 list nor in the top five. `lab.narrate` now says "And MIT? Only tied for tenth." when the
+  teased school is not on screen. Five earlier scripts had the same gap (Nov 20 and Dec 1 Texas, Nov 25 Jesuit,
+  Dec 5 "20 famous schools" (Harvard), Dec 7 California (Stanford)); Dec 5 and Dec 7 are rendered but not yet in
+  Buffer, and re-voicing them needs a rebuild and re-render, so they went out as built unless a later run redoes them.
+- **A build running while you repick another batch can take the clip you just repicked.** Dec 12b's build gave Lions
+  the clip Owls had just been repicked to (7683453). After every repick, compare the clip ids of all of the day's
+  batches before rendering.
+- **Recognizable places are repicked:** the first Owls clip had a large bronze sculpture before a stone campus
+  building (Columbia's look) in a video with no Columbia in it.
+- **Buffer is still the bottleneck:** on Dec 1 at 1:25 pm ET the top-up added only one post (Dec 2b Pac-12) before
+  the 10-post limit refused the next. Stock now runs to Dec 12b; the queue reaches only into Dec 2b.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

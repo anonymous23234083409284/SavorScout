@@ -433,6 +433,38 @@
    "what": "countdown: 13 schools whose teams are the Bulldogs by w (#1 Yale 223, tease UGA (2nd))",
    "status": "posted",
    "predicted": 3183
+  },
+  {
+   "date": "2026-12-12",
+   "video": "land-grant-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 51 land-grant universities by w (#1 UC Berkeley 277, tease MIT (10th))",
+   "status": "posted",
+   "predicted": 1819
+  },
+  {
+   "date": "2026-12-12",
+   "video": "bears-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 9 schools whose teams are the Bears by w (#1 Brown 133)",
+   "status": "posted",
+   "predicted": 1449
+  },
+  {
+   "date": "2026-12-12",
+   "video": "owls-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 7 schools whose teams are the Owls by w (#1 Temple 91)",
+   "status": "posted",
+   "predicted": 1817
+  },
+  {
+   "date": "2026-12-12",
+   "video": "cardinals-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 6 schools whose teams are the Cardinals by w (#1 Catholic University 35, tease Louisville (3rd))",
+   "status": "posted",
+   "predicted": 1244
   }
  ]
 }

@@ -35,7 +35,8 @@
       "college students walking campus",
       "students on campus lawn"
      ],
-     "say": "Dead last: Southeastern Louisiana, with just 9. East Texas A&M, 15."
+     "say": "Dead last: Southeastern Louisiana, with just 9. East Texas A&M, 15.",
+     "clip": 7970388
     },
     {
      "beats": 7,
@@ -105,7 +106,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-132"
   },
   {
    "id": "csu-countdown",
@@ -269,7 +271,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-135"
   }
  ],
  "batch": "2026-12-12b"

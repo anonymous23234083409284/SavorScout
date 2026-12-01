@@ -1,5 +1,5 @@
 {
- "pulled": "2026-11-30T14:35+00:00",
+ "pulled": "2026-12-01T18:35+00:00",
  "posts": [
   {
    "service": "twitter",
@@ -4037,6 +4037,167 @@
     "Reach": 14,
     "Watch Time (min)": 1.58,
     "Avg. Watch Time (sec)": 5.28
+   }
+  },
+  {
+   "id": "6b0d8f64172e3352b506f532",
+   "service": "tiktok",
+   "what": "great-lakes-countdown",
+   "sent": "2026-11-30T17:21:52.227Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714015534483918094",
+   "text": "Ohio State is tied for 4th \ud83d\udc40 Which big Great Lakes university has the most restaurants wit",
+   "views": 375,
+   "avg_watch_s": 9.27,
+   "shares": 1,
+   "likes": 5,
+   "comments": 1,
+   "metrics": {
+    "Reactions": 5,
+    "Comments": 1,
+    "Eng. Rate": 1.87,
+    "Video Views": 375,
+    "Shares": 1,
+    "Reach": 0,
+    "Watch Time (min)": 59.48,
+    "Avg. Watch Time (sec)": 9.27
+   }
+  },
+  {
+   "id": "6b0d90a0cbbeaa771d8adf38",
+   "service": "tiktok",
+   "what": "fl-countdown",
+   "sent": "2026-11-30T18:50:47.396Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714038724941679885",
+   "text": "The University of Florida is 3rd \ud83d\udc40 Which Florida college has the most restaurants within a",
+   "views": 1055,
+   "avg_watch_s": 12.08,
+   "shares": 3,
+   "likes": 50,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 50,
+    "Comments": 0,
+    "Eng. Rate": 5.02,
+    "Video Views": 1055,
+    "Shares": 3,
+    "Reach": 0,
+    "Watch Time (min)": 219.57,
+    "Avg. Watch Time (sec)": 12.08
+   }
+  },
+  {
+   "id": "6b0d8f65bf72170de703c212",
+   "service": "tiktok",
+   "what": "deep-south-countdown",
+   "sent": "2026-11-30T20:23:43.295Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714062665340964109",
+   "text": "Alabama is 9th \ud83d\udc40 Which big Deep South university has the most restaurants within a 10-minu",
+   "views": 461,
+   "avg_watch_s": 10.16,
+   "shares": 2,
+   "likes": 20,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 20,
+    "Comments": 0,
+    "Eng. Rate": 4.77,
+    "Video Views": 461,
+    "Shares": 2,
+    "Reach": 0,
+    "Watch Time (min)": 80.72,
+    "Avg. Watch Time (sec)": 10.16
+   }
+  },
+  {
+   "id": "6b0d90a1cbbeaa771d8ae042",
+   "service": "tiktok",
+   "what": "in-countdown",
+   "sent": "2026-11-30T21:53:43.259Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714085886417210638",
+   "text": "Notre Dame is 5th \ud83d\udc40 Which big Indiana university has the most restaurants within a 10-minu",
+   "views": 838,
+   "avg_watch_s": 11.02,
+   "shares": 3,
+   "likes": 35,
+   "comments": 6,
+   "metrics": {
+    "Reactions": 35,
+    "Comments": 6,
+    "Eng. Rate": 5.25,
+    "Video Views": 838,
+    "Shares": 3,
+    "Reach": 0,
+    "Watch Time (min)": 160.03,
+    "Avg. Watch Time (sec)": 11.02
+   }
+  },
+  {
+   "id": "6b0d8f665a1b3028cd7686d7",
+   "service": "tiktok",
+   "what": "new-england-countdown",
+   "sent": "2026-11-30T23:24:43.849Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714109012635110669",
+   "text": "Northeastern is 2nd \ud83d\udc40 Which big New England university has the most restaurants within a 1",
+   "views": 384,
+   "avg_watch_s": 6.26,
+   "shares": 0,
+   "likes": 10,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 10,
+    "Comments": 0,
+    "Eng. Rate": 2.6,
+    "Video Views": 384,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 42.05,
+    "Avg. Watch Time (sec)": 6.26
+   }
+  },
+  {
+   "id": "6b0d8f675a1b3028cd76874b",
+   "service": "tiktok",
+   "what": "mountain-countdown",
+   "sent": "2026-12-01T02:29:43.963Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714154653390359821",
+   "text": "Utah is 10th \ud83d\udc40 Which big Rocky Mountain and Southwest university has the most restaurants ",
+   "views": 122,
+   "avg_watch_s": 3.9,
+   "shares": 0,
+   "likes": 3,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 3,
+    "Comments": 0,
+    "Eng. Rate": 2.46,
+    "Video Views": 122,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 8.25,
+    "Avg. Watch Time (sec)": 3.9
+   }
+  },
+  {
+   "id": "6b0d96dce2c26961e198c00a",
+   "service": "tiktok",
+   "what": "tx-countdown",
+   "sent": "2026-12-01T17:19:43.572Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7714386344725761293",
+   "text": "Texas A&M is 10th \ud83d\udc40 Which Texas college has the most restaurants within a 10-minute walk? ",
+   "views": 0,
+   "avg_watch_s": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0,
+    "Avg. Watch Time (sec)": 0
    }
   }
  ]

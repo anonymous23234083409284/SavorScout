@@ -1555,6 +1555,17 @@ def narrate(spec):
                     line += f"{lead} And {tease}? Only {tie}{ORDINAL.get(rank, hinted[0])}." if rank else ""
                 else:
                     line += f" {rest[0][1]}, {rest[0][2]}. {rest[1][1]}, {rest[1][2]}."
+                    # Dec 1: a teased school outside the list rows and the top five (MIT, tied for 10th of the 51
+                    # land-grants) was never said, so the hook's hint went unanswered; say where it stands.
+                    shown = {r[1] for r in rows} | {s2.get("text") for s2 in scenes if s2["style"] == "rank"}
+                    g = (next((g for g in all_groups() if g["key"] == spec["lab"].get("key")), None)
+                         if tease and tease not in shown else None)
+                    if g:
+                        ranks = [(r, short(s_)) for r, s_, _ in ranking(g["members"], spec["lab"].get("metric", "w"))]
+                        hit = next((r for r, nm in ranks if nm == tease), None)
+                        if hit:
+                            tie = "tied for " if sum(1 for r, _ in ranks if r == hit) > 1 else ""
+                            line += f" And {tease}? Only {tie}{ORDINAL.get(hit, ordinal(hit))}."
             sc["say"] = line.strip()
         elif sc["style"] == "rank":
             num, name, n = str(sc.get("num", "")), sc.get("text", ""), sc.get("count")

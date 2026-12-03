@@ -43,8 +43,9 @@ FIX = {
  "Six Flags Over Texas": (32.7564, -97.0742), "Six Flags Magic Mountain": (34.4249, -118.5959),
 }
 sys.path.insert(0, HERE)
-from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS, CONVENTION, PARKS
-ALL = NFL + MLB + ARENAS + AIRPORTS + HOSPITALS + CONVENTION + PARKS
+from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS, CONVENTION, PARKS, ALL3
+ALL = NFL + MLB + ARENAS + AIRPORTS + HOSPITALS + CONVENTION + PARKS + ALL3
+AREA_KINDS = {x[0] for x in ALL3}   # their fifth field is where they are, not a team
 # The point for "Mayo Clinic Hospital, Saint Marys Campus" landed on Mayo's downtown campus (the Gonda and
 # Mayo buildings), which is where most visitors spend their day, so the page is for that.
 RENAME = {"Mayo Clinic Hospital, Saint Marys Campus": ("Mayo Clinic", ["Mayo Clinic Rochester"])}
@@ -142,6 +143,8 @@ for kind, name, loc, st, extra, aka in ALL:
         row["code"] = extra
     elif kind == "themepark" and extra:
         row["resort"] = extra
+    elif kind in AREA_KINDS and extra:
+        row["area"] = extra
     elif extra:
         row["teams"] = extra
     if akas:

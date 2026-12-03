@@ -28,7 +28,7 @@ def km(a, b, c, d):
 # Stadiums, arenas, airports and hospitals by category (extract_venues.py); theme parks and convention centers
 # by category or name (extract_venues2.py, which repeats some rows: the same id is read once).
 rows, ids = [], set()
-for f in ("/tmp/overture-us-venues.parquet", "/tmp/overture-us-venues2.parquet"):
+for f in ("/tmp/overture-us-venues.parquet", "/tmp/overture-us-venues2.parquet", "/tmp/overture-us-venues3.parquet"):
     if not os.path.exists(f):
         continue
     for r in pq.read_table(f, columns=["id", "name", "cat", "conf", "x", "y", "addr"]).to_pylist():
@@ -60,8 +60,8 @@ for kind, name, loc, st, extra, aka in ALL:
     if not cand:
         report.append(f"NONE   {kind:9} {name} ({loc}, {st})")
         continue
-    cell = 0.01 if kind in ("airport", "themepark") else 0.005
-    reach = 3.0 if kind == "airport" else 1.5 if kind == "themepark" else 1.0
+    cell = 0.01 if kind in ("airport", "themepark", "natpark") else 0.005
+    reach = 3.0 if kind == "airport" else 1.5 if kind in ("themepark", "natpark") else 1.0
     cnt = Counter((round(r["y"] / cell), round(r["x"] / cell)) for r in cand)
     def dens(k):
         return sum(cnt.get((k[0] + i, k[1] + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1))

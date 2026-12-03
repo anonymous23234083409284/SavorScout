@@ -101,8 +101,47 @@ const KINDS = {
     hubTitle: "Restaurants Near Convention Centers",
     hubIntro: (n) => `${n} major US convention centers, each with the places to eat around it, closest first: lunch between sessions, dinner after.`,
     hubDesc: (n) => `Places to eat near ${n} major US convention centers, from McCormick Place to the Las Vegas Convention Center, closest first, with addresses and distances.` },
+  attraction: { hub: "landmarks", crumb: "Landmarks", one: "landmark", label: "Landmark", schema: "TouristAttraction",
+    hubTitle: "Restaurants Near Famous US Landmarks",
+    hubIntro: (n) => `${n} of the most visited US landmarks and sights, from Times Square and the Golden Gate Bridge to the River Walk and Waikiki, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} famous US landmarks, from Times Square to Pike Place Market and the Gateway Arch, closest first, with addresses and distances.` },
+  zoo: { hub: "zoos", crumb: "Zoos", one: "zoo", label: "Zoo", schema: "Zoo",
+    hubTitle: "Restaurants Near Zoos",
+    hubIntro: (n) => `${n} of the biggest US zoos, from the San Diego Zoo to the Bronx Zoo, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} major US zoos, from the San Diego Zoo to the Bronx Zoo and Zoo Atlanta, closest first, with addresses and distances.` },
+  aquarium: { hub: "aquariums", crumb: "Aquariums", one: "aquarium", label: "Aquarium", schema: "Aquarium",
+    hubTitle: "Restaurants Near Aquariums",
+    hubIntro: (n) => `${n} major US aquariums, from the Georgia Aquarium to Monterey Bay, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} major US aquariums, from the Georgia Aquarium to Shedd and Monterey Bay, closest first, with addresses and distances.` },
+  mall: { hub: "malls", crumb: "Malls", one: "mall", label: "Mall", schema: "ShoppingCenter",
+    hubTitle: "Restaurants Near Shopping Malls",
+    hubIntro: (n) => `${n} of the biggest US malls and outlets, from Mall of America to King of Prussia, each with the places to eat in and around it, closest first.`,
+    hubDesc: (n) => `Places to eat at and near ${n} big US malls, from Mall of America to King of Prussia and Sawgrass Mills, closest first, with addresses and distances.` },
+  museum: { hub: "museums", crumb: "Museums", one: "museum", label: "Museum", schema: "Museum",
+    hubTitle: "Restaurants Near Museums",
+    hubIntro: (n) => `${n} of the most visited US museums, from the Met and the Smithsonian to the Art Institute of Chicago, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} major US museums, from the Met to the Smithsonian and the Getty, closest first, with addresses and distances.` },
+  natpark: { hub: "national-parks", crumb: "National parks", one: "park", label: "Park or monument", schema: "TouristAttraction",
+    hubTitle: "Restaurants Near National Parks and Monuments",
+    hubIntro: (n) => `${n} national parks, monuments and big outdoor sights, from the Grand Canyon to Mount Rushmore and Niagara Falls, each with the places to eat around its visitor center, closest first. Out here the nearest places can be miles away.`,
+    hubDesc: (n) => `Places to eat near ${n} US national parks and monuments, from the Grand Canyon and Zion to Mount Rushmore, closest first, with addresses and distances.` },
+  station: { hub: "train-stations", crumb: "Train stations", one: "station", label: "Train station", schema: "TrainStation",
+    hubTitle: "Restaurants Near Train Stations",
+    hubIntro: (n) => `${n} of the busiest US train stations, from Penn Station and Grand Central to Chicago's and LA's Union Stations, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} major US train stations, from Penn Station to Grand Central and Union Station, closest first, with addresses and distances.` },
+  cruiseport: { hub: "cruise-ports", crumb: "Cruise ports", one: "cruise terminal", label: "Cruise port", schema: "BoatTerminal",
+    hubTitle: "Restaurants Near Cruise Ports",
+    hubIntro: (n) => `${n} US cruise ports and terminals, from PortMiami and Port Canaveral to Galveston and Seattle, each with the places to eat around it, closest first, for before you board or after you get off.`,
+    hubDesc: (n) => `Places to eat near ${n} US cruise ports, from PortMiami to Port Canaveral and Galveston, closest first, with addresses and distances.` },
+  casino: { hub: "casinos", crumb: "Casinos", one: "resort", label: "Casino resort", schema: "Casino",
+    hubTitle: "Restaurants Near Casinos",
+    hubIntro: (n) => `${n} big US casino resorts, from the Las Vegas Strip to Atlantic City and Connecticut, each with the places to eat in and around it, closest first.`,
+    hubDesc: (n) => `Places to eat at and near ${n} US casino resorts, from Bellagio and Caesars Palace to Mohegan Sun, closest first, with addresses and distances.` },
 };
-const ORDER = ["stadium", "ballpark", "arena", "themepark", "convention", "airport", "hospital"];
+/* Measured from the middle of a big site, so the first half mile is the site itself. */
+const WIDE = new Set(["themepark", "natpark"]);
+const ORDER = ["themepark", "attraction", "stadium", "ballpark", "arena", "casino", "mall", "zoo", "aquarium", "museum",
+  "natpark", "convention", "airport", "cruiseport", "station", "hospital"];
 
 /* Names these venues had until recently, which people still search by. Each
    was the venue's name before its current one. */
@@ -156,6 +195,7 @@ function directory(page) {
 /* "the hospital" reads wrong for a clinic or a cancer center. */
 function noun(v) {
   if (v.k === "hospital" && /Clinic|Medical Center|Cancer Center/.test(v.n)) return "the medical center";
+  if (v.k === "natpark" || v.k === "attraction") return (v.short && v.short[0]) || v.n;
   return `the ${KINDS[v.k].one}`;
 }
 
@@ -205,7 +245,7 @@ function descFor(v, dir) {
   const who = shortName(v);
   const words = [v.n, ...(v.short || []), ...(v.code ? [v.code] : []), ...(FORMER[v.s] ? [FORMER[v.s]] : [])]
     .map((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
-  const minMi = v.k === "airport" ? 1.0 : v.k === "themepark" ? 0.5 : v.k === "hospital" ? 0.05 : 0.1;
+  const minMi = v.k === "airport" ? 1.0 : WIDE.has(v.k) ? 0.5 : v.k === "hospital" ? 0.05 : 0.1;
   const ok = dir.rows.filter((p) => p.mi >= minMi && !IN_VENUE.test(p.n) &&
     !words.some((w) => w.test(p.n)));
   /* One name per place: "Cafe Herrera" and "Cafe Herrera on Lamar" are not three suggestions. */
@@ -240,6 +280,19 @@ function cityFor(v) {
   return best;
 }
 
+/* The newer kinds' ledes: what the list is for, and what the closest listings
+   may be (a mall's food court, a casino's own restaurants). */
+const LEDE = {
+  attraction: { inside: "The very closest listings can be part of the landmark itself." },
+  zoo: { inside: "The very closest listings can be inside the zoo, where you need a ticket." },
+  aquarium: { inside: "The very closest listings can be inside the aquarium." },
+  mall: { inside: "The closest listings are likely in the mall itself, in its food court or among its shops." },
+  museum: { inside: "The very closest listings can be inside the museum." },
+  station: { why: ", for before or after a train", inside: "The very closest can be inside the station." },
+  cruiseport: { why: ", for before you board or after you get off", inside: "The very closest can be inside the terminal." },
+  casino: { inside: "The closest listings are likely inside the resort itself." },
+};
+
 const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
 const HUB = { name: "Stadiums, airports & more", url: `${ORIGIN}/near/` };
 const hubNode = (k) => ({ name: KINDS[k].crumb, url: `${ORIGIN}/near/${KINDS[k].hub}` });
@@ -273,8 +326,14 @@ function page(v) {
     : v.k === "themepark"
       ? `${esc(v.n)}${v.resort ? `, part of ${esc(v.resort)}` : ""}: ${count}.${close(0.5) ? ` The closest are in or right by
         the park, and some may be inside the gates, where you need a ticket.` : ""}`
+    : v.k === "natpark"
+      ? `${esc(v.n)}${v.area ? `, in ${esc(v.area)}` : ""}: ${count}.${close(0.5) ? ` The closest may be inside the park or
+        at its lodges.` : ""}`
     : v.k === "hospital"
       ? `${esc(v.n)}: ${count}, for patients' families, visitors and staff.`
+    : LEDE[v.k]
+      ? `${esc(v.n)}${v.area ? `, in ${esc(v.area)}` : ""}: ${count}${LEDE[v.k].why || ""}.${close(0.25) && LEDE[v.k].inside
+        ? ` ${LEDE[v.k].inside}` : ""}`
       : `${esc(v.n)}${v.teams ? `, home of the ${esc(v.teams)}` : ""}: ${count}.${close(0.25) ? ` The very closest listings
         can be inside the ${esc(KINDS[v.k].one)} itself.` : ""}`;
 
@@ -291,6 +350,7 @@ function page(v) {
     ...(v.code ? [`<li><strong>Airport code</strong> — ${esc(v.code)}</li>`] : []),
     ...(v.teams ? [`<li><strong>Home of</strong> — ${esc(v.teams)}</li>`] : []),
     ...(v.resort ? [`<li><strong>Part of</strong> — ${esc(v.resort)}</li>`] : []),
+    ...(v.area ? [`<li><strong>Where</strong> — ${esc(v.area)}</li>`] : []),
     ...(former ? [`<li><strong>Former name</strong> — ${esc(former)}</li>`] : []),
     ...((v.aka || []).filter((a) => a !== former).length
       ? [`<li><strong>Other names, current or former</strong> — ${(v.aka || []).filter((a) => a !== former).map(esc).join(", ")}</li>`] : []),
@@ -318,10 +378,10 @@ function page(v) {
       <p class="lede">${lede}</p>
       <p><a class="cta" href="${appLink}">Find somewhere to eat near ${esc(who)} &rarr;</a></p>
 ${directoryHtml(dir, {
-  who, from: air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park" : noun(v),
+  who, from: air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park" : v.k === "natpark" ? `${who}'s map point` : noun(v),
   appLink, ctaText: `Ask Savor Scout near ${who}`,
-  bands: air ? AIR_BANDS : v.k === "themepark" ? PARK_BANDS : walkBands(noun(v)), max: DATA.max,
-  route: air ? "a drive" : v.k === "themepark" ? "a walk or drive" : "a walk", ...split,
+  bands: air ? AIR_BANDS : WIDE.has(v.k) ? PARK_BANDS : walkBands(noun(v)), max: DATA.max,
+  route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split,
 })}
 ${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
 ${cravingsHtml(sc, `near ${who}`)}
@@ -440,12 +500,12 @@ ${states.map((st) => `
   const url = `${ORIGIN}/near/`;
   const trail = [HOME, HUB];
   const title = "Restaurants Near Stadiums, Theme Parks, Airports and More";
-  const desc = `Places to eat near ${VENUES.length} US stadiums, arenas, theme parks, convention centers, airports and ` +
-    "hospitals, closest first, with addresses and distances, from open map data.";
+  const desc = `Places to eat near ${VENUES.length} US theme parks, landmarks, stadiums, casinos, malls, zoos, museums, ` +
+    "national parks, airports, cruise ports and more, closest first, with addresses and distances, from open map data.";
   const body = `      ${crumbHtml(trail)}
       <h1>Restaurants near stadiums, theme parks, airports and more</h1>
       <p class="lede">
-        Going to a game, a theme park or a convention, catching a flight or visiting someone in hospital: each page below lists the places to
+        Going to a game, a theme park, a museum or the mall, seeing the sights, catching a flight or a cruise, or visiting someone in hospital: each page below lists the places to
         eat around one venue, closest first, with addresses and straight-line distances. ${fmt(VENUES.length)} venues
         across the US, from open map data. No ratings or hours, because the data has none; the lists say what is there.
       </p>

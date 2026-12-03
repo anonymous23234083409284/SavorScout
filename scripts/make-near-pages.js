@@ -241,12 +241,14 @@ function titleFor(v, dir) {
    Concessions", a hospital cafeteria) are listed on the page but are no reason
    to click from search, and may need a ticket or a boarding pass. */
 const IN_VENUE = /\b(concessions?|suite|club level|gate [a-z]?\d+|terminal|concourse|cafeteria|food court|hospital|medical|clinic)\b/i;
+/* Never quoted in a search snippet, though they stay on the list. */
+const ADULT = /gentlem[ae]n['’]?s['’]? club|strip club|\bcabaret\b|\bhookah\b|\bsmoke shop\b|\badult\b/i;
 function descFor(v, dir) {
   const who = shortName(v);
   const words = [v.n, ...(v.short || []), ...(v.code ? [v.code] : []), ...(FORMER[v.s] ? [FORMER[v.s]] : [])]
     .map((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
   const minMi = v.k === "airport" ? 1.0 : WIDE.has(v.k) ? 0.5 : v.k === "hospital" ? 0.05 : 0.1;
-  const ok = dir.rows.filter((p) => p.mi >= minMi && !IN_VENUE.test(p.n) &&
+  const ok = dir.rows.filter((p) => p.mi >= minMi && !IN_VENUE.test(p.n) && !ADULT.test(p.n) &&
     !words.some((w) => w.test(p.n)));
   /* One name per place: "Cafe Herrera" and "Cafe Herrera on Lamar" are not three suggestions. */
   const key = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -293,6 +295,14 @@ const LEDE = {
   casino: { inside: "The closest listings are likely inside the resort itself." },
 };
 
+/* "in Midtown Manhattan", "in the Upper East Side", "on the Las Vegas Strip". */
+const ON_THE = /^(Las Vegas Strip|Boardwalk|National Mall|Embarcadero|The Embarcadero)$/;
+const THE = /^(Upper|Lower) (East|West) Side$|^(West Loop|Meadowlands|Marina District|Seaport|French Quarter|Inner Harbor|Museum Campus|Museum District|Warehouse District|Channel District|Gaslamp Quarter)$/;
+const inArea = (a) => {
+  const x = a.replace(/^The /, "the ");
+  return ON_THE.test(a) ? `on the ${x.replace(/^the /, "")}` : THE.test(a) ? `in the ${x}` : `in ${x}`;
+};
+
 const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
 const HUB = { name: "Stadiums, airports & more", url: `${ORIGIN}/near/` };
 const hubNode = (k) => ({ name: KINDS[k].crumb, url: `${ORIGIN}/near/${KINDS[k].hub}` });
@@ -327,12 +337,12 @@ function page(v) {
       ? `${esc(v.n)}${v.resort ? `, part of ${esc(v.resort)}` : ""}: ${count}.${close(0.5) ? ` The closest are in or right by
         the park, and some may be inside the gates, where you need a ticket.` : ""}`
     : v.k === "natpark"
-      ? `${esc(v.n)}${v.area ? `, in ${esc(v.area)}` : ""}: ${count}.${close(0.5) ? ` The closest may be inside the park or
+      ? `${esc(v.n)}${v.area ? `, ${esc(inArea(v.area))}` : ""}: ${count}.${close(0.5) ? ` The closest may be inside the park or
         at its lodges.` : ""}`
     : v.k === "hospital"
       ? `${esc(v.n)}: ${count}, for patients' families, visitors and staff.`
     : LEDE[v.k]
-      ? `${esc(v.n)}${v.area ? `, in ${esc(v.area)}` : ""}: ${count}${LEDE[v.k].why || ""}.${close(0.25) && LEDE[v.k].inside
+      ? `${esc(v.n)}${v.area ? `, ${esc(inArea(v.area))}` : ""}: ${count}${LEDE[v.k].why || ""}.${close(0.25) && LEDE[v.k].inside
         ? ` ${LEDE[v.k].inside}` : ""}`
       : `${esc(v.n)}${v.teams ? `, home of the ${esc(v.teams)}` : ""}: ${count}.${close(0.25) ? ` The very closest listings
         can be inside the ${esc(KINDS[v.k].one)} itself.` : ""}`;

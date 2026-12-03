@@ -522,7 +522,7 @@ MALLS = [
     ("mall", "Fashion Centre at Pentagon City", "Arlington", "VA", "", "Pentagon City Mall"),
     ("mall", "The Mall at Short Hills", "Short Hills", "NJ", "", "Short Hills Mall"),
     ("mall", "Natick Mall", "Natick", "MA", "", ""),
-    ("mall", "Prudential Center", "Boston", "MA", "Back Bay", "Shops at Prudential Center"),
+    ("mall", "Prudential Center Boston", "Boston", "MA", "Back Bay", "Prudential Center|Shops at Prudential Center"),
     ("mall", "Destiny USA", "Syracuse", "NY", "", ""),
     ("mall", "Woodbury Common Premium Outlets", "Central Valley", "NY", "", "Woodbury Common"),
     ("mall", "Orlando Vineland Premium Outlets", "Orlando", "FL", "", "Vineland Premium Outlets"),
@@ -550,7 +550,7 @@ MUSEUMS = [
     ("museum", "Los Angeles County Museum of Art", "Los Angeles", "CA", "Miracle Mile", "LACMA"),
     ("museum", "The Broad", "Los Angeles", "CA", "Downtown Los Angeles", ""),
     ("museum", "California Academy of Sciences", "San Francisco", "CA", "Golden Gate Park", ""),
-    ("museum", "Exploratorium", "San Francisco", "CA", "Pier 15", ""),
+    ("museum", "Exploratorium", "San Francisco", "CA", "The Embarcadero", ""),
     ("museum", "Philadelphia Museum of Art", "Philadelphia", "PA", "", ""),
     ("museum", "The Franklin Institute", "Philadelphia", "PA", "", "Franklin Institute"),
     ("museum", "Museum of Fine Arts, Boston", "Boston", "MA", "Fenway", "Museum of Fine Arts"),
@@ -636,7 +636,7 @@ PORTS = [
     ("cruiseport", "World Cruise Center", "San Pedro", "CA", "Port of Los Angeles", "Port of Los Angeles Cruise Terminal"),
     ("cruiseport", "Long Beach Cruise Terminal", "Long Beach", "CA", "", "Carnival Cruise Terminal Long Beach"),
     ("cruiseport", "San Diego Cruise Ship Terminal", "San Diego", "CA", "", "B Street Cruise Ship Terminal|Port of San Diego Cruise Ship Terminal"),
-    ("cruiseport", "James R. Herman Cruise Terminal", "San Francisco", "CA", "Pier 27", "Pier 27 Cruise Terminal"),
+    ("cruiseport", "James R. Herman Cruise Terminal", "San Francisco", "CA", "The Embarcadero", "Pier 27 Cruise Terminal"),
 ]
 CASINOS = [
     ("casino", "Bellagio", "Las Vegas", "NV", "Las Vegas Strip", "Bellagio Hotel and Casino|Bellagio Las Vegas"),

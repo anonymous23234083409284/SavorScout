@@ -6,6 +6,8 @@ OUT = os.path.join(HERE, "..", "..", "data", "near-points.json")
 # matched.json is the first run (stadiums to hospitals); matched-convention-themepark.json the second.
 import glob
 by = {x["n"]: x for f in sorted(glob.glob(f"{HERE}/matched*.json")) for x in json.load(open(f))}
+# Venues already published keep their point when their match file is not on hand (matched*.json is not committed).
+PUBLISHED = {x["n"]: x for x in json.load(open(OUT))}
 # Hand-entered where the record cluster was off; each was checked against an Overture record of the
 # venue within ~0.2 km (verify_manual.py, 28 Nov 2026). Airports use the FAA reference point.
 FIX = {
@@ -41,6 +43,43 @@ FIX = {
  "Universal Studios Florida": (28.4746, -81.4664), "Universal Studios Hollywood": (34.1366, -118.3534),
  "Busch Gardens Williamsburg": (37.2343, -76.6461), "California's Great America": (37.3998, -121.9759),
  "Six Flags Over Texas": (32.7564, -97.0742), "Six Flags Magic Mountain": (34.4249, -118.5959),
+ # Dec 3 (landmarks to casinos), each checked against an Overture record within 0.4 km (verify3.py).
+ "Omaha's Henry Doorly Zoo and Aquarium": (41.2258, -95.9277),
+ "San Antonio Zoo": (29.4625, -98.4737),
+ "Indianapolis Zoo": (39.7670, -86.1788),
+ "Utah's Hogle Zoo": (40.7502, -111.8146),
+ "Milwaukee County Zoo": (43.0318, -88.0405),
+ "Birch Aquarium at Scripps": (32.8656, -117.2506),
+ "Newport Aquarium": (39.0949, -84.4976),
+ "South Carolina Aquarium": (32.7912, -79.9257),
+ "Dallas World Aquarium": (32.7834, -96.8053),
+ "National Museum of African American History and Culture": (38.8911, -77.0326),
+ "Griffin Museum of Science and Industry": (41.7906, -87.5830),
+ "Getty Center": (34.0780, -118.4741),
+ "Exploratorium": (37.8016, -122.3975),
+ "Detroit Institute of Arts": (42.3594, -83.0645),
+ "Houston Museum of Natural Science": (29.7220, -95.3898),
+ "National Museum of the United States Air Force": (39.7810, -84.1097),
+ "Solomon R. Guggenheim Museum": (40.7830, -73.9590),
+ "Museum of Modern Art": (40.7614, -73.9776),
+ "Grand Canyon South Rim": (36.0590, -112.1090),
+ "Great Smoky Mountains National Park": (35.6853, -83.5370),
+ "Grand Teton National Park": (43.6553, -110.7183),
+ "Glacier National Park": (48.5285, -113.9895),
+ "Rocky Mountain National Park": (40.3664, -105.5609),
+ "Arches National Park": (38.6166, -109.6197),
+ "Acadia National Park": (44.4093, -68.2470),
+ "Zion National Park": (37.2002, -112.9869),
+ "Red Rocks Amphitheatre": (39.6654, -105.2057),
+ "Golden Gate Bridge": (37.8077, -122.4750),
+ "Baltimore Penn Station": (39.3073, -76.6156),
+ "Kansas City Union Station": (39.0848, -94.5857),
+ "MiamiCentral": (25.7785, -80.1950),
+ "Port Tampa Bay Cruise Terminals": (27.9418, -82.4467),
+ "Long Beach Cruise Terminal": (33.7525, -118.1890),
+ "ARIA Resort & Casino": (36.1073, -115.1766),
+ "Perot Museum of Nature and Science": (32.78667, -96.80666), "Cruise Maryland Terminal": (39.26518, -76.59844),
+ "Flynn Cruiseport Boston": (42.34365, -71.03303),
 }
 sys.path.insert(0, HERE)
 from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS, CONVENTION, PARKS, ALL3
@@ -61,7 +100,11 @@ SLUG = {
  "Long Beach Convention and Entertainment Center": "long-beach-convention-center",
  "Huntington Convention Center of Cleveland": "huntington-convention-center-cleveland",
  "Disneyland Park": "disneyland", "Disney California Adventure Park": "disney-california-adventure",
- "Magic Kingdom Park": "magic-kingdom", "Disney's Animal Kingdom Theme Park": "disneys-animal-kingdom",
+ "Magic Kingdom Park": "magic-kingdom", "Prudential Center Boston": "prudential-center-boston",
+ "The Metropolitan Museum of Art": "metropolitan-museum-of-art", "National September 11 Memorial & Museum": "911-memorial-museum",
+ "National Museum of African American History and Culture": "national-museum-of-african-american-history",
+ "National Museum of the United States Air Force": "national-museum-of-the-us-air-force",
+ "Disney's Animal Kingdom Theme Park": "disneys-animal-kingdom",
  "Luna Park in Coney Island": "luna-park-coney-island", "Knoebels Amusement Resort": "knoebels",
 }
 # How people search the long names: tried in titles before the full name when the full name will not fit.
@@ -107,7 +150,23 @@ SHORT = {
  "Disney's Animal Kingdom Theme Park": ["Disney's Animal Kingdom", "Animal Kingdom"],
  "Universal Islands of Adventure": ["Islands of Adventure"], "Universal Epic Universe": ["Epic Universe"],
  "Busch Gardens Tampa Bay": ["Busch Gardens Tampa"], "Knoebels Amusement Resort": ["Knoebels"],
- "Silverwood Theme Park": ["Silverwood"], "Luna Park in Coney Island": ["Luna Park Coney Island"],
+ "Silverwood Theme Park": ["Silverwood"],
+ "The Metropolitan Museum of Art": ["The Met"], "National September 11 Memorial & Museum": ["9/11 Memorial & Museum", "9/11 Memorial"],
+ "National Museum of African American History and Culture": ["African American History Museum"],
+ "Country Music Hall of Fame and Museum": ["Country Music Hall of Fame"], "The Sixth Floor Museum at Dealey Plaza": ["Sixth Floor Museum"],
+ "Griffin Museum of Science and Industry": ["Museum of Science and Industry"],
+ "National Museum of the United States Air Force": ["Air Force Museum"],
+ "National Baseball Hall of Fame and Museum": ["Baseball Hall of Fame"], "Crystal Bridges Museum of American Art": ["Crystal Bridges"],
+ "The Children's Museum of Indianapolis": ["Children's Museum of Indianapolis"], "Perot Museum of Nature and Science": ["Perot Museum"],
+ "Los Angeles County Museum of Art": ["LACMA"], "Omaha's Henry Doorly Zoo and Aquarium": ["Henry Doorly Zoo"],
+ "Cincinnati Zoo & Botanical Garden": ["Cincinnati Zoo"], "Virginia Aquarium & Marine Science Center": ["Virginia Aquarium"],
+ "Kennedy Space Center Visitor Complex": ["Kennedy Space Center"], "Mount Rushmore National Memorial": ["Mount Rushmore"],
+ "Great Smoky Mountains National Park": ["Great Smoky Mountains"], "Half Moone Cruise and Celebration Center": ["Norfolk Cruise Terminal"],
+ "Smith Cove Cruise Terminal at Pier 91": ["Pier 91 Cruise Terminal"], "Bell Street Cruise Terminal at Pier 66": ["Pier 66 Cruise Terminal"],
+ "Galveston Cruise Terminals": ["Galveston Cruise Port"], "Port Tampa Bay Cruise Terminals": ["Tampa Cruise Port"],
+ "Woodbury Common Premium Outlets": ["Woodbury Common"], "Fashion Centre at Pentagon City": ["Pentagon City Mall"],
+ "The Cosmopolitan of Las Vegas": ["The Cosmopolitan"], "Seminole Hard Rock Hollywood": ["Hard Rock Hollywood"],
+ "Steven F. Udvar-Hazy Center": ["Udvar-Hazy Center"], "Solomon R. Guggenheim Museum": ["Guggenheim Museum"], "Luna Park in Coney Island": ["Luna Park Coney Island"],
 }
 
 # How people search each airport, for titles (the code is added where the name lacks it).
@@ -127,6 +186,9 @@ for kind, name, loc, st, extra, aka in ALL:
     if name in FIX:
         lat, lng = FIX[name]
     elif x:
+        lat, lng = x["lat"], x["lng"]
+    elif RENAME.get(name, (name,))[0] in PUBLISHED:
+        x = PUBLISHED[RENAME.get(name, (name,))[0]]
         lat, lng = x["lat"], x["lng"]
     else:
         sys.exit(f"no point for {name}")

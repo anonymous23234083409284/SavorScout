@@ -307,7 +307,7 @@ const KICKERS = [
   [/^\/campus\/$/, "Near campus"],
   [/^\/campus\//, "Restaurants near campus"],
   [/^\/near\/$/, "Near a venue"],
-  [/^\/near\/(stadiums|ballparks|arenas|airports|hospitals|theme-parks|convention-centers)$/, "Near a venue"],
+  [/^\/near\/(stadiums|ballparks|arenas|airports|hospitals|theme-parks|convention-centers|landmarks|zoos|aquariums|malls|museums|national-parks|train-stations|cruise-ports|casinos)$/, "Near a venue"],
   [/^\/near\//, "Restaurants nearby"],
   [/^\/eat\/[a-z]{2}$/, "Cities by state"],
   [/^\/eat\/$/, "Where to eat"],

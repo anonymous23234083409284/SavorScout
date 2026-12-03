@@ -31,7 +31,7 @@ const body = `      <h1>Page not found</h1>
       <ul>
         <li><a href="/campus/">Restaurants near a college campus</a> — every place to eat around more than a thousand US campuses.</li>
         <li><a href="/eat/">Where to eat in a city</a> — a thousand US cities.</li>
-        <li><a href="/near/">Restaurants near stadiums, theme parks, airports and more</a> — the places to eat around 312 venues.</li>
+        <li><a href="/near/">Restaurants near stadiums, theme parks, airports and more</a> — the places to eat around ${require("./data/near-points.json").length} venues, from landmarks and malls to zoos and casinos.</li>
         <li><a href="/food/">Food guides</a> — what to order and how to spot a good one.</li>
         <li><a href="/what-to-eat/">What to eat when&hellip;</a> — for a date, a group, a budget or a late night.</li>
       </ul>

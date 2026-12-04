@@ -1,9 +1,9 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "pin": [
-  "group:lions|w|countdown",
-  "system:csu|w|countdown"
+  "group:trojans|w|countdown",
+  "conf:maac|w|countdown"
  ],
  "boost": [],
- "note": "2026-12-01: Dec 12 main batch pinned: land-grant (51), Bears (9), Owls (7), Cardinals (6), all new groups with no shared schools. Dec 12b: Lions (new) and Cal State (last run Nov 25; no other new list had 5+ schools in our data)."
+ "note": "2026-12-04: Dec 13 main batch pinned: Panthers (11), Rams (8), Spartans (6), Aggies (5), all new groups with no shared schools. Dec 13b: Trojans (5) and MAAC (5), both new. Every conference, region and city in the data has now been used once."
 }

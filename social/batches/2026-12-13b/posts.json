@@ -1,0 +1,84 @@
+{
+ "tiktok": [
+  {
+   "video": "trojans-countdown",
+   "at": "2026-12-13T16:48:00-05:00",
+   "text": "UA Little Rock is 2nd 👀 Which Trojans school has the most restaurants within a 10-minute walk? Send this to a friend at another Trojans school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#usc #ualittlerock #dakotastate #collegelife #collegefood"
+  },
+  {
+   "video": "maac-countdown",
+   "at": "2026-12-13T19:51:00-05:00",
+   "text": "Merrimack College is 2nd 👀 Which MAAC school has the most restaurants within a 10-minute walk? Send this to your friend at another MAAC school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#maristcollege #merrimackcollege #sacredheart #collegelife #collegefood"
+  }
+ ],
+ "twitter": [],
+ "threads": [],
+ "cards": {
+  "trojans-countdown": {
+   "type": "ranking",
+   "title": "Trojans schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "5 schools whose teams are the Trojans. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "USC",
+     94
+    ],
+    [
+     "2",
+     "UA Little Rock",
+     24
+    ],
+    [
+     "3",
+     "Dakota State",
+     11
+    ],
+    [
+     "4",
+     "Virginia State",
+     8
+    ],
+    [
+     "5",
+     "Troy",
+     6
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "maac-countdown": {
+   "type": "ranking",
+   "title": "MAAC schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "5 MAAC schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Marist College",
+     24
+    ],
+    [
+     "2",
+     "Merrimack College",
+     8
+    ],
+    [
+     "3",
+     "Sacred Heart",
+     7
+    ],
+    [
+     "4",
+     "Fairfield",
+     3
+    ],
+    [
+     "5",
+     "Quinnipiac",
+     1
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

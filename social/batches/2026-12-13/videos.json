@@ -1,0 +1,462 @@
+{
+ "date": "2026-12-13",
+ "videos": [
+  {
+   "id": "panthers-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "georgia-state-university",
+     "text": "Which Panthers school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Pitt.",
+     "say": "Which Panthers school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 8,
+     "style": "list",
+     "title": "11 schools whose teams are the Panthers",
+     "rows": [
+      [
+       "11",
+       "Prairie View A&M",
+       "1"
+      ],
+      [
+       "10",
+       "Adelphi",
+       "3"
+      ],
+      [
+       "9",
+       "High Point",
+       "4"
+      ],
+      [
+       "8",
+       "Florida Tech",
+       "5"
+      ],
+      [
+       "7",
+       "Northern Iowa",
+       "17"
+      ],
+      [
+       "6",
+       "UW-Milwaukee",
+       "24"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Prairie View A&M, with just 1. Pack a lunch. Adelphi, 3. High Point, 4."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Eastern Illinois",
+     "count": 32,
+     "sub": "Busiest food street: Lincoln Ave",
+     "map": "eastern-illinois-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Eastern Illinois. 32. Busiest food street: Lincoln Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "FIU",
+     "count": 45,
+     "sub": "Busiest food street: 107th Ave",
+     "map": "florida-international-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: FIU. 45. Busiest food street: 107th Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Chapman",
+     "count": 70,
+     "sub": "Busiest food street: Glassell St",
+     "map": "chapman-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Chapman. 70. Busiest food street: Glassell Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Pitt",
+     "count": 135,
+     "sub": "Busiest food street: Forbes Ave",
+     "map": "university-of-pittsburgh-pittsburgh-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Pitt. 135. Busiest food street: Forbes Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Georgia State",
+     "count": 194,
+     "sub": "Busiest food street: Peachtree St",
+     "map": "georgia-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Georgia State. 194."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Panthers school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:panthers",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:panthers|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "rams-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "suffolk-university",
+     "text": "Which Rams school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Rams school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "8 schools whose teams are the Rams",
+     "rows": [
+      [
+       "8",
+       "Winston-Salem State",
+       "2"
+      ],
+      [
+       "7",
+       "Angelo State",
+       "11"
+      ],
+      [
+       "6",
+       "Framingham State",
+       "20"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Winston-Salem State, with just 2. Pack a lunch. Angelo State, 11. Framingham State, 20."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Rhode Island",
+     "count": 27,
+     "sub": "Busiest food street: Fortin Rd",
+     "map": "university-of-rhode-island",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Rhode Island. 27. Busiest food street: Fortin Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Colorado State",
+     "count": 62,
+     "sub": "Busiest food street: College Ave",
+     "map": "colorado-state-university-fort-collins",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Colorado State. 62. Busiest food street: College Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "VCU",
+     "count": 130,
+     "sub": "Tied with Fordham for 2nd. Busiest food street: Broad St",
+     "map": "virginia-commonwealth-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: VCU. 130."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Fordham",
+     "count": 130,
+     "sub": "Tied with VCU for 2nd. Busiest food street: Arthur Ave",
+     "map": "fordham-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 2: Fordham. 130."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Suffolk",
+     "count": 592,
+     "sub": "Busiest food street: Hanover St",
+     "map": "suffolk-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Suffolk. 592. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Rams school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:rams",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:rams|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "spartans-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "san-jose-state-university",
+     "text": "Which Spartans school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Michigan State.",
+     "say": "Which Spartans school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "6 schools whose teams are the Spartans",
+     "rows": [
+      [
+       "6",
+       "Norfolk State",
+       "6"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Norfolk State, with just 6."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UNC Greensboro",
+     "count": 36,
+     "sub": "Busiest food street: Tate St",
+     "map": "university-of-north-carolina-at-greensboro",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UNC Greensboro. 36. Busiest food street: Tate Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Case Western",
+     "count": 60,
+     "sub": "Busiest food street: Euclid Ave",
+     "map": "case-western-reserve-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Case Western. 60. Busiest food street: Euclid Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Michigan State",
+     "count": 84,
+     "sub": "Busiest food street: Grand River Ave",
+     "map": "michigan-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Michigan State. 84. Busiest food street: Grand River Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Tampa",
+     "count": 106,
+     "sub": "Busiest food street: Franklin St",
+     "map": "the-university-of-tampa",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Tampa. 106. Busiest food street: Franklin Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "SJSU",
+     "count": 140,
+     "sub": "Busiest food street: Santa Clara St",
+     "map": "san-jose-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: SJSU. 140."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Spartans school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:spartans",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:spartans|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "aggies-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-california-davis",
+     "text": "Which Aggies school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Texas A&M.",
+     "say": "Which Aggies school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Utah State",
+     "count": 3,
+     "sub": "Busiest food street: E 400 N",
+     "map": "utah-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Dead last: Utah State, with just 3. Pack a lunch."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "NC A&T",
+     "count": 15,
+     "sub": "Busiest food street: Elm St",
+     "map": "north-carolina-a-and-t-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: NC A&T. 15. Busiest food street: Elm Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "New Mexico State",
+     "count": 26,
+     "sub": "Busiest food street: E University Ave",
+     "map": "new-mexico-state-university-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: New Mexico State. 26. Busiest food street: University Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Texas A&M",
+     "count": 40,
+     "sub": "Busiest food street: University Dr",
+     "map": "texas-a-and-m-university-college-station",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Texas A&M. 40. Busiest food street: University Drive."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UC Davis",
+     "count": 43,
+     "sub": "Busiest food street: G St",
+     "map": "university-of-california-davis",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UC Davis. 43."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Aggies school.",
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:aggies",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:aggies|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-13",
+ "videos": [
+  {
+   "id": "trojans-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-southern-california",
+     "text": "Which Trojans school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Trojans school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Troy",
+     "count": 6,
+     "sub": "Busiest food street: S Brundidge St",
+     "map": "troy-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Dead last: Troy, with just 6. Busiest food street: Brundidge Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Virginia State",
+     "count": 8,
+     "sub": "Busiest food street: N Sycamore St",
+     "map": "virginia-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Virginia State. Just 8. Busiest food street: Sycamore Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Dakota State",
+     "count": 11,
+     "sub": "Busiest food street: 2nd St",
+     "map": "dakota-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Dakota State. 11. Busiest food street: 2nd Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UA Little Rock",
+     "count": 24,
+     "sub": "Busiest food street: S University Ave",
+     "map": "university-of-arkansas-at-little-rock",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UA Little Rock. 24. Busiest food street: University Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "USC",
+     "count": 94,
+     "sub": "Busiest food street: Figueroa St",
+     "map": "university-of-southern-california",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: USC. 94. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Trojans school.",
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:trojans",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:trojans|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "maac-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "marist-college",
+     "text": "Which MAAC school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which MAAC school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Quinnipiac",
+     "count": 1,
+     "sub": "Busiest food street: Whitney Ave",
+     "map": "quinnipiac-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Dead last: Quinnipiac, with just 1. Pack a lunch."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Fairfield",
+     "count": 3,
+     "sub": "Busiest food street: Post Rd",
+     "map": "fairfield-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Fairfield. Just 3. Busiest food street: Post Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Sacred Heart",
+     "count": 7,
+     "sub": "Busiest food street: Park Ave",
+     "map": "sacred-heart-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Sacred Heart. Just 7. Busiest food street: Park Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Merrimack College",
+     "count": 8,
+     "sub": "Busiest food street: Turnpike St",
+     "map": "merrimack-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Merrimack College. Just 8. Busiest food street: Turnpike Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Marist College",
+     "count": 24,
+     "sub": "Busiest food street: North Rd",
+     "map": "marist-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Marist College. 24. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another MAAC school.",
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:maac",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:maac|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  }
+ ],
+ "batch": "2026-12-13b"
+}

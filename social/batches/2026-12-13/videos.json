@@ -133,7 +133,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-102"
   },
   {
    "id": "rams-countdown",
@@ -252,7 +253,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-105"
   },
   {
    "id": "spartans-countdown",
@@ -361,7 +363,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-108"
   },
   {
    "id": "aggies-countdown",
@@ -456,7 +459,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-111"
   }
  ]
 }

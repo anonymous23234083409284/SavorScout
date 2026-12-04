@@ -465,6 +465,54 @@
    "what": "countdown: 6 schools whose teams are the Cardinals by w (#1 Catholic University 35, tease Louisville (3rd))",
    "status": "posted",
    "predicted": 1244
+  },
+  {
+   "date": "2026-12-13",
+   "video": "panthers-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 11 schools whose teams are the Panthers by w (#1 Georgia State 194, tease Pitt (2nd))",
+   "status": "posted",
+   "predicted": 1468
+  },
+  {
+   "date": "2026-12-13",
+   "video": "rams-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 8 schools whose teams are the Rams by w (#1 Suffolk 592)",
+   "status": "posted",
+   "predicted": 1728
+  },
+  {
+   "date": "2026-12-13",
+   "video": "spartans-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 6 schools whose teams are the Spartans by w (#1 SJSU 140, tease Michigan State (3rd))",
+   "status": "posted",
+   "predicted": 1447
+  },
+  {
+   "date": "2026-12-13",
+   "video": "aggies-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 5 schools whose teams are the Aggies by w (#1 UC Davis 43, tease Texas A&M (2nd))",
+   "status": "posted",
+   "predicted": 1507
+  },
+  {
+   "date": "2026-12-13",
+   "video": "trojans-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 5 schools whose teams are the Trojans by w (#1 USC 94)",
+   "status": "posted",
+   "predicted": 1729
+  },
+  {
+   "date": "2026-12-13",
+   "video": "big-east-short",
+   "experiment": "short",
+   "what": "short: 10 of the 11 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd))",
+   "status": "posted",
+   "predicted": 2818
   }
  ]
 }

@@ -22,4 +22,5 @@ and `scripts/make-near-pages.js` renders the pages. To add venues, add them to `
 Dec 4, 2026 wave (college football stadiums, concert venues and theaters, and more airports, hospitals,
 landmarks, malls, zoos, aquariums and museums: `venues.ALL4`): `python3 extract_venues4.py`, then
 `python3 match.py wave4` (writes `matched-wave4.json`), then `python3 verify4.py` for the hand-entered points,
-then `finalize.py`. Wallace Wade Stadium was dropped: Overture has no record of it to check a point against.
+then `finalize.py`. Wallace Wade Stadium was dropped (Overture has no record of it to check a point against), and so
+were the Gorge Amphitheatre and Alpine Valley Music Theatre (nothing, or 9 places, to eat within 4 miles).

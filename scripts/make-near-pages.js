@@ -139,7 +139,7 @@ const KINDS = {
     hubDesc: (n) => `Places to eat near ${n} college football stadiums, from the Big House to Kyle Field and Neyland Stadium, closest first, with addresses and distances.` },
   concert: { hub: "concert-venues", crumb: "Concert venues", one: "venue", label: "Concert venue or theater", schema: "MusicVenue",
     hubTitle: "Restaurants Near Concert Venues and Theaters",
-    hubIntro: (n) => `${n} US concert venues, amphitheaters and theaters, from the Hollywood Bowl and Carnegie Hall to Sphere and the Gorge, each with the places to eat around it, closest first: dinner before the show.`,
+    hubIntro: (n) => `${n} US concert venues, amphitheaters and theaters, from the Hollywood Bowl and Carnegie Hall to Sphere and Wolf Trap, each with the places to eat around it, closest first: dinner before the show.`,
     hubDesc: (n) => `Places to eat near ${n} US concert venues and theaters, from the Hollywood Bowl to Carnegie Hall and Sphere, closest first, with addresses and distances.` },
   casino: { hub: "casinos", crumb: "Casinos", one: "resort", label: "Casino resort", schema: "Casino",
     hubTitle: "Restaurants Near Casinos",

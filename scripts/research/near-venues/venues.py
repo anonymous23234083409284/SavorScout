@@ -740,7 +740,6 @@ CONCERT = [
     ("concert", "Segerstrom Center for the Arts", "Costa Mesa", "CA", "", ""),
     ("concert", "Sphere", "Las Vegas", "NV", "", "Sphere Las Vegas|Las Vegas Sphere"),
     ("concert", "The Smith Center for the Performing Arts", "Las Vegas", "NV", "Downtown Las Vegas", "Smith Center"),
-    ("concert", "The Gorge Amphitheatre", "George", "WA", "", "Gorge Amphitheatre"),
     ("concert", "Carnegie Hall", "New York", "NY", "Midtown Manhattan", ""),
     ("concert", "Apollo Theater", "New York", "NY", "Harlem", ""),
     ("concert", "Beacon Theatre", "New York", "NY", "Upper West Side", ""),
@@ -758,7 +757,6 @@ CONCERT = [
     ("concert", "Moody Center", "Austin", "TX", "", ""),
     ("concert", "Blossom Music Center", "Cuyahoga Falls", "OH", "", ""),
     ("concert", "Pine Knob Music Theatre", "Clarkston", "MI", "", ""),
-    ("concert", "Alpine Valley Music Theatre", "East Troy", "WI", "", ""),
     ("concert", "Straz Center for the Performing Arts", "Tampa", "FL", "Downtown Tampa", "David A. Straz Jr. Center for the Performing Arts"),
 ]
 AIRPORTS2 = [

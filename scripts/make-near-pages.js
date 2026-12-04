@@ -133,6 +133,14 @@ const KINDS = {
     hubTitle: "Restaurants Near Cruise Ports",
     hubIntro: (n) => `${n} US cruise ports and terminals, from PortMiami and Port Canaveral to Galveston and Seattle, each with the places to eat around it, closest first, for before you board or after you get off.`,
     hubDesc: (n) => `Places to eat near ${n} US cruise ports, from PortMiami to Port Canaveral and Galveston, closest first, with addresses and distances.` },
+  college: { hub: "college-stadiums", crumb: "College stadiums", one: "stadium", label: "College stadium", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near College Football Stadiums",
+    hubIntro: (n) => `${n} college football stadiums, from Michigan Stadium and Ohio Stadium to Kyle Field and the Rose Bowl, each with the places to eat around it, closest first: before kickoff or after the game.`,
+    hubDesc: (n) => `Places to eat near ${n} college football stadiums, from the Big House to Kyle Field and Neyland Stadium, closest first, with addresses and distances.` },
+  concert: { hub: "concert-venues", crumb: "Concert venues", one: "venue", label: "Concert venue or theater", schema: "MusicVenue",
+    hubTitle: "Restaurants Near Concert Venues and Theaters",
+    hubIntro: (n) => `${n} US concert venues, amphitheaters and theaters, from the Hollywood Bowl and Carnegie Hall to Sphere and the Gorge, each with the places to eat around it, closest first: dinner before the show.`,
+    hubDesc: (n) => `Places to eat near ${n} US concert venues and theaters, from the Hollywood Bowl to Carnegie Hall and Sphere, closest first, with addresses and distances.` },
   casino: { hub: "casinos", crumb: "Casinos", one: "resort", label: "Casino resort", schema: "Casino",
     hubTitle: "Restaurants Near Casinos",
     hubIntro: (n) => `${n} big US casino resorts, from the Las Vegas Strip to Atlantic City and Connecticut, each with the places to eat in and around it, closest first.`,
@@ -140,7 +148,7 @@ const KINDS = {
 };
 /* Measured from the middle of a big site, so the first half mile is the site itself. */
 const WIDE = new Set(["themepark", "natpark"]);
-const ORDER = ["themepark", "attraction", "stadium", "ballpark", "arena", "casino", "mall", "zoo", "aquarium", "museum",
+const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "arena", "concert", "casino", "mall", "zoo", "aquarium", "museum",
   "natpark", "convention", "airport", "cruiseport", "station", "hospital"];
 
 /* Names these venues had until recently, which people still search by. Each
@@ -293,11 +301,12 @@ const LEDE = {
   station: { why: ", for before or after a train", inside: "The very closest can be inside the station." },
   cruiseport: { why: ", for before you board or after you get off", inside: "The very closest can be inside the terminal." },
   casino: { inside: "The closest listings are likely inside the resort itself." },
+  concert: { why: ", for dinner before the show", inside: "The very closest listings can be inside the venue itself." },
 };
 
 /* "in Midtown Manhattan", "in the Upper East Side", "on the Las Vegas Strip". */
-const ON_THE = /^(Las Vegas Strip|Boardwalk|National Mall|Embarcadero|The Embarcadero)$/;
-const THE = /^(Upper|Lower) (East|West) Side$|^(West Loop|Meadowlands|Marina District|Seaport|French Quarter|Inner Harbor|Museum Campus|Museum District|Warehouse District|Channel District|Gaslamp Quarter)$/;
+const ON_THE = /^(Las Vegas Strip|Boardwalk|National Mall|Embarcadero|The Embarcadero|North Shore)$/;
+const THE = /^(Upper|Lower) (East|West) Side$|^(West Loop|Meadowlands|Marina District|Seaport|French Quarter|Inner Harbor|Museum Campus|Museum District|Warehouse District|Channel District|Gaslamp Quarter|Pearl District|Arts District|Meatpacking District|Loop|Embarcadero)$/;
 const inArea = (a) => {
   const x = a.replace(/^The /, "the ");
   return ON_THE.test(a) ? `on the ${x.replace(/^the /, "")}` : THE.test(a) ? `in the ${x}` : `in ${x}`;
@@ -510,12 +519,12 @@ ${states.map((st) => `
   const url = `${ORIGIN}/near/`;
   const trail = [HOME, HUB];
   const title = "Restaurants Near Stadiums, Theme Parks, Airports and More";
-  const desc = `Places to eat near ${VENUES.length} US theme parks, landmarks, stadiums, casinos, malls, zoos, museums, ` +
-    "national parks, airports, cruise ports and more, closest first, with addresses and distances, from open map data.";
+  const desc = `Places to eat near ${VENUES.length} US theme parks, landmarks, stadiums, college stadiums, concert venues, casinos, malls, ` +
+    "zoos, museums, airports and more, closest first, with addresses and distances, from open map data.";
   const body = `      ${crumbHtml(trail)}
       <h1>Restaurants near stadiums, theme parks, airports and more</h1>
       <p class="lede">
-        Going to a game, a theme park, a museum or the mall, seeing the sights, catching a flight or a cruise, or visiting someone in hospital: each page below lists the places to
+        Going to a game, a concert, a theme park, a museum or the mall, seeing the sights, catching a flight or a cruise, or visiting someone in hospital: each page below lists the places to
         eat around one venue, closest first, with addresses and straight-line distances. ${fmt(VENUES.length)} venues
         across the US, from open map data. No ratings or hours, because the data has none; the lists say what is there.
       </p>

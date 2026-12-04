@@ -8,8 +8,14 @@ import pyarrow.parquet as pq
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from venues import ALL
+from venues import ALL, ALL4
 ONLY = set(sys.argv[1].split(',')) if len(sys.argv) > 1 else None   # e.g. convention,themepark
+# `match.py wave4` matches only the Dec 4 additions (venues.ALL4) and writes matched-wave4.json.
+if ONLY == {"wave4"}:
+    ALL, ONLY = ALL4, None
+    WAVE = "-wave4"
+else:
+    WAVE = ""
 # Only where the place is certain and Overture has no usable record under the current or former name.
 MANUAL = {"Mortgage Matchup Center": (33.44573, -112.07121)}
 
@@ -28,7 +34,7 @@ def km(a, b, c, d):
 # Stadiums, arenas, airports and hospitals by category (extract_venues.py); theme parks and convention centers
 # by category or name (extract_venues2.py, which repeats some rows: the same id is read once).
 rows, ids = [], set()
-for f in ("/tmp/overture-us-venues.parquet", "/tmp/overture-us-venues2.parquet", "/tmp/overture-us-venues3.parquet"):
+for f in ("/tmp/overture-us-venues.parquet", "/tmp/overture-us-venues2.parquet", "/tmp/overture-us-venues3.parquet", "/tmp/overture-us-venues4.parquet"):
     if not os.path.exists(f):
         continue
     for r in pq.read_table(f, columns=["id", "name", "cat", "conf", "x", "y", "addr"]).to_pylist():
@@ -81,5 +87,5 @@ for kind, name, loc, st, extra, aka in ALL:
     out.append({"kind": kind, "n": name, "c": loc, "r": st, "extra": extra, "aka": names[1:], "lat": round(lat, 6),
                 "lng": round(lng, 6), "ov": ov, "street": street, "cluster": len(members)})
 print("\n".join(report))
-json.dump(out, open(f"{HERE}/matched{'-' + '-'.join(sorted(ONLY)) if ONLY else ''}.json", "w"), indent=1)
+json.dump(out, open(f"{HERE}/matched{WAVE or ('-' + '-'.join(sorted(ONLY)) if ONLY else '')}.json", "w"), indent=1)
 print(len(out), "located of", len(ALL), file=sys.stderr)

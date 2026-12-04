@@ -18,3 +18,8 @@ How `scripts/data/near-points.json` was made (Nov 28, 2026). Run in order, from 
 
 Then `scripts/fetch-nearby-places.py` builds `scripts/data/near-places.json` (the places around each venue)
 and `scripts/make-near-pages.js` renders the pages. To add venues, add them to `venues.py` and run steps 3-5.
+
+Dec 4, 2026 wave (college football stadiums, concert venues and theaters, and more airports, hospitals,
+landmarks, malls, zoos, aquariums and museums: `venues.ALL4`): `python3 extract_venues4.py`, then
+`python3 match.py wave4` (writes `matched-wave4.json`), then `python3 verify4.py` for the hand-entered points,
+then `finalize.py`. Wallace Wade Stadium was dropped: Overture has no record of it to check a point against.

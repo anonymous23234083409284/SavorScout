@@ -80,15 +80,34 @@ FIX = {
  "ARIA Resort & Casino": (36.1073, -115.1766),
  "Perot Museum of Nature and Science": (32.78667, -96.80666), "Cruise Maryland Terminal": (39.26518, -76.59844),
  "Flynn Cruiseport Boston": (42.34365, -71.03303),
+ # Dec 4 wave, each checked against an Overture record of the venue within 0.4 km (verify4.py).
+ "Neyland Stadium": (35.9550, -83.9250), "Sanford Stadium": (33.9497, -83.3733), "Kinnick Stadium": (41.6586, -91.5511),
+ "Vaught-Hemingway Stadium": (34.3617, -89.5344), "Jack Trice Stadium": (42.0140, -93.6358),
+ "California Memorial Stadium": (37.8712, -122.2508), "Hollywood Palladium": (34.0980, -118.3245),
+ "Walt Disney Concert Hall": (34.0553, -118.2498), "Apollo Theater": (40.8100, -73.9500),
+ "Saratoga Performing Arts Center": (43.0574, -73.8045), "Mann Center for the Performing Arts": (39.9816, -75.2242),
+ "Kia Forum": (33.9583, -118.3419), "The Gorge Amphitheatre": (47.1014, -119.9956), "Sphere": (36.1209, -115.1621),
+ "Chicago Theatre": (41.8854, -87.6273), "Straz Center for the Performing Arts": (27.9520, -82.4627),
+ "Milwaukee Mitchell International Airport": (42.9474, -87.8971), "Rhode Island T. F. Green International Airport": (41.7239, -71.4281),
+ "Louisville Muhammad Ali International Airport": (38.1744, -85.7360), "Keck Hospital of USC": (34.0617, -118.2036),
+ "Robert Wood Johnson University Hospital": (40.4950, -74.4520), "The Queen's Medical Center": (21.3080, -157.8530),
+ "Universal CityWalk Hollywood": (34.1365, -118.3530), "The Shops at La Cantera": (29.5935, -98.6150),
+ "Virginia Zoo": (36.8768, -76.2771), "Brevard Zoo": (28.2245, -80.7147), "Mote Marine Laboratory & Aquarium": (27.3326, -82.5776),
+ "Long Island Aquarium": (40.9185, -72.6565), "The Mob Museum": (36.1728, -115.1410), "Milwaukee Art Museum": (43.0400, -87.8970),
+ "Carnegie Museum of Natural History": (40.4433, -79.9497),
 }
 sys.path.insert(0, HERE)
-from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS, CONVENTION, PARKS, ALL3
-ALL = NFL + MLB + ARENAS + AIRPORTS + HOSPITALS + CONVENTION + PARKS + ALL3
-AREA_KINDS = {x[0] for x in ALL3}   # their fifth field is where they are, not a team
+from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS, CONVENTION, PARKS, ALL3, ALL4
+ALL = NFL + MLB + ARENAS + AIRPORTS + HOSPITALS + CONVENTION + PARKS + ALL3 + ALL4
+AREA_KINDS = {x[0] for x in ALL3} | {"concert"}   # their fifth field is where they are, not a team
 # The point for "Mayo Clinic Hospital, Saint Marys Campus" landed on Mayo's downtown campus (the Gonda and
 # Mayo buildings), which is where most visitors spend their day, so the page is for that.
 RENAME = {"Mayo Clinic Hospital, Saint Marys Campus": ("Mayo Clinic", ["Mayo Clinic Rochester"])}
 SLUG = {
+ "Memorial Stadium": "memorial-stadium-lincoln", "University Hospital": "university-hospital-san-antonio",
+ "Penn State Health Milton S. Hershey Medical Center": "hershey-medical-center", "Sphere": "sphere-las-vegas",
+ "Fox Theatre": "fox-theatre-atlanta", "Dell Seton Medical Center at The University of Texas": "dell-seton-medical-center",
+ "Banner - University Medical Center Phoenix": "banner-university-medical-center-phoenix",
  "NewYork-Presbyterian/Weill Cornell Medical Center": "newyork-presbyterian-weill-cornell",
  "NewYork-Presbyterian/Columbia University Irving Medical Center": "newyork-presbyterian-columbia",
  "Ann & Robert H. Lurie Children's Hospital of Chicago": "lurie-childrens-hospital-chicago",
@@ -109,6 +128,26 @@ SLUG = {
 }
 # How people search the long names: tried in titles before the full name when the full name will not fit.
 SHORT = {
+ "Darrell K Royal-Texas Memorial Stadium": ["DKR-Texas Memorial Stadium", "Texas Memorial Stadium"],
+ "Michigan Stadium": ["The Big House"], "Ohio Stadium": ["The Horseshoe"],
+ "Ben Hill Griffin Stadium": ["The Swamp"], "Los Angeles Memorial Coliseum": ["LA Coliseum"],
+ "Donald W. Reynolds Razorback Stadium": ["Razorback Stadium"], "Gaylord Family Oklahoma Memorial Stadium": ["OU Memorial Stadium"],
+ "Navy-Marine Corps Memorial Stadium": ["Navy-Marine Corps Stadium"], "Clemson Memorial Stadium": ["Clemson's Death Valley"],
+ "Memorial Stadium": ["Nebraska's Memorial Stadium"], "Kenan Memorial Stadium": ["Kenan Stadium"],
+ "The Smith Center for the Performing Arts": ["The Smith Center"], "Wolf Trap": ["Wolf Trap"],
+ "Saratoga Performing Arts Center": ["SPAC"], "Mann Center for the Performing Arts": ["The Mann"],
+ "Kauffman Center for the Performing Arts": ["Kauffman Center"], "Segerstrom Center for the Arts": ["Segerstrom Center"],
+ "Straz Center for the Performing Arts": ["Straz Center"], "The Gorge Amphitheatre": ["The Gorge"],
+ "Penn State Health Milton S. Hershey Medical Center": ["Hershey Medical Center"],
+ "Dell Seton Medical Center at The University of Texas": ["Dell Seton Medical Center"],
+ "Banner - University Medical Center Phoenix": ["Banner University Medical Center"],
+ "Atrium Health Carolinas Medical Center": ["Carolinas Medical Center"], "Orlando Regional Medical Center": ["ORMC"],
+ "MedStar Georgetown University Hospital": ["Georgetown University Hospital"],
+ "United States Holocaust Memorial Museum": ["Holocaust Museum"], "Whitney Museum of American Art": ["The Whitney"],
+ "San Francisco Museum of Modern Art": ["SFMOMA"], "John F. Kennedy Presidential Library and Museum": ["JFK Library"],
+ "Louisville Slugger Museum & Factory": ["Louisville Slugger Museum"], "Mote Marine Laboratory & Aquarium": ["Mote Aquarium"],
+ "Point Defiance Zoo & Aquarium": ["Point Defiance Zoo"], "Brookfield Place New York": ["Brookfield Place"],
+
  "Massachusetts General Hospital": ["Mass General"], "Brigham and Women's Hospital": ["Brigham and Women's"],
  "Beth Israel Deaconess Medical Center": ["Beth Israel Deaconess"],
  "NewYork-Presbyterian/Weill Cornell Medical Center": ["NewYork-Presbyterian Weill Cornell", "Weill Cornell Medical Center"],
@@ -170,7 +209,7 @@ SHORT = {
 }
 
 # How people search each airport, for titles (the code is added where the name lacks it).
-AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Airport', 'ORD': "O'Hare Airport", 'LAX': 'LAX', 'JFK': 'JFK Airport', 'LAS': 'Las Vegas Airport', 'MCO': 'Orlando Airport', 'MIA': 'Miami Airport', 'CLT': 'Charlotte Airport', 'SEA': 'Sea-Tac Airport', 'PHX': 'Phoenix Sky Harbor', 'EWR': 'Newark Airport', 'SFO': 'SFO', 'IAH': 'Houston Bush Airport', 'BOS': 'Logan Airport', 'FLL': 'Fort Lauderdale Airport', 'MSP': 'MSP Airport', 'LGA': 'LaGuardia Airport', 'DTW': 'Detroit Metro Airport', 'PHL': 'Philadelphia Airport', 'SLC': 'Salt Lake City Airport', 'BWI': 'BWI Airport', 'DCA': 'Reagan National Airport', 'SAN': 'San Diego Airport', 'IAD': 'Dulles Airport', 'TPA': 'Tampa Airport', 'BNA': 'Nashville Airport', 'AUS': 'Austin Airport', 'MDW': 'Midway Airport', 'HNL': 'Honolulu Airport', 'DAL': 'Dallas Love Field', 'PDX': 'Portland Airport', 'STL': 'St. Louis Airport', 'RDU': 'RDU Airport', 'HOU': 'Hobby Airport', 'SMF': 'Sacramento Airport', 'MSY': 'New Orleans Airport', 'SJC': 'San Jose Airport', 'SNA': 'John Wayne Airport', 'MCI': 'Kansas City Airport', 'OAK': 'Oakland Airport', 'SAT': 'San Antonio Airport', 'RSW': 'Fort Myers Airport', 'CLE': 'Cleveland Airport', 'IND': 'Indianapolis Airport', 'PIT': 'Pittsburgh Airport', 'CVG': 'CVG Airport', 'CMH': 'Columbus Airport', 'PBI': 'Palm Beach Airport'}
+AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Airport', 'ORD': "O'Hare Airport", 'LAX': 'LAX', 'JFK': 'JFK Airport', 'LAS': 'Las Vegas Airport', 'MCO': 'Orlando Airport', 'MIA': 'Miami Airport', 'CLT': 'Charlotte Airport', 'SEA': 'Sea-Tac Airport', 'PHX': 'Phoenix Sky Harbor', 'EWR': 'Newark Airport', 'SFO': 'SFO', 'IAH': 'Houston Bush Airport', 'BOS': 'Logan Airport', 'FLL': 'Fort Lauderdale Airport', 'MSP': 'MSP Airport', 'LGA': 'LaGuardia Airport', 'DTW': 'Detroit Metro Airport', 'PHL': 'Philadelphia Airport', 'SLC': 'Salt Lake City Airport', 'BWI': 'BWI Airport', 'DCA': 'Reagan National Airport', 'SAN': 'San Diego Airport', 'IAD': 'Dulles Airport', 'TPA': 'Tampa Airport', 'BNA': 'Nashville Airport', 'AUS': 'Austin Airport', 'MDW': 'Midway Airport', 'HNL': 'Honolulu Airport', 'DAL': 'Dallas Love Field', 'PDX': 'Portland Airport', 'STL': 'St. Louis Airport', 'RDU': 'RDU Airport', 'HOU': 'Hobby Airport', 'SMF': 'Sacramento Airport', 'MSY': 'New Orleans Airport', 'SJC': 'San Jose Airport', 'SNA': 'John Wayne Airport', 'MCI': 'Kansas City Airport', 'OAK': 'Oakland Airport', 'SAT': 'San Antonio Airport', 'RSW': 'Fort Myers Airport', 'CLE': 'Cleveland Airport', 'IND': 'Indianapolis Airport', 'PIT': 'Pittsburgh Airport', 'CVG': 'CVG Airport', 'CMH': 'Columbus Airport', 'PBI': 'Palm Beach Airport', 'ONT': 'Ontario Airport', 'BUR': 'Burbank Airport', 'LGB': 'Long Beach Airport', 'PSP': 'Palm Springs Airport', 'ABQ': 'Albuquerque Airport', 'ANC': 'Anchorage Airport', 'BUF': 'Buffalo Airport', 'ALB': 'Albany Airport', 'SYR': 'Syracuse Airport', 'HPN': 'Westchester Airport', 'JAX': 'Jacksonville Airport', 'SFB': 'Sanford Airport', 'SRQ': 'Sarasota Airport', 'PNS': 'Pensacola Airport', 'MEM': 'Memphis Airport', 'TYS': 'Knoxville Airport', 'MKE': 'Milwaukee Airport', 'ORF': 'Norfolk Airport', 'RIC': 'Richmond Airport', 'OKC': 'OKC Airport', 'OMA': 'Omaha Airport', 'RNO': 'Reno Airport', 'BOI': 'Boise Airport', 'CHS': 'Charleston Airport', 'GSP': 'GSP Airport', 'MYR': 'Myrtle Beach Airport', 'TUS': 'Tucson Airport', 'ELP': 'El Paso Airport', 'BDL': 'Bradley Airport', 'PVD': 'Providence Airport', 'SDF': 'Louisville Airport', 'BHM': 'Birmingham Airport', 'SAV': 'Savannah Airport', 'DSM': 'Des Moines Airport', 'GRR': 'Grand Rapids Airport', 'GEG': 'Spokane Airport', 'LIT': 'Little Rock Airport', 'GSO': 'Greensboro Airport', 'COS': 'Colorado Springs Airport', 'OGG': 'Maui Airport', 'KOA': 'Kona Airport', 'LIH': 'Lihue Airport'}
 
 def slugify(name):
     import unicodedata

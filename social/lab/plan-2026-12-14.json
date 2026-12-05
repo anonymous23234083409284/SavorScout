@@ -1,0 +1,279 @@
+{
+ "date": "2026-12-14",
+ "videos_learned_from": 73,
+ "r2_views": 0.52,
+ "chosen": [
+  {
+   "id": "system:ul|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 8 of the 9 UL System universities by w (#1 UL Lafayette 26)",
+   "views_mid": 484,
+   "views_lo": 156,
+   "views_hi": 1498,
+   "win_rate": 0.183,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); + grouping by university system (UC, Cal State); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:bobcats|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 5 schools whose teams are the Bobcats by w (#1 Texas State 79)",
+   "views_mid": 767,
+   "views_lo": 156,
+   "views_hi": 3745,
+   "win_rate": 0.103,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; - more famous schools on screen (+1 tier); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "system:tamus|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 9 Texas A&M System universities by w (#1 Texas A&M 40)",
+   "views_mid": 648,
+   "views_lo": 223,
+   "views_hi": 1881,
+   "win_rate": 0.397,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + grouping by university system (UC, Cal State); - more famous schools on screen (+1 tier); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:cougars|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: 9 schools whose teams are the Cougars by w (#1 College of Charleston 180, tease Washington State (8th))",
+   "views_mid": 1277,
+   "views_lo": 333,
+   "views_hi": 4882,
+   "win_rate": 0.163,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; - more famous schools on screen (+1 tier); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ],
+ "top": [
+  {
+   "id": "system:uc|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: All 9 UC campuses by w (#1 UC Berkeley 277, tease UCLA (5th))",
+   "views_mid": 6637,
+   "views_lo": 1274,
+   "views_hi": 34538,
+   "win_rate": 0.767,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:big-east|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 10 of the 11 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd))",
+   "views_mid": 5010,
+   "views_lo": 943,
+   "views_hi": 26596,
+   "win_rate": 0.693,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state:AL|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Alabama universities with 10,000+ students by w (#1 UAB 109, tease Alabama (2nd))",
+   "views_mid": 3610,
+   "views_lo": 801,
+   "views_hi": 16249,
+   "win_rate": 0.527,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state5k:AL|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Alabama colleges with 5,000+ students by w (#1 UAB 109, tease Alabama (2nd))",
+   "views_mid": 3610,
+   "views_lo": 801,
+   "views_hi": 16249,
+   "win_rate": 0.53,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:flagships|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 3072,
+   "views_lo": 459,
+   "views_hi": 20515,
+   "win_rate": 0.27,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Michigan 1d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:acc|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: All 18 ACC schools by w (#1 UC Berkeley 277, tease Stanford (12th))",
+   "views_mid": 3057,
+   "views_lo": 624,
+   "views_hi": 14939,
+   "win_rate": 0.18,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + one more school in the ranking; teased Stanford 7d ago (-0.3); finals: students eating near campus at odd hours (+0.1); college basketball season (+0.05)"
+  },
+  {
+   "id": "group:cougars|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 9 schools whose teams are the Cougars by w (#1 College of Charleston 180, tease Washington State (8th))",
+   "views_mid": 3015,
+   "views_lo": 469,
+   "views_hi": 19341,
+   "win_rate": 0.37,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "system:uc|w|countdown",
+   "format": "countdown",
+   "slot": null,
+   "new": [],
+   "what": "countdown: All 9 UC campuses by w (#1 UC Berkeley 277, tease UCLA (5th))",
+   "views_mid": 2813,
+   "views_lo": 939,
+   "views_hi": 8424,
+   "win_rate": 0.94,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + grouping by university system (UC, Cal State); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:tech|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "views_mid": 2533,
+   "views_lo": 397,
+   "views_hi": 16118,
+   "win_rate": 0.22,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased MIT 2d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "city:Washington-DC|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_city",
+    "short"
+   ],
+   "what": "short: Washington colleges with 5,000+ students by w (#1 GW 280, tease Georgetown (3rd))",
+   "views_mid": 2432,
+   "views_lo": 433,
+   "views_hi": 13624,
+   "win_rate": 0.273,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "famous:20|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 20 famous American universities by street (#1 NYU 190, tease Harvard (4th))",
+   "views_mid": 2367,
+   "views_lo": 281,
+   "views_hi": 19856,
+   "win_rate": 0.203,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; same grouping 9d ago (-0.25); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "famous:20|mile|part2",
+   "format": "part2",
+   "slot": null,
+   "new": [
+    "part2"
+   ],
+   "what": "part2: 20 famous American universities by mile (#1 NYU 4608, tease Harvard (7th))",
+   "views_mid": 2255,
+   "views_lo": 388,
+   "views_hi": 13077,
+   "win_rate": 0.333,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + a famous-schools grouping; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:jesuit|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th))",
+   "views_mid": 2222,
+   "views_lo": 332,
+   "views_hi": 14820,
+   "win_rate": 0.283,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:hbcu|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 20 HBCUs by w (#1 Howard 77)",
+   "views_mid": 2215,
+   "views_lo": 309,
+   "views_hi": 15836,
+   "win_rate": 0.33,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:trojans|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 5 schools whose teams are the Trojans by street (#1 USC 67)",
+   "views_mid": 2184,
+   "views_lo": 250,
+   "views_hi": 18958,
+   "win_rate": 0.237,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; same grouping 1d ago (-0.25); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ]
+}

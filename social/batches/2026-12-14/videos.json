@@ -1,0 +1,465 @@
+{
+ "date": "2026-12-14",
+ "videos": [
+  {
+   "id": "ul-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-louisiana-at-lafayette",
+     "text": "Which UL System university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which UL System university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "8 of the 9 UL System universities",
+     "rows": [
+      [
+       "8",
+       "Nicholls State",
+       "2"
+      ],
+      [
+       "7",
+       "Grambling State",
+       "7"
+      ],
+      [
+       "6",
+       "Southeastern Louisiana",
+       "9"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Nicholls State, with just 2. Pack a lunch. Grambling State, 7. Southeastern Louisiana, 9."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "University of New Orleans",
+     "count": 10,
+     "sub": "Busiest food street: Franklin Ave",
+     "map": "university-of-new-orleans",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: University of New Orleans. 10. Busiest food street: Franklin Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Northwestern State",
+     "count": 11,
+     "sub": "Busiest food street: Front St",
+     "map": "northwestern-state-university-of-louisiana",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Northwestern State. 11. Busiest food street: Front Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "McNeese State",
+     "count": 17,
+     "sub": "Busiest food street: Ryan St",
+     "map": "mcneese-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: McNeese State. 17. Busiest food street: Ryan Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Louisiana Tech",
+     "count": 21,
+     "sub": "Busiest food street: W California Ave",
+     "map": "louisiana-tech-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Louisiana Tech. 21. Busiest food street: California Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UL Lafayette",
+     "count": 26,
+     "sub": "Busiest food street: Jefferson St",
+     "map": "university-of-louisiana-at-lafayette",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UL Lafayette. 26."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another UL System school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "system:ul",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "system:ul|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-120"
+  },
+  {
+   "id": "bobcats-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "texas-state-university",
+     "text": "Which Bobcats school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Bobcats school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Quinnipiac",
+     "count": 1,
+     "sub": "Busiest food street: Whitney Ave",
+     "map": "quinnipiac-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Dead last: Quinnipiac, with just 1. Pack a lunch."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Montana State",
+     "count": 15,
+     "sub": "Busiest food street: W Main St",
+     "map": "montana-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Montana State. 15. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Georgia College",
+     "count": 33,
+     "sub": "Busiest food street: Hancock St",
+     "map": "georgia-college-and-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Georgia College. 33. Busiest food street: Hancock Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Ohio University",
+     "count": 63,
+     "sub": "Busiest food street: Court St",
+     "map": "ohio-university-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Ohio University. 63. Busiest food street: Court Street."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "Texas State",
+     "count": 79,
+     "sub": "Busiest food street: LBJ Dr",
+     "map": "texas-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Texas State. 79."
+    }
+   ],
+   "lab": {
+    "key": "group:bobcats",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:bobcats|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-123"
+  },
+  {
+   "id": "tamus-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "texas-a-and-m-university-college-station",
+     "text": "Which Texas A&M System university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Texas A&M System university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "9 Texas A&M System universities",
+     "rows": [
+      [
+       "9",
+       "Texas A&M-San Antonio",
+       "0"
+      ],
+      [
+       "8",
+       "Prairie View A&M",
+       "1"
+      ],
+      [
+       "7",
+       "Texas A&M International",
+       "2"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Texas A&M-San Antonio. Zero. Pack a lunch. Prairie View A&M, 1. Texas A&M International, 2."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Texas A&M-Kingsville",
+     "count": 9,
+     "sub": "Tied with Texas A&M-Corpus Christi for 5th. Busiest food street: W King Ave",
+     "map": "texas-a-and-m-university-kingsville",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Texas A&M-Kingsville. Just 9."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Texas A&M-Corpus Christi",
+     "count": 9,
+     "sub": "Tied with Texas A&M-Kingsville for 5th. Busiest food street: Ocean Dr",
+     "map": "texas-a-and-m-university-corpus-christi",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 5: Texas A&M-Corpus Christi. Just 9."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "East Texas A&M",
+     "count": 15,
+     "sub": "Busiest food street: Live Oak St",
+     "map": "texas-a-and-m-university-commerce",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: East Texas A&M. 15. Busiest food street: Live Oak Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Tarleton State",
+     "count": 20,
+     "sub": "Busiest food street: W Washington St",
+     "map": "tarleton-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Tarleton State. 20. Busiest food street: Washington Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "West Texas A&M",
+     "count": 23,
+     "sub": "Busiest food street: 23rd St",
+     "map": "west-texas-a-and-m-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: West Texas A&M. 23. Busiest food street: 23rd Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Texas A&M",
+     "count": 40,
+     "sub": "Busiest food street: University Dr",
+     "map": "texas-a-and-m-university-college-station",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Texas A&M. 40."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Texas A&M System school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "system:tamus",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "system:tamus|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-126"
+  },
+  {
+   "id": "cougars-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "college-of-charleston",
+     "text": "Which Cougars school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Washington State.",
+     "say": "Which Cougars school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 6,
+     "style": "list",
+     "title": "9 schools whose teams are the Cougars",
+     "rows": [
+      [
+       "9",
+       "SIU Edwardsville",
+       "0"
+      ],
+      [
+       "8",
+       "Washington State",
+       "8"
+      ],
+      [
+       "7",
+       "Columbus State",
+       "14"
+      ],
+      [
+       "6",
+       "Kean",
+       "18"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: SIU Edwardsville. Zero. Pack a lunch. Washington State, 8. Columbus State, 14. Kean, 18."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Houston",
+     "count": 20,
+     "sub": "Busiest food street: Scott St",
+     "map": "university-of-houston",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Houston. 20. Busiest food street: Scott Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "CSU San Marcos",
+     "count": 22,
+     "sub": "Busiest food street: Twin Oaks Valley Rd",
+     "map": "california-state-university-san-marcos",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: CSU San Marcos. 22. Busiest food street: Twin Oaks Valley Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "BYU",
+     "count": 29,
+     "sub": "Busiest food street: N Freedom Blvd",
+     "map": "brigham-young-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: BYU. 29. Busiest food street: Freedom Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Azusa Pacific",
+     "count": 74,
+     "sub": "Busiest food street: Alosta Ave",
+     "map": "azusa-pacific-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Azusa Pacific. 74. Busiest food street: Alosta Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "College of Charleston",
+     "count": 180,
+     "sub": "Busiest food street: King St",
+     "map": "college-of-charleston",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: College of Charleston. 180. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Cougars school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:cougars",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:cougars|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-129"
+  }
+ ]
+}

@@ -513,6 +513,30 @@
    "what": "short: 10 of the 11 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd))",
    "status": "posted",
    "predicted": 2818
+  },
+  {
+   "date": "2026-12-14",
+   "video": "bobcats-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 5 schools whose teams are the Bobcats by w (#1 Texas State 79)",
+   "status": "posted",
+   "predicted": 767
+  },
+  {
+   "date": "2026-12-14",
+   "video": "cougars-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 9 schools whose teams are the Cougars by w (#1 College of Charleston 180, tease Washington State (8th))",
+   "status": "posted",
+   "predicted": 1277
+  },
+  {
+   "date": "2026-12-14",
+   "video": "golden-eagles-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 5 schools whose teams are the Golden Eagles by w (#1 Southern Miss 52)",
+   "status": "posted",
+   "predicted": 734
   }
  ]
 }

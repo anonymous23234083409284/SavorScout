@@ -1,0 +1,126 @@
+{
+ "tiktok": [
+  {
+   "video": "golden-eagles-countdown",
+   "at": "2026-12-14T16:48:00-05:00",
+   "text": "Marquette is 2nd 👀 Which Golden Eagles school has the most restaurants within a 10-minute walk? Send this to a friend at another Golden Eagles school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#southernmiss #marquette #tennesseetech #collegelife #collegefood"
+  },
+  {
+   "video": "ma-countdown",
+   "at": "2026-12-14T19:51:00-05:00",
+   "text": "MIT is 3rd 👀 Which big Massachusetts university has the most restaurants within a 10-minute walk? Send this to your friend at another Massachusetts school.\n\n#harvard #northeastern #mit #collegelife #collegefood"
+  }
+ ],
+ "twitter": [
+  {
+   "id": "x-golden-eagles-countdown",
+   "at": "2026-12-14T16:48:00-05:00",
+   "card": "golden-eagles-countdown",
+   "thread": [
+    "Southern Miss has the most restaurants within a 10-minute walk of campus of any Golden Eagles school. Marquette is 8 behind.\n\n5 schools whose teams are the Golden Eagles:",
+    "1. Southern Miss: 52\n2. Marquette: 44\n3. Tennessee Tech: 22\n4. Cal State LA: 14\n4. Oral Roberts: 14",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "t-golden-eagles-countdown",
+   "at": "2026-12-14T16:48:00-05:00",
+   "card": "golden-eagles-countdown",
+   "topic": "Golden Eagles",
+   "thread": [
+    "Southern Miss has the most restaurants within a 10-minute walk of campus of any Golden Eagles school. Marquette is 8 behind. 5 schools whose teams are the Golden Eagles:\n\nSouthern Miss 52, Marquette 44, Tennessee Tech 22, Cal State LA 14, Oral Roberts 14.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "cards": {
+  "golden-eagles-countdown": {
+   "type": "ranking",
+   "title": "Golden Eagles schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "5 schools whose teams are the Golden Eagles. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Southern Miss",
+     52
+    ],
+    [
+     "2",
+     "Marquette",
+     44
+    ],
+    [
+     "3",
+     "Tennessee Tech",
+     22
+    ],
+    [
+     "4",
+     "Cal State LA",
+     14
+    ],
+    [
+     "4",
+     "Oral Roberts",
+     14
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "ma-countdown": {
+   "type": "ranking",
+   "title": "Big Massachusetts universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "Every Massachusetts university with 10,000+ students. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Harvard",
+     156
+    ],
+    [
+     "2",
+     "Northeastern",
+     133
+    ],
+    [
+     "3",
+     "MIT",
+     84
+    ],
+    [
+     "4",
+     "BU",
+     61
+    ],
+    [
+     "5",
+     "UMass Lowell",
+     23
+    ],
+    [
+     "6",
+     "Tufts",
+     19
+    ],
+    [
+     "7",
+     "UMass Amherst",
+     15
+    ],
+    [
+     "8",
+     "Boston College",
+     8
+    ],
+    [
+     "9",
+     "UMass Boston",
+     4
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

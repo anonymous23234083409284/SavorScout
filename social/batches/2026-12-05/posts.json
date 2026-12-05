@@ -1,82 +1,24 @@
 {
  "tiktok": [
   {
-   "video": "ma-countdown",
-   "at": "2026-12-05T12:19:00-05:00",
-   "text": "MIT is 3rd \ud83d\udc40 Which big Massachusetts university has the most restaurants within a 10-minute walk? Send this to your friend at another Massachusetts school.\n\n#harvard #northeastern #mit #collegelife #collegefood"
-  },
-  {
    "video": "20-countdown",
    "at": "2026-12-05T15:18:00-05:00",
-   "text": "Harvard is 7th \ud83d\udc40 Which famous university has the most restaurants within a 10-minute walk? Send this to a friend at one of these schools.\n\n#nyu #ucberkeley #michigan #collegelife #collegefood"
+   "text": "Harvard is 7th 👀 Which famous university has the most restaurants within a 10-minute walk? Send this to a friend at one of these schools.\n\n#nyu #ucberkeley #michigan #collegelife #collegefood"
   },
   {
    "video": "houston-tx-countdown",
    "at": "2026-12-05T18:19:00-05:00",
-   "text": "UH is 2nd \ud83d\udc40 Which college in Houston has the most restaurants within a 10-minute walk? Send this to your friend at another Houston college.\n\n#uhdowntown #houston #texassouthern #collegelife #collegefood"
+   "text": "UH is 2nd 👀 Which college in Houston has the most restaurants within a 10-minute walk? Send this to your friend at another Houston college.\n\n#uhdowntown #houston #texassouthern #collegelife #collegefood"
   },
   {
    "video": "philadelphia-pa-countdown",
    "at": "2026-12-05T21:22:00-05:00",
-   "text": "Penn is 3rd \ud83d\udc40 Which college in Philadelphia has the most restaurants within a 10-minute walk? Send this to your friend at another Philadelphia college.\n\n#thomasjefferson #drexel #penn #collegelife #collegefood"
+   "text": "Penn is 3rd 👀 Which college in Philadelphia has the most restaurants within a 10-minute walk? Send this to your friend at another Philadelphia college.\n\n#thomasjefferson #drexel #penn #collegelife #collegefood"
   }
  ],
  "twitter": [],
  "threads": [],
  "cards": {
-  "ma-countdown": {
-   "type": "ranking",
-   "title": "Big Massachusetts universities ranked by *restaurants within a 10-minute walk*",
-   "subtitle": "Every Massachusetts university with 10,000+ students. Places to eat within half a mile.",
-   "rows": [
-    [
-     "1",
-     "Harvard",
-     156
-    ],
-    [
-     "2",
-     "Northeastern",
-     133
-    ],
-    [
-     "3",
-     "MIT",
-     84
-    ],
-    [
-     "4",
-     "BU",
-     61
-    ],
-    [
-     "5",
-     "UMass Lowell",
-     23
-    ],
-    [
-     "6",
-     "Tufts",
-     19
-    ],
-    [
-     "7",
-     "UMass Amherst",
-     15
-    ],
-    [
-     "8",
-     "Boston College",
-     8
-    ],
-    [
-     "9",
-     "UMass Boston",
-     4
-    ]
-   ],
-   "source": "Data: Overture Maps"
-  },
   "20-countdown": {
    "type": "ranking",
    "title": "Famous universities ranked by *restaurants within a 10-minute walk*",

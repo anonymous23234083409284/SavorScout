@@ -138,7 +138,7 @@ RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
 # Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
 # "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
-EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "west-texas-a-and-m-university": "West Texas A&M", "georgia-college-and-state-university": "Georgia College", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
     "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
     "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
     "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
@@ -669,6 +669,37 @@ NEW_GROUPS = [
      "Send this to a friend at another Lions school.", "Lions school",
      ["columbia-university-in-the-city-of-new-york", "loyola-marymount-university", "southeastern-louisiana-university",
       "texas-a-and-m-university-commerce", "university-of-north-alabama", "lindenwood-university", "emerson-college"]),
+    # Dec 5: five more new lists for Dec 14 and 14b, with no school shared between them or with the Massachusetts video
+    # that moved from Dec 5 to Dec 14b. The UL System has 9 universities; UL Monroe is not in our data ("8 of the 9").
+    # Texas A&M System: Texarkana, Central Texas and Victoria are not in our data, so the title never says "all".
+    # Cougars: Chicago State is not in our data. Bobcats: Frostburg State and Bates are not. Golden Eagles are not Eagles
+    # (Dec 11b); Charleston (WV) and Minnesota Crookston are not in our data. Too thin on Dec 5: Bison (3), Pioneers (3),
+    # Mustangs (3), Mountaineers (3), Hawks (3), Bulls (2), Knights (1); New Orleans (2) and San Antonio (3) as cities.
+    ("system:ul", "system", "Which UL System university", "UL System universities", "{n} of the 9 UL System universities",
+     "Send this to your friend at another UL System school.", "UL System university",
+     ["university-of-louisiana-at-lafayette", "louisiana-tech-university", "mcneese-state-university",
+      "northwestern-state-university-of-louisiana", "university-of-new-orleans", "southeastern-louisiana-university",
+      "grambling-state-university", "nicholls-state-university"]),
+    ("system:tamus", "system", "Which Texas A&M System university", "Texas A&M System universities",
+     "{n} Texas A&M System universities", "Send this to your friend at another Texas A&M System school.",
+     "Texas A&M System university",
+     ["texas-a-and-m-university-college-station", "west-texas-a-and-m-university", "tarleton-state-university",
+      "texas-a-and-m-university-commerce", "texas-a-and-m-university-corpus-christi", "texas-a-and-m-university-kingsville",
+      "texas-a-and-m-international-university", "prairie-view-a-and-m-university", "texas-a-and-m-university-san-antonio"]),
+    ("group:cougars", "famous", "Which Cougars school", "Cougars schools", "{n} schools whose teams are the Cougars",
+     "Send this to a friend at another Cougars school.", "Cougars school",
+     ["brigham-young-university", "university-of-houston", "washington-state-university", "college-of-charleston",
+      "southern-illinois-university-edwardsville", "california-state-university-san-marcos", "columbus-state-university",
+      "kean-university", "azusa-pacific-university"]),
+    ("group:bobcats", "famous", "Which Bobcats school", "Bobcats schools", "{n} schools whose teams are the Bobcats",
+     "Send this to a friend at another Bobcats school.", "Bobcats school",
+     ["texas-state-university", "ohio-university-main-campus", "georgia-college-and-state-university",
+      "montana-state-university", "quinnipiac-university"]),
+    ("group:golden-eagles", "famous", "Which Golden Eagles school", "Golden Eagles schools",
+     "{n} schools whose teams are the Golden Eagles", "Send this to a friend at another Golden Eagles school.",
+     "Golden Eagles school",
+     ["university-of-southern-mississippi", "marquette-university", "tennessee-technological-university",
+      "oral-roberts-university", "california-state-university-los-angeles"]),
 ]
 
 def all_groups():
@@ -1545,7 +1576,7 @@ def narrate(spec):
             before = {short(s_): r for r, s_, _ in ranking(g["members"], "w")}
     counts = [sc.get("count") for sc in scenes if sc["style"] == "rank"]
     top, second = (counts[-1], counts[-2]) if len(counts) >= 2 else (None, None)
-    prev_num = None
+    prev_num, prev_last_tied = None, False
     for sc in scenes:
         if sc["style"] == "list" and sc.get("rows"):
             rows = sc["rows"]
@@ -1590,6 +1621,10 @@ def narrate(spec):
         elif sc["style"] == "rank":
             num, name, n = str(sc.get("num", "")), sc.get("text", ""), sc.get("count")
             last = not any(x["style"] == "list" for x in scenes) and sc is next(x for x in scenes if x["style"] == "rank")
+            # Dec 5: a tie for last with no list on screen was said "Dead last: Oral Roberts, with 14." then "Also number 4:
+            # Cal State LA. 14." (Golden Eagles); both are now said as tied for last.
+            rk = [x for x in scenes if x["style"] == "rank"]
+            last_tied = last and len(rk) > 1 and str(rk[1].get("num", "")) == num
             street = street_say(sc.get("sub", ""))
             if num == "1":
                 big = top is not None and second and top >= 2 * second
@@ -1598,9 +1633,10 @@ def narrate(spec):
                 if isinstance(n, int) and len(nxt) == 3 and n > sum(nxt):
                     sc["say"] += " More than the next three combined."
             elif last and n == 0:
-                sc["say"] = f"Dead last: {name}. Zero restaurants. Pack a lunch."
+                sc["say"] = f"{'Tied for dead' if last_tied else 'Dead'} last: {name}. Zero restaurants. Pack a lunch."
             elif last:
-                sc["say"] = f"Dead last: {name}, with {'just ' if isinstance(n, int) and n < 10 else ''}{n:,}." + (" Pack a lunch." if isinstance(n, int) and n <= 5 else "")
+                sc["say"] = (f"{'Tied for dead' if last_tied else 'Dead'} last: {name}, with {'just ' if isinstance(n, int) and n < 10 else ''}{n:,}."
+                             + (" Pack a lunch." if isinstance(n, int) and n <= 5 else ""))
                 if street and not (isinstance(n, int) and n <= 5):
                     sc["say"] += f" Busiest food street: {street}."
             elif n == 0:
@@ -1612,9 +1648,11 @@ def narrate(spec):
                     sc["say"] += f" Up from {ORDINAL.get(was, was)} last time."
                 elif street:
                     sc["say"] += f" Busiest food street: {street}."
-            if num and num == prev_num:      # the second of a tie: "Also number 3: Mizzou. 98."
+            if num and num == prev_num and prev_last_tied:   # Dec 5: the second of a tie for last
+                sc["say"] = f"Also tied for last: {name}. " + ("Zero." if n == 0 else f"{n:,}." if isinstance(n, int) else "")
+            elif num and num == prev_num:      # the second of a tie: "Also number 3: Mizzou. 98."
                 sc["say"] = re.sub(r"^(And n|N)umber", "Also number", sc["say"], count=1)
-            prev_num = num
+            prev_num, prev_last_tied = num, last_tied
         elif sc["style"] == "end":
             key = spec.get("lab", {}).get("key") or ""
             if spec["lab"].get("metric") == "street":      # a street ranking names each street aloud

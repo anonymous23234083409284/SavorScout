@@ -146,6 +146,34 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **Buffer is still the bottleneck:** on Dec 1 at 1:25 pm ET the top-up added only one post (Dec 2b Pac-12) before
   the 10-post limit refused the next. Stock now runs to Dec 12b; the queue reaches only into Dec 2b.
 
+## Lessons from the Dec 5 run
+
+- **Run `make_day.py topup` early in every run, before anything else.** Nothing was scheduled after Dec 4b went out,
+  so Dec 5's 12:19 pm Massachusetts countdown missed its slot (the run started at 1:23 pm ET). It moved to Dec 14b
+  (batch files, its `lab/videos.jsonl` row and its hook take re-dated; its maps and rendered video copied to the new
+  batch), so it still posts. The other 26 posts of Dec 5-6 went in and read back OK.
+- **YouTube takes only 3 posts a day through Buffer** ("You have already scheduled the maximum number of posts YouTube
+  allows in a day (3)"), so each day's first three videos go to YouTube and all six to TikTok and Instagram. TikTok
+  and Instagram are each capped at 10 queued posts.
+- **`topup` used to stop at any refusal**, so YouTube's cap (and a post whose time had passed, which `publish` tried
+  anyway) read as a full queue and each run got one batch further. Now `publish` skips posts whose time has passed,
+  a video counts as scheduled once TikTok or Instagram has it (one only YouTube took is retried on the others), and
+  only "Scheduled posts limit reached" stops the run.
+- **Run `make_day.py stats` once a run and save its output** (`> file`), then read the file. A second run to see the
+  top of the list hit Buffer's 15-minute rate limit after the top-ups. Stats had not been pulled since Dec 1.
+- **ElevenLabs is out of characters until Dec 15** (64 left of 10,000), so Dec 14 and 14b were built with the local
+  voice for the hook too.
+- **Five new groups** (`NEW_GROUPS`, checked Dec 5): the UL System (8 of 9; UL Monroe is not in our data), 9 Texas A&M
+  System universities (never "all": Texarkana, Central Texas and Victoria are missing), Cougars (9), Bobcats (5) and
+  Golden Eagles (5). They share no school with each other or with the Massachusetts list, so all six ran on Dec 14.
+  Too thin on Dec 5: Bison, Pioneers, Mustangs, Mountaineers and Hawks (3 each), Bulls (2), Knights (1); New Orleans
+  (2) and San Antonio (3) as cities. Still open: Florida's State University System (10 of 12 in our data; the Florida
+  list ran Nov 30b) and lists tied to the College Football Playoff field once it is set.
+- **A tie for last with no list on screen is said as a tie**: "Tied for dead last: Oral Roberts, with 14." then "Also
+  tied for last: Cal State LA. 14." (`lab.narrate`; it said "Dead last" then "Also number 4"). No built video had it.
+- **Check every day's six times for 90-minute gaps**, not just the new day: Dec 13's 7:51 pm post sat 88 minutes from
+  its neighbours (main posts moved to 6:21 and 9:21 pm). Dec 14 runs 12:23, 3:18, 4:48, 6:20, 7:51 and 9:22 pm.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

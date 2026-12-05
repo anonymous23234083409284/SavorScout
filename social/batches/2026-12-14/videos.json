@@ -135,15 +135,33 @@
      "say": "Which Bobcats school has the most restaurants within a 10-minute walk?"
     },
     {
+     "beats": 4,
+     "style": "list",
+     "title": "6 schools whose teams are the Bobcats",
+     "rows": [
+      [
+       "6",
+       "Quinnipiac",
+       "1"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Quinnipiac, with just 1. Pack a lunch."
+    },
+    {
      "beats": 7,
      "style": "rank",
      "num": "5",
-     "text": "Quinnipiac",
-     "count": 1,
-     "sub": "Busiest food street: Whitney Ave",
-     "map": "quinnipiac-university",
+     "text": "St. Thomas (Florida)",
+     "count": 4,
+     "sub": "Busiest food street: 27th Ave",
+     "map": "st-thomas-university",
      "label": "places to eat within a 10-minute walk",
-     "say": "Dead last: Quinnipiac, with just 1. Pack a lunch."
+     "say": "Number 5: St. Thomas, in Florida. Just 4. Busiest food street: 27th Avenue."
     },
     {
      "beats": 7,

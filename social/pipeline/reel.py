@@ -375,6 +375,34 @@ def refit(spec, work):
     json.dump(manifest, open(os.path.join(work, "manifest.json"), "w"))
 
 
+def other_batches_clips(work):
+    """Every clip in the other built batches, and every clip rejected there, as of now."""
+    import glob
+
+    def ids(node):
+        if isinstance(node, dict):
+            if isinstance(node.get("clip"), dict) and node["clip"].get("id"):
+                yield node["clip"]["id"]
+            for v in node.values():
+                yield from ids(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from ids(v)
+    out = set()
+    for other in glob.glob(os.path.join(os.path.dirname(os.path.abspath(work)), "*")):
+        if os.path.abspath(other) == os.path.abspath(work):
+            continue
+        for name in ("rejected-clips.json", "reels.json"):
+            f = os.path.join(other, name)
+            if os.path.exists(f):
+                try:
+                    d = json.load(open(f))
+                except ValueError:
+                    continue
+                out |= set(d) if name == "rejected-clips.json" else set(ids(d))
+    return out
+
+
 def repick(spec, work, vid, fixes, seed=7, spec_path=None):
     """Swap the footage of chosen scenes ({scene index: [queries] or a Pexels id}) after a visual review.
 
@@ -384,7 +412,9 @@ def repick(spec, work, vid, fixes, seed=7, spec_path=None):
     """
     reels = json.load(open(os.path.join(work, "reels.json")))
     used_path = os.path.join(work, "used-clips.json")
-    used = set(json.load(open(used_path)))
+    # Dec 5: this list is written at build time, so a repick in one batch could take a clip another batch got in
+    # its own repick a minute earlier (Golden Eagles' and Texas A&M's), or one rejected there (the pizza clip).
+    used = set(json.load(open(used_path))) | other_batches_clips(work)
     rejected_path = os.path.join(work, "rejected-clips.json")
     rejected = set(json.load(open(rejected_path))) if os.path.exists(rejected_path) else set()
     rng = random.Random(seed)
@@ -404,11 +434,14 @@ def repick(spec, work, vid, fixes, seed=7, spec_path=None):
         for other in r["props"]["scenes"]:
             if other["style"] == "end" and other.get("reuseOf") == int(i):
                 clips.prepare(cm, os.path.join(VIDEO, "public", other["src"]), other["dur"] / FPS + 0.25, os.path.join(work, "pexels-cache"))
+                other["clip"] = sc["clip"]      # Dec 5: its record kept naming the rejected clip
         print(vid, i, cm["query"], cm["id"], cm["by"], flush=True)
     json.dump(sorted(used), open(used_path, "w"))
     json.dump(sorted(rejected), open(rejected_path, "w"))
     if spec_path:
-        json.dump(spec, open(spec_path, "w"), indent=1, ensure_ascii=False)
+        with open(spec_path, "w") as f:            # the lab writes batches with a final newline; keep it
+            json.dump(spec, f, indent=1, ensure_ascii=False)
+            f.write("\n")
     json.dump(reels, open(os.path.join(work, "reels.json"), "w"), indent=1)
     manifest = {"videos": [{"id": b["id"], "composition": "Reel", "props": b["props"], "crf": CRF,
                             "out": os.path.abspath(os.path.join(work, b["id"] + ".mp4"))} for b in reels["videos"]]}

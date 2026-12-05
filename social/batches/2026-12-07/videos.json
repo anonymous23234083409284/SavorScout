@@ -434,7 +434,7 @@
      "sub": "Busiest food street: Broadway Ave",
      "map": "boise-state-university",
      "label": "places to eat within a 10-minute walk",
-     "say": "Number 4: Boise State. 15. Busiest food street: Broadway Avenue."
+     "say": "Dead last: Boise State, with 15. Busiest food street: Broadway Avenue."
     },
     {
      "beats": 7,
@@ -479,7 +479,7 @@
       "college students walking campus",
       "students on campus lawn"
      ],
-     "say": "Did we rank your school right? Tell us in the comments. And which state should we rank next?",
+     "say": "Did we rank your school right? Tell us in the comments. Which state should we rank next? Find your campus on Savor Scout dot net.",
      "clip": 40297692
     }
    ],

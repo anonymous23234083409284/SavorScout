@@ -37,8 +37,8 @@
    "at": "2026-12-14T17:42:00-05:00",
    "card": "bobcats-countdown",
    "thread": [
-    "Texas State has the most restaurants within a 10-minute walk of campus of any Bobcats school. Ohio University is 16 behind.\n\n5 schools whose teams are the Bobcats:",
-    "1. Texas State: 79\n2. Ohio University: 63\n3. Georgia College: 33\n4. Montana State: 15\n5. Quinnipiac: 1",
+    "Texas State has the most restaurants within a 10-minute walk of campus of any Bobcats school. Ohio University is 16 behind.\n\n6 schools whose teams are the Bobcats:",
+    "1. Texas State: 79\n2. Ohio University: 63\n3. Georgia College: 33\n4. Montana State: 15\n5. St. Thomas (Florida): 4\n6. Quinnipiac: 1",
     "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
    ]
   },
@@ -80,7 +80,7 @@
    "card": "bobcats-countdown",
    "topic": "Bobcats",
    "thread": [
-    "Texas State has the most restaurants within a 10-minute walk of campus of any Bobcats school. Ohio University is 16 behind. 5 schools whose teams are the Bobcats:\n\nTexas State 79, Ohio University 63, Georgia College 33, Montana State 15, Quinnipiac 1.\n\nDid your campus land where you expected?",
+    "Texas State has the most restaurants within a 10-minute walk of campus of any Bobcats school. Ohio University is 16 behind. 6 schools whose teams are the Bobcats:\n\nTexas State 79, Ohio University 63, Georgia College 33, Montana State 15, St. Thomas (Florida) 4, Quinnipiac 1.\n\nDid your campus land where you expected?",
     "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
    ]
   },
@@ -157,7 +157,7 @@
   "bobcats-countdown": {
    "type": "ranking",
    "title": "Bobcats schools ranked by *restaurants within a 10-minute walk*",
-   "subtitle": "5 schools whose teams are the Bobcats. Places to eat within half a mile.",
+   "subtitle": "6 schools whose teams are the Bobcats. Places to eat within half a mile.",
    "rows": [
     [
      "1",
@@ -181,6 +181,11 @@
     ],
     [
      "5",
+     "St. Thomas (Florida)",
+     4
+    ],
+    [
+     "6",
      "Quinnipiac",
      1
     ]

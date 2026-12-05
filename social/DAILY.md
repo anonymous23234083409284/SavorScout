@@ -161,8 +161,9 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   only "Scheduled posts limit reached" stops the run.
 - **Run `make_day.py stats` once a run and save its output** (`> file`), then read the file. A second run to see the
   top of the list hit Buffer's 15-minute rate limit after the top-ups. Stats had not been pulled since Dec 1.
-- **ElevenLabs is out of characters until Dec 15** (64 left of 10,000), so Dec 14 and 14b were built with the local
-  voice for the hook too.
+- **ElevenLabs is out of characters until Dec 15** (64 left of 10,000; it resets Dec 15 at 2:10 am ET), so Dec 14's
+  four videos and Dec 14b's Golden Eagles were built with the local voice for the hook too (the Massachusetts video
+  keeps the hook it recorded on Nov 30).
 - **Five new groups** (`NEW_GROUPS`, checked Dec 5): the UL System (8 of 9; UL Monroe is not in our data), 9 Texas A&M
   System universities (never "all": Texarkana, Central Texas and Victoria are missing), Cougars (9), Bobcats (5) and
   Golden Eagles (5). They share no school with each other or with the Massachusetts list, so all six ran on Dec 14.
@@ -173,6 +174,20 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   tied for last: Cal State LA. 14." (`lab.narrate`; it said "Dead last" then "Also number 4"). No built video had it.
 - **Check every day's six times for 90-minute gaps**, not just the new day: Dec 13's 7:51 pm post sat 88 minutes from
   its neighbours (main posts moved to 6:21 and 9:21 pm). Dec 14 runs 12:23, 3:18, 4:48, 6:20, 7:51 and 9:22 pm.
+- **Check every video's length after the build** (frames / 30, printed by `build`): five schools with no list and no
+  end card ran 27.9 s (Bobcats). Fix it with real content, never slower pacing: Bobcats got a sixth school (St. Thomas
+  University in Miami Gardens, whose teams are the Bobcats; shown as "St. Thomas (Florida)" because "St. Thomas" is
+  already the Minnesota school) and ran 33.6 s. Dec 7's Idaho video (4 schools, scripted Nov 26) was 27.9 s too: it
+  now uses today's wording ("Dead last: Boise State, with 15.") and ends with "Find your campus on Savor Scout dot
+  net." after the state question, 30.5 s, with its recorded hook and its end clip pinned (`"clip"` in the spec).
+  A fifth Idaho school would have meant dropping "big" from the hook, which would then read as every Idaho school.
+- **Look at clips full size, not only on the QA sheet**: an Apple logo on a laptop lid and a branded drink bottle were
+  too small to see there (`ffmpeg -ss 1.5 -i <scene>.mp4 -frames:v 1 frame.png`). Three of six first picks went back.
+- **`reel.py repick` now checks every batch's clips and rejects** (`other_batches_clips`): it used to read only its
+  own batch's list from build time, so two repicks a minute apart gave Golden Eagles (14b) and Texas A&M (14) the same
+  clip, and Texas A&M then got the pizza clip just rejected in 14b. A reused end scene now records its new clip too.
+- **"School trip" titles are children**: "school-trip-in-park" was schoolgirls in uniform. `clips.CHILDREN` now also
+  catches school or field trips and school uniforms.
 
 ## Lessons from the Nov 30 restart (read first)
 

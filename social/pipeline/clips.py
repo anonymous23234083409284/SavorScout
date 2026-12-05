@@ -98,7 +98,9 @@ def pick(key, used, seconds, rng, avoid=()):
 # Nov 29: "students on campus lawn" picked two clips from a "young schoolgirls" series for lists of colleges.
 # A clip whose Pexels title says it shows children is never picked.
 CHILDREN = re.compile(r"\b(school ?girls?|school ?boys?|kids?|child|children|toddlers?|teens?|teenagers?|teenage|adolescents?|elementary|pupils?|"
-                      r"preschool|kindergarten|high school|bab(?:y|ies)|(?:little|young) (?:girl|boy)s?)\b")
+                      r"preschool|kindergarten|high school|bab(?:y|ies)|(?:little|young) (?:girl|boy)s?|"
+                      # Dec 5: "school trip in park" was schoolgirls in uniform with their teacher.
+                      r"school ?trips?|field ?trips?|uniformed students|school uniforms?)\b")
 
 
 # Nov 30: and never a clip whose title says it shows bullying (two picked for Dec 9) or face masks (dated).

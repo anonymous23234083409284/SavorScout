@@ -212,6 +212,11 @@ def cards(date):
         print(dest)
 
 
+# Buffer's refusals in the last publish()/add_posts() call: (service, video, message). topup() reads them to tell a full
+# queue ("Scheduled posts limit reached", 10 per channel) from YouTube's 3-posts-a-day cap or a time that has passed.
+REFUSALS = []
+
+
 def publish(date, sounds_dir, dry_run=False, force=False):
     """Host every video and card, then schedule the date's posts in Buffer."""
     import datetime as dt
@@ -251,8 +256,14 @@ def publish(date, sounds_dir, dry_run=False, force=False):
     urls = host.publish(remote, slug, day, files, {"history.json": json.dumps(history, indent=1)}, root_files)
     chans = buffer.channels()
     done, failed = [], []
+    soon = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=5)
+    late = [p["video"] for p in posts["tiktok"] if dt.datetime.fromisoformat(p["at"]) <= soon]
+    if late:
+        print(f"  skipped, its time has passed: {', '.join(late)}")
     for p in posts["tiktok"]:
         when = dt.datetime.fromisoformat(p["at"])
+        if when <= soon:
+            continue
         for service in SHORT_FORM:
             if service not in chans:
                 continue
@@ -262,6 +273,7 @@ def publish(date, sounds_dir, dry_run=False, force=False):
                                     [buffer.video(urls[p["video"] + ".mp4"], 1200)], meta)
             except Exception as e:   # one channel failing must not stop the others
                 print(f"  FAILED {service:9} {p['video']}: {e}")
+                REFUSALS.append((service, p["video"], str(e)))
                 failed.append(p["video"])
                 continue
             done.append({"service": service, "at": res["dueAt"], "post_id": res["id"], "what": p["video"]})
@@ -333,6 +345,7 @@ def add_posts(date, names):
                                     [buffer.video(urls[f"{n}-{tag}.mp4"], 1200)], short_meta(service, wdir, p))
             except Exception as e:
                 print(f"  FAILED {service:9} {n}: {e}")
+                REFUSALS.append((service, n, str(e)))
                 refused.add(service)
                 continue
             sched.append({"service": service, "at": res["dueAt"], "post_id": res["id"], "what": n})
@@ -362,7 +375,9 @@ def topup(sounds_dir, dry_run=False, margin_min=10):
         wdir, out, _ = paths(b)
         sched_path = os.path.join(wdir, "scheduled.json")
         sched = json.load(open(sched_path)) if os.path.exists(sched_path) else None
-        done = {x["what"] for x in (sched or [])}
+        # Scheduled once a non-YouTube channel has it: YouTube takes only 3 posts a day (Dec 4-5), so a video it
+        # refused is not retried there, but one that only YouTube took is retried on TikTok and Instagram.
+        done = {x["what"] for x in (sched or []) if x["service"] != "youtube"}
         todo = [p for p in json.load(open(os.path.join(wdir, "posts.json")))["tiktok"] if p["video"] not in done]
         future = [p for p in todo if dt.datetime.fromisoformat(p["at"]) > now]
         missed = [p["video"] for p in todo if dt.datetime.fromisoformat(p["at"]) <= now]
@@ -379,20 +394,27 @@ def topup(sounds_dir, dry_run=False, margin_min=10):
         if dry_run:
             continue
         before = len(done)
+        REFUSALS.clear()
         if sched is None:
             try:
                 publish(b, sounds_dir)
-                full = True
             except SystemExit as e:
                 print(e)
-                full = False
+                if not REFUSALS:   # not a refusal from Buffer (a missing file): stop, don't skip ahead of this batch
+                    break
         else:
-            full = add_posts(b, names)
-        after = len({x["what"] for x in json.load(open(sched_path))}) if os.path.exists(sched_path) else 0
+            add_posts(b, names)
+        after = (len({x["what"] for x in json.load(open(sched_path)) if x["service"] != "youtube"})
+                 if os.path.exists(sched_path) else 0)
         added += after - before
-        if not full:
+        # Dec 5: only a full queue stops the run. YouTube's cap of 3 posts a day and a time that has passed used to
+        # stop it too, so each run got one batch further and the next day's posts could miss their slots.
+        if any("limit reached" in r[2].lower() for r in REFUSALS):
             print(f"Buffer's queue is full; {b} and later batches wait for the next topup.")
             break
+        if REFUSALS:
+            print(f"{b}: Buffer refused {len(REFUSALS)} post(s), not for a full queue (YouTube takes 3 a day); "
+                  f"going on to the next batch.")
     print(f"topup: {added} post(s) added")
     return added
 

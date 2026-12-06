@@ -1,0 +1,487 @@
+{
+ "date": "2026-12-15",
+ "videos": [
+  {
+   "id": "big8-old-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-nebraska-lincoln",
+     "text": "Which old Big Eight school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Kansas.",
+     "say": "Which old Big Eight school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "The 8 schools of the old Big Eight",
+     "rows": [
+      [
+       "8",
+       "Kansas",
+       "11"
+      ],
+      [
+       "7",
+       "Oklahoma State",
+       "24"
+      ],
+      [
+       "6",
+       "Iowa State",
+       "49"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Kansas, with 11. Oklahoma State, 24. Iowa State, 49."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Kansas State",
+     "count": 52,
+     "sub": "Busiest food street: Moro St",
+     "map": "kansas-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Kansas State. 52. Busiest food street: Moro Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Oklahoma",
+     "count": 64,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-oklahoma-norman-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Oklahoma. 64. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "CU Boulder",
+     "count": 70,
+     "sub": "Busiest food street: Pearl St",
+     "map": "university-of-colorado-boulder",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: CU Boulder. 70. Busiest food street: Pearl Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Mizzou",
+     "count": 98,
+     "sub": "Busiest food street: 9th St",
+     "map": "university-of-missouri-columbia",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Mizzou. 98. Busiest food street: 9th Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Nebraska",
+     "count": 102,
+     "sub": "Busiest food street: O St",
+     "map": "university-of-nebraska-lincoln",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Nebraska. 102."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another old Big Eight school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:big8-old",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:big8-old|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-135"
+  },
+  {
+   "id": "cfp-2026-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "indiana-university-bloomington",
+     "text": "Which College Football Playoff school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UT Austin.",
+     "say": "Which College Football Playoff school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 9,
+     "style": "list",
+     "title": "The 12 College Football Playoff schools",
+     "rows": [
+      [
+       "11",
+       "Wake Forest",
+       "6"
+      ],
+      [
+       "11",
+       "Notre Dame",
+       "6"
+      ],
+      [
+       "10",
+       "Boise State",
+       "15"
+      ],
+      [
+       "8",
+       "Utah",
+       "16"
+      ],
+      [
+       "8",
+       "Miami",
+       "16"
+      ],
+      [
+       "7",
+       "Tennessee",
+       "21"
+      ],
+      [
+       "6",
+       "BYU",
+       "29"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Tied for dead last: Wake Forest and Notre Dame, with just 6 each. Boise State, 15. Utah, 16."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Texas Tech",
+     "count": 49,
+     "sub": "Busiest food street: University Ave",
+     "map": "texas-tech-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Texas Tech. 49. Busiest food street: University Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UGA",
+     "count": 98,
+     "sub": "Busiest food street: Broad St",
+     "map": "university-of-georgia",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UGA. 98. Busiest food street: Broad Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "UT Austin",
+     "count": 115,
+     "sub": "Busiest food street: Guadalupe St",
+     "map": "the-university-of-texas-at-austin",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: UT Austin. 115. Busiest food street: Guadalupe Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Iowa",
+     "count": 132,
+     "sub": "Busiest food street: S Clinton St",
+     "map": "university-of-iowa",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Iowa. 132. Busiest food street: Clinton Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Indiana",
+     "count": 138,
+     "sub": "Busiest food street: Kirkwood Ave",
+     "map": "indiana-university-bloomington",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Indiana. 138."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend whose team made the Playoff.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:cfp-2026",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:cfp-2026|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-105"
+  },
+  {
+   "id": "uw-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-wisconsin-madison",
+     "text": "Which Wisconsin public university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Wisconsin public university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "8 of the 13 Universities of Wisconsin",
+     "rows": [
+      [
+       "8",
+       "UW-Green Bay",
+       "0"
+      ],
+      [
+       "7",
+       "UW-Eau Claire",
+       "18"
+      ],
+      [
+       "6",
+       "UW-Oshkosh",
+       "20"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: UW-Green Bay. Zero. Pack a lunch. UW-Eau Claire, 18. UW-Oshkosh, 20."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UW-La Crosse",
+     "count": 21,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-wisconsin-la-crosse",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UW-La Crosse. 21. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UW-Platteville",
+     "count": 22,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-wisconsin-platteville",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UW-Platteville. 22. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UW-Whitewater",
+     "count": 24,
+     "sub": "Tied with UW-Milwaukee for 2nd. Busiest food street: Main St",
+     "map": "university-of-wisconsin-whitewater",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UW-Whitewater. 24."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UW-Milwaukee",
+     "count": 24,
+     "sub": "Tied with UW-Whitewater for 2nd. Busiest food street: Oakland Ave",
+     "map": "university-of-wisconsin-milwaukee",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 2: UW-Milwaukee. 24."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Wisconsin",
+     "count": 86,
+     "sub": "Busiest food street: State St",
+     "map": "university-of-wisconsin-madison",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Wisconsin. 86. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another UW school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "system:uw",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "system:uw|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-108"
+  },
+  {
+   "id": "dfw-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "southern-methodist-university",
+     "text": "Which big Dallas-Fort Worth university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not TCU.",
+     "say": "Which Dallas-Fort Worth university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "6 big Dallas-Fort Worth universities",
+     "rows": [
+      [
+       "6",
+       "UT Dallas",
+       "10"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: UT Dallas, with 10."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Texas Woman's",
+     "count": 15,
+     "sub": "Busiest food street: University Dr",
+     "map": "texas-woman-s-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Texas Woman's. 15. Busiest food street: University Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "UT Arlington",
+     "count": 35,
+     "sub": "Tied with TCU for 3rd. Busiest food street: Abram St",
+     "map": "the-university-of-texas-at-arlington",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: UT Arlington. 35."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "TCU",
+     "count": 35,
+     "sub": "Tied with UT Arlington for 3rd. Busiest food street: W Berry St",
+     "map": "texas-christian-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 3: TCU. 35."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "North Texas",
+     "count": 51,
+     "sub": "Busiest food street: Hickory St",
+     "map": "university-of-north-texas",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: North Texas. 51. Busiest food street: Hickory Street."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "SMU",
+     "count": 62,
+     "sub": "Busiest food street: Mockingbird Ln",
+     "map": "southern-methodist-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: SMU. 62."
+    }
+   ],
+   "lab": {
+    "key": "city:dfw",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "city:dfw|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-111"
+  }
+ ]
+}

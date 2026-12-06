@@ -1,0 +1,156 @@
+{
+ "tiktok": [
+  {
+   "video": "flsus-countdown",
+   "at": "2026-12-15T16:51:00-05:00",
+   "text": "UF is 2nd 👀 Which Florida public university has the most restaurants within a 10-minute walk? Send this to your friend at another Florida public university.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#floridastate #uf #fiu #collegelife #collegefood"
+  },
+  {
+   "video": "big-east-1979-countdown",
+   "at": "2026-12-15T19:53:00-05:00",
+   "text": "Syracuse is 2nd 👀 Which original Big East school has the most restaurants within a 10-minute walk? Send this to your friend at another original Big East school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#georgetown #syracuse #stjohns #collegelife #collegefood"
+  }
+ ],
+ "twitter": [
+  {
+   "id": "x-flsus-countdown",
+   "at": "2026-12-15T16:51:00-05:00",
+   "card": "flsus-countdown",
+   "thread": [
+    "Florida State edges out Florida by 2 for the most restaurants within a 10-minute walk of campus.\n\n10 of Florida's 12 public universities:",
+    "1. Florida State: 50\n2. Florida: 48\n3. FIU: 45\n4. UCF: 30\n5. FAMU: 27\n6. USF: 16\n7. North Florida: 10\n8. Florida Atlantic: 7\n8. Florida Gulf Coast: 7\n10. West Florida: 5",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-big-east-1979-countdown",
+   "at": "2026-12-15T19:53:00-05:00",
+   "card": "big-east-1979-countdown",
+   "thread": [
+    "Georgetown has the most restaurants within a 10-minute walk of campus of any original Big East school. Syracuse is 5 behind.\n\n6 of the 7 schools that founded the Big East:",
+    "1. Georgetown: 52\n2. Syracuse: 47\n3. St. John's: 43\n4. Seton Hall: 18\n5. UConn: 17\n6. Boston College: 8",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "t-flsus-countdown",
+   "at": "2026-12-15T16:51:00-05:00",
+   "card": "flsus-countdown",
+   "topic": "Florida public",
+   "thread": [
+    "Florida State edges out Florida by 2 for the most restaurants within a 10-minute walk of campus. 10 of Florida's 12 public universities:\n\nFlorida State 50, Florida 48, FIU 45, UCF 30, FAMU 27, USF 16, North Florida 10, Florida Atlantic 7, Florida Gulf Coast 7, West Florida 5.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-big-east-1979-countdown",
+   "at": "2026-12-15T19:53:00-05:00",
+   "card": "big-east-1979-countdown",
+   "topic": "The original East",
+   "thread": [
+    "Georgetown has the most restaurants within a 10-minute walk of campus of any original Big East school. Syracuse is 5 behind. 6 of the 7 schools that founded the Big East:\n\nGeorgetown 52, Syracuse 47, St. John's 43, Seton Hall 18, UConn 17, Boston College 8.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "cards": {
+  "flsus-countdown": {
+   "type": "ranking",
+   "title": "Florida public universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "10 of Florida's 12 public universities. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Florida State",
+     50
+    ],
+    [
+     "2",
+     "Florida",
+     48
+    ],
+    [
+     "3",
+     "FIU",
+     45
+    ],
+    [
+     "4",
+     "UCF",
+     30
+    ],
+    [
+     "5",
+     "FAMU",
+     27
+    ],
+    [
+     "6",
+     "USF",
+     16
+    ],
+    [
+     "7",
+     "North Florida",
+     10
+    ],
+    [
+     "8",
+     "Florida Atlantic",
+     7
+    ],
+    [
+     "8",
+     "Florida Gulf Coast",
+     7
+    ],
+    [
+     "10",
+     "West Florida",
+     5
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "big-east-1979-countdown": {
+   "type": "ranking",
+   "title": "The original Big East ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "6 of the 7 schools that founded the Big East. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Georgetown",
+     52
+    ],
+    [
+     "2",
+     "Syracuse",
+     47
+    ],
+    [
+     "3",
+     "St. John's",
+     43
+    ],
+    [
+     "4",
+     "Seton Hall",
+     18
+    ],
+    [
+     "5",
+     "UConn",
+     17
+    ],
+    [
+     "6",
+     "Boston College",
+     8
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

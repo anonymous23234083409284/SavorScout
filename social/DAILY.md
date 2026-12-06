@@ -219,6 +219,12 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   this month.
 - **Dec 15 runs 12:17, 3:20, 4:51, 6:23, 7:53 and 9:23 pm**: the 9:21 pm main post moved to 9:23 so the 7:53 pm b post
   sits 90 minutes from both neighbours.
+- **Three of six first picks went back, each for a brand seen only at full size**: Wisconsin (an Apple logo on a
+  MacBook lid), Florida (a Nike swoosh on white sneakers) and the Big East founders (a red-label water bottle in the
+  foreground). The first Florida repick came from the same Zen Chung shoot as the rejected Wisconsin clip, with the
+  same MacBook, so the second was chosen by eye: list unused candidates with `clips.search(query)` (skip ids in every
+  batch's `used-clips.json` and `rejected-clips.json`, and anything with face masks), look at their `image`
+  thumbnails, then `reel.py repick <videos.json> <video id> '{"1": <pexels id>}'`, which pins the clip in the script.
 
 ## Lessons from the Nov 30 restart (read first)
 

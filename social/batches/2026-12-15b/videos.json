@@ -1,0 +1,247 @@
+{
+ "date": "2026-12-15",
+ "batch": "2026-12-15b",
+ "videos": [
+  {
+   "id": "flsus-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "florida-state-university",
+     "text": "Which Florida public university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UF.",
+     "say": "Which Florida public university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "list",
+     "title": "10 of Florida's 12 public universities",
+     "rows": [
+      [
+       "10",
+       "West Florida",
+       "5"
+      ],
+      [
+       "8",
+       "Florida Gulf Coast",
+       "7"
+      ],
+      [
+       "8",
+       "Florida Atlantic",
+       "7"
+      ],
+      [
+       "7",
+       "North Florida",
+       "10"
+      ],
+      [
+       "6",
+       "USF",
+       "16"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: West Florida, with just 5. Pack a lunch. Florida Gulf Coast, 7. Florida Atlantic, 7. North Florida, 10. USF, 16.",
+     "clip": 6245554
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "FAMU",
+     "count": 27,
+     "sub": "Busiest food street: S Monroe St",
+     "map": "florida-agricultural-and-mechanical-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: FAMU. 27. Busiest food street: Monroe Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UCF",
+     "count": 30,
+     "sub": "Busiest food street: Collegiate Way",
+     "map": "university-of-central-florida",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UCF. 30. Busiest food street: Collegiate Way."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "FIU",
+     "count": 45,
+     "sub": "Busiest food street: 107th Ave",
+     "map": "florida-international-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: FIU. 45. Busiest food street: 107th Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UF",
+     "count": 48,
+     "sub": "Busiest food street: University Ave",
+     "map": "university-of-florida",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UF. 48. Busiest food street: University Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Florida State",
+     "count": 50,
+     "sub": "Busiest food street: Tennessee St",
+     "map": "florida-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Florida State. 50."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Florida public university.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "system:flsus",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "system:flsus|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-114"
+  },
+  {
+   "id": "big-east-1979-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "georgetown-university",
+     "text": "Which original Big East school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which original Big East school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "6 of the 7 schools that founded the Big East",
+     "rows": [
+      [
+       "6",
+       "Boston College",
+       "8"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Boston College, with just 8."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UConn",
+     "count": 17,
+     "sub": "Busiest food street: Storrs Rd",
+     "map": "university-of-connecticut",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UConn. 17. Busiest food street: Storrs Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Seton Hall",
+     "count": 18,
+     "sub": "Busiest food street: Orange Ave",
+     "map": "seton-hall-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Seton Hall. 18. Busiest food street: Orange Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "St. John's",
+     "count": 43,
+     "sub": "Busiest food street: Union Turnpike",
+     "map": "st-john-s-university-new-york",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Saint John's. 43. Busiest food street: Union Turnpike."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Syracuse",
+     "count": 47,
+     "sub": "Busiest food street: Marshall St",
+     "map": "syracuse-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Syracuse. 47. Busiest food street: Marshall Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Georgetown",
+     "count": 52,
+     "sub": "Busiest food street: Wisconsin Ave NW",
+     "map": "georgetown-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Georgetown. 52."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another original Big East school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:big-east-1979",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:big-east-1979|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-117"
+  }
+ ]
+}

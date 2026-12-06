@@ -189,6 +189,37 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **"School trip" titles are children**: "school-trip-in-park" was schoolgirls in uniform. `clips.CHILDREN` now also
   catches school or field trips and school uniforms.
 
+## Lessons from the Dec 6 run
+
+- **Pull stats before the top-up, or 15+ minutes after it.** `stats` ran right after a top-up and two verifies and hit
+  Buffer's 15-minute limit (150 requests): no new numbers, and stats runs at most once a day, so the lab still has
+  nothing for the Dec 1-6 posts.
+- **A dropped lab pick can stay in `experiments.json`.** A `big-east-short` row dated Dec 13 matched no video in any
+  batch (left from the Dec 4 scripting of Dec 13). It would have kept the Big East out for 14 days and been scored as
+  a post that never went out; it was removed. `lab.py script --out <scratch>` does not write `experiments.json`, so
+  after finishing a day, compare that day's rows with the videos in both its batches.
+- **Hints and captions in a list about one state:** `tease_name` knew the place only for state lists, so "10 of
+  Florida's 12 public universities" hinted "it's not Florida". It now takes a state named in the hook's question as
+  the place ("the University of Florida"; the built video says "UF" on the hint, the #2 card and the caption), and a
+  caption with no tease names the #2 school the same way.
+- **Six new groups** (`NEW_GROUPS`, Dec 6), no school shared within the day: the 12 College Football Playoff schools
+  (field set Dec 6, first round Dec 18-19; ESPN, NBC Sports and CBS Sports agree), the old Big Eight (1960-96), 6 big
+  Dallas-Fort Worth universities, 8 of the 13 Universities of Wisconsin (the UW System's name since 2023), 10 of
+  Florida's 12 public universities and 6 of the 7 schools that founded the Big East in 1979 (Providence is not in our
+  data). Every city with 5+ four-year schools in our data has run, the WCC ran Dec 4b, and team names wait for their
+  first numbers (they post from Dec 10b). Too thin: Vikings (4), NESCAC (1), SIAC (2), CIAA (4); Penn State's branch
+  campuses are not in our data. The UNC System's top five are Dec 1b's North Carolina top five, and Florida's and
+  Wisconsin's systems share four of five with the Nov 30b and Nov 24 state lists, so few fresh lists are left: New York
+  (its top five are Dec 7's New York City five), more team names once their numbers are in, or a repeat of a top
+  grouping 14+ days on.
+- **Spoken streets and names:** St. John's "Union Tpke" was in a say line; `STREET_SAY` now expands Tpke to Turnpike,
+  and `tts.SAY_AS` says Eau Claire as "Oh Claire".
+- **ElevenLabs had 64 characters left** (resets Dec 15, 2:10 am ET), so Dec 15 and 15b use the local voice for the hooks.
+- **The weekly crawls did not run:** the YouTube Data API key is refused as invalid (400), and Apify has $0 to spend
+  this month.
+- **Dec 15 runs 12:17, 3:20, 4:51, 6:23, 7:53 and 9:23 pm**: the 9:21 pm main post moved to 9:23 so the 7:53 pm b post
+  sits 90 minutes from both neighbours.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

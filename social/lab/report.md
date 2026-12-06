@@ -1,56 +1,57 @@
 # What the lab has learned
 
-Learned from **73 TikToks** posted 2026-11-01 to 2026-12-01. The model explains about 52% of the differences in views (in-sample, so treat it as a guide). Multipliers below are on views; "clear" means the data shows it repeatedly, "likely" means it leans that way, "unclear" means not enough evidence yet.
+Learned from **76 TikToks** posted 2026-11-01 to 2026-12-01. The model explains about 54% of the differences in views (in-sample, so treat it as a guide). Multipliers below are on views; "clear" means the data shows it repeatedly, "likely" means it leans that way, "unclear" means not enough evidence yet.
 
 **Last 7 days:** 7 videos, median 384 views, 1 of 7 at 1,000+.
 
 ## What drives views
 
-- **Countdown vs. 'how to tell' tip: x5.2 views** (clear)
-- a countdown of named schools (vs. the first week's videos): **x7.23** views (clear, seen in 41 videos)
-- a bigger lead for #1 (x2): **x1.67** views (likely, seen in 44 videos)
-- a spoken voiceover (vs. music only): **x0.54** views (likely, seen in 23 videos)
-- a looping ending (no end card): **x2.40** views (likely, seen in 2 videos)
-- punch-in cuts on the map scenes (faster pacing): **x2.56** views (likely, seen in 2 videos)
-- one more school in the ranking: **x0.96** views (likely, seen in 44 videos)
-- posting on a weekend: **x1.49** views (unclear, seen in 10 videos)
-- more famous schools on screen (+1 tier): **x1.53** views (unclear, seen in 44 videos)
-- a 'how to tell' tip (vs. the first week's videos): **x1.40** views (unclear, seen in 7 videos)
-- a famous-schools grouping: **x1.91** views (unclear, seen in 1 videos)
-- grouping by university system (UC, Cal State): **x1.40** views (unclear, seen in 3 videos)
-- grouping by conference (vs. state): **x1.30** views (unclear, seen in 9 videos)
-- ranking by busiest food street (vs. walkable count): **x0.64** views (unclear, seen in 2 videos)
+- **Countdown vs. 'how to tell' tip: x5.4 views** (clear)
+- a countdown of named schools (vs. the first week's videos): **x7.67** views (clear, seen in 44 videos)
+- a bigger lead for #1 (x2): **x1.63** views (likely, seen in 47 videos)
+- a spoken voiceover (vs. music only): **x0.54** views (likely, seen in 26 videos)
+- punch-in cuts on the map scenes (faster pacing): **x2.62** views (likely, seen in 2 videos)
+- a looping ending (no end card): **x2.38** views (likely, seen in 2 videos)
+- a famous-schools grouping: **x2.57** views (likely, seen in 2 videos)
+- more famous schools on screen (+1 tier): **x1.61** views (likely, seen in 47 videos)
+- posting on a weekend: **x1.50** views (likely, seen in 10 videos)
+- one more school in the ranking: **x0.96** views (unclear, seen in 47 videos)
+- a 'how to tell' tip (vs. the first week's videos): **x1.41** views (unclear, seen in 7 videos)
+- grouping by university system (UC, Cal State): **x1.42** views (unclear, seen in 3 videos)
+- ranking by busiest food street (vs. walkable count): **x0.62** views (unclear, seen in 2 videos)
+- grouping by conference (vs. state): **x1.26** views (unclear, seen in 9 videos)
 - a 'part 2' of an earlier hit: **x0.75** views (unclear, seen in 2 videos)
-- naming the upset in the hook ('Hint: it's not X'): **x1.23** views (unclear, seen in 33 videos)
-- a more famous school named in the tease (+1 tier): **x0.95** views (unclear, seen in 44 videos)
-- posting at 6 or 9 PM (vs. noon or 3 PM): **x1.04** views (unclear, seen in 31 videos)
-- a two-school rivalry head-to-head: **x1.10** views (unclear, seen in 3 videos)
-- grouping by city: **x0.97** views (unclear, seen in 2 videos)
+- naming the upset in the hook ('Hint: it's not X'): **x1.21** views (unclear, seen in 36 videos)
+- posting at 6 or 9 PM (vs. noon or 3 PM): **x1.06** views (unclear, seen in 32 videos)
+- a more famous school named in the tease (+1 tier): **x0.96** views (unclear, seen in 47 videos)
+- a two-school rivalry head-to-head: **x1.09** views (unclear, seen in 3 videos)
+- grouping by city: **x0.96** views (unclear, seen in 3 videos)
 
 ## What drives watch time
 
-- a countdown of named schools (vs. the first week's videos): **+2.3 s** (clear)
+- a countdown of named schools (vs. the first week's videos): **+2.4 s** (clear)
 - one more school in the ranking: **+0.1 s** (likely)
-- a spoken voiceover (vs. music only): **+0.9 s** (likely)
+- a spoken voiceover (vs. music only): **+1.0 s** (likely)
 - grouping by conference (vs. state): **+0.8 s** (likely)
+- ranking by busiest food street (vs. walkable count): **-0.7 s** (unclear)
 
 ## What drives shares
 
-- one more school in the ranking: **x1.10** (clear)
+- one more school in the ranking: **x1.09** (clear)
 - a 'how to tell' tip (vs. the first week's videos): **x0.45** (clear)
 - grouping by city: **x0.40** (likely)
-- grouping by university system (UC, Cal State): **x1.74** (likely)
-- punch-in cuts on the map scenes (faster pacing): **x0.42** (likely)
+- grouping by university system (UC, Cal State): **x1.77** (likely)
+- punch-in cuts on the map scenes (faster pacing): **x0.41** (likely)
 
 ## What drives completion (share of the video watched)
 
-Median completion: **23%** of the video, across 60 videos with a known length.
+Median completion: **23%** of the video, across 63 videos with a known length.
 
 - a countdown of named schools (vs. the first week's videos): **+19.4 points** (likely)
 - a 'how to tell' tip (vs. the first week's videos): **+5.0 points** (unclear)
-- a spoken voiceover (vs. music only): **-3.3 points** (unclear)
-- a two-school rivalry head-to-head: **+11.3 points** (unclear)
-- a looping ending (no end card): **+6.1 points** (unclear)
+- a spoken voiceover (vs. music only): **-3.5 points** (unclear)
+- a two-school rivalry head-to-head: **+11.2 points** (unclear)
+- a looping ending (no end card): **+6.0 points** (unclear)
 - posting at 6 or 9 PM (vs. noon or 3 PM): **-2.3 points** (unclear)
 
 ## What works in the niche: TikTok (180 videos, 161 accounts, 2026-11-11)
@@ -75,7 +76,6 @@ The lab starts from these (both platforms combined, the more certain one countin
 - a 'guess the campus' video
 - a 15-20 second top-3 cut
 - a 'part 2' of an earlier hit
-- grouping by city
 - a famous-schools grouping
 - ranking by busiest food street (vs. walkable count)
 - punch-in cuts on the map scenes (faster pacing)
@@ -83,9 +83,6 @@ The lab starts from these (both platforms combined, the more certain one countin
 
 ## Experiments
 
-- 2026-12-11 g_famous: countdown: 14 schools whose teams are the Tigers by w (#1 Mizzou 98, tease Princeton (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 4,841)
-- 2026-12-11 g_famous: countdown: 13 schools whose teams are the Bulldogs by w (#1 Yale 223, tease UGA (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 3,183)
-- 2026-12-12 g_famous: countdown: 51 land-grant universities by w (#1 UC Berkeley 277, tease MIT (10th)) -> **posted** (waiting for 3 days of numbers; predicted 1,819)
 - 2026-12-12 g_famous: countdown: 9 schools whose teams are the Bears by w (#1 Brown 133) -> **posted** (waiting for 3 days of numbers; predicted 1,449)
 - 2026-12-12 g_famous: countdown: 7 schools whose teams are the Owls by w (#1 Temple 91) -> **posted** (waiting for 3 days of numbers; predicted 1,817)
 - 2026-12-12 g_famous: countdown: 6 schools whose teams are the Cardinals by w (#1 Catholic University 35, tease Louisville (3rd)) -> **posted** (waiting for 3 days of numbers; predicted 1,244)
@@ -95,5 +92,8 @@ The lab starts from these (both platforms combined, the more certain one countin
 - 2026-12-13 g_famous: countdown: 5 schools whose teams are the Aggies by w (#1 UC Davis 43, tease Texas A&M (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 1,507)
 - 2026-12-13 g_famous: countdown: 5 schools whose teams are the Trojans by w (#1 USC 94) -> **posted** (waiting for 3 days of numbers; predicted 1,729)
 - 2026-12-13 short: short: 10 of the 11 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd)) -> **posted** (waiting for 3 days of numbers; predicted 2,818)
+- 2026-12-14 g_famous: countdown: 6 schools whose teams are the Bobcats by w (#1 Texas State 79) -> **posted** (waiting for 3 days of numbers; predicted 733)
+- 2026-12-14 g_famous: countdown: 9 schools whose teams are the Cougars by w (#1 College of Charleston 180, tease Washington State (8th)) -> **posted** (waiting for 3 days of numbers; predicted 1,277)
+- 2026-12-14 g_famous: countdown: 5 schools whose teams are the Golden Eagles by w (#1 Southern Miss 52) -> **posted** (waiting for 3 days of numbers; predicted 734)
 
 _Written by social/pipeline/lab.py. Regenerated every daily run._

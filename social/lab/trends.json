@@ -1,8 +1,9 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "pin": [
-  "group:golden-eagles|w|countdown"
+  "system:flsus|w|countdown",
+  "conf:big-east-1979|w|countdown"
  ],
  "boost": [],
- "note": "2026-12-05: Dec 14 main batch pinned: UL System (8 of 9), Bobcats (5), Cougars (9), Texas A&M System (9), all new groups with no shared schools. Dec 14b: Golden Eagles (5, new) plus the Massachusetts countdown moved from Dec 5 (never posted: nothing was scheduled when its 12:19 pm slot came)."
+ "note": "2026-12-06: Dec 15 main batch pinned: the old Big Eight (8), 8 of the 13 Universities of Wisconsin, the 12 College Football Playoff schools (field set Dec 6; first round Dec 18-19) and 6 big Dallas-Fort Worth universities, all new groups with no shared schools. Dec 15b: 10 of Florida's 12 public universities and 6 of the 7 Big East founders (1979)."
 }

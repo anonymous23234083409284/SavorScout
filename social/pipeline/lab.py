@@ -701,6 +701,50 @@ NEW_GROUPS = [
      "Golden Eagles school",
      ["university-of-southern-mississippi", "marquette-university", "tennessee-technological-university",
       "oral-roberts-university", "california-state-university-los-angeles"]),
+    # Dec 6: six new lists for Dec 15 and 15b, no school shared between them. Every city with 5+ four-year schools in
+    # our data has run, the WCC ran Dec 4b, and the Nov 29 lesson says to read the team-name lists' numbers (first posts
+    # Dec 10b) before adding more, so these are other kinds. The College Football Playoff field was set on Dec 6, 2026
+    # (ESPN, NBC Sports and CBS Sports agree; first round Dec 18-19): Georgia, Utah, Notre Dame and Wake Forest have
+    # byes; Texas, Tennessee, Miami (FL), BYU, Indiana, Texas Tech, Iowa and Boise State play the first round. The old
+    # Big Eight is its 1960-96 membership (like the old Pac-12 list). DFW: the six big universities in our data (Dallas
+    # Baptist, Texas Wesleyan, UNT Dallas and the University of Dallas are not; Dallas College is two-year). The
+    # Universities of Wisconsin (the UW System's name since 2023) have 13 universities; Parkside, River Falls, Stevens
+    # Point, Stout and Superior are not in our data. Florida's State University System has 12; New College and Florida
+    # Poly are not in our data (its top four match Nov 30b's Florida list, 15 days earlier). The Big East was founded
+    # in 1979 by Boston College, UConn, Georgetown, Providence, St. John's, Seton Hall and Syracuse; Providence is not
+    # in our data. Too thin on Dec 6: Vikings (4), NESCAC (1), SIAC (2), CIAA (4); Penn State's branch campuses are not
+    # in our data. The UNC System's top five are Dec 1b's North Carolina top five, so it waits.
+    ("group:cfp-2026", "famous", "Which College Football Playoff school", "College Football Playoff schools",
+     "The {n} College Football Playoff schools", "Send this to a friend whose team made the Playoff.", "Playoff school",
+     ["university-of-georgia", "university-of-utah", "university-of-notre-dame", "wake-forest-university",
+      "the-university-of-texas-at-austin", "the-university-of-tennessee-knoxville", "university-of-miami",
+      "brigham-young-university", "indiana-university-bloomington", "texas-tech-university", "university-of-iowa",
+      "boise-state-university"]),
+    ("conf:big8-old", "conference", "Which old Big Eight school", "The old Big Eight", "The {n} schools of the old Big Eight",
+     "Send this to your friend at another old Big Eight school.", "old Big Eight school",
+     ["university-of-colorado-boulder", "iowa-state-university", "university-of-kansas", "kansas-state-university",
+      "university-of-missouri-columbia", "university-of-nebraska-lincoln", "university-of-oklahoma-norman-campus",
+      "oklahoma-state-university-main-campus"]),
+    ("city:dfw", "city", "Which big Dallas-Fort Worth university", "Big Dallas-Fort Worth universities",
+     "{n} big Dallas-Fort Worth universities", "Send this to your friend at another DFW school.", "big DFW university",
+     ["southern-methodist-university", "university-of-north-texas", "the-university-of-texas-at-arlington",
+      "texas-christian-university", "texas-woman-s-university", "the-university-of-texas-at-dallas"]),
+    ("system:uw", "system", "Which Wisconsin public university", "Wisconsin public universities",
+     "{n} of the 13 Universities of Wisconsin", "Send this to your friend at another UW school.", "Wisconsin public university",
+     ["university-of-wisconsin-madison", "university-of-wisconsin-milwaukee", "university-of-wisconsin-eau-claire",
+      "university-of-wisconsin-la-crosse", "university-of-wisconsin-oshkosh", "university-of-wisconsin-whitewater",
+      "university-of-wisconsin-green-bay", "university-of-wisconsin-platteville"]),
+    ("system:flsus", "system", "Which Florida public university", "Florida public universities",
+     "{n} of Florida's 12 public universities", "Send this to your friend at another Florida public university.",
+     "Florida public university",
+     ["university-of-florida", "florida-state-university", "university-of-south-florida", "university-of-central-florida",
+      "florida-international-university", "florida-atlantic-university", "florida-agricultural-and-mechanical-university",
+      "university-of-north-florida", "florida-gulf-coast-university", "the-university-of-west-florida"]),
+    ("conf:big-east-1979", "conference", "Which original Big East school", "The original Big East",
+     "{n} of the 7 schools that founded the Big East", "Send this to your friend at another original Big East school.",
+     "original Big East school",
+     ["boston-college", "university-of-connecticut", "georgetown-university", "st-john-s-university-new-york",
+      "seton-hall-university", "syracuse-university"]),
 ]
 
 def all_groups():
@@ -1463,7 +1507,10 @@ ACRONYMS = {"texas-a-and-m-university-college-station": "Texas A&M", "the-univer
 def tease_name(slug, g):
     """'Hint: it's not Kansas' reads as the state in a Kansas ranking: say KU, or the University of Kansas."""
     n = short(slug)
-    place = (g or {}).get("place")
+    # Dec 6: groups from NEW_GROUPS carry no "place", so "Which Florida public university" hinted "it's not Florida".
+    # A state named in the hook's question counts as the place.
+    place = (g or {}).get("place") or next((st for st in STATES.values()
+                                            if re.search(rf"\b{re.escape(st)}\b", (g or {}).get("which", ""))), None)
     if place and place.lower() in n.lower():
         if slug in ACRONYMS:
             return ACRONYMS[slug]
@@ -1529,7 +1576,8 @@ ORDINAL = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "six
 
 
 STREET_SAY = {"St": "Street", "Ave": "Avenue", "Blvd": "Boulevard", "Dr": "Drive", "Rd": "Road", "Ln": "Lane", "Pkwy": "Parkway",
-              "Pl": "Place", "Sq": "Square", "Hwy": "Highway", "Ct": "Court", "Ter": "Terrace", "Cir": "Circle"}
+              "Pl": "Place", "Sq": "Square", "Hwy": "Highway", "Ct": "Court", "Ter": "Terrace", "Cir": "Circle",
+              "Tpke": "Turnpike"}   # Dec 6: St. John's "Union Tpke" was spoken letter by letter
 
 
 def street_say(sub):
@@ -1782,7 +1830,7 @@ def posts_for(c, vid):
 
         def place(r):   # Nov 27: "Northern Illinois is 2nd" hid that Youngstown State shares 2nd
             return f"tied for {ordinal(r)}" if sum(1 for x in rows if x[0] == r) > 1 else ordinal(r)
-        lead = f"{tease_name(tease[0], g)} is {place(tease[1])}" if tease else f"{short(rows[1][1])} is {place(rows[1][0])}"
+        lead = f"{tease_name(tease[0], g)} is {place(tease[1])}" if tease else f"{tease_name(rows[1][1], g)} is {place(rows[1][0])}"
         mv = mover(c)
         if mv:
             lead = f"{tease_name(mv[0], g)} jumps from {ordinal(mv[1])} to {ordinal(mv[2])}"

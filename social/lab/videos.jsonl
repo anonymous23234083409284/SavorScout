@@ -111,7 +111,6 @@
 {"id": "wcc-countdown", "date": "2026-12-04", "duration_s": 43.4}
 {"id": "20-countdown", "date": "2026-12-05", "duration_s": 48.1}
 {"id": "houston-tx-countdown", "date": "2026-12-05", "duration_s": 33.6}
-{"id": "ma-countdown", "date": "2026-12-14", "duration_s": 42.9}
 {"id": "md-countdown", "date": "2026-12-05", "duration_s": 42.4}
 {"id": "philadelphia-pa-countdown", "date": "2026-12-05", "duration_s": 31.0}
 {"id": "suny-countdown", "date": "2026-12-05", "duration_s": 44.5}
@@ -123,7 +122,7 @@
 {"id": "uaa-countdown", "date": "2026-12-06", "duration_s": 42.4}
 {"id": "ca-countdown", "date": "2026-12-07", "duration_s": 44.5}
 {"id": "ct-countdown", "date": "2026-12-07", "duration_s": 44.5}
-{"id": "id-countdown", "date": "2026-12-07", "duration_s": 27.9}
+{"id": "id-countdown", "date": "2026-12-07", "duration_s": 30.5}
 {"id": "new-york-ny-countdown", "date": "2026-12-07", "duration_s": 44.5}
 {"id": "nj-countdown", "date": "2026-12-07", "duration_s": 36.7}
 {"id": "pa-countdown", "date": "2026-12-07", "duration_s": 32.1}
@@ -163,3 +162,9 @@
 {"id": "rams-countdown", "date": "2026-12-13", "duration_s": 39.8}
 {"id": "spartans-countdown", "date": "2026-12-13", "duration_s": 36.7}
 {"id": "trojans-countdown", "date": "2026-12-13", "duration_s": 34.1}
+{"id": "bobcats-countdown", "date": "2026-12-14", "duration_s": 33.6}
+{"id": "cougars-countdown", "date": "2026-12-14", "duration_s": 45.5}
+{"id": "golden-eagles-countdown", "date": "2026-12-14", "duration_s": 31.6}
+{"id": "ma-countdown", "date": "2026-12-14", "duration_s": 42.9}
+{"id": "tamus-countdown", "date": "2026-12-14", "duration_s": 47.6}
+{"id": "ul-countdown", "date": "2026-12-14", "duration_s": 42.9}

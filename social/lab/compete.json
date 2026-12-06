@@ -1,5 +1,5 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-06",
  "accounts": [
   {
    "handle": "nirbassa",
@@ -392,7 +392,7 @@
  },
  "vs_ours": {
   "first_cut_s": {
-   "ours": 4.13,
+   "ours": 4.4,
    "their_hits": [
     1.6,
     5.77,
@@ -408,7 +408,7 @@
    ]
   },
   "median_shot_s": {
-   "ours": 5.17,
+   "ours": 5.3,
    "their_hits": [
     3.145,
     4.0,
@@ -416,7 +416,7 @@
    ]
   },
   "hook_words": {
-   "ours": 11.0,
+   "ours": 11.5,
    "their_hits": [
     1.75,
     4.0,
@@ -424,7 +424,7 @@
    ]
   },
   "zoom_in_share": {
-   "ours": 0.051,
+   "ours": 0.055,
    "their_hits": [
     0.293,
     0.392,
@@ -432,7 +432,7 @@
    ]
   },
   "loop_similarity": {
-   "ours": 0.39,
+   "ours": 0.233,
    "their_hits": [
     0.363,
     0.519,
@@ -440,7 +440,7 @@
    ]
   },
   "duration_s": {
-   "ours": 40.36,
+   "ours": 44.245,
    "their_hits": [
     61.228,
     67.845,
@@ -467,8 +467,8 @@
    "shares": 3.0,
    "likes": 31.4,
    "comments": 0.6,
-   "n": 45
+   "n": 53
   }
  },
- "ours_from": "2026-12-02"
+ "ours_from": "2026-12-14"
 }

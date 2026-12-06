@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-05T18:39+00:00",
+ "pulled": "2026-12-06T18:28+00:00",
  "posts": [
   {
    "service": "twitter",
@@ -2839,6 +2839,29 @@
    }
   },
   {
+   "id": "6b14576c917a597feb4741f1",
+   "service": "tiktok",
+   "what": "houston-tx-countdown",
+   "sent": "2026-11-12T20:17:44.071Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7707381586454449422?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Rice is 4th \ud83d\udc40 Which college in Houston has the most restaurants within a 10-minute walk? S",
+   "views": 975,
+   "avg_watch_s": 9.19,
+   "shares": 1,
+   "likes": 22,
+   "comments": 1,
+   "metrics": {
+    "Reactions": 22,
+    "Comments": 1,
+    "Eng. Rate": 2.46,
+    "Video Views": 975,
+    "Shares": 1,
+    "Reach": 797,
+    "Watch Time (min)": 150.87,
+    "Avg. Watch Time (sec)": 9.19
+   }
+  },
+  {
    "id": "6af4bb69a77244ffce8df609",
    "service": "tiktok",
    "what": "houston-tx-countdown",
@@ -3053,6 +3076,29 @@
    }
   },
   {
+   "id": "6b14576a1c202fc1dc101e23",
+   "service": "tiktok",
+   "what": "20-countdown",
+   "sent": "2026-11-13T02:20:42.579Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7707474870518418701?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Harvard is 7th \ud83d\udc40 Which famous university has the most restaurants within a 10-minute walk?",
+   "views": 8622,
+   "avg_watch_s": 11.59,
+   "shares": 63,
+   "likes": 271,
+   "comments": 2,
+   "metrics": {
+    "Reactions": 271,
+    "Comments": 2,
+    "Eng. Rate": 3.9,
+    "Video Views": 8622,
+    "Shares": 63,
+    "Reach": 7471,
+    "Watch Time (min)": 1686.12,
+    "Avg. Watch Time (sec)": 11.59
+   }
+  },
+  {
    "id": "6af4bb6a0e1aab0352b0ee56",
    "service": "tiktok",
    "what": "20-countdown",
@@ -3073,6 +3119,29 @@
     "Reach": 7471,
     "Watch Time (min)": 1686.12,
     "Avg. Watch Time (sec)": 11.59
+   }
+  },
+  {
+   "id": "6b1458c06f7991d6c5cf9df5",
+   "service": "tiktok",
+   "what": "tn-countdown",
+   "sent": "2026-11-13T17:22:43.731Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7707707488921046286?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "Tennessee is 4th \ud83d\udc40 Which big Tennessee university has the most restaurants within a 10-min",
+   "views": 1035,
+   "avg_watch_s": 8.7,
+   "shares": 4,
+   "likes": 34,
+   "comments": 1,
+   "metrics": {
+    "Reactions": 34,
+    "Comments": 1,
+    "Eng. Rate": 3.77,
+    "Video Views": 1035,
+    "Shares": 4,
+    "Reach": 870,
+    "Watch Time (min)": 152.52,
+    "Avg. Watch Time (sec)": 8.7
    }
   },
   {

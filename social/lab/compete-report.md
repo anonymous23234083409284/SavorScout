@@ -48,16 +48,16 @@
 |---|---:|---:|---:|---:|---:|
 | their hits | 21 | 4.4 | 55.8 | 0.6 | 3.3 |
 | their other videos | 46 | 1.3 | 42.5 | 0.4 | 2.9 |
-| ours (200+ views) | 45 | 3.0 | 31.4 | 0.6 | - |
+| ours (200+ views) | 53 | 3.0 | 31.4 | 0.6 | - |
 
-## Us vs. their hits (our 2026-12-02 videos)
+## Us vs. their hits (our 2026-12-14 videos)
 
-- Time to the first cut: ours **4.1s**, their hits 5.8s (middle half 1.6s to 9.8s)
+- Time to the first cut: ours **4.4s**, their hits 5.8s (middle half 1.6s to 9.8s)
 - Cuts in the first 3 seconds: ours **0**, their hits 0 (middle half 0 to 1)
-- Median shot length: ours **5.2s**, their hits 4.0s (middle half 3.1s to 25.0s)
-- Words on the first frame: ours **11**, their hits 4 (middle half 2 to 4)
-- Time zooming in: ours **5%**, their hits 39% (middle half 29% to 55%)
-- How closely the end matches the start: ours **0.39**, their hits 0.52 (middle half 0.36 to 0.77)
-- Length: ours **40.4s**, their hits 67.8s (middle half 61.2s to 70.5s)
+- Median shot length: ours **5.3s**, their hits 4.0s (middle half 3.1s to 25.0s)
+- Words on the first frame: ours **12**, their hits 4 (middle half 2 to 4)
+- Time zooming in: ours **6%**, their hits 39% (middle half 29% to 55%)
+- How closely the end matches the start: ours **0.23**, their hits 0.52 (middle half 0.36 to 0.77)
+- Length: ours **44.2s**, their hits 67.8s (middle half 61.2s to 70.5s)
 
 _Written by social/pipeline/compete.py. Their footage is measured and deleted; frame strips and captions stay private (social/out/review/compete/) for 30 days._

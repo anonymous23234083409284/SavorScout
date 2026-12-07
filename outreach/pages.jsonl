@@ -348,3 +348,5 @@
 {"date": "2026-12-07", "slug": "emerson-college", "url": "https://emerson.edu/departments/business-services/emerson-dining-catering-eccash/campus-dining-options-other-merchants", "status": "skipped", "note": "bounced"}
 {"date": "2026-12-07", "slug": "old-dominion-university", "url": "https://www.odu.edu/card-center/monarch-plus", "status": "sent", "note": "Monarch Card & Business Services (Card Center)"}
 {"date": "2026-12-07", "slug": "seton-hall-university", "url": "https://www.shu.edu/visit/south-orange.html", "status": "sent", "note": "Undergraduate Admissions"}
+{"date": "2026-12-07", "slug": "university-of-cincinnati-main-campus", "url": "https://admissions.uc.edu/visit/plan-your-visit.html", "status": "followup", "note": "2026-11-25"}
+{"date": "2026-12-07", "slug": "rochester-institute-of-technology", "url": "https://www.rit.edu/admissions/blog/discovering-rochester", "status": "followup", "note": "2026-11-26"}

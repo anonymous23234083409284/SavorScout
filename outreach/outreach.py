@@ -17,8 +17,10 @@
     python outreach/outreach.py gate <bounces>    PASS or FAIL for the safety gate, given the bounces found since that date
     python outreach/outreach.py page-list         every college resource page handled so far, with counts
     python outreach/outreach.py jour-seen "<name>" "<outlet>"       exit 0 if this journalist was already pitched or skipped
-    python outreach/outreach.py jour-log "<name>" "<outlet>" <article-url|-> <sent|skipped|replied|linked|declined> ["note"]
+    python outreach/outreach.py jour-log "<name>" "<outlet>" <article-url|-> <sent|skipped|replied|linked|declined|followup> ["note"]
     python outreach/outreach.py jour-list         every journalist handled so far, with counts
+    python outreach/outreach.py followups-due [days]   college pages and journalists owed their one follow-up (first email
+                                                  7+ days old, latest status still sent, no follow-up or bounce logged), oldest first
 
 PIPELINE.md has the daily routine and the rules. The sent log (outreach/sent.jsonl) is the memory:
 an address in it is never emailed again. Gmail's Sent folder is checked too, in case the log is
@@ -202,6 +204,30 @@ if __name__ == "__main__":
             print(f"{'FAIL' if fail else 'PASS'}: {b} bounces / {n} emails since {start} = {rate:.1%} "
                   f"(fails at 3 or more bounces and 3% or more)")
             sys.exit(1 if fail else 0)
+    elif a[0] == "followups-due":
+        # The owner's direction, Dec 7: "send more follow ups and not just send new ones every time". Everyone gets one
+        # follow-up (college pages and journalists alike) once the first email is 7+ days old, never a third email.
+        days = int(a[1]) if len(a) > 1 else 7
+        cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+        load = lambda p: [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
+        pages, jours = {}, {}
+        for r in load(PAGES):
+            pages.setdefault(r["slug"], []).append(r)
+        jkey = lambda r: (" ".join(r["name"].lower().split()), " ".join(r["outlet"].lower().replace("the ", "").split()))
+        for r in load(JOURS):
+            jours.setdefault(jkey(r), []).append(r)
+        due_p = sorted((rs[-1]["date"], s, rs[-1]["url"], rs[-1]["note"]) for s, rs in pages.items()
+                       if rs[-1]["status"] == "sent" and "2026-11-24" <= rs[-1]["date"] <= cutoff
+                       and not any(r["status"] == "followup" for r in rs))
+        due_j = sorted((rs[-1]["date"], rs[-1]["name"], rs[-1]["outlet"], rs[-1]["article"]) for rs in jours.values()
+                       if rs[-1]["status"] == "sent" and "2026-11-24" <= rs[-1]["date"] <= cutoff
+                       and not any(r["status"] == "followup" or "bounce" in r["note"].lower() for r in rs))
+        # One list, oldest first, so each run takes follow-ups from the top up to its number (Dec 7 sending limits).
+        due = sorted([(d, "college", f"{s}  {u}  ({n})") for d, s, u, n in due_p]
+                     + [(d, "journalist", f"{n} | {o} | {u}") for d, n, o, u in due_j])
+        print(f"Follow-ups owed: {len(due_p)} college pages, {len(due_j)} journalists. Oldest first:")
+        for d, kind, text in due:
+            print(f"  {d}  {kind:10}  {text}")
     elif a[0] == "page-status" and len(a) > 1:
         rows = [json.loads(l) for l in open(PAGES)] if os.path.exists(PAGES) else []
         print(" ".join(r["status"] for r in rows if r["slug"] == a[1]) or "none")
@@ -220,8 +246,8 @@ if __name__ == "__main__":
             print(json.dumps(hit[-1]) if hit else "new")
             sys.exit(0 if hit else 1)
         elif a[0] == "jour-log" and len(a) > 4:
-            if a[4] not in ("sent", "skipped", "replied", "linked", "declined"):
-                sys.exit("status must be sent, skipped, replied, linked or declined")
+            if a[4] not in ("sent", "skipped", "replied", "linked", "declined", "followup"):
+                sys.exit("status must be sent, skipped, replied, linked, declined or followup")
             with open(JOURS, "a") as f:
                 f.write(json.dumps({"date": dt.date.today().isoformat(), "name": a[1], "outlet": a[2], "article": a[3],
                                     "status": a[4], "note": a[5] if len(a) > 5 else ""}, ensure_ascii=False) + "\n")

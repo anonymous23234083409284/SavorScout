@@ -19,7 +19,7 @@ weekday, each asking plainly for a mention with a link, none sounding like a pit
    from the rankings data, so don't add any others.
 4. **Check for a duplicate twice:** `python outreach/outreach.py seen <address>` and a Gmail
    search `in:sent to:<address>`. If either finds something, skip that target.
-5. Send with the Gmail connector (plain text, from the owner's account), then at once
+5. Send with the Gmail connector (plain body plus `htmlBody`, one email per call, from the owner's account), then at once
    `python outreach/outreach.py log <slug> <address> "<subject>"`.
 6. When the newspapers run out, use Featured to find people instead: writers and editors who
    published a "where to eat near <campus>" guide, a student-budget food piece or a college-town
@@ -72,8 +72,11 @@ savorscout.net
 - **No money, ever (the owner's rule, Nov 17).** Never offer payment, a fee, a sponsored post or a
   link exchange. Skip any target whose page asks for payment to be featured. If a reply asks for a
   fee, thank them, say we can't do paid placements, and leave it there.
-- One email per address, unless they reply, except the single 7-day follow-up to college pages (see below).
-- Ten a day at most, weekdays only, one at a time (never bcc, never a mail merge).
+- One email per address, unless they reply, except the single follow-up 7 or more days later, for college pages
+  and journalists alike (the owner's direction, Dec 7; see "Volume, follow-ups and the safety gate").
+- One at a time: each email in its own send call, waiting for the result before the next (never parallel sends,
+  never bcc, never a mail merge). Parallel bursts got 26 emails stopped by Gmail on Dec 7 (see "Gmail sending
+  limits").
 - Only true things: the article was really read, every number is from `scripts/data/rankings.js`,
   and we never claim prices, ratings, "best" or anything the data doesn't hold.
 - Ask for the link once, plainly, in the last paragraph. No "just circling back", no flattery
@@ -199,29 +202,40 @@ savorscout.net
 
 ## Volume, follow-ups and the safety gate (the owner's direction, Nov 24: "add the follow-up and go to 60 a day")
 
-| Dates | Journalists (10:43 am) | College pages (12:11 pm) | College pages (3:37 pm) | New emails a day |
+| Dates | Journalists (10:43 am) | College pages (12:11 pm) | College pages (3:37 pm) | Emails a day |
 |---|---|---|---|---|
 | Nov 25-30 | 20 | 20 | none | 40 |
 | Dec 1-18 | 20 | 20 | 20 (only if the gate passes) | 60 |
 | Dec 19-31 | 10 | 10 | none | 20 (university offices close for winter break) |
 
-Plus follow-ups (below), which are replies in existing threads.
+**Since Dec 7 each run's number covers everything it sends:** the follow-ups still due first (any kind, oldest
+first), then new emails with what is left. Follow-ups used to go out on top of the 60, and on Dec 7 that took the
+day past what Gmail would accept (see "Gmail sending limits" below). Replies to people who wrote back don't count
+toward the number.
 
 - **The gate**, checked at the start of every run: `python outreach/outreach.py gate-window` gives a date;
-  count the bounce notices since then (Gmail `from:mailer-daemon after:<that date>`), then
-  `python outreach/outreach.py gate <count>`. It fails at 3 or more bounces that are also 3% or more of the emails
-  sent in that window (the last 7 days, never before Nov 24, when sending switched to verified addresses). If it
-  fails, or Google warns about the account (sending limit, unusual activity), or anyone replies that it's spam or
-  asks to stop: skip the 3:37 pm batch, cut every task to 10 a day, and tell the owner.
-- **Follow-ups (college pages only, one ever per school):** 7 days after the first email, if the thread has no
-  reply and no bounce (Gmail thread with a single message) and `outreach.py page-status <slug>` shows no replied,
-  declined, linked or followup, reply in the same thread (Gmail `replyThreadId`, subject "Re: <original subject>",
-  same address read from the thread, so no address is stored):
+  count the bounce notices since then, then `python outreach/outreach.py gate <count>`. Count only notices about a
+  bad address: Gmail `from:(mailer-daemon OR postmaster) after:<that date> -"reached a limit for sending mail"
+  -"Message blocked"`. Gmail's own limit and "Message blocked" notices are not bounces (see "Gmail sending limits"
+  below). The gate fails at 3 or more bounces that are also 3% or more of the emails sent in that window (the last
+  7 days, never before Nov 24, when sending switched to verified addresses). If it fails, or Google warns about
+  the account (unusual activity), or anyone replies that it's spam or asks to stop: skip the 3:37 pm batch, cut
+  every task to 10 a day, and tell the owner.
+- **Follow-ups (one ever per person, college pages and journalists alike).** The owner's direction, Dec 7: "make
+  sure to send more follow ups and not just send new ones every time." `python outreach/outreach.py followups-due`
+  lists everyone owed one, oldest first: first email 7 or more days old, latest status still `sent`, no follow-up
+  or bounce logged. Every run sends them before any new email, from the top of the list, up to its number. Open
+  each original thread with `get_thread` and follow up only if nothing in it came from the person. An auto-reply
+  (out of office, "we'll respond in X days", a holiday closure) is not a reply, so follow up anyway, unless it says
+  they have left the role or are on long leave: then log `skipped` with that reason. Our own follow-up that Gmail
+  refused, and Gmail's notice about it, don't count either. Reply in the same thread (Gmail `replyThreadId`,
+  subject "Re: <original subject>", the address read from the thread, so no address is stored), with `htmlBody`
+  as well as the plain body. College page:
 
 ```
 Hi <same greeting>,
 
-I wanted to make sure my note below reached you. If a link to the map of places to eat near <School> would help
+I wanted to make sure my earlier note reached you. If a link to the map of places to eat near <School> would help
 readers of your "<page title>" page, here it is again: <campus URL>
 
 And if it's not a fit, no problem at all.
@@ -231,8 +245,44 @@ Charan Nukathoti (Savor Scout founder)
 savorscout.net
 ```
 
-  Then `outreach.py page-log <slug> <page-url> followup "<date of the first email>"`. Journalists get no
-  follow-ups. Nobody gets a third email unless they reply.
+  Journalist (the same link and offer as the first email; "piece" or "post" where that fits the outlet better):
+
+```
+Hi <same greeting>,
+
+I wanted to make sure my earlier note reached you. If numbers on places to eat near <School> would help a future
+story, every place near campus, closest first, is here: <the same link as the first email>
+
+I'm happy to pull numbers for <the same offer as the first email> too. And if it's not a fit, no problem at all.
+
+Best,
+Charan Nukathoti (Savor Scout founder)
+savorscout.net
+```
+
+  Then log it: `outreach.py page-log <slug> <page-url> followup "<date of the first email>"` for a college page,
+  `outreach.py jour-log "<name>" "<outlet>" - followup "<date of the first email>"` for a journalist (name and
+  outlet exactly as `followups-due` prints them). Nobody gets a third email unless they reply.
+
+### Gmail sending limits (Dec 7)
+
+On Dec 7, 81 emails went out (58 new, 23 follow-ups). Then about 45 more follow-ups were sent in parallel bursts of
+7 to 12 within four minutes. Gmail blocked 11 of them as possible spam ("Message blocked", status 5.7.1, support
+answer 69585) and refused 15 more ("You have reached a limit for sending mail. Your message was not sent."). The
+owner: "You can stop for today and send tomorrow." Those 26 were taken back out of the logs, so `followups-due`
+lists them again. Their threads now hold our refused copy and Gmail's notice; neither is a reply. Dec 6 had sent 66
+with no trouble. Since then:
+
+- **One at a time.** Each email goes in its own send call, and each call waits for the result of the one before.
+- **A run never sends more than its number** in the table above, follow-ups included.
+- **Before a run's first send**, search Gmail `from:mailer-daemon newer_than:12h ("reached a limit for sending
+  mail" OR "Message blocked")`. If anything comes back, send nothing in this run and say so in the report.
+- **After the run's first send, after every 5 sends and after the last**, run the same search with `newer_than:1h`.
+  Log each email only once the check after it is clean, so an email Gmail refused is never logged. If a notice
+  comes back: stop sending at once, for the rest of the day; leave the refused emails unlogged (a refused follow-up
+  stays due, and a refused new email can be retried another day even though Gmail keeps a copy in Sent); tell the
+  owner.
+- **Gmail's notices are not bounces:** leave them out of the gate count.
 
 ## The backlink playbook (owner's goal, Nov 21: average position ~5-6 by Feb-Mar; 40 emails a day)
 

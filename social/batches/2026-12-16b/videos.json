@@ -119,7 +119,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-129"
   },
   {
    "id": "mw-1999-countdown",
@@ -233,7 +234,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-132"
   }
  ]
 }

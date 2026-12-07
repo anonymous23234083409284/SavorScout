@@ -245,6 +245,11 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   sits 90 minutes from both neighbours (12:22 to 3:20 is 178 minutes, too short for a b post).
 - **Abbreviated directions on a card:** Vanderbilt's busiest street showed as "W End Ave"; it reads "West End Ave" now.
   Check each rank card's street for a lone direction letter before building.
+- **A brand printed on packaging counts too:** the first Big Ten 1896 clip (40304280, a snack tray) had a large printed
+  mark on the tray's paper liner, plain only at full size; it went to a Margherita cheese pull (29543382) picked by eye
+  from a contact sheet of unused candidates. Look at full-size frames for liners, cups, napkins and bags, not just signs.
+- **Dec 16b's tracks are pinned before the build:** Dec 16 plays disco-102, 120, 123 and 126, so Southwest Conference
+  gets disco-129 and the Mountain West disco-132 (the two least recently used upbeat tracks).
 
 ## Lessons from the Nov 30 restart (read first)
 

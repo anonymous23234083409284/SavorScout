@@ -189,7 +189,10 @@ savorscout.net
 
 - **After sending:** `outreach.py log - <address> "<subject>"` (hash only) and `page-log ... sent "<office>"`.
 - **Replies:** answer questions; when a link goes up, confirm it on the page and log `linked`; a "no" is logged
-  `declined` and never contacted again; bounces are logged `skipped "bounced"`.
+  `declined` and never contacted again; bounces are logged `skipped "bounced"`. Bounces also arrive as
+  "Undeliverable" notices from `postmaster@...` (Microsoft-hosted schools), in their own thread; count them too.
+  An auto-reply saying the person has left the job is logged `skipped "left the role"` the same way. A school
+  whose latest status is `skipped` gets no follow-up; retry it only with another address printed on its own site.
 - **Volume note:** at 20+ cold emails a day, watch for bounces (keep them under ~5%) and replies marked as spam.
   US law (CAN-SPAM) expects bulk commercial email to carry a postal address and an opt-out; these are
   one-to-one requests, but if replies ask how to stop, add a one-line opt-out (the owner's call).

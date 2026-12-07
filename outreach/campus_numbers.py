@@ -45,9 +45,11 @@ def find(q):
                 best.append((len(nn), s))
     return sorted(best)[0][1] if best else None
 
+ABBR = {"St": "Street", "Ave": "Avenue", "Rd": "Road", "Blvd": "Boulevard", "Dr": "Drive", "Pkwy": "Parkway", "Ln": "Lane", "Pl": "Place"}
+
 def street(st):
-    st = st.replace(" St", " Street").replace(" Ave", " Avenue").replace(" Rd", " Road").replace(" Blvd", " Boulevard")
-    st = st.replace(" Dr", " Drive").replace(" Pkwy", " Parkway").replace(" Ln", " Lane")
+    # Dec 6: whole words only. A plain replace turned "N State St" into "North Streetate Street" (Western Washington).
+    st = re.sub(r" (St|Ave|Rd|Blvd|Dr|Pkwy|Ln|Pl)\b\.?", lambda m: " " + ABBR[m.group(1)], st)
     return re.sub(r"^(N|S|E|W) ", lambda m: {"N": "North ", "S": "South ", "E": "East ", "W": "West "}[m.group(1)], st)
 
 RANKS = "--ranks" in sys.argv

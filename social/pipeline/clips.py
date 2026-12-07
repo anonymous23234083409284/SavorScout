@@ -104,7 +104,10 @@ CHILDREN = re.compile(r"\b(school ?girls?|school ?boys?|kids?|child|children|tod
 
 
 # Nov 30: and never a clip whose title says it shows bullying (two picked for Dec 9) or face masks (dated).
-UNSUITABLE = re.compile(r"\b(bull(?:y|ying|ied|ies)|face ?masks?|masked|fight(?:ing)?)\b")
+# Dec 7: nor flags, banners or Fourth of July props: Dec 16b's first pick was "burger and fries with a sparkler",
+# which showed an American flag pick and a sparkler in a December video, and school flags are never shown.
+UNSUITABLE = re.compile(r"\b(bull(?:y|ying|ied|ies)|face ?masks?|masked|fight(?:ing)?|flags?|banners?|sparklers?|"
+                        r"independence day|fourth of july|4th of july)\b")
 
 
 def shows_children(v):

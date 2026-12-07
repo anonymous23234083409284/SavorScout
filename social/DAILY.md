@@ -251,6 +251,12 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   from a contact sheet of unused candidates. Look at full-size frames for liners, cups, napkins and bags, not just signs.
 - **Dec 16b's tracks are pinned before the build:** Dec 16 plays disco-102, 120, 123 and 126, so Southwest Conference
   gets disco-129 and the Mountain West disco-132 (the two least recently used upbeat tracks).
+- **Both of Dec 16b's first clips went back.** The Southwest Conference got "burger and fries with a sparkler"
+  (4676745): an American flag pick and a sparkler, a Fourth of July look in December. `clips.UNSUITABLE` now refuses
+  titles with flags, banners, sparklers or the Fourth of July. The Mountain West got 6420982, the same picnic shoot as
+  Dec 16's Pac-10 clip (6421455: same creator, near id, same spread) with an ancient amphitheatre behind it. The build
+  only refuses the same id, so check the day's clips for the same shoot too (same creator, ids a few hundred apart).
+  They went to a taco with lime at a bar (18007710) and raclette on a burger (19121680).
 
 ## Lessons from the Nov 30 restart (read first)
 

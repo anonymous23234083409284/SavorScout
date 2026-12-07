@@ -65,7 +65,10 @@ savorscout.net
   savorscout.net/... The redirect expires into a Google "Redirect Notice" page, and in a plain-text email it is the
   text people copy. In an HTML part only the href changes and the visible text stays the real address, so pass
   `htmlBody` too (the same paragraphs in `<p>`, each link as `<a href="URL">URL</a>`), for new emails and
-  follow-ups alike. Every email before midday Nov 30 went out with redirect links.
+  follow-ups alike. Every email before midday Nov 30 went out with redirect links. **Check it every day (Dec 7):**
+  spot checks showed the Dec 4-6 emails went out with no `htmlBody`, so the redirect text was what people saw.
+  After the first send each day, open it with `get_message` (FULL_CONTENT) and confirm `htmlBody` holds the `<p>`
+  paragraphs with the real address as each link's text; if it doesn't, fix the call before sending more.
 - **No money, ever (the owner's rule, Nov 17).** Never offer payment, a fee, a sponsored post or a
   link exchange. Skip any target whose page asks for payment to be featured. If a reply asks for a
   fee, thank them, say we can't do paid placements, and leave it there.

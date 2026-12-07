@@ -1,9 +1,9 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "pin": [
-  "system:flsus|w|countdown",
-  "conf:big-east-1979|w|countdown"
+  "conf:swc-old|w|countdown",
+  "conf:mw-1999|w|countdown"
  ],
  "boost": [],
- "note": "2026-12-06: Dec 15 main batch pinned: the old Big Eight (8), 8 of the 13 Universities of Wisconsin, the 12 College Football Playoff schools (field set Dec 6; first round Dec 18-19) and 6 big Dallas-Fort Worth universities, all new groups with no shared schools. Dec 15b: 10 of Florida's 12 public universities and 6 of the 7 Big East founders (1979)."
+ "note": "2026-12-07: every group in NEW_GROUPS had run and repeats did far worse, so six historical line-ups were added (no school shared): Dec 16 main = the old Pac-10, the SEC's 1932 founders (12 of 13), the Big Ten's 1896 founders and the ACC's 1953 charter members; Dec 16b = the old Southwest Conference (its 8 members in 1996) and the Mountain West's 1999 founders (7 of 8)."
 }

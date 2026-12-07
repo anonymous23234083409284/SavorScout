@@ -745,6 +745,48 @@ NEW_GROUPS = [
      "original Big East school",
      ["boston-college", "university-of-connecticut", "georgetown-university", "st-john-s-university-new-york",
       "seton-hall-university", "syracuse-university"]),
+    # Dec 7: every group above has run, and repeats did far worse, so six historical line-ups for Dec 16 and 16b.
+    # No school is in two of them. The Pac-10 is the 1978-2011 conference (Arizona and Arizona State joined in 1978);
+    # the Big Ten's founders are the 7 schools of the 1896 Western Conference; the ACC's are its 7 charter members of
+    # May 1953 (Virginia joined that December); the SEC's are its 13 founders of 1932 (Sewanee, the University of the
+    # South, is not in our data); the Southwest Conference's are its 8 members when it ended in 1996 (Arkansas had left
+    # in 1991); the Mountain West's are its 8 founders of 1999 (Air Force is not in our data).
+    ("conf:pac10-old", "conference", "Which old Pac-10 school", "The old Pac-10", "The {n} schools of the old Pac-10",
+     "Send this to your friend at another old Pac-10 school.", "old Pac-10 school",
+     ["university-of-arizona", "arizona-state-university-campus-immersion", "university-of-california-berkeley",
+      "university-of-oregon", "oregon-state-university", "stanford-university", "university-of-california-los-angeles",
+      "university-of-southern-california", "university-of-washington-seattle-campus", "washington-state-university"]),
+    ("conf:big-ten-1896", "conference", "Which original Big Ten school", "The original Big Ten",
+     "The {n} schools that founded the Big Ten in 1896", "Send this to your friend at another original Big Ten school.",
+     "original Big Ten school",
+     ["university-of-chicago", "university-of-illinois-urbana-champaign", "university-of-michigan-ann-arbor",
+      "university-of-minnesota-twin-cities", "northwestern-university", "purdue-university-main-campus",
+      "university-of-wisconsin-madison"]),
+    ("conf:acc-1953", "conference", "Which original ACC school", "The original ACC",
+     "The {n} schools that founded the ACC in 1953", "Send this to your friend at another original ACC school.",
+     "original ACC school",
+     ["clemson-university", "duke-university", "university-of-maryland-college-park",
+      "university-of-north-carolina-at-chapel-hill", "north-carolina-state-university-at-raleigh",
+      "university-of-south-carolina-columbia", "wake-forest-university"]),
+    ("conf:sec-1932", "conference", "Which original SEC school", "The original SEC",
+     "{n} of the 13 schools that founded the SEC in 1932", "Send this to your friend at another original SEC school.",
+     "original SEC school",
+     ["the-university-of-alabama", "auburn-university", "university-of-florida", "university-of-georgia",
+      "georgia-institute-of-technology-main-campus", "university-of-kentucky",
+      "louisiana-state-university-and-agricultural-and-mechanical-college", "university-of-mississippi",
+      "mississippi-state-university", "the-university-of-tennessee-knoxville", "tulane-university-of-louisiana",
+      "vanderbilt-university"]),
+    ("conf:swc-old", "conference", "Which old Southwest Conference school", "The old Southwest Conference",
+     "The {n} schools of the old Southwest Conference", "Send this to your friend at another old Southwest Conference school.",
+     "old Southwest Conference school",
+     ["baylor-university", "university-of-houston", "rice-university", "southern-methodist-university",
+      "texas-christian-university", "the-university-of-texas-at-austin", "texas-a-and-m-university-college-station",
+      "texas-tech-university"]),
+    ("conf:mw-1999", "conference", "Which original Mountain West school", "The original Mountain West",
+     "{n} of the 8 schools that founded the Mountain West in 1999",
+     "Send this to your friend at another original Mountain West school.", "original Mountain West school",
+     ["brigham-young-university", "colorado-state-university-fort-collins", "university-of-new-mexico-main-campus",
+      "san-diego-state-university", "university-of-nevada-las-vegas", "university-of-utah", "university-of-wyoming"]),
 ]
 
 def all_groups():

@@ -226,6 +226,26 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   batch's `used-clips.json` and `rejected-clips.json`, and anything with face masks), look at their `image`
   thumbnails, then `reel.py repick <videos.json> <video id> '{"1": <pexels id>}'`, which pins the clip in the script.
 
+## Lessons from the Dec 7 run
+
+- **Every group in `NEW_GROUPS` had run by Dec 15b**, and repeats did far worse, so six historical line-ups went in
+  (checked Dec 7; no school is in two of them): the old Pac-10 (1978-2011, all 10), the 7 schools that founded the Big
+  Ten in 1896, the ACC's 7 charter members (May 1953; Virginia joined that December), 12 of the SEC's 13 founders
+  (1932; Sewanee is not in our data), the old Southwest Conference's 8 members when it ended in 1996, and 7 of the
+  Mountain West's 8 founders (1999; Air Force is not in our data). Dec 16 runs the first four, Dec 16b the last two.
+  Still unused: the Big South, ASUN and NEC (check 2026-27 members first), the original Big 12 of 1996 (8 of its 12 are
+  the old Big Eight of Dec 15, so not before Dec 29), and team names once their first numbers are in.
+- **Buffer at 1:25 pm ET:** the top-up added Dec 7b's Pennsylvania, Dec 8's four and Dec 8b's MEAC (TikTok and
+  Instagram; YouTube took three of Dec 8's) before the 10-post queue filled. Dec 8b's St. Louis waits for the next
+  top-up; it posts at 7:5x pm Dec 8, so the Dec 8 run must top up before then. All 17 posts read back OK.
+- **`stats` said "rate limit" on every run** whenever a post kept old numbers, which is always (posts past 10 days are
+  never asked again, and at most 25 are asked). It now says that only after a real 429.
+- **ElevenLabs still has 64 characters** (resets Dec 15, 2:10 am ET), so Dec 16 and 16b use the local voice for the hooks.
+- **Dec 16 runs 12:22, 3:20, 4:51, 6:23, 7:53 and 9:23 pm**: the 9:22 pm main post moved to 9:23 so the 7:53 pm b post
+  sits 90 minutes from both neighbours (12:22 to 3:20 is 178 minutes, too short for a b post).
+- **Abbreviated directions on a card:** Vanderbilt's busiest street showed as "W End Ave"; it reads "West End Ave" now.
+  Check each rank card's street for a lone direction letter before building.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

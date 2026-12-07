@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-16",
+ "videos_learned_from": 76,
+ "r2_views": 0.54,
+ "chosen": [
+  {
+   "id": "conf:pac10-old|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: The 10 schools of the old Pac-10 by w (#1 UC Berkeley 277, tease Stanford (8th))",
+   "views_mid": 1463,
+   "views_lo": 593,
+   "views_hi": 3606,
+   "win_rate": 0.757,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + grouping by conference (vs. state); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:sec-1932|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 12 of the 13 schools that founded the SEC in 1932 by w (#1 Vanderbilt 129, tease Alabama (8th))",
+   "views_mid": 831,
+   "views_lo": 354,
+   "views_hi": 1948,
+   "win_rate": 0.04,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - a bigger lead for #1 (x2); + more famous schools on screen (+1 tier); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:big-ten-1896|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: The 7 schools that founded the Big Ten in 1896 by w (#1 Michigan 224, tease UChicago (7th))",
+   "views_mid": 969,
+   "views_lo": 389,
+   "views_hi": 2410,
+   "win_rate": 0.237,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + grouping by conference (vs. state); - a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:acc-1953|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: The 7 schools that founded the ACC in 1953 by w (#1 UNC Chapel Hill 87, tease Duke (6th))",
+   "views_mid": 854,
+   "views_lo": 340,
+   "views_hi": 2145,
+   "win_rate": 0.087,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - a bigger lead for #1 (x2); + grouping by conference (vs. state); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ],
+ "top": [
+  {
+   "id": "system:uc|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: All 9 UC campuses by w (#1 UC Berkeley 277, tease UCLA (5th))",
+   "views_mid": 6895,
+   "views_lo": 1328,
+   "views_hi": 35757,
+   "win_rate": 0.77,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:big-east|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 10 of the 11 Big East schools by w (#1 DePaul 488, tease Georgetown (2nd))",
+   "views_mid": 4846,
+   "views_lo": 924,
+   "views_hi": 25382,
+   "win_rate": 0.58,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a bigger lead for #1 (x2); + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:great-lakes|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Great Lakes universities with 20,000+ students by w (#1 Michigan 224, tease Ohio State (4th))",
+   "views_mid": 4689,
+   "views_lo": 763,
+   "views_hi": 28787,
+   "win_rate": 0.377,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Ohio State 6d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:flagships|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 4534,
+   "views_lo": 704,
+   "views_hi": 29153,
+   "win_rate": 0.383,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Michigan 3d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:deep-south|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Deep South universities with 20,000+ students by w (#1 Georgia State 194, tease Alabama (9th))",
+   "views_mid": 4265,
+   "views_lo": 699,
+   "views_hi": 25967,
+   "win_rate": 0.477,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:mid-atlantic|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: DC, Maryland, Delaware and New Jersey universities with 20,000+ students by w (#1 GW 280, tease Johns Hopkins (3rd))",
+   "views_mid": 4164,
+   "views_lo": 676,
+   "views_hi": 25627,
+   "win_rate": 0.48,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:pac10-old|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 10 schools of the old Pac-10 by w (#1 UC Berkeley 277, tease Stanford (8th))",
+   "views_mid": 4141,
+   "views_lo": 828,
+   "views_hi": 20674,
+   "win_rate": 0.577,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:pnw|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
+   "views_mid": 3952,
+   "views_lo": 639,
+   "views_hi": 24402,
+   "win_rate": 0.317,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Washington State 2d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state:AL|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Alabama universities with 10,000+ students by w (#1 UAB 109, tease Alabama (2nd))",
+   "views_mid": 3765,
+   "views_lo": 836,
+   "views_hi": 16949,
+   "win_rate": 0.453,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state5k:AL|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Alabama colleges with 5,000+ students by w (#1 UAB 109, tease Alabama (2nd))",
+   "views_mid": 3765,
+   "views_lo": 836,
+   "views_hi": 16949,
+   "win_rate": 0.453,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:plains|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Great Plains universities with 20,000+ students by w (#1 Iowa 132, tease Kansas (6th))",
+   "views_mid": 3524,
+   "views_lo": 557,
+   "views_hi": 22270,
+   "win_rate": 0.27,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Kansas 1d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:tech|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "views_mid": 3503,
+   "views_lo": 561,
+   "views_hi": 21825,
+   "win_rate": 0.163,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased MIT 4d ago (-0.3); teased MIT 2d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "famous:20|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 20 famous American universities by street (#1 NYU 190, tease Harvard (4th))",
+   "views_mid": 3486,
+   "views_lo": 432,
+   "views_hi": 28022,
+   "win_rate": 0.337,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; same grouping 11d ago (-0.25); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "famous:20|mile|part2",
+   "format": "part2",
+   "slot": null,
+   "new": [
+    "part2"
+   ],
+   "what": "part2: 20 famous American universities by mile (#1 NYU 4608, tease Harvard (7th))",
+   "views_mid": 3407,
+   "views_lo": 671,
+   "views_hi": 17274,
+   "win_rate": 0.353,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:acc|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: All 18 ACC schools by w (#1 UC Berkeley 277, tease Stanford (12th))",
+   "views_mid": 3197,
+   "views_lo": 652,
+   "views_hi": 15654,
+   "win_rate": 0.323,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + more famous schools on screen (+1 tier); finals: students eating near campus at odd hours (+0.1); college basketball season (+0.05)"
+  }
+ ]
+}

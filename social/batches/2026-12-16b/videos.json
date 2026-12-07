@@ -1,0 +1,239 @@
+{
+ "date": "2026-12-16",
+ "batch": "2026-12-16b",
+ "videos": [
+  {
+   "id": "swc-old-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "the-university-of-texas-at-austin",
+     "text": "Which old Southwest Conference school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Texas A&M.",
+     "say": "Which old Southwest Conference school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "The 8 schools of the old Southwest Conference",
+     "rows": [
+      [
+       "8",
+       "Rice",
+       "4"
+      ],
+      [
+       "7",
+       "Houston",
+       "20"
+      ],
+      [
+       "6",
+       "TCU",
+       "35"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Rice, with just 4. Pack a lunch. Houston, 20. TCU, 35."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Texas A&M",
+     "count": 40,
+     "sub": "Busiest food street: University Dr",
+     "map": "texas-a-and-m-university-college-station",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Texas A&M. 40. Busiest food street: University Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Texas Tech",
+     "count": 49,
+     "sub": "Tied with Baylor for 3rd. Busiest food street: University Ave",
+     "map": "texas-tech-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Texas Tech. 49."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Baylor",
+     "count": 49,
+     "sub": "Tied with Texas Tech for 3rd. Busiest food street: Franklin Ave",
+     "map": "baylor-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Also number 3: Baylor. 49."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "SMU",
+     "count": 62,
+     "sub": "Busiest food street: Mockingbird Ln",
+     "map": "southern-methodist-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: SMU. 62. Busiest food street: Mockingbird Lane."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UT Austin",
+     "count": 115,
+     "sub": "Busiest food street: Guadalupe St",
+     "map": "the-university-of-texas-at-austin",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UT Austin. 115."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another old Southwest Conference school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:swc-old",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:swc-old|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "mw-1999-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-nevada-las-vegas",
+     "text": "Which original Mountain West school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Utah.",
+     "say": "Which original Mountain West school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "7 of the 8 schools that founded the Mountain West in 1999",
+     "rows": [
+      [
+       "7",
+       "Wyoming",
+       "14"
+      ],
+      [
+       "6",
+       "Utah",
+       "16"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Wyoming, with 14. Utah, 16."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "BYU",
+     "count": 29,
+     "sub": "Busiest food street: N Freedom Blvd",
+     "map": "brigham-young-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: BYU. 29. Busiest food street: Freedom Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "SDSU",
+     "count": 40,
+     "sub": "Busiest food street: El Cajon Blvd",
+     "map": "san-diego-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: SDSU. 40. Busiest food street: El Cajon Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Colorado State",
+     "count": 62,
+     "sub": "Busiest food street: College Ave",
+     "map": "colorado-state-university-fort-collins",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Colorado State. 62. Busiest food street: College Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "New Mexico",
+     "count": 69,
+     "sub": "Busiest food street: Central Ave",
+     "map": "university-of-new-mexico-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: New Mexico. 69. Busiest food street: Central Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "UNLV",
+     "count": 85,
+     "sub": "Busiest food street: Maryland Pkwy",
+     "map": "university-of-nevada-las-vegas",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: UNLV. 85."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another original Mountain West school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "conf:mw-1999",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:mw-1999|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  }
+ ]
+}

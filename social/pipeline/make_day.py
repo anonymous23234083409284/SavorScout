@@ -666,9 +666,14 @@ def stats():
                      "avg_watch_s": m.get("Avg. Watch Time (sec)"), "shares": m.get("Shares", m.get("Reposts", 0)),
                      "likes": m.get("Reactions", 0), "comments": m.get("Comments", 0), "metrics": m})
     rows.sort(key=lambda r: r["sent"])
-    if limited or kept or missing:
+    # Dec 7: this used to say "rate limit" whenever any post kept old numbers, which every run does (posts past
+    # their 10 days are never asked again, and at most STATS_CAP are asked), so it read as a 429 that never came.
+    if limited:
         print(f"Buffer's rate limit stopped the pull: {kept} posts keep their last numbers, {missing} have none yet. "
               f"Run `make_day.py stats` again in an hour for fresh numbers.")
+    elif kept or missing:
+        print(f"Asked Buffer about {asked} recent post(s) (at most {STATS_CAP} a run); {kept} older or capped post(s) "
+              f"keep their last numbers, {missing} have none yet.")
     with open(os.path.join(SOCIAL, "stats.json"), "w") as f:
         json.dump({"pulled": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "posts": rows}, f, indent=1)
     for service, key in (("tiktok", "avg_watch_s"), ("threads", "views"), ("twitter", "views")):

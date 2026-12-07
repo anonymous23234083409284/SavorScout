@@ -1,0 +1,151 @@
+{
+ "tiktok": [
+  {
+   "video": "swc-old-countdown",
+   "at": "2026-12-16T16:51:00-05:00",
+   "text": "Texas A&M is 5th \ud83d\udc40 Which old Southwest Conference school has the most restaurants within a 10-minute walk? Send this to your friend at another old Southwest Conference school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#utaustin #smu #baylor #collegelife #collegefood"
+  },
+  {
+   "video": "mw-1999-countdown",
+   "at": "2026-12-16T19:53:00-05:00",
+   "text": "Utah is 6th \ud83d\udc40 Which original Mountain West school has the most restaurants within a 10-minute walk? Send this to your friend at another original Mountain West school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#unlv #newmexico #coloradostate #collegelife #collegefood"
+  }
+ ],
+ "twitter": [
+  {
+   "id": "x-swc-old-countdown",
+   "at": "2026-12-16T16:51:00-05:00",
+   "card": "swc-old-countdown",
+   "thread": [
+    "UT Austin has the most restaurants within a 10-minute walk of campus of any old Southwest Conference school. SMU is 53 behind.\n\nThe 8 schools of the old Southwest Conference:",
+    "1. UT Austin: 115\n2. SMU: 62\n3. Baylor: 49\n3. Texas Tech: 49\n5. Texas A&M: 40\n6. TCU: 35\n7. Houston: 20\n8. Rice: 4",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-mw-1999-countdown",
+   "at": "2026-12-16T19:53:00-05:00",
+   "card": "mw-1999-countdown",
+   "thread": [
+    "UNLV has the most restaurants within a 10-minute walk of campus of any original Mountain West school. New Mexico is 16 behind.\n\n7 of the 8 schools that founded the Mountain West in 1999:",
+    "1. UNLV: 85\n2. New Mexico: 69\n3. Colorado State: 62\n4. SDSU: 40\n5. BYU: 29\n6. Utah: 16\n7. Wyoming: 14",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "t-swc-old-countdown",
+   "at": "2026-12-16T16:51:00-05:00",
+   "card": "swc-old-countdown",
+   "topic": "The old Southwest Conference",
+   "thread": [
+    "UT Austin has the most restaurants within a 10-minute walk of campus of any old Southwest Conference school. SMU is 53 behind. The 8 schools of the old Southwest Conference:\n\nUT Austin 115, SMU 62, Baylor 49, Texas Tech 49, Texas A&M 40, TCU 35, Houston 20, Rice 4.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-mw-1999-countdown",
+   "at": "2026-12-16T19:53:00-05:00",
+   "card": "mw-1999-countdown",
+   "topic": "The original Mountain West",
+   "thread": [
+    "UNLV has the most restaurants within a 10-minute walk of campus of any original Mountain West school. New Mexico is 16 behind. 7 of the 8 schools that founded the Mountain West in 1999:\n\nUNLV 85, New Mexico 69, Colorado State 62, SDSU 40, BYU 29, Utah 16, Wyoming 14.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "cards": {
+  "swc-old-countdown": {
+   "type": "ranking",
+   "title": "The old Southwest Conference ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "The 8 schools of the old Southwest Conference. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UT Austin",
+     115
+    ],
+    [
+     "2",
+     "SMU",
+     62
+    ],
+    [
+     "3",
+     "Baylor",
+     49
+    ],
+    [
+     "3",
+     "Texas Tech",
+     49
+    ],
+    [
+     "5",
+     "Texas A&M",
+     40
+    ],
+    [
+     "6",
+     "TCU",
+     35
+    ],
+    [
+     "7",
+     "Houston",
+     20
+    ],
+    [
+     "8",
+     "Rice",
+     4
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "mw-1999-countdown": {
+   "type": "ranking",
+   "title": "The original Mountain West ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "7 of the 8 schools that founded the Mountain West in 1999. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UNLV",
+     85
+    ],
+    [
+     "2",
+     "New Mexico",
+     69
+    ],
+    [
+     "3",
+     "Colorado State",
+     62
+    ],
+    [
+     "4",
+     "SDSU",
+     40
+    ],
+    [
+     "5",
+     "BYU",
+     29
+    ],
+    [
+     "6",
+     "Utah",
+     16
+    ],
+    [
+     "7",
+     "Wyoming",
+     14
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

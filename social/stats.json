@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-06T18:28+00:00",
+ "pulled": "2026-12-07T18:25+00:00",
  "posts": [
   {
    "service": "twitter",
@@ -4268,6 +4268,335 @@
     "Watch Time (min)": 0,
     "Avg. Watch Time (sec)": 0
    }
+  },
+  {
+   "id": "6b145968917a597feb48779b",
+   "service": "tiktok",
+   "what": "uaa-countdown",
+   "sent": "2026-12-06T18:49:44.299Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716264893447474445",
+   "text": "UChicago is 5th \ud83d\udc40 Which UAA university has the most restaurants within a 10-minute walk? S",
+   "views": 3,
+   "avg_watch_s": 0.86,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 3,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0.03,
+    "Avg. Watch Time (sec)": 0.86
+   }
+  },
+  {
+   "id": "6b1459691835e1e9e9d524bb",
+   "service": "instagram",
+   "what": "uaa-countdown",
+   "sent": "2026-12-06T18:50:01.229Z",
+   "link": "https://www.instagram.com/reel/DgniQ9SR78S/",
+   "text": "UChicago is 5th \ud83d\udc40 Which UAA university has the most restaurants within a 10-minute walk? S",
+   "views": 117,
+   "avg_watch_s": 8.2,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Views": 117,
+    "Shares": 0,
+    "Saves": 0,
+    "Watch Time (min)": 14.9,
+    "Avg. Watch Time (sec)": 8.2,
+    "Reach": 103
+   }
+  },
+  {
+   "id": "6b1458c3917a597feb4831bb",
+   "service": "youtube",
+   "what": "ky-countdown",
+   "sent": "2026-12-06T20:19:02.461Z",
+   "link": "https://www.youtube.com/shorts/olTcHUBl92c",
+   "text": "Louisville is 2nd \ud83d\udc40 Which big Kentucky university has the most restaurants within a 10-min",
+   "views": 42,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 1,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 1,
+    "Comments": 0,
+    "Eng. Rate": 2.38,
+    "Video Views": 42
+   }
+  },
+  {
+   "id": "6b1458c26f7991d6c5cf9ec3",
+   "service": "tiktok",
+   "what": "ky-countdown",
+   "sent": "2026-12-06T20:19:43.075Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716288092126088461",
+   "text": "Louisville is 2nd \ud83d\udc40 Which big Kentucky university has the most restaurants within a 10-min",
+   "views": 18,
+   "avg_watch_s": 5.81,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 2,
+    "Comments": 0,
+    "Eng. Rate": 11.11,
+    "Video Views": 18,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 1.83,
+    "Avg. Watch Time (sec)": 5.81
+   }
+  },
+  {
+   "id": "6b1458c3917a597feb483214",
+   "service": "instagram",
+   "what": "ky-countdown",
+   "sent": "2026-12-06T20:19:58.903Z",
+   "link": "https://www.instagram.com/reel/Dgnsj5oNZyU/",
+   "text": "Louisville is 2nd \ud83d\udc40 Which big Kentucky university has the most restaurants within a 10-min",
+   "views": 116,
+   "avg_watch_s": 6.66,
+   "shares": 0,
+   "likes": 1,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 1,
+    "Comments": 0,
+    "Eng. Rate": 1.03,
+    "Views": 116,
+    "Shares": 0,
+    "Saves": 0,
+    "Watch Time (min)": 11.55,
+    "Avg. Watch Time (sec)": 6.66,
+    "Reach": 97
+   }
+  },
+  {
+   "id": "6b1487426f7991d6c5e721df",
+   "service": "tiktok",
+   "what": "ar-countdown",
+   "sent": "2026-12-06T21:50:43.795Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716311562717302029",
+   "text": "The University of Arkansas is 5th \ud83d\udc40 Which Arkansas college has the most restaurants within",
+   "views": 3,
+   "avg_watch_s": 9.86,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 3,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0.48,
+    "Avg. Watch Time (sec)": 9.86
+   }
+  },
+  {
+   "id": "6b1487436f7991d6c5e72316",
+   "service": "instagram",
+   "what": "ar-countdown",
+   "sent": "2026-12-06T21:50:59.572Z",
+   "link": "https://www.instagram.com/reel/Dgn2-jnhV-5/",
+   "text": "The University of Arkansas is 5th \ud83d\udc40 Which Arkansas college has the most restaurants within",
+   "views": 116,
+   "avg_watch_s": 6.69,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Views": 116,
+    "Shares": 0,
+    "Saves": 0,
+    "Watch Time (min)": 11.82,
+    "Avg. Watch Time (sec)": 6.69,
+    "Reach": 106
+   }
+  },
+  {
+   "id": "6b1458c4b4760ec00e04d5a7",
+   "service": "youtube",
+   "what": "a-10-countdown",
+   "sent": "2026-12-06T23:22:03.765Z",
+   "link": "https://www.youtube.com/shorts/jPy6wP-2HT4",
+   "text": "Fordham is tied for 2nd \ud83d\udc40 Which Atlantic 10 school has the most restaurants within a 10-mi",
+   "views": 36,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 36
+   }
+  },
+  {
+   "id": "6b1458c4b4760ec00e04d576",
+   "service": "tiktok",
+   "what": "a-10-countdown",
+   "sent": "2026-12-06T23:22:43.271Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716335277341543694",
+   "text": "Fordham is tied for 2nd \ud83d\udc40 Which Atlantic 10 school has the most restaurants within a 10-mi",
+   "views": 4,
+   "avg_watch_s": 4.31,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 4,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0.35,
+    "Avg. Watch Time (sec)": 4.31
+   }
+  },
+  {
+   "id": "6b1458c51835e1e9e9d4d95f",
+   "service": "instagram",
+   "what": "a-10-countdown",
+   "sent": "2026-12-06T23:22:57.439Z",
+   "link": "https://www.instagram.com/reel/DgoBgUDukfQ/",
+   "text": "Fordham is tied for 2nd \ud83d\udc40 Which Atlantic 10 school has the most restaurants within a 10-mi",
+   "views": 119,
+   "avg_watch_s": 6.34,
+   "shares": 1,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0.93,
+    "Views": 119,
+    "Shares": 1,
+    "Saves": 0,
+    "Watch Time (min)": 11.41,
+    "Avg. Watch Time (sec)": 6.34,
+    "Reach": 108
+   }
+  },
+  {
+   "id": "6b1458c51835e1e9e9d4d99a",
+   "service": "tiktok",
+   "what": "public-ivies-countdown",
+   "sent": "2026-12-07T02:18:42.471Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716380340746554637",
+   "text": "UCLA is 7th \ud83d\udc40 Which Public Ivy has the most restaurants within a 10-minute walk? Send this",
+   "views": 8,
+   "avg_watch_s": 3.96,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 8,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0.52,
+    "Avg. Watch Time (sec)": 3.96
+   }
+  },
+  {
+   "id": "6b1458c6b4760ec00e04d663",
+   "service": "instagram",
+   "what": "public-ivies-countdown",
+   "sent": "2026-12-07T02:19:58.448Z",
+   "link": "https://www.instagram.com/reel/DgoVokjAL7c/",
+   "text": "UCLA is 7th \ud83d\udc40 Which Public Ivy has the most restaurants within a 10-minute walk? Send this",
+   "views": 132,
+   "avg_watch_s": 10.4,
+   "shares": 2,
+   "likes": 1,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 1,
+    "Comments": 0,
+    "Eng. Rate": 2.54,
+    "Views": 132,
+    "Shares": 2,
+    "Saves": 0,
+    "Watch Time (min)": 20.62,
+    "Avg. Watch Time (sec)": 10.4,
+    "Reach": 118
+   }
+  },
+  {
+   "id": "6b14877cb4760ec00e1c492e",
+   "service": "youtube",
+   "what": "nj-countdown",
+   "sent": "2026-12-07T17:23:05.878Z",
+   "link": "https://www.youtube.com/shorts/O6WfSiKzbUI",
+   "text": "Rutgers-Newark is 2nd \ud83d\udc40 Which big New Jersey university has the most restaurants within a ",
+   "views": 0,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0
+   }
+  },
+  {
+   "id": "6b14877c8f3fff7d729128d6",
+   "service": "tiktok",
+   "what": "nj-countdown",
+   "sent": "2026-12-07T17:23:46.094Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716613783174581535",
+   "text": "Rutgers-Newark is 2nd \ud83d\udc40 Which big New Jersey university has the most restaurants within a ",
+   "views": 0,
+   "avg_watch_s": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0,
+    "Avg. Watch Time (sec)": 0
+   }
+  },
+  {
+   "id": "6b14877d1c202fc1dc291b54",
+   "service": "instagram",
+   "what": "nj-countdown",
+   "sent": "2026-12-07T17:23:59.933Z",
+   "link": "https://www.instagram.com/reel/Dgp9OM-oZQs/",
+   "text": "Rutgers-Newark is 2nd \ud83d\udc40 Which big New Jersey university has the most restaurants within a ",
+   "views": 0,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {}
   }
  ]
 }

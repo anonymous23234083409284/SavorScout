@@ -244,7 +244,8 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **Dec 16 runs 12:22, 3:20, 4:51, 6:23, 7:53 and 9:23 pm**: the 9:22 pm main post moved to 9:23 so the 7:53 pm b post
   sits 90 minutes from both neighbours (12:22 to 3:20 is 178 minutes, too short for a b post).
 - **Abbreviated directions on a card:** Vanderbilt's busiest street showed as "W End Ave"; it reads "West End Ave" now.
-  Check each rank card's street for a lone direction letter before building.
+  An address prefix is fine and has run on dozens of cards ("N Broad St", "E University Blvd"); spell the direction out
+  only where it is part of the street's name, as in West End Avenue, where the letter reads like a typo.
 - **A brand printed on packaging counts too:** the first Big Ten 1896 clip (40304280, a snack tray) had a large printed
   mark on the tray's paper liner, plain only at full size; it went to a Margherita cheese pull (29543382) picked by eye
   from a contact sheet of unused candidates. Look at full-size frames for liners, cups, napkins and bags, not just signs.

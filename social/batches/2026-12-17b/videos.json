@@ -164,7 +164,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-117"
   },
   {
    "id": "nchc-countdown",
@@ -283,7 +284,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-135"
   }
  ]
 }

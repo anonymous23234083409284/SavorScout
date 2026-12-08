@@ -237,7 +237,7 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   the old Big Eight of Dec 15, so not before Dec 29), and team names once their first numbers are in.
 - **Buffer at 1:25 pm ET:** the top-up added Dec 7b's Pennsylvania, Dec 8's four and Dec 8b's MEAC (TikTok and
   Instagram; YouTube took three of Dec 8's) before the 10-post queue filled. Dec 8b's St. Louis waits for the next
-  top-up; it posts at 7:5x pm Dec 8, so the Dec 8 run must top up before then. All 17 posts read back OK.
+  top-up; it posts at 1:49 pm Dec 8 (this said 7:5x pm; the Dec 8 top-up caught it 24 minutes before). All 17 posts read back OK.
 - **`stats` said "rate limit" on every run** whenever a post kept old numbers, which is always (posts past 10 days are
   never asked again, and at most 25 are asked). It now says that only after a real 429.
 - **ElevenLabs still has 64 characters** (resets Dec 15, 2:10 am ET), so Dec 16 and 16b use the local voice for the hooks.
@@ -257,6 +257,45 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   Dec 16's Pac-10 clip (6421455: same creator, near id, same spread) with an ancient amphitheatre behind it. The build
   only refuses the same id, so check the day's clips for the same shoot too (same creator, ids a few hundred apart).
   They went to a taco with lime at a bar (18007710) and raclette on a burger (19121680).
+
+## Lessons from the Dec 8 run
+
+- **`stats` was asking about the wrong posts.** It went newest first, and the newest posts are the ones still waiting
+  in Buffer's queue: about half of each run's 25 requests went to posts with no numbers, so 68 sent posts (most of Dec
+  1-6) were never read and the lab learned nothing from that week. Rows read about an hour after going out (Nov 18
+  three-places-michigan, Dec 1 Texas, Dec 7 New Jersey, Dec 8 Missouri Valley: 0 views) were kept for days and
+  learned from as if days old, because the lab aged every row from the file's `pulled` time. Now each row records
+  when it was read (`asked`, backfilled for every TikTok row from `lab/snapshots.jsonl`: the first snapshot holding
+  its number), the lab ages a row from that read and skips reads under a day old, `snapshot` records only rows read
+  in that pull, and a run asks (TikTok first): posts out 12+ hours never read, then one last read of each TikTok past
+  its 10 days whose reads all came before then, then the stalest of the rest. Posts Buffer no longer has, or that
+  never went out, go in `unsent` and are not asked again. The Dec 9 pull reads 25 of the Dec 1-6 TikToks; until then
+  the report learns from Nov 1-30 only (69 TikToks).
+- **Dec 6's posts read at about a day old had 3-18 views** (UAA, Kentucky, Arkansas, A-10, Public Ivies), while Dec
+  7's had 144-276 at the same age (Idaho, Connecticut, California, Pennsylvania, New York City). Check whether Dec 6
+  caught up once its numbers are read again; if not, something held those five back.
+- **Top up first, every run.** Dec 8b's St. Louis posts at 1:49 pm; the run started at 1:23 pm and the top-up
+  scheduled it at 1:27 pm (the Dec 7 note said 7:5x pm). Dec 9b's UT posts at 4:50 pm Dec 9 and waits for that day's
+  top-up; the queue is full through Dec 9b's OVC.
+- **New groups for Dec 17** (`NEW_GROUPS`, checked Dec 8): the 9 colonial colleges (all chartered before 1776, all in
+  our data; Yale 223 edges Columbia 214), every men's basketball champion since 2000 (13 schools; Michigan won on
+  April 6, 2026; Louisville's vacated 2013 title is left out; Duke is 12th) and the NCHC's 10 hockey schools of
+  2026-27 (St. Thomas joined July 1; Colorado College and St. Cloud State are not in our data, so "8 of the 10").
+  Too thin: the Big South (4 of 9 in our data), the NEC (4 of 9; Saint Francis left for Division III) and the ASUN
+  (5 of 8: on July 1 Austin Peay, Central Arkansas, Eastern Kentucky, North Alabama and West Georgia moved to the
+  UAC and West Florida joined), as are the Seven Sisters (0), senior military colleges (3) and Little Ivies (1).
+- **The Nov 21 groups count as run on Nov 23-25** (their hand-off batches, though the posting history on the media
+  branch never shows them), so HBCUs, Jesuit and tech schools went on Dec 17 as repeats 3+ weeks on, beside the three
+  new groups. Still unused: the Big East (10 of 11; its top five share three schools with Dec 15b's Big East founders,
+  so Dec 19+), state flagships (UC Berkeley and Michigan, its top two, were #1 on Dec 12 and 16; Dec 19+), the AAU's
+  14 founders of 1900 (UC Berkeley #1; shares five with the colonial colleges), Hockey East (10 of 11; shares UConn
+  with the champions and Boston College with Jesuit), ECAC Hockey (8 of 12; Yale #1, like the colonial colleges),
+  College Football Playoff champions (Michigan #1) and the team names once their first numbers are in (Dec 13+).
+  Set aside as awkward on screen: "directional" schools (North Texas, Western Michigan) and "University of [City]".
+- **ElevenLabs still has 64 characters** (resets Dec 15, 2:10 am ET), so Dec 17 and 17b use the local voice for the
+  hooks.
+- **Dec 17 runs 12:17, 1:49, 3:21, 6:17, 7:49 and 9:21 pm** (b posts at 1:49 and 7:49 pm, 90+ minutes from every
+  main post; 3:21 to 6:17 is 176 minutes, too short for a b post).
 
 ## Lessons from the Nov 30 restart (read first)
 

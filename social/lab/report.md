@@ -1,57 +1,56 @@
 # What the lab has learned
 
-Learned from **76 TikToks** posted 2026-11-01 to 2026-12-01. The model explains about 54% of the differences in views (in-sample, so treat it as a guide). Multipliers below are on views; "clear" means the data shows it repeatedly, "likely" means it leans that way, "unclear" means not enough evidence yet.
-
-**Last 7 days:** 7 videos, median 384 views, 1 of 7 at 1,000+.
+Learned from **69 TikToks** posted 2026-11-01 to 2026-11-30. The model explains about 69% of the differences in views (in-sample, so treat it as a guide). Multipliers below are on views; "clear" means the data shows it repeatedly, "likely" means it leans that way, "unclear" means not enough evidence yet.
 
 ## What drives views
 
-- **Countdown vs. 'how to tell' tip: x5.4 views** (clear)
-- a countdown of named schools (vs. the first week's videos): **x7.57** views (clear, seen in 44 videos)
-- a bigger lead for #1 (x2): **x1.64** views (likely, seen in 47 videos)
-- a spoken voiceover (vs. music only): **x0.54** views (likely, seen in 26 videos)
-- punch-in cuts on the map scenes (faster pacing): **x2.62** views (likely, seen in 2 videos)
-- a famous-schools grouping: **x2.59** views (likely, seen in 2 videos)
-- a looping ending (no end card): **x2.35** views (likely, seen in 2 videos)
-- more famous schools on screen (+1 tier): **x1.62** views (likely, seen in 47 videos)
-- posting on a weekend: **x1.51** views (likely, seen in 10 videos)
-- one more school in the ranking: **x0.96** views (likely, seen in 47 videos)
-- a 'how to tell' tip (vs. the first week's videos): **x1.41** views (unclear, seen in 7 videos)
-- grouping by university system (UC, Cal State): **x1.42** views (unclear, seen in 3 videos)
-- ranking by busiest food street (vs. walkable count): **x0.63** views (unclear, seen in 2 videos)
-- grouping by conference (vs. state): **x1.27** views (unclear, seen in 9 videos)
-- a 'part 2' of an earlier hit: **x0.75** views (unclear, seen in 2 videos)
-- naming the upset in the hook ('Hint: it's not X'): **x1.21** views (unclear, seen in 36 videos)
-- posting at 6 or 9 PM (vs. noon or 3 PM): **x1.07** views (unclear, seen in 32 videos)
-- a more famous school named in the tease (+1 tier): **x0.96** views (unclear, seen in 47 videos)
-- a two-school rivalry head-to-head: **x1.08** views (unclear, seen in 3 videos)
-- grouping by city: **x0.97** views (unclear, seen in 3 videos)
+- **Countdown vs. 'how to tell' tip: x7.1 views** (clear)
+- a countdown of named schools (vs. the first week's videos): **x10.47** views (clear, seen in 38 videos)
+- punch-in cuts on the map scenes (faster pacing): **x3.98** views (likely, seen in 2 videos)
+- a looping ending (no end card): **x3.61** views (likely, seen in 1 videos)
+- a famous-schools grouping: **x3.33** views (likely, seen in 2 videos)
+- a spoken voiceover (vs. music only): **x0.58** views (likely, seen in 20 videos)
+- a bigger lead for #1 (x2): **x1.27** views (likely, seen in 41 videos)
+- posting on a weekend: **x1.44** views (likely, seen in 10 videos)
+- a 'how to tell' tip (vs. the first week's videos): **x1.47** views (likely, seen in 7 videos)
+- grouping by university system (UC, Cal State): **x1.53** views (unclear, seen in 3 videos)
+- ranking by busiest food street (vs. walkable count): **x0.57** views (unclear, seen in 2 videos)
+- more famous schools on screen (+1 tier): **x1.33** views (unclear, seen in 41 videos)
+- posting at 6 or 9 PM (vs. noon or 3 PM): **x0.84** views (unclear, seen in 30 videos)
+- a 'part 2' of an earlier hit: **x0.69** views (unclear, seen in 2 videos)
+- grouping by city: **x0.83** views (unclear, seen in 3 videos)
+- one more school in the ranking: **x0.99** views (unclear, seen in 41 videos)
+- grouping by conference (vs. state): **x0.89** views (unclear, seen in 9 videos)
+- naming the upset in the hook ('Hint: it's not X'): **x1.12** views (unclear, seen in 31 videos)
+- a more famous school named in the tease (+1 tier): **x1.04** views (unclear, seen in 41 videos)
+- a two-school rivalry head-to-head: **x1.04** views (unclear, seen in 3 videos)
 
 ## What drives watch time
 
-- a countdown of named schools (vs. the first week's videos): **+2.4 s** (clear)
-- one more school in the ranking: **+0.1 s** (likely)
-- a spoken voiceover (vs. music only): **+1.0 s** (likely)
-- grouping by conference (vs. state): **+0.8 s** (likely)
+- a countdown of named schools (vs. the first week's videos): **+2.5 s** (clear)
+- one more school in the ranking: **+0.1 s** (clear)
+- a spoken voiceover (vs. music only): **+1.1 s** (likely)
+- grouping by conference (vs. state): **+0.7 s** (likely)
+- ranking by busiest food street (vs. walkable count): **-0.7 s** (unclear)
 
 ## What drives shares
 
-- one more school in the ranking: **x1.09** (clear)
-- a 'how to tell' tip (vs. the first week's videos): **x0.45** (clear)
-- grouping by city: **x0.40** (likely)
-- grouping by university system (UC, Cal State): **x1.77** (likely)
-- punch-in cuts on the map scenes (faster pacing): **x0.41** (likely)
+- grouping by city: **x0.28** (clear)
+- a 'how to tell' tip (vs. the first week's videos): **x0.48** (clear)
+- punch-in cuts on the map scenes (faster pacing): **x0.24** (clear)
+- one more school in the ranking: **x1.08** (clear)
+- a spoken voiceover (vs. music only): **x1.73** (clear)
 
 ## What drives completion (share of the video watched)
 
-Median completion: **23%** of the video, across 63 videos with a known length.
+Median completion: **23%** of the video, across 58 videos with a known length.
 
-- a countdown of named schools (vs. the first week's videos): **+19.3 points** (likely)
-- a 'how to tell' tip (vs. the first week's videos): **+4.9 points** (unclear)
-- a spoken voiceover (vs. music only): **-3.6 points** (unclear)
-- a two-school rivalry head-to-head: **+11.2 points** (unclear)
-- a looping ending (no end card): **+6.0 points** (unclear)
-- posting at 6 or 9 PM (vs. noon or 3 PM): **-2.2 points** (unclear)
+- a countdown of named schools (vs. the first week's videos): **+18.7 points** (likely)
+- a 'how to tell' tip (vs. the first week's videos): **+6.2 points** (unclear)
+- a looping ending (no end card): **+10.9 points** (unclear)
+- a 'part 2' of an earlier hit: **-8.0 points** (unclear)
+- punch-in cuts on the map scenes (faster pacing): **+5.5 points** (unclear)
+- a spoken voiceover (vs. music only): **-2.1 points** (unclear)
 
 ## What works in the niche: TikTok (180 videos, 161 accounts, 2026-11-11)
 

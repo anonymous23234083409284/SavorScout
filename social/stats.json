@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-07T18:25+00:00",
+ "pulled": "2026-12-08T18:26+00:00",
  "posts": [
   {
    "service": "twitter",
@@ -190,7 +190,8 @@
     "Watch Time (min)": 2.72,
     "Avg. Watch Time (sec)": 1.61
    },
-   "id": "6ae60d8621c807e9d56fecad"
+   "id": "6ae60d8621c807e9d56fecad",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "tiktok",
@@ -213,7 +214,8 @@
     "Watch Time (min)": 2.72,
     "Avg. Watch Time (sec)": 1.61
    },
-   "id": "6ae60d85cf3a3112f3ae179e"
+   "id": "6ae60d85cf3a3112f3ae179e",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "tiktok",
@@ -236,7 +238,8 @@
     "Watch Time (min)": 2.72,
     "Avg. Watch Time (sec)": 1.61
    },
-   "id": "6ae60d85ab019b90870f1453"
+   "id": "6ae60d85ab019b90870f1453",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "tiktok",
@@ -259,7 +262,8 @@
     "Watch Time (min)": 2.72,
     "Avg. Watch Time (sec)": 1.61
    },
-   "id": "6ae60d6321c807e9d56fdf8c"
+   "id": "6ae60d6321c807e9d56fdf8c",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "twitter",
@@ -324,7 +328,8 @@
     "Watch Time (min)": 2.68,
     "Avg. Watch Time (sec)": 1.68
    },
-   "id": "6ae7b3e9d016796999f1b2d7"
+   "id": "6ae7b3e9d016796999f1b2d7",
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "service": "twitter",
@@ -452,7 +457,8 @@
     "Watch Time (min)": 469.08,
     "Avg. Watch Time (sec)": 13.24
    },
-   "id": "6ae7b3eb48ce42a6b42ad073"
+   "id": "6ae7b3eb48ce42a6b42ad073",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "threads",
@@ -496,7 +502,8 @@
     "Watch Time (min)": 2.42,
     "Avg. Watch Time (sec)": 1.53
    },
-   "id": "6ae7b3ea902c3fb1debc6ae2"
+   "id": "6ae7b3ea902c3fb1debc6ae2",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "twitter",
@@ -582,7 +589,8 @@
     "Watch Time (min)": 21.12,
     "Avg. Watch Time (sec)": 5.17
    },
-   "id": "6ae7b3ec902c3fb1debc6b24"
+   "id": "6ae7b3ec902c3fb1debc6b24",
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "service": "threads",
@@ -647,7 +655,8 @@
     "Watch Time (min)": 1.77,
     "Avg. Watch Time (sec)": 2.59
    },
-   "id": "6ae8ff30d0e732df448d062f"
+   "id": "6ae8ff30d0e732df448d062f",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "threads",
@@ -691,7 +700,8 @@
     "Watch Time (min)": 0.78,
     "Avg. Watch Time (sec)": 1.47
    },
-   "id": "6ae8ff30a49200278eb79d98"
+   "id": "6ae8ff30a49200278eb79d98",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "tiktok",
@@ -714,7 +724,8 @@
     "Watch Time (min)": 7.2,
     "Avg. Watch Time (sec)": 3.13
    },
-   "id": "6ae90ae48d258062778fdcd1"
+   "id": "6ae90ae48d258062778fdcd1",
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "service": "tiktok",
@@ -737,7 +748,8 @@
     "Watch Time (min)": 8.33,
     "Avg. Watch Time (sec)": 2.99
    },
-   "id": "6ae90ae4a49200278ebb21d7"
+   "id": "6ae90ae4a49200278ebb21d7",
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "service": "twitter",
@@ -844,7 +856,8 @@
     "Reach": 101,
     "Watch Time (min)": 3.87,
     "Avg. Watch Time (sec)": 2.05
-   }
+   },
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "id": "6ae90ae790c1e19b034a339b",
@@ -951,7 +964,8 @@
     "Reach": 420,
     "Watch Time (min)": 61.37,
     "Avg. Watch Time (sec)": 7.41
-   }
+   },
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "id": "6aea56279da2f6a2e97158df",
@@ -974,7 +988,8 @@
     "Reach": 3726,
     "Watch Time (min)": 711.92,
     "Avg. Watch Time (sec)": 9.54
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aea37d25a7950e0fff3d464",
@@ -997,7 +1012,8 @@
     "Reach": 88,
     "Watch Time (min)": 6.02,
     "Avg. Watch Time (sec)": 3.76
-   }
+   },
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "id": "6aea56290a183b1b742f201d",
@@ -1104,7 +1120,8 @@
     "Reach": 1288,
     "Watch Time (min)": 270.07,
     "Avg. Watch Time (sec)": 10.32
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aea5629fdaa0acca70a14ea",
@@ -1211,7 +1228,8 @@
     "Reach": 204,
     "Watch Time (min)": 23.32,
     "Avg. Watch Time (sec)": 6.22
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aeb7ee009e5f61702c30e10",
@@ -1234,7 +1252,8 @@
     "Reach": 352,
     "Watch Time (min)": 56.08,
     "Avg. Watch Time (sec)": 8.79
-   }
+   },
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "id": "6aeb7ee1ff365be0286dfd01",
@@ -1257,7 +1276,8 @@
     "Reach": 2680,
     "Watch Time (min)": 669.52,
     "Avg. Watch Time (sec)": 12.56
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aeb7ee3ff365be0286dfd68",
@@ -1364,7 +1384,8 @@
     "Reach": 2392,
     "Watch Time (min)": 522.55,
     "Avg. Watch Time (sec)": 10.57
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aeb7ee4ed27fe14cf9ea82e",
@@ -1471,7 +1492,8 @@
     "Reach": 987,
     "Watch Time (min)": 201.87,
     "Avg. Watch Time (sec)": 10.27
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aecce51eb7f28c390fc3e57",
@@ -1494,7 +1516,8 @@
     "Reach": 18341,
     "Watch Time (min)": 4131.87,
     "Avg. Watch Time (sec)": 11.25
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aecce514070500dc301a772",
@@ -1517,7 +1540,8 @@
     "Reach": 341,
     "Watch Time (min)": 47.72,
     "Avg. Watch Time (sec)": 7.87
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aecce540a3dd0f3ff188812",
@@ -1624,7 +1648,8 @@
     "Reach": 2393,
     "Watch Time (min)": 387.68,
     "Avg. Watch Time (sec)": 8.18
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aecce554070500dc301a842",
@@ -1731,7 +1756,8 @@
     "Reach": 5000,
     "Watch Time (min)": 848.98,
     "Avg. Watch Time (sec)": 8.59
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aee2345a7751de7c9a0557f",
@@ -1754,7 +1780,8 @@
     "Reach": 2361,
     "Watch Time (min)": 549.25,
     "Avg. Watch Time (sec)": 11.42
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aee2346a7751de7c9a055d8",
@@ -1777,7 +1804,8 @@
     "Reach": 245,
     "Watch Time (min)": 33.58,
     "Avg. Watch Time (sec)": 7.27
-   }
+   },
+   "asked": "2026-11-11T12:56+00:00"
   },
   {
    "id": "6aee2348004e4879a70bc473",
@@ -1884,7 +1912,8 @@
     "Reach": 3537,
     "Watch Time (min)": 510.17,
     "Avg. Watch Time (sec)": 7.27
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6aee2349a7751de7c9a05649",
@@ -1991,7 +2020,8 @@
     "Reach": 3442,
     "Watch Time (min)": 465.37,
     "Avg. Watch Time (sec)": 7.03
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af0c4a8562f2e6de9d6d9b7",
@@ -2014,7 +2044,8 @@
     "Reach": 1405,
     "Watch Time (min)": 280.6,
     "Avg. Watch Time (sec)": 10.07
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af0c4a8229bf05dafcbd6c7",
@@ -2037,7 +2068,8 @@
     "Reach": 235,
     "Watch Time (min)": 23.68,
     "Avg. Watch Time (sec)": 5.32
-   }
+   },
+   "asked": "2026-11-12T18:25+00:00"
   },
   {
    "id": "6af0c4aad6bbae6fa10674fd",
@@ -2186,7 +2218,8 @@
     "Reach": 1259,
     "Watch Time (min)": 221.87,
     "Avg. Watch Time (sec)": 8.8
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af0c4ab562f2e6de9d6dc5c",
@@ -2293,7 +2326,8 @@
     "Reach": 953,
     "Watch Time (min)": 151.37,
     "Avg. Watch Time (sec)": 8.17
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af21632b3dd86936a9ee0a6",
@@ -2316,7 +2350,8 @@
     "Reach": 3411,
     "Watch Time (min)": 642.45,
     "Avg. Watch Time (sec)": 9.26
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af21632b3dd86936a9ee0e3",
@@ -2339,7 +2374,8 @@
     "Reach": 227,
     "Watch Time (min)": 18.23,
     "Avg. Watch Time (sec)": 4.21
-   }
+   },
+   "asked": "2026-11-12T18:25+00:00"
   },
   {
    "id": "6af216344edc9538cafbfada",
@@ -2446,7 +2482,8 @@
     "Reach": 1406,
     "Watch Time (min)": 237.37,
     "Avg. Watch Time (sec)": 8.49
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af2163529d3f56e691acc4f",
@@ -2553,7 +2590,8 @@
     "Reach": 819,
     "Watch Time (min)": 123.07,
     "Avg. Watch Time (sec)": 7.16
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af3680201635447f99638d6",
@@ -2576,7 +2614,8 @@
     "Reach": 856,
     "Watch Time (min)": 148.35,
     "Avg. Watch Time (sec)": 8.65
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af3680342d1993c828d6f02",
@@ -2599,7 +2638,8 @@
     "Reach": 189,
     "Watch Time (min)": 15.62,
     "Avg. Watch Time (sec)": 4.53
-   }
+   },
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "id": "6af3680457fc125cf87e91e6",
@@ -2706,7 +2746,8 @@
     "Reach": 600,
     "Watch Time (min)": 91.22,
     "Avg. Watch Time (sec)": 7.66
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af3680557fc125cf87e9267",
@@ -2813,7 +2854,8 @@
     "Reach": 1032,
     "Watch Time (min)": 164.9,
     "Avg. Watch Time (sec)": 7.65
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af4bb6880cc5d8ca32215e3",
@@ -2836,7 +2878,8 @@
     "Reach": 4486,
     "Watch Time (min)": 804.98,
     "Avg. Watch Time (sec)": 8.63
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6b14576c917a597feb4741f1",
@@ -2859,7 +2902,8 @@
     "Reach": 797,
     "Watch Time (min)": 150.87,
     "Avg. Watch Time (sec)": 9.19
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af4bb69a77244ffce8df609",
@@ -2882,7 +2926,8 @@
     "Reach": 797,
     "Watch Time (min)": 150.87,
     "Avg. Watch Time (sec)": 9.19
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af4bb6bf0d62ba60e2c06f4",
@@ -2989,7 +3034,8 @@
     "Reach": 1929,
     "Watch Time (min)": 476.07,
     "Avg. Watch Time (sec)": 12.04
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af4bb6ba77244ffce8df74d",
@@ -3096,7 +3142,8 @@
     "Reach": 7471,
     "Watch Time (min)": 1686.12,
     "Avg. Watch Time (sec)": 11.59
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af4bb6a0e1aab0352b0ee56",
@@ -3119,7 +3166,8 @@
     "Reach": 7471,
     "Watch Time (min)": 1686.12,
     "Avg. Watch Time (sec)": 11.59
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6b1458c06f7991d6c5cf9df5",
@@ -3142,7 +3190,8 @@
     "Reach": 870,
     "Watch Time (min)": 152.52,
     "Avg. Watch Time (sec)": 8.7
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af60b2467eed2c3a7f10366",
@@ -3165,7 +3214,8 @@
     "Reach": 870,
     "Watch Time (min)": 152.52,
     "Avg. Watch Time (sec)": 8.7
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af60b259c94386efd1cbfcd",
@@ -3188,7 +3238,8 @@
     "Reach": 649,
     "Watch Time (min)": 104,
     "Avg. Watch Time (sec)": 7.69
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af60b2668b55f457c176152",
@@ -3295,7 +3346,8 @@
     "Reach": 303,
     "Watch Time (min)": 42.65,
     "Avg. Watch Time (sec)": 7.19
-   }
+   },
+   "asked": "2026-11-17T18:36+00:00"
   },
   {
    "id": "6af60b279c94386efd1cc03a",
@@ -3402,7 +3454,8 @@
     "Reach": 807,
     "Watch Time (min)": 120.62,
     "Avg. Watch Time (sec)": 7.66
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af75dcc81e1228421b908f1",
@@ -3425,7 +3478,8 @@
     "Reach": 1718,
     "Watch Time (min)": 296.37,
     "Avg. Watch Time (sec)": 8.62
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af75dcdd16af15d4dc7b695",
@@ -3448,7 +3502,8 @@
     "Reach": 357,
     "Watch Time (min)": 51.17,
     "Avg. Watch Time (sec)": 6.55
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af75dcfbec968ded30e3ef1",
@@ -3555,7 +3610,8 @@
     "Reach": 397,
     "Watch Time (min)": 68.75,
     "Avg. Watch Time (sec)": 8.83
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6af75dd081e1228421b909d2",
@@ -3662,7 +3718,8 @@
     "Reach": 312,
     "Watch Time (min)": 33.47,
     "Avg. Watch Time (sec)": 5.43
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6afb4aadd1e269de78f8d25f",
@@ -3685,7 +3742,8 @@
     "Reach": 121,
     "Watch Time (min)": 15.85,
     "Avg. Watch Time (sec)": 5.87
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6afb4aafd1e269de78f8d32f",
@@ -3750,7 +3808,8 @@
     "Reach": 108,
     "Watch Time (min)": 10.43,
     "Avg. Watch Time (sec)": 4.21
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6afb4aafca12ef5afd67cd49",
@@ -3836,7 +3895,8 @@
     "Reach": 73,
     "Watch Time (min)": 4.98,
     "Avg. Watch Time (sec)": 2.46
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6afb4ab1ca12ef5afd67ce3c",
@@ -3922,7 +3982,8 @@
     "Reach": 0,
     "Watch Time (min)": 3.68,
     "Avg. Watch Time (sec)": 1.88
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6afca7e7f7b04ce25b56741f",
@@ -3945,7 +4006,8 @@
     "Reach": 0,
     "Watch Time (min)": 0,
     "Avg. Watch Time (sec)": 0
-   }
+   },
+   "asked": "2026-11-18T18:31+00:00"
   },
   {
    "id": "6afdfb932553d428edbf3e6e",
@@ -3968,7 +4030,8 @@
     "Reach": 10194,
     "Watch Time (min)": 2948.52,
     "Avg. Watch Time (sec)": 14.83
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6afdfbf47d64a85c92a4d7b6",
@@ -3991,7 +4054,8 @@
     "Reach": 293,
     "Watch Time (min)": 25.83,
     "Avg. Watch Time (sec)": 4.55
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6afdfb949278850adf060dcd",
@@ -4014,7 +4078,8 @@
     "Reach": 478,
     "Watch Time (min)": 54.2,
     "Avg. Watch Time (sec)": 5.74
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6afdfbf4f83633dc1baafc56",
@@ -4037,7 +4102,8 @@
     "Reach": 171,
     "Watch Time (min)": 17.38,
     "Avg. Watch Time (sec)": 5.52
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6afdfb9401e19856617b5034",
@@ -4060,7 +4126,8 @@
     "Reach": 7,
     "Watch Time (min)": 1.03,
     "Avg. Watch Time (sec)": 6.89
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6afdfbf59278850adf063d6b",
@@ -4083,7 +4150,8 @@
     "Reach": 2,
     "Watch Time (min)": 0.03,
     "Avg. Watch Time (sec)": 1
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6afdfb950f7628381fed0381",
@@ -4106,7 +4174,8 @@
     "Reach": 14,
     "Watch Time (min)": 1.58,
     "Avg. Watch Time (sec)": 5.28
-   }
+   },
+   "asked": "2026-11-30T14:35+00:00"
   },
   {
    "id": "6b0d8f64172e3352b506f532",
@@ -4129,7 +4198,8 @@
     "Reach": 0,
     "Watch Time (min)": 59.48,
     "Avg. Watch Time (sec)": 9.27
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b0d90a0cbbeaa771d8adf38",
@@ -4152,7 +4222,8 @@
     "Reach": 0,
     "Watch Time (min)": 219.57,
     "Avg. Watch Time (sec)": 12.08
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b0d8f65bf72170de703c212",
@@ -4175,7 +4246,8 @@
     "Reach": 0,
     "Watch Time (min)": 80.72,
     "Avg. Watch Time (sec)": 10.16
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b0d90a1cbbeaa771d8ae042",
@@ -4198,7 +4270,8 @@
     "Reach": 0,
     "Watch Time (min)": 160.03,
     "Avg. Watch Time (sec)": 11.02
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b0d8f665a1b3028cd7686d7",
@@ -4221,7 +4294,8 @@
     "Reach": 0,
     "Watch Time (min)": 42.05,
     "Avg. Watch Time (sec)": 6.26
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b0d8f675a1b3028cd76874b",
@@ -4244,7 +4318,8 @@
     "Reach": 0,
     "Watch Time (min)": 8.25,
     "Avg. Watch Time (sec)": 3.9
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b0d96dce2c26961e198c00a",
@@ -4267,7 +4342,8 @@
     "Reach": 0,
     "Watch Time (min)": 0,
     "Avg. Watch Time (sec)": 0
-   }
+   },
+   "asked": "2026-12-01T18:35+00:00"
   },
   {
    "id": "6b145968917a597feb48779b",
@@ -4290,7 +4366,8 @@
     "Reach": 0,
     "Watch Time (min)": 0.03,
     "Avg. Watch Time (sec)": 0.86
-   }
+   },
+   "asked": "2026-12-07T18:25+00:00"
   },
   {
    "id": "6b1459691835e1e9e9d524bb",
@@ -4356,7 +4433,8 @@
     "Reach": 0,
     "Watch Time (min)": 1.83,
     "Avg. Watch Time (sec)": 5.81
-   }
+   },
+   "asked": "2026-12-07T18:25+00:00"
   },
   {
    "id": "6b1458c3917a597feb483214",
@@ -4403,7 +4481,8 @@
     "Reach": 0,
     "Watch Time (min)": 0.48,
     "Avg. Watch Time (sec)": 9.86
-   }
+   },
+   "asked": "2026-12-07T18:25+00:00"
   },
   {
    "id": "6b1487436f7991d6c5e72316",
@@ -4469,7 +4548,8 @@
     "Reach": 0,
     "Watch Time (min)": 0.35,
     "Avg. Watch Time (sec)": 4.31
-   }
+   },
+   "asked": "2026-12-07T18:25+00:00"
   },
   {
    "id": "6b1458c51835e1e9e9d4d95f",
@@ -4516,7 +4596,8 @@
     "Reach": 0,
     "Watch Time (min)": 0.52,
     "Avg. Watch Time (sec)": 3.96
-   }
+   },
+   "asked": "2026-12-07T18:25+00:00"
   },
   {
    "id": "6b1458c6b4760ec00e04d663",
@@ -4582,7 +4663,8 @@
     "Reach": 0,
     "Watch Time (min)": 0,
     "Avg. Watch Time (sec)": 0
-   }
+   },
+   "asked": "2026-12-07T18:25+00:00"
   },
   {
    "id": "6b14877d1c202fc1dc291b54",
@@ -4597,6 +4679,322 @@
    "likes": 0,
    "comments": 0,
    "metrics": {}
+  },
+  {
+   "id": "6b15a89f0b3f568c37cbb6e6",
+   "service": "tiktok",
+   "what": "id-countdown",
+   "sent": "2026-12-07T20:17:42.815Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716658638756072735",
+   "text": "Idaho State is 2nd \ud83d\udc40 Which big Idaho university has the most restaurants within a 10-minut",
+   "views": 231,
+   "avg_watch_s": 6.82,
+   "shares": 0,
+   "likes": 4,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 4,
+    "Comments": 0,
+    "Eng. Rate": 1.73,
+    "Video Views": 231,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 27.52,
+    "Avg. Watch Time (sec)": 6.82
+   },
+   "asked": "2026-12-08T18:26+00:00"
+  },
+  {
+   "id": "6b15a89f584d9bf481e896ac",
+   "service": "instagram",
+   "what": "id-countdown",
+   "sent": "2026-12-07T20:17:59.760Z",
+   "link": "https://www.instagram.com/reel/DgqRIIdxKdo/",
+   "text": "Idaho State is 2nd \ud83d\udc40 Which big Idaho university has the most restaurants within a 10-minut",
+   "views": 120,
+   "avg_watch_s": 5.79,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Views": 120,
+    "Shares": 0,
+    "Saves": 0,
+    "Watch Time (min)": 10.32,
+    "Avg. Watch Time (sec)": 5.79,
+    "Reach": 105
+   }
+  },
+  {
+   "id": "6b15a8ce0b3f568c37cbce0d",
+   "service": "instagram",
+   "what": "ct-countdown",
+   "sent": "2026-12-07T21:47:59.336Z",
+   "link": "https://www.instagram.com/reel/DgqbboGKvse/",
+   "text": "UConn is 2nd \ud83d\udc40 Which Connecticut college has the most restaurants within a 10-minute walk?",
+   "views": 130,
+   "avg_watch_s": 9.61,
+   "shares": 1,
+   "likes": 2,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 2,
+    "Comments": 0,
+    "Eng. Rate": 2.68,
+    "Views": 130,
+    "Shares": 1,
+    "Saves": 0,
+    "Watch Time (min)": 17.93,
+    "Avg. Watch Time (sec)": 9.61,
+    "Reach": 112
+   }
+  },
+  {
+   "id": "6b15a8cdb623788d98c91876",
+   "service": "tiktok",
+   "what": "ct-countdown",
+   "sent": "2026-12-07T21:48:43.720Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716681834100247821",
+   "text": "UConn is 2nd \ud83d\udc40 Which Connecticut college has the most restaurants within a 10-minute walk?",
+   "views": 276,
+   "avg_watch_s": 7.98,
+   "shares": 1,
+   "likes": 9,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 9,
+    "Comments": 0,
+    "Eng. Rate": 3.62,
+    "Video Views": 276,
+    "Shares": 1,
+    "Reach": 0,
+    "Watch Time (min)": 39.52,
+    "Avg. Watch Time (sec)": 7.98
+   },
+   "asked": "2026-12-08T18:26+00:00"
+  },
+  {
+   "id": "6b14877f1835e1e9e9ecdb47",
+   "service": "youtube",
+   "what": "ca-countdown",
+   "sent": "2026-12-07T23:18:04.684Z",
+   "link": "https://www.youtube.com/shorts/1Rp5LAVugUo",
+   "text": "Stanford is 13th \ud83d\udc40 Which big California college has the most restaurants within a 10-minut",
+   "views": 103,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 103
+   }
+  },
+  {
+   "id": "6b15a8a00b3f568c37cbb7a8",
+   "service": "tiktok",
+   "what": "ca-countdown",
+   "sent": "2026-12-07T23:19:44.621Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716705339814448398",
+   "text": "Stanford is 13th \ud83d\udc40 Which big California college has the most restaurants within a 10-minut",
+   "views": 144,
+   "avg_watch_s": 6.62,
+   "shares": 0,
+   "likes": 1,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 1,
+    "Comments": 0,
+    "Eng. Rate": 0.69,
+    "Video Views": 144,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 16.53,
+    "Avg. Watch Time (sec)": 6.62
+   },
+   "asked": "2026-12-08T18:26+00:00"
+  },
+  {
+   "id": "6b15a8a053f3e69d92dc8ff2",
+   "service": "instagram",
+   "what": "ca-countdown",
+   "sent": "2026-12-07T23:21:01.072Z",
+   "link": "https://www.instagram.com/reel/Dgql8jlzxH8/",
+   "text": "Stanford is 13th \ud83d\udc40 Which big California college has the most restaurants within a 10-minut",
+   "views": 127,
+   "avg_watch_s": 10.11,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 2,
+    "Comments": 0,
+    "Eng. Rate": 2.65,
+    "Views": 127,
+    "Shares": 0,
+    "Saves": 1,
+    "Watch Time (min)": 19.38,
+    "Avg. Watch Time (sec)": 10.11,
+    "Reach": 113
+   }
+  },
+  {
+   "id": "6b16fa55cc739b9e61ce629b",
+   "service": "tiktok",
+   "what": "pa-countdown",
+   "sent": "2026-12-08T00:48:42.627Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716728536450551054",
+   "text": "Penn is 4th \ud83d\udc40 Which big Pennsylvania university has the most restaurants within a 10-minut",
+   "views": 262,
+   "avg_watch_s": 7.73,
+   "shares": 0,
+   "likes": 8,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 8,
+    "Comments": 0,
+    "Eng. Rate": 3.05,
+    "Video Views": 262,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 35.15,
+    "Avg. Watch Time (sec)": 7.73
+   },
+   "asked": "2026-12-08T18:26+00:00"
+  },
+  {
+   "id": "6b16fa56cc739b9e61ce62de",
+   "service": "instagram",
+   "what": "pa-countdown",
+   "sent": "2026-12-08T00:48:55.894Z",
+   "link": "https://www.instagram.com/reel/DgqwI7BBZuX/",
+   "text": "Penn is 4th \ud83d\udc40 Which big Pennsylvania university has the most restaurants within a 10-minut",
+   "views": 128,
+   "avg_watch_s": 9.89,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Views": 128,
+    "Shares": 0,
+    "Saves": 0,
+    "Watch Time (min)": 18.63,
+    "Avg. Watch Time (sec)": 9.89,
+    "Reach": 110
+   }
+  },
+  {
+   "id": "6b15a8a1b623788d98c9032c",
+   "service": "tiktok",
+   "what": "new-york-ny-countdown",
+   "sent": "2026-12-08T02:20:44.384Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716751989207502111",
+   "text": "Columbia is 9th \ud83d\udc40 Which college in New York City has the most restaurants within a 10-minu",
+   "views": 257,
+   "avg_watch_s": 7.95,
+   "shares": 2,
+   "likes": 15,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 15,
+    "Comments": 0,
+    "Eng. Rate": 6.61,
+    "Video Views": 257,
+    "Shares": 2,
+    "Reach": 0,
+    "Watch Time (min)": 35.5,
+    "Avg. Watch Time (sec)": 7.95
+   },
+   "asked": "2026-12-08T18:26+00:00"
+  },
+  {
+   "id": "6b15a8a3d2f760b733931995",
+   "service": "instagram",
+   "what": "new-york-ny-countdown",
+   "sent": "2026-12-08T02:21:58.417Z",
+   "link": "https://www.instagram.com/reel/Dgq6kdHKaIQ/",
+   "text": "Columbia is 9th \ud83d\udc40 Which college in New York City has the most restaurants within a 10-minu",
+   "views": 122,
+   "avg_watch_s": 9.43,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0.92,
+    "Views": 122,
+    "Shares": 0,
+    "Saves": 1,
+    "Watch Time (min)": 17.3,
+    "Avg. Watch Time (sec)": 9.43,
+    "Reach": 109
+   }
+  },
+  {
+   "id": "6b16faa41ce13781daf2f1d3",
+   "service": "youtube",
+   "what": "mvc-countdown",
+   "sent": "2026-12-08T17:19:05.148Z",
+   "link": "https://www.youtube.com/shorts/BpUHNF1xZgM",
+   "text": "Belmont is 2nd \ud83d\udc40 Which Missouri Valley school has the most restaurants within a 10-minute ",
+   "views": 0,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0
+   }
+  },
+  {
+   "id": "6b16faa5fe1b18a6f1a78659",
+   "service": "instagram",
+   "what": "mvc-countdown",
+   "sent": "2026-12-08T17:20:16.291Z",
+   "link": "https://www.instagram.com/reel/DgshluXpPso/",
+   "text": "Belmont is 2nd \ud83d\udc40 Which Missouri Valley school has the most restaurants within a 10-minute ",
+   "views": 0,
+   "avg_watch_s": null,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {}
+  },
+  {
+   "id": "6b16faa3ef482d194dc73ae4",
+   "service": "tiktok",
+   "what": "mvc-countdown",
+   "sent": "2026-12-08T17:20:45.276Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7716983924970278158",
+   "text": "Belmont is 2nd \ud83d\udc40 Which Missouri Valley school has the most restaurants within a 10-minute ",
+   "views": 0,
+   "avg_watch_s": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0,
+    "Avg. Watch Time (sec)": 0
+   },
+   "asked": "2026-12-08T18:26+00:00"
   }
  ]
 }

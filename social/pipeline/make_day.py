@@ -624,47 +624,89 @@ def stats():
     # whose numbers are still moving (TikTok from the last 10 days, X/Threads from the last 3), and never
     # more than 60 requests in one run. Older posts keep their last numbers.
     now = dt.datetime.now(dt.timezone.utc)
-    asked = 0
-    def settled(pid, service):
+    stamp = now.isoformat(timespec="minutes")
+    def posted_at(pid):
         try:
             d = dt.datetime.fromisoformat(str(due.get(pid) or "")[:25].replace("Z", "+00:00"))
-            d = d if d.tzinfo else d.replace(tzinfo=tz)
         except ValueError:
-            return True
-        return (now - d).days > (10 if service in SHORT_FORM else 3)
-    for pid in sorted(ids, key=lambda i: due.get(i) or "", reverse=True):   # newest first: they matter most
+            return None
+        return d if d.tzinfo else d.replace(tzinfo=tz)
+    def settled(pid, service):
+        d = posted_at(pid)
+        return d is None or (now - d).days > (10 if service in SHORT_FORM else 3)
+    def last_row(pid):
+        service, what = ids[pid]
+        return old.get(pid) or old_by_what.get((service, what))
+    # Dec 8: this used to ask about the newest posts first, and the newest are the ones still waiting in Buffer's
+    # queue, which have no numbers yet: about half of each run's requests went to them, and 68 sent posts (most of
+    # Dec 1-6) never got numbers. Posts read minutes after going out kept those first numbers (0-20 views) for good,
+    # and the lab learned from them as if they were days old. Now each row records when it was read ("asked"), and
+    # a run asks, TikTok first (the lab learns from TikTok): posts out 12+ hours never read, then one last read of
+    # each TikTok past its 10 days whose readings all came before then, then the posts still gaining views whose
+    # numbers are oldest. Posts Buffer says never went out (or no longer has) are not asked again ("unsent").
+    unsent = {}
+    try:
+        unsent = json.load(open(os.path.join(SOCIAL, "stats.json"))).get("unsent", {})
+    except (FileNotFoundError, ValueError):
+        pass
+    def read_at(row):
+        try:
+            return dt.datetime.fromisoformat(row["asked"])
+        except (KeyError, TypeError, ValueError):
+            return None
+    def out_for(pid, hours):
+        d = posted_at(pid)
+        return d is not None and d <= now - dt.timedelta(hours=hours)
+    def tier(pid):
+        service, last = ids[pid][0], last_row(pid)
+        if pid in unsent or not out_for(pid, 12):
+            return None
+        if not settled(pid, service):
+            return (0, "") if last is None else (2, (last or {}).get("asked", ""))
+        when = read_at(last) if last else None
+        if service == "tiktok" and (when is None or when < posted_at(pid) + dt.timedelta(days=10)):
+            return (1, "")
+        return None
+    waiting = sum(1 for pid in ids if not out_for(pid, 12) and not last_row(pid))
+    to_ask = sorted((pid for pid in ids if tier(pid) is not None),
+                    key=lambda pid: (ids[pid][0] != "tiktok", tier(pid), due.get(pid) or ""))[:STATS_CAP]
+    asked = len(to_ask)
+    to_ask = set(to_ask)
+    for pid in ids:
         service, what = ids[pid]
         p = None
-        if settled(pid, service) or asked >= STATS_CAP:
-            limited_here = True
-        else:
-            limited_here = False
-            asked += 1
-        if not limited and not limited_here:
+        if not limited and pid in to_ask:
             try:
                 p = buffer.gql(query, {"id": pid}, retries=4)["post"]
             except buffer.BufferError as e:
                 if "HTTP 429" in str(e):        # out of requests for now: stop asking, keep the old numbers
                     limited = True
-                elif "not found" not in str(e).lower():
+                elif "not found" in str(e).lower():
+                    unsent[pid] = "not found"
+                else:
                     print(f"  could not read {service} {what}: {str(e)[:120]}")
             except Exception as e:               # a network hiccup
                 print(f"  could not read {service} {what}: {e}")
         if p is None:
-            last = old.get(pid) or old_by_what.get((service, what))
+            last = last_row(pid)
             if last:
                 rows.append({**last, "id": pid})
                 kept += 1
-            else:
+            elif out_for(pid, 12) and pid not in unsent:
                 missing += 1
             continue
         if p["status"] != "sent":
+            unsent[pid] = p["status"]       # 12+ hours past its time and not sent: it failed or was removed
+            last = last_row(pid)
+            if last:
+                rows.append({**last, "id": pid})
             continue
         m = {x["name"]: x["value"] for x in p.get("metrics") or []}
         rows.append({"id": pid, "service": service, "what": what, "sent": p["sentAt"], "link": p.get("externalLink"),
                      "text": p["text"].split("\n")[0][:90], "views": m.get("Video Views", m.get("Views", m.get("Impressions", 0))),
                      "avg_watch_s": m.get("Avg. Watch Time (sec)"), "shares": m.get("Shares", m.get("Reposts", 0)),
-                     "likes": m.get("Reactions", 0), "comments": m.get("Comments", 0), "metrics": m})
+                     "likes": m.get("Reactions", 0), "comments": m.get("Comments", 0), "metrics": m,
+                     "asked": stamp})
     rows.sort(key=lambda r: r["sent"])
     # Dec 7: this used to say "rate limit" whenever any post kept old numbers, which every run does (posts past
     # their 10 days are never asked again, and at most STATS_CAP are asked), so it read as a 429 that never came.
@@ -673,9 +715,9 @@ def stats():
               f"Run `make_day.py stats` again in an hour for fresh numbers.")
     elif kept or missing:
         print(f"Asked Buffer about {asked} recent post(s) (at most {STATS_CAP} a run); {kept} older or capped post(s) "
-              f"keep their last numbers, {missing} have none yet.")
+              f"keep their last numbers, {missing} have none yet ({waiting} out less than 12 hours or not yet, not asked).")
     with open(os.path.join(SOCIAL, "stats.json"), "w") as f:
-        json.dump({"pulled": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "posts": rows}, f, indent=1)
+        json.dump({"pulled": stamp, "posts": rows, "unsent": unsent}, f, indent=1)
     for service, key in (("tiktok", "avg_watch_s"), ("threads", "views"), ("twitter", "views")):
         part = sorted((r for r in rows if r["service"] == service), key=lambda r: -(r[key] or 0))
         if not part:

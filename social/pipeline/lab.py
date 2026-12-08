@@ -1040,7 +1040,10 @@ def tiktok_rows():
         if p.get("service", "").lower() != "tiktok" or p.get("views") is None or not p.get("what"):
             continue
         sent = dt.datetime.fromisoformat(p["sent"].replace("Z", "+00:00"))
-        age = (pulled - sent).total_seconds() / 86400
+        # Dec 8: a row's numbers are as old as its last read ("asked"), not the file's pull: rows read minutes
+        # after posting were kept for days and learned from as if they were days old.
+        read = dt.datetime.fromisoformat(p["asked"]) if p.get("asked") else pulled
+        age = (read - sent).total_seconds() / 86400
         if age < 1:
             continue
         views, watch, shares = p["views"], p.get("avg_watch_s") or 0, p.get("shares") or 0
@@ -1112,8 +1115,13 @@ def snapshot():
         print(f"snapshot {stats.get('pulled')} already recorded")
         return
     n = 0
+    # Dec 8: rows carry the time they were read ("asked"); a row kept from an earlier pull is already in an earlier
+    # snapshot, and recording it again under this pull's time would make old numbers look current.
+    stamped = any(p.get("asked") for p in stats.get("posts", []))
     with open(path, "a") as f:
         for p in stats.get("posts", []):
+            if stamped and p.get("asked") != stats.get("pulled"):
+                continue
             if p.get("service", "").lower() == "tiktok" and p.get("what") and p.get("views") is not None:
                 f.write(json.dumps({"pulled": stats["pulled"].replace("Z", "+00:00"), "id": p["what"], "sent": p["sent"],
                                     "views": p["views"], "watch": p.get("avg_watch_s"), "shares": p.get("shares")}) + "\n")

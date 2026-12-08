@@ -537,6 +537,46 @@
    "what": "countdown: The 12 College Football Playoff schools by w (#1 Indiana 138, tease UT Austin (3rd))",
    "status": "posted",
    "predicted": 1263
+  },
+  {
+   "date": "2026-12-17",
+   "video": "hbcu-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 20 HBCUs by w (#1 Howard 77)",
+   "status": "posted",
+   "predicted": 2833
+  },
+  {
+   "date": "2026-12-17",
+   "video": "jesuit-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th))",
+   "status": "posted",
+   "predicted": 3504
+  },
+  {
+   "date": "2026-12-17",
+   "video": "colonial-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: The 9 colonial colleges, chartered before 1776 by w (#1 Yale 223, tease Harvard (4th))",
+   "status": "posted",
+   "predicted": 5080
+  },
+  {
+   "date": "2026-12-17",
+   "video": "mbb-champs-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: Every men's basketball champion since 2000 (13 schools) by w (#1 Michigan 224, tease Duke (12th))",
+   "status": "posted",
+   "predicted": 5871
+  },
+  {
+   "date": "2026-12-17",
+   "video": "tech-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "status": "posted",
+   "predicted": 4081
   }
  ]
 }

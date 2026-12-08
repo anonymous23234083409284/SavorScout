@@ -1,0 +1,598 @@
+{
+ "date": "2026-12-17",
+ "videos": [
+  {
+   "id": "hbcu-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "howard-university",
+     "text": "Which HBCU has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which HBCU has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 14,
+     "style": "list",
+     "title": "20 HBCUs: the bottom 12",
+     "rows": [
+      [
+       "19",
+       "Central State",
+       "0"
+      ],
+      [
+       "19",
+       "Bowie State",
+       "0"
+      ],
+      [
+       "18",
+       "Prairie View A&M",
+       "1"
+      ],
+      [
+       "16",
+       "Winston-Salem State",
+       "2"
+      ],
+      [
+       "16",
+       "Alabama A&M",
+       "2"
+      ],
+      [
+       "15",
+       "Southern University",
+       "4"
+      ],
+      [
+       "13",
+       "Norfolk State",
+       "6"
+      ],
+      [
+       "13",
+       "Fayetteville State",
+       "6"
+      ],
+      [
+       "11",
+       "Texas Southern",
+       "7"
+      ],
+      [
+       "11",
+       "Grambling State",
+       "7"
+      ],
+      [
+       "10",
+       "Virginia State",
+       "8"
+      ],
+      [
+       "7",
+       "Tennessee State",
+       "10"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Tied for dead last: Central State and Bowie State. Zero. Pack a lunch. Prairie View A&M, 1. Winston-Salem State, 2."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "NC A&T",
+     "count": 15,
+     "sub": "Busiest food street: Elm St",
+     "map": "north-carolina-a-and-t-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: NC A&T. 15. Busiest food street: Elm Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Morgan State",
+     "count": 18,
+     "sub": "Busiest food street: Harford Rd",
+     "map": "morgan-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Morgan State. 18. Busiest food street: Harford Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "FAMU",
+     "count": 27,
+     "sub": "Busiest food street: S Monroe St",
+     "map": "florida-agricultural-and-mechanical-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: FAMU. 27. Busiest food street: Monroe Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Delaware State",
+     "count": 38,
+     "sub": "Busiest food street: Dupont Hwy",
+     "map": "delaware-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Delaware State. 38. Busiest food street: Dupont Highway."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Howard",
+     "count": 77,
+     "sub": "Busiest food street: 14th St NW",
+     "map": "howard-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Howard. 77."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another HBCU.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:hbcu",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:hbcu|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "jesuit-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "seattle-university",
+     "text": "Which Jesuit university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Georgetown.",
+     "say": "Which Jesuit university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 15,
+     "style": "list",
+     "title": "18 Jesuit universities",
+     "rows": [
+      [
+       "18",
+       "Fairfield",
+       "3"
+      ],
+      [
+       "17",
+       "Loyola Maryland",
+       "5"
+      ],
+      [
+       "16",
+       "Boston College",
+       "8"
+      ],
+      [
+       "15",
+       "Xavier",
+       "12"
+      ],
+      [
+       "14",
+       "Saint Joseph's",
+       "13"
+      ],
+      [
+       "13",
+       "Creighton",
+       "14"
+      ],
+      [
+       "12",
+       "Detroit Mercy",
+       "18"
+      ],
+      [
+       "11",
+       "LMU",
+       "21"
+      ],
+      [
+       "10",
+       "Regis",
+       "22"
+      ],
+      [
+       "9",
+       "Santa Clara",
+       "34"
+      ],
+      [
+       "8",
+       "Gonzaga",
+       "38"
+      ],
+      [
+       "7",
+       "Marquette",
+       "44"
+      ],
+      [
+       "6",
+       "Georgetown",
+       "52"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Fairfield, with just 3. Pack a lunch. Loyola Maryland, 5. And Georgetown? Only sixth."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Saint Louis University",
+     "count": 63,
+     "sub": "Busiest food street: Lindell Blvd",
+     "map": "saint-louis-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Saint Louis University. 63. Busiest food street: Lindell Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Loyola Chicago",
+     "count": 72,
+     "sub": "Busiest food street: N Clark St",
+     "map": "loyola-university-chicago",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Loyola Chicago. 72. Busiest food street: Clark Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "University of San Francisco",
+     "count": 79,
+     "sub": "Busiest food street: Divisadero St",
+     "map": "university-of-san-francisco",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: University of San Francisco. 79. Busiest food street: Divisadero Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Fordham",
+     "count": 130,
+     "sub": "Busiest food street: Arthur Ave",
+     "map": "fordham-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Fordham. 130. Busiest food street: Arthur Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Seattle U",
+     "count": 241,
+     "sub": "Busiest food street: Broadway",
+     "map": "seattle-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Seattle U. 241."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Jesuit school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:jesuit",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:jesuit|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "colonial-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "yale-university",
+     "text": "Which colonial college has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Harvard.",
+     "say": "Which colonial college has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 6,
+     "style": "list",
+     "title": "The 9 colonial colleges, chartered before 1776",
+     "rows": [
+      [
+       "9",
+       "Dartmouth",
+       "39"
+      ],
+      [
+       "8",
+       "William & Mary",
+       "41"
+      ],
+      [
+       "7",
+       "Princeton",
+       "97"
+      ],
+      [
+       "6",
+       "Penn",
+       "125"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Dartmouth, with 39. William & Mary, 41. Princeton, 97. Penn, 125."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Brown",
+     "count": 133,
+     "sub": "Busiest food street: Thayer St",
+     "map": "brown-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Brown. 133. Busiest food street: Thayer Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Harvard",
+     "count": 156,
+     "sub": "Busiest food street: Massachusetts Ave",
+     "map": "harvard-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Harvard. 156. Busiest food street: Massachusetts Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Rutgers",
+     "count": 182,
+     "sub": "Busiest food street: Easton Ave",
+     "map": "rutgers-university-new-brunswick",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Rutgers. 182. Busiest food street: Easton Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Columbia",
+     "count": 214,
+     "sub": "Busiest food street: Broadway",
+     "map": "columbia-university-in-the-city-of-new-york",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Columbia. 214. Busiest food street: Broadway."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Yale",
+     "count": 223,
+     "sub": "Busiest food street: Chapel St",
+     "map": "yale-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Yale. 223."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at a colonial college.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:colonial",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:colonial|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "mbb-champs-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-michigan-ann-arbor",
+     "text": "Which men's basketball champion since 2000 has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Duke.",
+     "say": "Which men's basketball champion since 2000 has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 10,
+     "style": "list",
+     "title": "Every men's basketball champion since 2000 (13 schools)",
+     "rows": [
+      [
+       "13",
+       "Villanova",
+       "7"
+      ],
+      [
+       "12",
+       "Duke",
+       "9"
+      ],
+      [
+       "11",
+       "Kansas",
+       "11"
+      ],
+      [
+       "10",
+       "UConn",
+       "17"
+      ],
+      [
+       "9",
+       "Maryland",
+       "21"
+      ],
+      [
+       "8",
+       "Syracuse",
+       "47"
+      ],
+      [
+       "7",
+       "Florida",
+       "48"
+      ],
+      [
+       "6",
+       "Baylor",
+       "49"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Villanova, with just 7. And Duke? Only twelfth."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UVA",
+     "count": 58,
+     "sub": "Busiest food street: W Main St",
+     "map": "university-of-virginia-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UVA. 58. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Kentucky",
+     "count": 69,
+     "sub": "Busiest food street: Broadway",
+     "map": "university-of-kentucky",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Kentucky. 69. Busiest food street: Broadway."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Michigan State",
+     "count": 84,
+     "sub": "Busiest food street: Grand River Ave",
+     "map": "michigan-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Michigan State. 84. Busiest food street: Grand River Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UNC Chapel Hill",
+     "count": 87,
+     "sub": "Busiest food street: Franklin St",
+     "map": "university-of-north-carolina-at-chapel-hill",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UNC Chapel Hill. 87. Busiest food street: Franklin Street."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "Michigan",
+     "count": 224,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-michigan-ann-arbor",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Michigan. 224."
+    }
+   ],
+   "lab": {
+    "key": "group:mbb-champs",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:mbb-champs|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  }
+ ]
+}

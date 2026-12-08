@@ -1,0 +1,288 @@
+{
+ "date": "2026-12-17",
+ "videos_learned_from": 69,
+ "r2_views": 0.69,
+ "chosen": [
+  {
+   "id": "state:MI|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: Michigan universities with 10,000+ students by w (#1 Michigan 224)",
+   "views_mid": 1234,
+   "views_lo": 667,
+   "views_hi": 2282,
+   "win_rate": 0.183,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "state:WI|w|short",
+   "format": "short",
+   "slot": "experiment",
+   "new": [
+    "short"
+   ],
+   "what": "short: Wisconsin universities with 10,000+ students by w (#1 Wisconsin 86)",
+   "views_mid": 2080,
+   "views_lo": 533,
+   "views_hi": 8105,
+   "win_rate": 0.013,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; - more famous schools on screen (+1 tier); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "conf:sun-belt|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: All 14 Sun Belt schools by w (#1 Georgia State 194)",
+   "views_mid": 1029,
+   "views_lo": 413,
+   "views_hi": 2557,
+   "win_rate": 0.22,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); + a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:new-england|w|countdown",
+   "format": "countdown",
+   "slot": "experiment",
+   "new": [
+    "g_famous"
+   ],
+   "what": "countdown: New England universities with 20,000+ students by w (#1 Harvard 156)",
+   "views_mid": 3357,
+   "views_lo": 904,
+   "views_hi": 12455,
+   "win_rate": 0.24,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; - a bigger lead for #1 (x2); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ],
+ "top": [
+  {
+   "id": "group:flagships|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 10280,
+   "views_lo": 1889,
+   "views_hi": 55920,
+   "win_rate": 0.5,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Michigan 4d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:great-lakes|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Great Lakes universities with 20,000+ students by w (#1 Michigan 224, tease Ohio State (4th))",
+   "views_mid": 10255,
+   "views_lo": 1952,
+   "views_hi": 53837,
+   "win_rate": 0.503,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Ohio State 7d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:deep-south|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Deep South universities with 20,000+ students by w (#1 Georgia State 194, tease Alabama (9th))",
+   "views_mid": 9622,
+   "views_lo": 1831,
+   "views_hi": 50521,
+   "win_rate": 0.487,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Alabama 1d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:mid-atlantic|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: DC, Maryland, Delaware and New Jersey universities with 20,000+ students by w (#1 GW 280, tease Johns Hopkins (3rd))",
+   "views_mid": 9602,
+   "views_lo": 1814,
+   "views_hi": 50785,
+   "win_rate": 0.62,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:pnw|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
+   "views_mid": 8716,
+   "views_lo": 1635,
+   "views_hi": 46443,
+   "win_rate": 0.443,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Washington State 3d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:tech|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
+   "views_mid": 8599,
+   "views_lo": 1589,
+   "views_hi": 46501,
+   "win_rate": 0.323,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased MIT 5d ago (-0.3); teased MIT 3d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:plains|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Great Plains universities with 20,000+ students by w (#1 Iowa 132, tease Kansas (6th))",
+   "views_mid": 8329,
+   "views_lo": 1528,
+   "views_hi": 45360,
+   "win_rate": 0.427,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Kansas 2d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:jesuit|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 18 Jesuit universities by w (#1 Seattle U 241, tease Georgetown (6th))",
+   "views_mid": 7764,
+   "views_lo": 1361,
+   "views_hi": 44248,
+   "win_rate": 0.493,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "system:uc|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: All 9 UC campuses by w (#1 UC Berkeley 277, tease UCLA (5th))",
+   "views_mid": 7552,
+   "views_lo": 1766,
+   "views_hi": 32278,
+   "win_rate": 0.593,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + grouping by university system (UC, Cal State); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:mountain|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: Rocky Mountain and Southwest universities with 20,000+ students by w (#1 UNLV 85, tease Utah (10th))",
+   "views_mid": 7303,
+   "views_lo": 1288,
+   "views_hi": 41381,
+   "win_rate": 0.373,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Utah 1d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "region:new-england|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: New England universities with 20,000+ students by w (#1 Harvard 156)",
+   "views_mid": 6711,
+   "views_lo": 1123,
+   "views_hi": 40067,
+   "win_rate": 0.47,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "famous:20|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 20 famous American universities by street (#1 NYU 190, tease Harvard (4th))",
+   "views_mid": 6538,
+   "views_lo": 1010,
+   "views_hi": 42264,
+   "win_rate": 0.343,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; same grouping 12d ago (-0.25); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:hbcu|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "short"
+   ],
+   "what": "short: 20 HBCUs by w (#1 Howard 77)",
+   "views_mid": 6435,
+   "views_lo": 1051,
+   "views_hi": 39352,
+   "win_rate": 0.487,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:public-ivies|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: The 9 original Public Ivies by street (#1 UC Berkeley 122, tease UCLA (8th))",
+   "views_mid": 6261,
+   "views_lo": 955,
+   "views_hi": 40989,
+   "win_rate": 0.333,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; same grouping 11d ago (-0.25); finals: students eating near campus at odd hours (+0.1)"
+  },
+  {
+   "id": "group:flagships|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "g_famous",
+    "metric_street",
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by street (#1 UC Berkeley 122, tease Michigan (19th))",
+   "views_mid": 6221,
+   "views_lo": 947,
+   "views_hi": 40808,
+   "win_rate": 0.303,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a famous-schools grouping; + a 15-20 second top-3 cut; teased Michigan 4d ago (-0.3); finals: students eating near campus at odd hours (+0.1)"
+  }
+ ]
+}

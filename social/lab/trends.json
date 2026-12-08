@@ -1,9 +1,9 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "pin": [
-  "conf:swc-old|w|countdown",
-  "conf:mw-1999|w|countdown"
+  "group:tech|w|countdown",
+  "conf:nchc|w|countdown"
  ],
  "boost": [],
- "note": "2026-12-07: every group in NEW_GROUPS had run and repeats did far worse, so six historical line-ups were added (no school shared): Dec 16 main = the old Pac-10, the SEC's 1932 founders (12 of 13), the Big Ten's 1896 founders and the ACC's 1953 charter members; Dec 16b = the old Southwest Conference (its 8 members in 1996) and the Mountain West's 1999 founders (7 of 8)."
+ "note": "2026-12-08: no new group was left in NEW_GROUPS; Big South (4 in our data), NEC (4) and the new 8-school ASUN (5, all small) were too thin. Three new groups went in: the 9 colonial colleges, every men's basketball champion since 2000 (13; Michigan won 2026) and the NCHC's 2026-27 hockey schools (8 of 10). With them, the owner's Nov 21 groups HBCUs, Jesuit and tech schools (hand-off batches of Nov 23-25, so repeats 3+ weeks on). Dec 17 main = HBCUs, Jesuit, colonial colleges, champions; Dec 17b = tech schools and the NCHC. No school is in two of them."
 }

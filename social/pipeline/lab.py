@@ -787,6 +787,28 @@ NEW_GROUPS = [
      "Send this to your friend at another original Mountain West school.", "original Mountain West school",
      ["brigham-young-university", "colorado-state-university-fort-collins", "university-of-new-mexico-main-campus",
       "san-diego-state-university", "university-of-nevada-las-vegas", "university-of-utah", "university-of-wyoming"]),
+    # Dec 8: three new groups for Dec 17 (no school shared with each other or with HBCUs, Jesuit or tech schools).
+    # The 9 colonial colleges, all chartered before the Revolution (Harvard 1636 ... Dartmouth 1769), all in our data.
+    ("group:colonial", "famous", "Which colonial college", "Colonial colleges", "The {n} colonial colleges, chartered before 1776",
+     "Send this to a friend at a colonial college.", "colonial college",
+     ["harvard-university", "william-and-mary", "yale-university", "princeton-university",
+      "columbia-university-in-the-city-of-new-york", "university-of-pennsylvania", "brown-university",
+      "rutgers-university-new-brunswick", "dartmouth-college"]),
+    # Every NCAA men's basketball champion from 2000 to 2026 (no tournament in 2020; Louisville's 2013 title was vacated
+    # in 2018, so it is not listed). Michigan won on April 6, 2026, beating UConn 69-63.
+    ("group:mbb-champs", "famous", "Which men's basketball champion", "Men's basketball champions",
+     "Every men's basketball champion since 2000 ({n} schools)", "Send this to a friend whose team won it all.",
+     "champion", ["michigan-state-university", "duke-university", "university-of-maryland-college-park", "syracuse-university",
+                  "university-of-connecticut", "university-of-north-carolina-at-chapel-hill", "university-of-florida",
+                  "university-of-kansas", "university-of-kentucky", "villanova-university", "university-of-virginia-main-campus",
+                  "baylor-university", "university-of-michigan-ann-arbor"]),
+    # The NCHC's 10 hockey schools in 2026-27 (St. Thomas joined July 1, 2026). Not in our data: Colorado College and
+    # St. Cloud State.
+    ("conf:nchc", "conference", "Which NCHC hockey school", "NCHC hockey schools", "{n} of the 10 NCHC hockey schools",
+     "Send this to your friend at another NCHC school.", "NCHC school",
+     ["arizona-state-university-campus-immersion", "university-of-denver", "miami-university-oxford",
+      "university-of-minnesota-duluth", "university-of-north-dakota", "university-of-nebraska-at-omaha",
+      "university-of-st-thomas", "western-michigan-university"]),
 ]
 
 def all_groups():

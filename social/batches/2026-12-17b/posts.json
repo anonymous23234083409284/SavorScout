@@ -1,0 +1,176 @@
+{
+ "tiktok": [
+  {
+   "video": "tech-countdown",
+   "at": "2026-12-17T13:49:00-05:00",
+   "text": "MIT is 3rd 👀 Which tech school has the most restaurants within a 10-minute walk? Send this to your friend at another tech school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#stevens #njit #mit #collegelife #collegefood"
+  },
+  {
+   "video": "nchc-countdown",
+   "at": "2026-12-17T19:49:00-05:00",
+   "text": "Denver is 2nd 👀 Which NCHC hockey school has the most restaurants within a 10-minute walk? Send this to your friend at another NCHC school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#arizonastate #denver #westernmichigan #collegelife #collegefood"
+  }
+ ],
+ "twitter": [
+  {
+   "id": "x-nchc-countdown",
+   "at": "2026-12-17T19:49:00-05:00",
+   "card": "nchc-countdown",
+   "thread": [
+    "Arizona State has the most restaurants within a 10-minute walk of campus of any NCHC school. Denver is 17 behind.\n\n8 of the 10 NCHC hockey schools:",
+    "1. Arizona State: 76\n2. Denver: 59\n3. Western Michigan: 27\n4. St. Thomas: 15\n5. Miami (Ohio): 13\n6. Minnesota Duluth: 7\n7. North Dakota: 6\n8. Nebraska Omaha: 0",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-tech-countdown",
+   "at": "2026-12-17T13:49:00-05:00",
+   "card": "tech-countdown",
+   "thread": [
+    "Stevens has the most restaurants within a 10-minute walk of campus of any tech school. NJIT is 72 behind.\n\n17 tech schools (top 14 of 17):",
+    "1. Stevens: 176\n2. NJIT: 104\n3. MIT: 84\n4. Virginia Tech: 64\n5. Texas Tech: 49\n6. Colorado School of Mines: 47\n7. Georgia Tech: 34\n8. Illinois Tech: 31\n9. WPI: 30\n10. Carnegie Mellon: 26\n11. Tennessee Tech: 22\n12. Louisiana Tech: 21\n13. RPI: 14\n14. Florida Tech: 5",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "t-nchc-countdown",
+   "at": "2026-12-17T19:49:00-05:00",
+   "card": "nchc-countdown",
+   "topic": "NCHC hockey",
+   "thread": [
+    "Arizona State has the most restaurants within a 10-minute walk of campus of any NCHC school. Denver is 17 behind. 8 of the 10 NCHC hockey schools:\n\nArizona State 76, Denver 59, Western Michigan 27, St. Thomas 15, Miami (Ohio) 13, Minnesota Duluth 7, North Dakota 6, Nebraska Omaha 0.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-tech-countdown",
+   "at": "2026-12-17T13:49:00-05:00",
+   "card": "tech-countdown",
+   "topic": "Tech",
+   "thread": [
+    "Stevens has the most restaurants within a 10-minute walk of campus of any tech school. NJIT is 72 behind. 17 tech schools (top 14 of 17):\n\nStevens 176, NJIT 104, MIT 84, Virginia Tech 64, Texas Tech 49, Colorado School of Mines 47, Georgia Tech 34, Illinois Tech 31, WPI 30, Carnegie Mellon 26, Tennessee Tech 22, Louisiana Tech 21, RPI 14, Florida Tech 5.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "cards": {
+  "tech-countdown": {
+   "type": "ranking",
+   "title": "Tech schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "17 tech schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Stevens",
+     176
+    ],
+    [
+     "2",
+     "NJIT",
+     104
+    ],
+    [
+     "3",
+     "MIT",
+     84
+    ],
+    [
+     "4",
+     "Virginia Tech",
+     64
+    ],
+    [
+     "5",
+     "Texas Tech",
+     49
+    ],
+    [
+     "6",
+     "Colorado School of Mines",
+     47
+    ],
+    [
+     "7",
+     "Georgia Tech",
+     34
+    ],
+    [
+     "8",
+     "Illinois Tech",
+     31
+    ],
+    [
+     "9",
+     "WPI",
+     30
+    ],
+    [
+     "10",
+     "Carnegie Mellon",
+     26
+    ],
+    [
+     "11",
+     "Tennessee Tech",
+     22
+    ],
+    [
+     "12",
+     "Louisiana Tech",
+     21
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "nchc-countdown": {
+   "type": "ranking",
+   "title": "NCHC hockey schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "8 of the 10 NCHC hockey schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Arizona State",
+     76
+    ],
+    [
+     "2",
+     "Denver",
+     59
+    ],
+    [
+     "3",
+     "Western Michigan",
+     27
+    ],
+    [
+     "4",
+     "St. Thomas",
+     15
+    ],
+    [
+     "5",
+     "Miami (Ohio)",
+     13
+    ],
+    [
+     "6",
+     "Minnesota Duluth",
+     7
+    ],
+    [
+     "7",
+     "North Dakota",
+     6
+    ],
+    [
+     "8",
+     "Nebraska Omaha",
+     0
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

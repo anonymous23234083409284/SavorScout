@@ -139,7 +139,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-129"
   },
   {
    "id": "ga-countdown",
@@ -268,7 +269,8 @@
      "shot_target_s": 4.96,
      "voice": true
     }
-   }
+   },
+   "track": "disco-132"
   }
  ]
 }

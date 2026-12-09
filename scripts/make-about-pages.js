@@ -35,8 +35,8 @@ const body = `      ${crumbHtml(trail)}
       <h1>Where the data comes from</h1>
       <p class="lede">
         Savor Scout publishes figures about ${fmt(CITIES.length)} US cities and ${CAMPUSES.length}
-        university campuses. Every one of them comes from a public government dataset, and this page
-        says which, for which year, and what they do not tell you.
+        university campuses. Every one of them comes from a public dataset, and this page says which,
+        for which year, and what they do not tell you.
       </p>
 
       <h2>Restaurant counts</h2>
@@ -90,6 +90,22 @@ const body = `      ${crumbHtml(trail)}
         address is an administrative office, so a page about the food near it would be misleading.
       </p>
 
+      <h2>Places to eat</h2>
+      <p>
+        The restaurants, cafés and fast-food places listed on city, campus and venue pages, and the
+        counts made from them, come from the places data of the
+        <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps Foundation</a>, open data
+        under the CDLA-Permissive-2.0 licence. A listing stays in only if Overture does not mark it closed,
+        its confidence score is at least 0.7 (0.85 when its status is unknown), its address starts with a
+        street number, and its map pin is close to the ZIP code it gives.
+      </p>
+      <p>
+        Each list names the month of the release it comes from. City pages, food guides and most campus
+        pages use the September 2026 release; venue pages, campus-and-food pages and the campuses added in
+        December 2026 use November 2026. The data carries no prices, ratings or opening hours, and a place
+        that closed after its release can still be listed, so check before you go.
+      </p>
+
       <h2>What these numbers are not</h2>
       <p>
         They count businesses, not quality. A county with 400 restaurants is not necessarily a better
@@ -132,8 +148,8 @@ const outDir = path.join(BUILD, "about");
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "data.html"), render(shell, {
   title: "Where Our Data Comes From | Savor Scout",
-  desc: `Every figure on Savor Scout, and its source: US Census County Business Patterns for ` +
-    `restaurant counts, ACS for population, IPEDS for campuses — plus what those numbers do not tell you.`,
+  desc: `Where every figure on Savor Scout comes from: Overture Maps for places to eat, US Census for ` +
+    `restaurant counts and population, IPEDS for campuses.`,
   url,
   body,
   who: WHO,

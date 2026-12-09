@@ -162,7 +162,7 @@ const KINDS = {
   fairground: { hub: "fairgrounds", crumb: "Fairgrounds", one: "fairgrounds", label: "Fairgrounds", schema: "EventVenue",
     hubTitle: "Restaurants Near State Fairgrounds",
     hubIntro: (n) => `${n} US fairgrounds, from the Minnesota State Fairgrounds and Fair Park in Dallas to the Big E, each with the places to eat around it, closest first: for fair days, shows and expos.`,
-    hubDesc: (n) => `Places to eat near ${n} US state fairgrounds, from the Minnesota State Fairgrounds to Fair Park and the Iowa State Fairgrounds, closest first, with addresses and distances.` },
+    hubDesc: (n) => `Places to eat near ${n} US state fairgrounds, from the Minnesota State Fairgrounds to Fair Park, closest first, with addresses and distances.` },
 };
 /* Measured from the middle of a big site, so the first half mile is the site itself. */
 const WIDE = new Set(["themepark", "natpark", "racetrack"]);
@@ -274,8 +274,11 @@ function descFor(v, dir) {
   const words = [v.n, ...(v.short || []), ...(v.code ? [v.code] : []), ...(FORMER[v.s] ? [FORMER[v.s]] : [])]
     .map((w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
   const minMi = v.k === "airport" ? 1.0 : WIDE.has(v.k) ? 0.5 : v.k === "hospital" ? 0.05 : 0.1;
-  const ok = dir.rows.filter((p) => p.mi >= minMi && !IN_VENUE.test(p.n) && !ADULT.test(p.n) &&
-    !words.some((w) => w.test(p.n)));
+  const fits = (p) => !IN_VENUE.test(p.n) && !ADULT.test(p.n) && !words.some((w) => w.test(p.n));
+  /* In a dense spot (Penn Station, Bryant Park) all of the closest listings
+     can sit inside the cut-off; then the closest that pass the rest are named. */
+  const far = dir.rows.filter((p) => p.mi >= minMi && fits(p));
+  const ok = far.length ? far : dir.rows.filter(fits);
   /* One name per place: "Cafe Herrera" and "Cafe Herrera on Lamar" are not three suggestions. */
   const key = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const names = [];
@@ -540,8 +543,8 @@ ${states.map((st) => `
   const url = `${ORIGIN}/near/`;
   const trail = [HOME, HUB];
   const title = "Restaurants Near Stadiums, Theme Parks, Airports and More";
-  const desc = `Places to eat near ${VENUES.length} US theme parks, landmarks, stadiums, college arenas, race tracks, concert venues, ` +
-    "ski resorts, casinos, malls, zoos, museums, airports and more, closest first, with addresses and distances, from open map data.";
+  const desc = `Places to eat near ${fmt(VENUES.length)} US stadiums, theme parks, landmarks, airports, arenas, malls, zoos, ` +
+    "museums and more, closest first, with addresses and distances.";
   const body = `      ${crumbHtml(trail)}
       <h1>Restaurants near stadiums, theme parks, airports and more</h1>
       <p class="lede">

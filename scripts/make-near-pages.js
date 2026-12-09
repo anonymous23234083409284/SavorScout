@@ -30,7 +30,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie } = require("./lib/page");
+const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth } = require("./lib/page");
 const STATES = require("./data/states");
 const { spotsLd, directoryHtml } = require("./lib/nearby");
 const { sceneHtml, faq, withFaq, cravingsHtml, openNowHtml } = require("./lib/scene");
@@ -39,6 +39,7 @@ const { CAMPUSES } = require("./lib/campuses");
 const WHO = "make-near-pages";
 const VENUES = require("./data/near-points.json");
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "near-places.json"), "utf8"));
+const MONTH = dataMonth(DATA.source);
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
 const shell = shellOrDie(WHO);
 const fmt = (n) => n.toLocaleString("en-US");
@@ -420,7 +421,7 @@ ${directoryHtml(dir, {
   who, from: air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park" : v.k === "natpark" ? `${who}'s map point` : noun(v),
   appLink, ctaText: `Ask Savor Scout near ${who}`,
   bands: air ? AIR_BANDS : WIDE.has(v.k) ? parkBands(K.one) : walkBands(noun(v)), max: DATA.max,
-  route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split,
+  route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split, month: MONTH,
 })}
 ${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
 ${cravingsHtml(sc, `near ${who}`)}

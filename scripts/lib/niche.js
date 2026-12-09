@@ -12,7 +12,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { esc, fitTitle } = require("./page");
+const { esc, fitTitle, dataMonth } = require("./page");
 const { CAMPUSES } = require("./campuses");
 const { listSentence } = require("./scene");
 
@@ -146,7 +146,7 @@ function build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml }) {
       </ul>
       <p class="note">
         Chosen local-first, then listed by distance from campus: a starting point, not a ranking. Listings from
-        <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data (September 2026);
+        <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data (${dataMonth(DATA.source)});
         they carry no prices or opening hours, so check before you go.
       </p>
 

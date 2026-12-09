@@ -13,7 +13,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { esc } = require("./page");
+const { esc, dataMonth } = require("./page");
 const { CAMPUSES } = require("./campuses");
 
 const FILE = path.join(__dirname, "..", "data", "food-scene.json");
@@ -411,7 +411,7 @@ function whereHtml(g, name) {
       </ul>` : ""}
       <p class="note">
         Counts are listings in <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a>
-        open data (September 2026), counted by the town in each address. Independent places only in the
+        open data (${dataMonth(DATA.source)}), counted by the town in each address. Independent places only in the
         examples above, and they are a starting point rather than a ranking.
       </p>`;
 }

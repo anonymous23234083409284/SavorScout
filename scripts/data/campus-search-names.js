@@ -9,6 +9,13 @@
  * alone usually means Iowa or Illinois State).
  */
 module.exports = {
+  /* Dec 9: full names too long for a title with its count, so these pages fell back to "Food Near <name>".
+     Each is the name the school uses for itself. */
+  "university-of-colorado-denver-anschutz-medical-campus": { title: "CU Denver", short: "CU Denver" },
+  "embry-riddle-aeronautical-university-daytona-beach": { title: "Embry-Riddle Daytona Beach", short: "Embry-Riddle" },
+  "city-colleges-of-chicago-harold-washington-college": { title: "Harold Washington College", short: "Harold Washington" },
+  "george-c-wallace-state-community-college-hanceville": { title: "Wallace State Community College", short: "Wallace State" },
+  "southcentral-kentucky-community-and-technical-college": { title: "SKYCTC", short: "SKYCTC" },
   /* Not focus pages: names other pages show for them (guide "most" pills,
      nearby grids) were decades out of date. */
   "the-new-school": { title: "The New School", short: "The New School" },

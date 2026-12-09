@@ -637,7 +637,17 @@ function shellOrDie(who) {
   return fs.readFileSync(src, "utf8");
 }
 
+/* "Overture Maps Foundation, places release 2026-11-18.0" -> "November 2026":
+   the month a data file's listings come from, for the note under a list. Each
+   file says its own release, so a page never quotes another file's month. */
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+  "October", "November", "December"];
+function dataMonth(source) {
+  const m = /release (\d{4})-(\d{2})/.exec(source || "");
+  return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : "2026";
+}
+
 module.exports = {
   BUILD, ORIGIN, MANIFEST_DIR,
-  esc, slugify, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle,
+  esc, slugify, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, dataMonth,
 };

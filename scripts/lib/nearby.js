@@ -12,7 +12,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { esc } = require("./page");
+const { esc, dataMonth } = require("./page");
 
 const FILE = path.join(__dirname, "..", "data", "nearby-places.json");
 const DATA = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { pages: {} };
@@ -53,7 +53,7 @@ function spotsHtml(spots, { heading, from, appLink, ctaText }) {
       <p class="note">
         Chosen local-first, then listed by distance from ${esc(from)}: a starting point, not a
         ranking. Listings from <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a>
-        open data (September 2026); hours and openings change, so check before you go.
+        open data (${dataMonth(DATA.source)}); hours and openings change, so check before you go.
         Want one picked for what you're craving instead? <a href="${appLink}">${esc(ctaText)}</a>.
       </p>`;
 }
@@ -132,7 +132,8 @@ const milesWord = (r) => (r === 1 ? "a mile" : `${r} miles`);
    heading says the list is the closest ones. */
 /* `heading` and `intro` replace the defaults for a list that is not simply
    the closest places (an airport's, which keeps only a few from the terminals). */
-function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = DIR.max, route = "a walk", heading: head, intro }) {
+function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = DIR.max, route = "a walk", heading: head, intro,
+  month = dataMonth(DIR.source) }) {
   if (!dir) return "";
   const { rows, n, r } = dir;
   const complete = n <= max;
@@ -158,7 +159,7 @@ ${shown.map((g) => `      <h3>${esc(g.title)} <span class="band">· ${esc(g.sub)
       </ul>`).join("\n")}
       <p class="note">
         Listings from <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data
-        (September 2026), open places with a street address only. Hours and openings change, so check before
+        (${month}), open places with a street address only. Hours and openings change, so check before
         you go. Want one picked for what you're craving instead? <a href="${appLink}">${esc(ctaText)}</a>.
       </p>`;
 }

@@ -89,6 +89,13 @@
       }
     },
     {
+      "src": "^/campus/bradley-university/fried-chicken$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/bradley-university"
+      }
+    },
+    {
       "src": "^/eat/([^/]+)/$",
       "status": 308,
       "headers": {

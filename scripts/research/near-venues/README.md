@@ -16,8 +16,13 @@ How `scripts/data/near-points.json` was made (Nov 28, 2026). Run in order, from 
 5. `python3 finalize.py` applies the hand-checked fixes, slugs and short names and writes
    `scripts/data/near-points.json`.
 
-Then `scripts/fetch-nearby-places.py` builds `scripts/data/near-places.json` (the places around each venue)
-and `scripts/make-near-pages.js` renders the pages. To add venues, add them to `venues.py` and run steps 3-5.
+Then `python3 scripts/fetch-nearby-places.py --only near-places` builds `scripts/data/near-places.json` (the
+places around each venue) and `scripts/make-near-pages.js` renders the pages. To add venues, add them to
+`venues.py` and run steps 3-5. Always pass `--only near-places`: without it the script also rewrites the campus
+and city data, which was built from an Overture release (2026-09-23.1) that is no longer online, so it could not be
+rebuilt as it was. The places come from the cached `/tmp/overture-us-food.parquet` (release 2026-11-18.0).
+After `npm run build`, run `node scripts/make-lastmod.js` and commit `scripts/data/lastmod.json` with the pages, so
+the sitemap dates the new venues (the Dec 3 to Dec 8 waves went out without it and were dated on Dec 9).
 
 Dec 4, 2026 wave (college football stadiums, concert venues and theaters, and more airports, hospitals,
 landmarks, malls, zoos, aquariums and museums: `venues.ALL4`): `python3 extract_venues4.py`, then

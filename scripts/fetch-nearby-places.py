@@ -10,7 +10,14 @@ reads the JSON and never touches the network.
 
 The first step downloads about 1.7M US food places (~180 MB) into /tmp and
 is skipped if that file is already there. Bump RELEASE to the newest folder
-under release/ when refreshing, and update the date in scripts/lib/nearby.js.
+under release/ when refreshing; Overture keeps only the last two or so. Each
+file records its release in "source", and the pages print that month.
+
+  --only campus-cuisine,near-places   writes just those files, leaving the rest
+
+nearby-places, campus-places and food-scene were last built from release
+2026-09-23.1, which Overture no longer serves; rewriting them (a run with no
+--only) moves every campus and city page onto the newer data at once.
 
 Also writes scripts/data/campus-places.json (every place within a campus
 page's radius, closest first), scripts/data/food-scene.json (per-page food scene, per-guide
@@ -22,10 +29,18 @@ listed in data/near-points.json).
 import json, math, os, re, sys, time
 from collections import Counter
 
-RELEASE = os.environ.get("OVERTURE_RELEASE", "2026-09-23.1")
+RELEASE = os.environ.get("OVERTURE_RELEASE", "2026-11-18.0")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = "/tmp/overture-us-food.parquet"
 OUT = os.path.join(REPO, "scripts", "data", "nearby-places.json")
+ONLY = set()
+if "--only" in sys.argv:
+    ONLY = {x.strip().removesuffix(".json") for x in sys.argv[sys.argv.index("--only") + 1].split(",") if x.strip()}
+
+
+def want(name):
+    """Whether this run writes scripts/data/<name>.json."""
+    return not ONLY or name in ONLY
 
 
 def extract():
@@ -118,7 +133,7 @@ def clean(r):
         "n": name, "lat": round(r["y"], 5), "lng": round(r["x"], 5),
         "cat": r["cat"], "tax": r["tax"] or "", "brand": bool(r["brand"]),
         "conf": r["conf"], "st": a["freeform"].strip(), "loc": (a.get("locality") or "").strip(),
-        "reg": (a.get("region") or "").strip(), "zip": (a.get("postcode") or "")[:5],
+        "reg": re.sub(r"^[A-Z]{2}-", "", (a.get("region") or "").strip()), "zip": (a.get("postcode") or "")[:5],
         "web": bool(r["web"]),
     }
 
@@ -323,9 +338,10 @@ for key, lat, lng, radii in targets:
     else:
         short += 1
 print("pages with a list", len(result), "without", short, file=sys.stderr)
-with open(OUT, "w") as f:
-    json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": result},
-              f, separators=(",", ":"), ensure_ascii=False)
+if want("nearby-places"):
+    with open(OUT, "w") as f:
+        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": result},
+                  f, separators=(",", ":"), ensure_ascii=False)
 
 
 # ---------------------------------------------------------------------------
@@ -594,9 +610,10 @@ for g in set(guide_direct) | set(guide_via):
                  "cities": top_cities, "campuses": top_camps, "ex": examples}
 
 print("scene pages", len(pages_scene), "guides with data", len(guides), file=sys.stderr)
-with open(os.path.join(REPO, "scripts", "data", "food-scene.json"), "w") as f:
-    json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": pages_scene, "guides": guides},
-              f, separators=(",", ":"), ensure_ascii=False)
+if want("food-scene"):
+    with open(os.path.join(REPO, "scripts", "data", "food-scene.json"), "w") as f:
+        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": pages_scene, "guides": guides},
+                  f, separators=(",", ":"), ensure_ascii=False)
 
 
 # ---------------------------------------------------------------------------
@@ -640,9 +657,9 @@ rest = sorted((c["s"] for c in campuses if c["s"] not in order and not ONLINE.se
               key=lambda s_: -len(camp_own.get(s_, [])))
 order += rest
 
-def pair(c, g):
+def pair(c, g, need=NICHE["min_places"]):
     ps = [(miles(c["lat"], c["lng"], p["lat"], p["lng"]), p) for p in camp_own.get(c["s"], []) if niche_match(g)(p)]
-    if len(ps) < NICHE["min_places"]:
+    if len(ps) < need:
         return None
     ps.sort(key=lambda dp: dp[0])
     streets = Counter()
@@ -687,27 +704,56 @@ def pick(cands):
         best.setdefault(FAMILY[x["food"]], x)
     return sorted(best.values(), key=lambda x: -x["n"])
 
+# A page already published stays published while it still qualifies, even if
+# new data would now pick a different food of its family for that campus: a
+# page that drops out would 404 for every search engine and person that has
+# it. Published pages go first for their campus and claim their families;
+# only new pages count against the batch.
+CC_FILE = os.path.join(REPO, "scripts", "data", "campus-cuisine.json")
+try:
+    with open(CC_FILE) as f:
+        published = {(x["campus"], x["food"]) for x in json.load(f)["pages"]}
+except (OSError, ValueError, KeyError):
+    published = set()
+
 tier1 = [s_ for s_ in order if s_ in focus or s_ in clicked]
 per, eligible = {}, 0
 for s_ in order:
     cands = [x for x in (pair(by_slug[s_], g) for g in NICHE_FOODS) if x]
     eligible += len(cands)
-    if cands:
-        per[s_] = pick(cands)[:NICHE["per_campus"]]
+    # A published page needs keep_places to stay (fewer than min_places a new
+    # page needs), so a page does not come and go with each data release.
+    keep = [pair(by_slug[s_], g, NICHE.get("keep_places", NICHE["min_places"])) for g in NICHE_FOODS
+            if (s_, g) in published and not any(x["food"] == g for x in cands)]
+    old = sorted([x for x in cands if (s_, x["food"]) in published] + [x for x in keep if x],
+                 key=lambda x: -x["n"])
+    fams = {FAMILY[x["food"]] for x in old}
+    new = pick([x for x in cands if FAMILY[x["food"]] not in fams])[:max(0, NICHE["per_campus"] - len(old))]
+    if old or new:
+        per[s_] = old + new
 
 # The campuses Google already shows us for go first, every one of them up to
 # per_campus pages, round-robin so each gets its best page before any gets a
 # third; then the rest of the list the same way.
+room = NICHE["batch"] - sum(1 for v in per.values() for x in v if (x["campus"], x["food"]) in published)
 batch = []
 for tier in (tier1, [s_ for s_ in order if s_ not in tier1]):
-    for rank in range(NICHE["per_campus"]):
+    for rank in range(max((len(v) for v in per.values()), default=0)):
         for s_ in tier:
-            if s_ in per and len(per[s_]) > rank and len(batch) < NICHE["batch"]:
-                batch.append(per[s_][rank])
-print("campus x cuisine: eligible", eligible, "published", len(batch), file=sys.stderr)
-with open(os.path.join(REPO, "scripts", "data", "campus-cuisine.json"), "w") as f:
-    json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "eligible": eligible,
-               "pages": batch}, f, separators=(",", ":"), ensure_ascii=False)
+            if s_ in per and len(per[s_]) > rank:
+                x = per[s_][rank]
+                if (s_, x["food"]) in published:
+                    batch.append(x)
+                elif room > 0:
+                    batch.append(x)
+                    room -= 1
+lost = published - {(x["campus"], x["food"]) for x in batch}
+print("campus x cuisine: eligible", eligible, "published", len(batch), "kept", len(published) - len(lost),
+      "no longer qualifying", len(lost), sorted(lost), file=sys.stderr)
+if want("campus-cuisine"):
+    with open(CC_FILE, "w") as f:
+        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "eligible": eligible,
+                   "pages": batch}, f, separators=(",", ":"), ensure_ascii=False)
 
 
 # ---------------------------------------------------------------------------
@@ -746,9 +792,10 @@ for c in campuses:
     directory[c["s"]] = {"r": r, "n": len(found), "rows": rows}
 print("campus directory", len(directory), "campuses,", sum(len(v["rows"]) for v in directory.values()), "places",
       file=sys.stderr)
-with open(os.path.join(REPO, "scripts", "data", "campus-places.json"), "w") as f:
-    json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
-               "pages": directory}, f, separators=(",", ":"), ensure_ascii=False)
+if want("campus-places"):
+    with open(os.path.join(REPO, "scripts", "data", "campus-places.json"), "w") as f:
+        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
+                   "pages": directory}, f, separators=(",", ":"), ensure_ascii=False)
 
 
 # ---------------------------------------------------------------------------
@@ -815,6 +862,7 @@ for v in VENUES:
         spots = pick_spots(v["lat"], v["lng"], radii)
     venue_pages[v["s"]] = {"sc": sc, "spots": spots, "dir": page_dir}
 print("venue pages", len(venue_pages), "of", len(VENUES), file=sys.stderr)
-with open(os.path.join(REPO, "scripts", "data", "near-places.json"), "w") as f:
-    json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
-               "pages": venue_pages}, f, separators=(",", ":"), ensure_ascii=False)
+if want("near-places"):
+    with open(os.path.join(REPO, "scripts", "data", "near-places.json"), "w") as f:
+        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
+                   "pages": venue_pages}, f, separators=(",", ":"), ensure_ascii=False)

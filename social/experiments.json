@@ -391,24 +391,36 @@
    "video": "mid-atlantic-countdown",
    "experiment": "g_famous",
    "what": "countdown: DC, Maryland, Delaware and New Jersey universities with 20,000+ students by w (#1 GW 280, tease Johns Hopkins (3rd))",
-   "status": "posted",
-   "predicted": 3956
+   "status": "retry",
+   "predicted": 3956,
+   "views": 771,
+   "watch_s": 9.82,
+   "shares": 6,
+   "scored": "2026-12-09"
   },
   {
    "date": "2026-12-01",
    "video": "plains-countdown",
    "experiment": "g_famous",
    "what": "countdown: Great Plains universities with 20,000+ students by w (#1 Iowa 132, tease Kansas (6th))",
-   "status": "posted",
-   "predicted": 3500
+   "status": "drop",
+   "predicted": 3500,
+   "views": 449,
+   "watch_s": 14.32,
+   "shares": 1,
+   "scored": "2026-12-09"
   },
   {
    "date": "2026-12-01",
    "video": "pnw-countdown",
    "experiment": "g_famous",
    "what": "countdown: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
-   "status": "posted",
-   "predicted": 3288
+   "status": "drop",
+   "predicted": 3288,
+   "views": 15,
+   "watch_s": 12.52,
+   "shares": 0,
+   "scored": "2026-12-09"
   },
   {
    "date": "2026-12-11",
@@ -577,6 +589,14 @@
    "what": "countdown: 17 tech schools by w (#1 Stevens 176, tease MIT (3rd))",
    "status": "posted",
    "predicted": 4081
+  },
+  {
+   "date": "2026-12-18",
+   "video": "wbb-champs-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: Every women's basketball champion since 2000 (10 schools) by w (#1 Baylor 49, tease Stanford (5th))",
+   "status": "posted",
+   "predicted": 5849
   }
  ]
 }

@@ -297,6 +297,32 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **Dec 17 runs 12:17, 1:49, 3:21, 6:17, 7:49 and 9:21 pm** (b posts at 1:49 and 7:49 pm, 90+ minutes from every
   main post; 3:21 to 6:17 is 176 minutes, too short for a b post).
 
+## Lessons from the Dec 9 run
+
+- **Never re-script a day with `--force`.** `past_videos()` reads every batch folder, including the one being
+  rewritten, so the day's own groups count as "used recently": re-scripting Dec 18 skipped all four pins and picked UC,
+  a part 2, the Big East and the Great Lakes. To re-script, delete the day's `videos.json` and `posts.json` and run
+  `script` again (a b batch: delete, `--out` again, trim to its two videos, reset `batch` and the times). Then check
+  `experiments.json`: the bad run had added two rows for Dec 18 (removed by hand).
+- **Two new groups** (`NEW_GROUPS`, checked Dec 9): every NCAA women's basketball champion since 2000 (10 schools; UCLA
+  won on April 5, 2026; no tournament in 2020) and Hockey East (10 of its 11 schools; Providence is not in our data).
+  They share UConn, so they never run on one day. No other new list with 5+ schools fitted Dec 18 without sharing a
+  school or a recent #1, so the rest of Dec 18 are repeats 14+ days on: Colorado (last Dec 2), DC (Nov 22) and Alabama
+  (Nov 25), and for Dec 18b Ohio and Georgia (Nov 24). Left for Dec 19: Hockey East and the mid-Atlantic (the lab's
+  top repeat, "retry"; it shares Maryland with the champions, so not on Dec 18).
+- **Clearer names on screen** (`EXTRA_NAMES`): "American University" (was "American"), "University of Denver" (was
+  "Denver", beside MSU Denver), "George Washington" (was "GW"), "University of North Georgia" and "University of West
+  Georgia" (they read as regions). DC's city group now says "Washington, D.C." and "another D.C. college": our data
+  files those schools under the city "Washington", which read as the state.
+- **The top-up scheduled Dec 9b, Dec 10 and Dec 10b's capitals**, then TikTok and Instagram were at 10 of 10, so Dec
+  10b's wildcats (7:49 pm Dec 10) waits for the Dec 10 top-up. YouTube refused past 3 a day, as expected.
+- **The Dec 9 stats pull** (25 requests) brought the report to 94 TikToks (Nov 1 to Dec 6). Last 7 days: 25 videos,
+  median 40 views, 2 of 25 at 1,000+.
+- **ElevenLabs still has 64 characters** (resets Dec 15, 2:10 am ET), so Dec 18 and 18b use the local voice for the
+  hooks. The weekly crawls were skipped again (YouTube key refused as invalid; Apify at $0).
+- **Dec 18 runs 12:21, 1:51, 3:22, 6:17, 7:50 and 9:23 pm** (b posts at 1:51 and 7:50 pm, 90+ minutes from every
+  main post).
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

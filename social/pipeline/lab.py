@@ -182,8 +182,12 @@ EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "oregon-insti
     "berklee-college-of-music": "Berklee", "maryville-university-of-saint-louis": "Maryville",
     "university-of-houston-downtown": "UH-Downtown", "university-of-houston-clear-lake": "UH-Clear Lake",
     "southern-illinois-university-carbondale": "SIU Carbondale", "southern-illinois-university-edwardsville": "SIU Edwardsville",
-    "case-western-reserve-university": "Case Western", "university-of-akron-main-campus": "Akron", "george-washington-university": "GW", "virginia-commonwealth-university": "VCU",
+    "case-western-reserve-university": "Case Western", "university-of-akron-main-campus": "Akron", "george-washington-university": "George Washington", "virginia-commonwealth-university": "VCU",
     "university-of-dayton": "Dayton", "university-of-rhode-island": "Rhode Island",
+    # Dec 9: clearer on screen. "American" alone reads as a word, and "Denver" sits next to MSU Denver in Colorado lists.
+    "american-university": "American University", "university-of-denver": "University of Denver",
+    # Dec 9: "North Georgia" and "West Georgia" read as regions on screen.
+    "university-of-north-georgia": "University of North Georgia", "university-of-west-georgia": "University of West Georgia",
 })
 
 def short(slug):
@@ -809,6 +813,23 @@ NEW_GROUPS = [
      ["arizona-state-university-campus-immersion", "university-of-denver", "miami-university-oxford",
       "university-of-minnesota-duluth", "university-of-north-dakota", "university-of-nebraska-at-omaha",
       "university-of-st-thomas", "western-michigan-university"]),
+    # Dec 9: two new groups. They share UConn, so they never run on the same day.
+    # Every NCAA women's basketball champion from 2000 to 2026 (no tournament in 2020). UCLA won on April 5, 2026,
+    # beating South Carolina 79-51 for its first NCAA title.
+    ("group:wbb-champs", "famous", "Which women's basketball champion", "Women's basketball champions",
+     "Every women's basketball champion since 2000 ({n} schools)", "Send this to a friend whose team won it all.",
+     "champion", ["university-of-connecticut", "university-of-notre-dame", "baylor-university",
+                  "university-of-maryland-college-park", "the-university-of-tennessee-knoxville",
+                  "texas-a-and-m-university-college-station", "university-of-south-carolina-columbia",
+                  "stanford-university", "louisiana-state-university-and-agricultural-and-mechanical-college",
+                  "university-of-california-los-angeles"]),
+    # Hockey East's 11 schools (unchanged since UConn joined in 2014; Stonehill plays as an independent). Not in our
+    # data: Providence.
+    ("conf:hockey-east", "conference", "Which Hockey East school", "Hockey East schools", "{n} of the 11 Hockey East schools",
+     "Send this to your friend at another Hockey East school.", "Hockey East school",
+     ["boston-college", "boston-university", "university-of-connecticut", "university-of-maine",
+      "university-of-massachusetts-amherst", "university-of-massachusetts-lowell", "merrimack-college",
+      "university-of-new-hampshire-main-campus", "northeastern-university", "university-of-vermont"]),
 ]
 
 def all_groups():
@@ -902,9 +923,11 @@ def all_groups():
     for (city, st), members in by_city.items():
         if len(members) < 5:
             continue
-        out.append(dict(key=f"city:{city}-{st}", kind="city", which=f"Which college in {city}", head=f"{city} colleges",
-                        title=f"{city} colleges with 5,000+ students", desc=f"Every {city} college with 5,000+ students",
-                        cta=f"Send this to your friend at another {city} college.", members=members, noun1=f"college in {city}", place=city,
+        # Dec 9: our data files DC's schools under the city "Washington", which on screen reads as Washington state.
+        name, short_name = ("Washington, D.C.", "D.C.") if (city, st) == ("Washington", "DC") else (city, city)
+        out.append(dict(key=f"city:{city}-{st}", kind="city", which=f"Which college in {name}", head=f"{name} colleges",
+                        title=f"{name} colleges with 5,000+ students", desc=f"Every {name} college with 5,000+ students",
+                        cta=f"Send this to your friend at another {short_name} college.", members=members, noun1=f"college in {name}", place=name,
                         link=f"{SITE}/campus/{st.lower()}", region=f"state:{st}", check="dense city: look at every map before trusting a count"))
     return out
 

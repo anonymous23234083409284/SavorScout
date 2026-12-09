@@ -1,9 +1,10 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "pin": [
-  "group:tech|w|countdown",
-  "conf:nchc|w|countdown"
+  "state:OH|w|countdown",
+  "state:GA|w|countdown"
  ],
  "boost": [],
- "note": "2026-12-08: no new group was left in NEW_GROUPS; Big South (4 in our data), NEC (4) and the new 8-school ASUN (5, all small) were too thin. Three new groups went in: the 9 colonial colleges, every men's basketball champion since 2000 (13; Michigan won 2026) and the NCHC's 2026-27 hockey schools (8 of 10). With them, the owner's Nov 21 groups HBCUs, Jesuit and tech schools (hand-off batches of Nov 23-25, so repeats 3+ weeks on). Dec 17 main = HBCUs, Jesuit, colonial colleges, champions; Dec 17b = tech schools and the NCHC. No school is in two of them."
+ "note": "2026-12-09: two new groups went into NEW_GROUPS: every women's basketball champion since 2000 (10; UCLA won April 5, 2026) and Hockey East (10 of 11; Providence not in our data). They share UConn, so they never run on one day. No other new list with 5+ schools fitted Dec 18 without sharing a school or a recent #1, so the rest are repeats 14+ days on, chosen by the lab and by how they did: Colorado (Dec 2, 1,269 views), DC (Nov 12, 5,538), Alabama, and for Dec 18b Ohio and Georgia. Dec 18 main was scripted from the four pins above (wbb-champs, CO, DC, AL); these pins are Dec 18b's. Left for Dec 19: Hockey East and the mid-Atlantic (it shares Maryland with the champions; the lab's top repeat, 'retry').",
+ "prev_note": "2026-12-08: no new group was left in NEW_GROUPS; Big South (4 in our data), NEC (4) and the new 8-school ASUN (5, all small) were too thin. Three new groups went in: the 9 colonial colleges, every men's basketball champion since 2000 (13; Michigan won 2026) and the NCHC's 2026-27 hockey schools (8 of 10). With them, the owner's Nov 21 groups HBCUs, Jesuit and tech schools (hand-off batches of Nov 23-25, so repeats 3+ weeks on). Dec 17 main = HBCUs, Jesuit, colonial colleges, champions; Dec 17b = tech schools and the NCHC. No school is in two of them."
 }

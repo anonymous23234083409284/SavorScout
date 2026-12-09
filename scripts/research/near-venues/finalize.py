@@ -95,11 +95,27 @@ FIX = {
  "Virginia Zoo": (36.8768, -76.2771), "Brevard Zoo": (28.2245, -80.7147), "Mote Marine Laboratory & Aquarium": (27.3326, -82.5776),
  "Long Island Aquarium": (40.9185, -72.6565), "The Mob Museum": (36.1728, -115.1410), "Milwaukee Art Museum": (43.0400, -87.8970),
  "Carnegie Museum of Natural History": (40.4433, -79.9497),
+ # Dec 8 wave, each the Overture record of the venue itself (verify5.py).
+ "The Pit": (35.06697, -106.63226), "Sanford Medical Center Fargo": (46.84541, -96.87523),
+ "Sanford Bismarck Medical Center": (46.80804, -100.78227), "Green Bay Austin Straubel International Airport": (44.49236, -88.12768),
+ "Meow Wolf's House of Eternal Return": (35.65458, -105.99665), "Meow Wolf Convergence Station": (39.74089, -105.01573),
+ "North Dakota Heritage Center & State Museum": (46.81929, -100.77916), "Oregon Museum of Science and Industry": (45.50844, -122.66648),
+ "L.L.Bean Flagship Store": (43.85780, -70.10364),
+ "Ben & Jerry's Factory": (44.35263, -72.73994), "Road America": (43.79755, -87.99074),
+ "North Wilkesboro Speedway": (36.14283, -81.07243), "Laurel Park": (39.10458, -76.83394),
+ "University of New Mexico Hospital": (35.09071, -106.61732), "Erlanger Baroness Hospital": (35.04882, -85.29117),
+ "William J. Clinton Presidential Library and Museum": (34.74628, -92.25942), "Ravinia": (42.15850, -87.77534),
+ "Providence Performing Arts Center": (41.82133, -71.41249), "Haystack Rock": (45.88877, -123.96557),
+ "Hard Rock Hotel & Casino Tulsa": (36.16478, -95.76424), "Hector International Airport": (46.91989, -96.82555),
+ "Martinsville Speedway": (36.63457, -79.85185), "Prairie Meadows": (41.65470, -93.48968),
+ "Marriott Center": (40.25402, -111.64935), "Wesley Medical Center": (37.69438, -97.29595),
+ "The Legacy Museum": (32.38003, -86.31043), "Fox Theater Oakland": (37.80804, -122.27023),
+ "Rehoboth Beach Boardwalk": (38.71664, -75.07671), "Christiana Hospital": (39.68761, -75.67063),
+ "Sonoma Raceway": (38.16087, -122.45470), "Thomas & Mack Center": (36.10479, -115.14410),
 }
 sys.path.insert(0, HERE)
-from venues import NFL, MLB, ARENAS, AIRPORTS, HOSPITALS, CONVENTION, PARKS, ALL3, ALL4
-ALL = NFL + MLB + ARENAS + AIRPORTS + HOSPITALS + CONVENTION + PARKS + ALL3 + ALL4
-AREA_KINDS = {x[0] for x in ALL3} | {"concert"}   # their fifth field is where they are, not a team
+from venues import ALL, ALL3   # ALL leaves out the venues held for a later day (held.py)
+AREA_KINDS = {x[0] for x in ALL3} | {"concert", "racetrack", "ski", "fairground"}   # their fifth field is where they are, not a team
 # The point for "Mayo Clinic Hospital, Saint Marys Campus" landed on Mayo's downtown campus (the Gonda and
 # Mayo buildings), which is where most visitors spend their day, so the page is for that.
 RENAME = {"Mayo Clinic Hospital, Saint Marys Campus": ("Mayo Clinic", ["Mayo Clinic Rochester"])}
@@ -125,6 +141,13 @@ SLUG = {
  "National Museum of the United States Air Force": "national-museum-of-the-us-air-force",
  "Disney's Animal Kingdom Theme Park": "disneys-animal-kingdom",
  "Luna Park in Coney Island": "luna-park-coney-island", "Knoebels Amusement Resort": "knoebels",
+ # Dec 8 wave
+ "The Pit": "the-pit-albuquerque", "Fair Park": "fair-park-dallas",
+ "War Memorial Stadium": "war-memorial-stadium-laramie", "Palace Theatre": "palace-theatre-manchester",
+ "The Breakers": "the-breakers-newport", "Frontier Park": "frontier-park-cheyenne", "Old Market": "old-market-omaha",
+ "Main Street Station": "main-street-station-richmond", "Wilmington Station": "wilmington-station-delaware",
+ "Delaware Park": "delaware-park-racetrack", "Mayfair Mall": "mayfair-mall-wauwatosa",
+ "Hampton Beach": "hampton-beach",
 }
 # How people search the long names: tried in titles before the full name when the full name will not fit.
 SHORT = {
@@ -206,10 +229,56 @@ SHORT = {
  "Woodbury Common Premium Outlets": ["Woodbury Common"], "Fashion Centre at Pentagon City": ["Pentagon City Mall"],
  "The Cosmopolitan of Las Vegas": ["The Cosmopolitan"], "Seminole Hard Rock Hollywood": ["Hard Rock Hollywood"],
  "Steven F. Udvar-Hazy Center": ["Udvar-Hazy Center"], "Solomon R. Guggenheim Museum": ["Guggenheim Museum"], "Luna Park in Coney Island": ["Luna Park Coney Island"],
+ # Dec 8 wave
+ "Avera McKennan Hospital & University Health Center": ["Avera McKennan Hospital", "Avera McKennan"],
+ "Northern Light Eastern Maine Medical Center": ["Eastern Maine Medical Center"],
+ "University of Mississippi Medical Center": ["UMMC"],
+ "University of Vermont Medical Center": ["UVM Medical Center"],
+ "Providence Alaska Medical Center": ["Providence Alaska"], "Albert B. Chandler Hospital": ["UK Chandler Hospital"],
+ "St. Luke's Boise Medical Center": ["St. Luke's Boise"], "Cheyenne Regional Medical Center": ["Cheyenne Regional"],
+ "Hollywood Casino at Charles Town Races": ["Charles Town Races"], "Oaklawn Racing Casino Resort": ["Oaklawn"],
+ "Harry A. Gampel Pavilion": ["Gampel Pavilion"], "Eastern States Exposition": ["The Big E"],
+ "State Fair of West Virginia": ["WV State Fair"], "Meow Wolf's House of Eternal Return": ["Meow Wolf Santa Fe"],
+ "North Dakota Heritage Center & State Museum": ["North Dakota Heritage Center"],
+ "Eisenhower Presidential Library and Museum": ["Eisenhower Library"],
+ "Oklahoma City National Memorial & Museum": ["OKC National Memorial"],
+ "Abraham Lincoln Presidential Library and Museum": ["Lincoln Presidential Library"],
+ "National Mississippi River Museum & Aquarium": ["National Mississippi River Museum"],
+ "ECHO, Leahy Center for Lake Champlain": ["ECHO Leahy Center"], "Providence Performing Arts Center": ["PPAC"],
+ "Century II Performing Arts & Convention Center": ["Century II"],
+ "Bally's Twin River Lincoln Casino Resort": ["Twin River Casino"],
+ "Hard Rock Hotel & Casino Tulsa": ["Hard Rock Tulsa"], "Choctaw Casino & Resort": ["Choctaw Casino Durant"],
+ "Potawatomi Casino Hotel": ["Potawatomi Casino"], "Jackson Hole Mountain Resort": ["Jackson Hole"],
+ "Stowe Mountain Resort": ["Stowe"], "Loon Mountain Resort": ["Loon Mountain"],
+ "Cranmore Mountain Resort": ["Cranmore"], "Breckenridge Ski Resort": ["Breckenridge"], "Vail Ski Resort": ["Vail"],
+ "Killington Resort": ["Killington"], "Sun Valley Resort": ["Sun Valley"],
+ "New River Gorge National Park and Preserve": ["New River Gorge"],
+ "Harpers Ferry National Historical Park": ["Harpers Ferry"], "Kenai Fjords National Park": ["Kenai Fjords"],
+ "Wichita Dwight D. Eisenhower National Airport": ["Wichita Airport"],
+ "Patrick Leahy Burlington International Airport": ["Burlington Airport"],
+ "West Acres Shopping Center": ["West Acres Mall"], "L.L.Bean Flagship Store": ["L.L.Bean Flagship"],
+ "Waldameer Park & Water World": ["Waldameer"], "OWA Parks & Resort": ["OWA"],
+ "Funtown Splashtown USA": ["Funtown Splashtown"], "Dana J. Dykhouse Stadium": ["Dykhouse Stadium"],
+ "Washington-Grizzly Stadium": ["Washington-Grizzly"],
 }
 
 # How people search each airport, for titles (the code is added where the name lacks it).
-AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Airport', 'ORD': "O'Hare Airport", 'LAX': 'LAX', 'JFK': 'JFK Airport', 'LAS': 'Las Vegas Airport', 'MCO': 'Orlando Airport', 'MIA': 'Miami Airport', 'CLT': 'Charlotte Airport', 'SEA': 'Sea-Tac Airport', 'PHX': 'Phoenix Sky Harbor', 'EWR': 'Newark Airport', 'SFO': 'SFO', 'IAH': 'Houston Bush Airport', 'BOS': 'Logan Airport', 'FLL': 'Fort Lauderdale Airport', 'MSP': 'MSP Airport', 'LGA': 'LaGuardia Airport', 'DTW': 'Detroit Metro Airport', 'PHL': 'Philadelphia Airport', 'SLC': 'Salt Lake City Airport', 'BWI': 'BWI Airport', 'DCA': 'Reagan National Airport', 'SAN': 'San Diego Airport', 'IAD': 'Dulles Airport', 'TPA': 'Tampa Airport', 'BNA': 'Nashville Airport', 'AUS': 'Austin Airport', 'MDW': 'Midway Airport', 'HNL': 'Honolulu Airport', 'DAL': 'Dallas Love Field', 'PDX': 'Portland Airport', 'STL': 'St. Louis Airport', 'RDU': 'RDU Airport', 'HOU': 'Hobby Airport', 'SMF': 'Sacramento Airport', 'MSY': 'New Orleans Airport', 'SJC': 'San Jose Airport', 'SNA': 'John Wayne Airport', 'MCI': 'Kansas City Airport', 'OAK': 'Oakland Airport', 'SAT': 'San Antonio Airport', 'RSW': 'Fort Myers Airport', 'CLE': 'Cleveland Airport', 'IND': 'Indianapolis Airport', 'PIT': 'Pittsburgh Airport', 'CVG': 'CVG Airport', 'CMH': 'Columbus Airport', 'PBI': 'Palm Beach Airport', 'ONT': 'Ontario Airport', 'BUR': 'Burbank Airport', 'LGB': 'Long Beach Airport', 'PSP': 'Palm Springs Airport', 'ABQ': 'Albuquerque Airport', 'ANC': 'Anchorage Airport', 'BUF': 'Buffalo Airport', 'ALB': 'Albany Airport', 'SYR': 'Syracuse Airport', 'HPN': 'Westchester Airport', 'JAX': 'Jacksonville Airport', 'SFB': 'Sanford Airport', 'SRQ': 'Sarasota Airport', 'PNS': 'Pensacola Airport', 'MEM': 'Memphis Airport', 'TYS': 'Knoxville Airport', 'MKE': 'Milwaukee Airport', 'ORF': 'Norfolk Airport', 'RIC': 'Richmond Airport', 'OKC': 'OKC Airport', 'OMA': 'Omaha Airport', 'RNO': 'Reno Airport', 'BOI': 'Boise Airport', 'CHS': 'Charleston Airport', 'GSP': 'GSP Airport', 'MYR': 'Myrtle Beach Airport', 'TUS': 'Tucson Airport', 'ELP': 'El Paso Airport', 'BDL': 'Bradley Airport', 'PVD': 'Providence Airport', 'SDF': 'Louisville Airport', 'BHM': 'Birmingham Airport', 'SAV': 'Savannah Airport', 'DSM': 'Des Moines Airport', 'GRR': 'Grand Rapids Airport', 'GEG': 'Spokane Airport', 'LIT': 'Little Rock Airport', 'GSO': 'Greensboro Airport', 'COS': 'Colorado Springs Airport', 'OGG': 'Maui Airport', 'KOA': 'Kona Airport', 'LIH': 'Lihue Airport'}
+AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Airport', 'ORD': "O'Hare Airport", 'LAX': 'LAX', 'JFK': 'JFK Airport', 'LAS': 'Las Vegas Airport', 'MCO': 'Orlando Airport', 'MIA': 'Miami Airport', 'CLT': 'Charlotte Airport', 'SEA': 'Sea-Tac Airport', 'PHX': 'Phoenix Sky Harbor', 'EWR': 'Newark Airport', 'SFO': 'SFO', 'IAH': 'Houston Bush Airport', 'BOS': 'Logan Airport', 'FLL': 'Fort Lauderdale Airport', 'MSP': 'MSP Airport', 'LGA': 'LaGuardia Airport', 'DTW': 'Detroit Metro Airport', 'PHL': 'Philadelphia Airport', 'SLC': 'Salt Lake City Airport', 'BWI': 'BWI Airport', 'DCA': 'Reagan National Airport', 'SAN': 'San Diego Airport', 'IAD': 'Dulles Airport', 'TPA': 'Tampa Airport', 'BNA': 'Nashville Airport', 'AUS': 'Austin Airport', 'MDW': 'Midway Airport', 'HNL': 'Honolulu Airport', 'DAL': 'Dallas Love Field', 'PDX': 'Portland Airport', 'STL': 'St. Louis Airport', 'RDU': 'RDU Airport', 'HOU': 'Hobby Airport', 'SMF': 'Sacramento Airport', 'MSY': 'New Orleans Airport', 'SJC': 'San Jose Airport', 'SNA': 'John Wayne Airport', 'MCI': 'Kansas City Airport', 'OAK': 'Oakland Airport', 'SAT': 'San Antonio Airport', 'RSW': 'Fort Myers Airport', 'CLE': 'Cleveland Airport', 'IND': 'Indianapolis Airport', 'PIT': 'Pittsburgh Airport', 'CVG': 'CVG Airport', 'CMH': 'Columbus Airport', 'PBI': 'Palm Beach Airport', 'ONT': 'Ontario Airport', 'BUR': 'Burbank Airport', 'LGB': 'Long Beach Airport', 'PSP': 'Palm Springs Airport', 'ABQ': 'Albuquerque Airport', 'ANC': 'Anchorage Airport', 'BUF': 'Buffalo Airport', 'ALB': 'Albany Airport', 'SYR': 'Syracuse Airport', 'HPN': 'Westchester Airport', 'JAX': 'Jacksonville Airport', 'SFB': 'Sanford Airport', 'SRQ': 'Sarasota Airport', 'PNS': 'Pensacola Airport', 'MEM': 'Memphis Airport', 'TYS': 'Knoxville Airport', 'MKE': 'Milwaukee Airport', 'ORF': 'Norfolk Airport', 'RIC': 'Richmond Airport', 'OKC': 'OKC Airport', 'OMA': 'Omaha Airport', 'RNO': 'Reno Airport', 'BOI': 'Boise Airport', 'CHS': 'Charleston Airport', 'GSP': 'GSP Airport', 'MYR': 'Myrtle Beach Airport', 'TUS': 'Tucson Airport', 'ELP': 'El Paso Airport', 'BDL': 'Bradley Airport', 'PVD': 'Providence Airport', 'SDF': 'Louisville Airport', 'BHM': 'Birmingham Airport', 'SAV': 'Savannah Airport', 'DSM': 'Des Moines Airport', 'GRR': 'Grand Rapids Airport', 'GEG': 'Spokane Airport', 'LIT': 'Little Rock Airport', 'GSO': 'Greensboro Airport', 'COS': 'Colorado Springs Airport', 'OGG': 'Maui Airport', 'KOA': 'Kona Airport', 'LIH': 'Lihue Airport',
+ # Dec 8 wave
+ 'BZN': 'Bozeman Airport', 'BIL': 'Billings Airport', 'MSO': 'Missoula Airport', 'FAR': 'Fargo Airport', 'BIS': 'Bismarck Airport',
+ 'BTV': 'Burlington Airport', 'FSD': 'Sioux Falls Airport', 'CRW': 'Yeager Airport', 'MHT': 'Manchester Airport',
+ 'PWM': 'Portland Jetport', 'BGR': 'Bangor Airport', 'JAN': 'Jackson-Evers Airport', 'GPT': 'Gulfport Airport',
+ 'FAI': 'Fairbanks Airport', 'JNU': 'Juneau Airport', 'ICT': 'Wichita Airport', 'LNK': 'Lincoln Airport',
+ 'CID': 'Cedar Rapids Airport', 'HSV': 'Huntsville Airport', 'MGM': 'Montgomery Airport', 'TUL': 'Tulsa Airport',
+ 'LEX': 'Lexington Airport', 'MSN': 'Madison Airport', 'GRB': 'Green Bay Airport', 'ITO': 'Hilo Airport', 'EUG': 'Eugene Airport',
+ 'MFR': 'Medford Airport', 'CAE': 'Columbia Airport', 'FWA': 'Fort Wayne Airport', 'SBN': 'South Bend Airport',
+ 'BTR': 'Baton Rouge Airport', 'SHV': 'Shreveport Airport', 'AVL': 'Asheville Airport', 'ILM': 'Wilmington Airport',
+ 'CHA': 'Chattanooga Airport', 'SBA': 'Santa Barbara Airport', 'FAT': 'Fresno Airport', 'ROC': 'Rochester Airport',
+ 'ACY': 'Atlantic City Airport', 'EYW': 'Key West Airport', 'PIE': 'St. Pete-Clearwater Airport', 'TLH': 'Tallahassee Airport',
+ 'AMA': 'Amarillo Airport', 'LBB': 'Lubbock Airport', 'CRP': 'Corpus Christi Airport', 'SGF': 'Springfield-Branson Airport',
+ 'DAY': 'Dayton Airport', 'MDT': 'Harrisburg Airport', 'ISP': 'Islip MacArthur Airport', 'GJT': 'Grand Junction Airport',
+ 'MRY': 'Monterey Airport', 'MLI': 'Quad Cities Airport', 'ATW': 'Appleton Airport', 'TVC': 'Traverse City Airport',
+ 'ROA': 'Roanoke Airport', 'AGS': 'Augusta Airport'}
 
 def slugify(name):
     import unicodedata

@@ -24,3 +24,20 @@ landmarks, malls, zoos, aquariums and museums: `venues.ALL4`): `python3 extract_
 `python3 match.py wave4` (writes `matched-wave4.json`), then `python3 verify4.py` for the hand-entered points,
 then `finalize.py`. Wallace Wade Stadium was dropped (Overture has no record of it to check a point against), and so
 were the Gorge Amphitheatre and Alpine Valley Music Theatre (nothing, or 9 places, to eat within 4 miles).
+
+Dec 8, 2026 wave (four new kinds, race tracks, college basketball and hockey arenas, ski resorts and state
+fairgrounds, and more of the earlier kinds, aimed at the states with the fewest pages: `venues.ALL5`):
+`python3 extract_venues5.py`, then `python3 match.py wave5` (writes `matched-wave5.json`), then
+`python3 verify5.py` for the 32 hand-entered points (each the Overture record of the venue itself), then
+`finalize.py`. Daytona, the Indianapolis Motor Speedway and Churchill Downs moved from landmarks to the new
+race track kind (same URLs; a race track is measured from its middle, like a theme park). Of 656 candidates,
+200 went up and 371 are held for later days in `held.py` (at most 200 new pages a day; `venues.ALL` leaves
+them out). Picked the venues the new hubs name, then one per state, then the states with the fewest pages,
+with no kind over 20.
+Dropped: 26 whose only Overture match was in the wrong town or misplaced (Turfway Park matched Churchill
+Downs' street, the Alaska State Fair matched Haines); 23 with no record of the venue to check a point against
+(The Fillmore, the Charleston Coliseum, five train stations among them); 19 within 0.3 miles of a page already
+up (Pauley Pavilion, the Palestra, the Greek Theatre, J.W. Ruby Memorial Hospital at 0.297); 5 within 0.3 miles
+of another new one (Hard Rock Biloxi by Beau Rivage, the Dena'ina Center by the Alaska Center for the
+Performing Arts); and 12 with fewer than 10 places to eat around them (Big Sky, Taos, Sunday River, Mammoth,
+Copper Mountain and four other ski resorts; Maui Ocean Center, Winterthur, Pima Air & Space).

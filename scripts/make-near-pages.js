@@ -47,7 +47,8 @@ const milesWord = (r, cap) => (r === 1 ? (cap ? "a Mile" : "a mile") : `${r} ${c
 /* Straight-line distance bands for the list. A venue's are a walk from its
    door; an airport's start at its middle, among the runways, so they are in
    miles and nobody is told to walk; a theme park's start at its middle too
-   (Disney's at the castle), so the first half mile is the park itself. */
+   (Disney's at the castle), so the first half mile is the park itself, and
+   so does a race track's. */
 const walkBands = (by) => [
   [0.25, `Right by ${by}`, "about a 5-minute walk"],
   [0.5, "About a 10-minute walk", "a quarter to half a mile"],
@@ -60,8 +61,8 @@ const AIR_BANDS = [
   [2.0, "One to two miles", "from the middle of the airport"],
   [Infinity, "Two miles or more", "from the middle of the airport"],
 ];
-const PARK_BANDS = [
-  [0.5, "Within half a mile", "in or right by the park"],
+const parkBands = (one) => [
+  [0.5, "Within half a mile", `in or right by the ${one}`],
   [1.0, "Half a mile to a mile", "a 10- to 20-minute walk"],
   [2.0, "One to two miles", "a short drive"],
   [Infinity, "Two miles or more", "a drive"],
@@ -145,11 +146,27 @@ const KINDS = {
     hubTitle: "Restaurants Near Casinos",
     hubIntro: (n) => `${n} big US casino resorts, from the Las Vegas Strip to Atlantic City and Connecticut, each with the places to eat in and around it, closest first.`,
     hubDesc: (n) => `Places to eat at and near ${n} US casino resorts, from Bellagio and Caesars Palace to Mohegan Sun, closest first, with addresses and distances.` },
+  racetrack: { hub: "race-tracks", crumb: "Race tracks", one: "track", label: "Race track", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near Race Tracks and Speedways",
+    hubIntro: (n) => `${n} US race tracks and speedways, from Daytona and the Indianapolis Motor Speedway to Churchill Downs and Saratoga, each with the places to eat around it, closest first: before the green flag or after the last race. A speedway is measured from its middle, so the first half mile is the track itself.`,
+    hubDesc: (n) => `Places to eat near ${n} US race tracks, from Daytona and Talladega to Churchill Downs and Keeneland, closest first, with addresses and distances.` },
+  collegearena: { hub: "college-arenas", crumb: "College arenas", one: "arena", label: "College arena", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near College Basketball Arenas",
+    hubIntro: (n) => `${n} college basketball and hockey arenas, from Allen Fieldhouse and Cameron Indoor Stadium to Rupp Arena and Hinkle Fieldhouse, each with the places to eat around it, closest first: before tip-off or after the game.`,
+    hubDesc: (n) => `Places to eat near ${n} college basketball arenas, from Allen Fieldhouse to Cameron Indoor Stadium and Rupp Arena, closest first, with addresses and distances.` },
+  ski: { hub: "ski-resorts", crumb: "Ski resorts", one: "resort", label: "Ski resort", schema: "SkiResort",
+    hubTitle: "Restaurants Near Ski Resorts",
+    hubIntro: (n) => `${n} US ski resorts, from Vail and Breckenridge to Park City and Stowe, each with the places to eat around its base, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} US ski resorts, from Vail and Breckenridge to Park City and Stowe, closest first, with addresses and distances.` },
+  fairground: { hub: "fairgrounds", crumb: "Fairgrounds", one: "fairgrounds", label: "Fairgrounds", schema: "EventVenue",
+    hubTitle: "Restaurants Near State Fairgrounds",
+    hubIntro: (n) => `${n} US fairgrounds, from the Minnesota State Fairgrounds and Fair Park in Dallas to the Big E, each with the places to eat around it, closest first: for fair days, shows and expos.`,
+    hubDesc: (n) => `Places to eat near ${n} US state fairgrounds, from the Minnesota State Fairgrounds to Fair Park and the Iowa State Fairgrounds, closest first, with addresses and distances.` },
 };
 /* Measured from the middle of a big site, so the first half mile is the site itself. */
-const WIDE = new Set(["themepark", "natpark"]);
-const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "arena", "concert", "casino", "mall", "zoo", "aquarium", "museum",
-  "natpark", "convention", "airport", "cruiseport", "station", "hospital"];
+const WIDE = new Set(["themepark", "natpark", "racetrack"]);
+const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "arena", "collegearena", "racetrack", "concert", "casino", "ski",
+  "mall", "zoo", "aquarium", "museum", "natpark", "fairground", "convention", "airport", "cruiseport", "station", "hospital"];
 
 /* Names these venues had until recently, which people still search by. Each
    was the venue's name before its current one. */
@@ -302,6 +319,9 @@ const LEDE = {
   cruiseport: { why: ", for before you board or after you get off", inside: "The very closest can be inside the terminal." },
   casino: { inside: "The closest listings are likely inside the resort itself." },
   concert: { why: ", for dinner before the show", inside: "The very closest listings can be inside the venue itself." },
+  racetrack: { why: ", for before or after the races", inside: "The very closest listings can be inside the track itself." },
+  ski: { why: ", for before or after a day on the mountain", inside: "The very closest listings can be at the resort's own lodges." },
+  fairground: { why: ", for a fair day, a show or an expo", inside: "The very closest listings can be on the fairgrounds themselves." },
 };
 
 /* "in Midtown Manhattan", "in the Upper East Side", "on the Las Vegas Strip". */
@@ -386,8 +406,8 @@ function page(v) {
   const within = dir.split === 1 ? "within a mile" : "within half a mile";
   /* Only where something was left out; otherwise it is simply the closest places. */
   const split = dir.split && dir.nIn > inner ? {
-    heading: air ? `Places to eat around ${who}, on the airport and off it` : `Places to eat around ${who}, from the park outward`,
-    intro: `The ${inner} closest ${air ? "on or beside the airport" : "in or right by the park"}, out of ${fmt(dir.nIn)} ${within}, then the
+    heading: air ? `Places to eat around ${who}, on the airport and off it` : `Places to eat around ${who}, from the ${K.one} outward`,
+    intro: `The ${inner} closest ${air ? "on or beside the airport" : `in or right by the ${K.one}`}, out of ${fmt(dir.nIn)} ${within}, then the
         ${dir.rows.length - inner} closest beyond it: ${dir.rows.length} of the ${fmt(dir.n)} places within ${milesWord(dir.r)}.`,
   } : {};
   const list = spotsLd(dir.rows, `Places to eat near ${v.n}`);
@@ -399,7 +419,7 @@ function page(v) {
 ${directoryHtml(dir, {
   who, from: air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park" : v.k === "natpark" ? `${who}'s map point` : noun(v),
   appLink, ctaText: `Ask Savor Scout near ${who}`,
-  bands: air ? AIR_BANDS : WIDE.has(v.k) ? PARK_BANDS : walkBands(noun(v)), max: DATA.max,
+  bands: air ? AIR_BANDS : WIDE.has(v.k) ? parkBands(K.one) : walkBands(noun(v)), max: DATA.max,
   route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split,
 })}
 ${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
@@ -519,12 +539,12 @@ ${states.map((st) => `
   const url = `${ORIGIN}/near/`;
   const trail = [HOME, HUB];
   const title = "Restaurants Near Stadiums, Theme Parks, Airports and More";
-  const desc = `Places to eat near ${VENUES.length} US theme parks, landmarks, stadiums, college stadiums, concert venues, casinos, malls, ` +
-    "zoos, museums, airports and more, closest first, with addresses and distances, from open map data.";
+  const desc = `Places to eat near ${VENUES.length} US theme parks, landmarks, stadiums, college arenas, race tracks, concert venues, ` +
+    "ski resorts, casinos, malls, zoos, museums, airports and more, closest first, with addresses and distances, from open map data.";
   const body = `      ${crumbHtml(trail)}
       <h1>Restaurants near stadiums, theme parks, airports and more</h1>
       <p class="lede">
-        Going to a game, a concert, a theme park, a museum or the mall, seeing the sights, catching a flight or a cruise, or visiting someone in hospital: each page below lists the places to
+        Going to a game, a race, a concert, a theme park, a museum, the fair or the mall, skiing, seeing the sights, catching a flight or a cruise, or visiting someone in hospital: each page below lists the places to
         eat around one venue, closest first, with addresses and straight-line distances. ${fmt(VENUES.length)} venues
         across the US, from open map data. No ratings or hours, because the data has none; the lists say what is there.
       </p>

@@ -777,9 +777,10 @@ venue_pages = {}
 for v in VENUES:
     air = v["k"] == "airport"
     # A national park or outdoor sight is measured like a theme park: from its visitor center, often far out.
-    split_at = {"airport": 1.0, "themepark": 0.5, "natpark": 0.5}.get(v["k"])
+    # So is a race track, from its middle: a speedway's infield and grandstands fill the first half mile.
+    split_at = {"airport": 1.0, "themepark": 0.5, "natpark": 0.5, "racetrack": 0.5}.get(v["k"])
     radii, walk = {"airport": ((3.0, 5.0, 8.0), 1.0), "themepark": ((1.0, 3.0, 5.0, 8.0), 1.0),
-                   "natpark": ((1.0, 3.0, 5.0, 8.0), 1.0)}.get(
+                   "natpark": ((1.0, 3.0, 5.0, 8.0), 1.0), "racetrack": ((1.0, 3.0, 5.0, 8.0), 1.0)}.get(
         v["k"], ((1.0, 2.0, 4.0), 0.5))
     if split_at:
         # The first radius with 20 places past the split: three miles for most airports, farther where

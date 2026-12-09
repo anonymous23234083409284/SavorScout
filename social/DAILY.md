@@ -314,8 +314,10 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   "Denver", beside MSU Denver), "George Washington" (was "GW"), "University of North Georgia" and "University of West
   Georgia" (they read as regions). DC's city group now says "Washington, D.C." and "another D.C. college": our data
   files those schools under the city "Washington", which read as the state.
-- **The top-up scheduled Dec 9b, Dec 10 and Dec 10b's capitals**, then TikTok and Instagram were at 10 of 10, so Dec
-  10b's wildcats (7:49 pm Dec 10) waits for the Dec 10 top-up. YouTube refused past 3 a day, as expected.
+- **The 1:23 pm top-up scheduled Dec 9b, Dec 10 and Dec 10b's capitals**, then TikTok and Instagram were at 10 of 10.
+  A second top-up at about 2:10 pm, after the 1:50 pm post went out, scheduled Dec 10b's wildcats (7:49 pm Dec 10) and Dec
+  11's first three YouTube posts (publishing Dec 11 hosted its media); Dec 11's TikTok and Instagram posts wait for the
+  Dec 10 top-up. YouTube refused past 3 a day, as expected. All new posts read back OK.
 - **The Dec 9 stats pull** (25 requests) brought the report to 94 TikToks (Nov 1 to Dec 6). Last 7 days: 25 videos,
   median 40 views, 2 of 25 at 1,000+.
 - **ElevenLabs still has 64 characters** (resets Dec 15, 2:10 am ET), so Dec 18 and 18b use the local voice for the

@@ -1,5 +1,10 @@
 # Link outreach: 40 emails a day (Nov 24): 20 to journalists, 20 to college page managers
 
+> **PAUSED Dec 9 to Dec 13 (the owner, Dec 9):** "For the next four days, I want you to stop making emails and not
+> send anything whatsoever, and spend most of your time doing sitewide SEO checks and making more pages." Send no
+> email of any kind (new, follow-up or reply) until Dec 14. The 10:43 am, 12:11 pm and 3:37 pm email tasks are
+> switched off; a reminder switches them back on at 9:31 am ET on Dec 14.
+
 The goal is backlinks to savorscout.net from pages people trust: student newspapers first, then
 local food writers, campus blogs and "where to eat near X" guides. Ten personal emails every
 weekday, each asking plainly for a mention with a link, none sounding like a pitch.

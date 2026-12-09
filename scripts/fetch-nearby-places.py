@@ -14,6 +14,11 @@ under release/ when refreshing; Overture keeps only the last two or so. Each
 file records its release in "source", and the pages print that month.
 
   --only campus-cuisine,near-places   writes just those files, leaving the rest
+  --add-only nearby-places,campus-places,food-scene
+                                      keeps every page already in those files
+                                      as it is and adds only pages they lack
+                                      (new campuses), each noted in "rel" with
+                                      its release, so its page quotes its month
 
 nearby-places, campus-places and food-scene were last built from release
 2026-09-23.1, which Overture no longer serves; rewriting them (a run with no
@@ -33,14 +38,42 @@ RELEASE = os.environ.get("OVERTURE_RELEASE", "2026-11-18.0")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = "/tmp/overture-us-food.parquet"
 OUT = os.path.join(REPO, "scripts", "data", "nearby-places.json")
-ONLY = set()
-if "--only" in sys.argv:
-    ONLY = {x.strip().removesuffix(".json") for x in sys.argv[sys.argv.index("--only") + 1].split(",") if x.strip()}
+def names_after(flag):
+    if flag not in sys.argv:
+        return set()
+    return {x.strip().removesuffix(".json") for x in sys.argv[sys.argv.index(flag) + 1].split(",") if x.strip()}
+
+
+ONLY, ADD_ONLY = names_after("--only"), names_after("--add-only")
 
 
 def want(name):
-    """Whether this run writes scripts/data/<name>.json."""
-    return not ONLY or name in ONLY
+    """Whether this run writes scripts/data/<name>.json: every file when no
+    file is named, otherwise only the ones named."""
+    return not (ONLY or ADD_ONLY) or name in ONLY or name in ADD_ONLY
+
+
+def write(name, payload):
+    """Writes scripts/data/<name>.json if this run writes it. Under --add-only
+    the pages already in the file stay exactly as they are (and so does
+    everything else in it); only pages it lacks are added."""
+    if not want(name):
+        return
+    path = os.path.join(REPO, "scripts", "data", f"{name}.json")
+    if name in ADD_ONLY and os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
+        rel, added = old.get("rel", {}), 0
+        for k, v in payload["pages"].items():
+            if k not in old["pages"]:
+                old["pages"][k] = v
+                rel[k] = RELEASE
+                added += 1
+        old["rel"] = rel
+        print(f"{name}: kept {len(old['pages']) - added} pages as they were, added {added}", file=sys.stderr)
+        payload = old
+    with open(path, "w") as f:
+        json.dump(payload, f, separators=(",", ":"), ensure_ascii=False)
 
 
 def extract():
@@ -84,7 +117,7 @@ def load(name):
     return rows
 
 targets = []
-for c in load("campuses.json") + load("campuses-more.json"):
+for c in load("campuses.json") + load("campuses-more.json") + load("campuses-third.json"):
     targets.append(("campus/" + c["s"], c["lat"], c["lng"], (1.5, 3, 6)))
 for c in load("us-cities.json"):
     targets.append(("eat/" + c["s"], c["lat"], c["lng"], (2, 4, 8)))
@@ -338,10 +371,7 @@ for key, lat, lng, radii in targets:
     else:
         short += 1
 print("pages with a list", len(result), "without", short, file=sys.stderr)
-if want("nearby-places"):
-    with open(OUT, "w") as f:
-        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": result},
-                  f, separators=(",", ":"), ensure_ascii=False)
+write("nearby-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": result})
 
 
 # ---------------------------------------------------------------------------
@@ -505,7 +535,7 @@ city_g, city_t, camp_g, camp_t, city_own, camp_own = {}, {}, {}, {}, {}, {}
 def in_city(p, c):
     return p["loc"].lower() == c["c"].lower() and p["reg"].upper() == c["r"]
 cities = load("us-cities.json")
-campuses = load("campuses.json") + load("campuses-more.json")
+campuses = load("campuses.json") + load("campuses-more.json") + load("campuses-third.json")
 def scene_at(lat, lng, radii, walk):
     for r in radii:
         sc = scene(lat, lng, r, walk)
@@ -610,10 +640,8 @@ for g in set(guide_direct) | set(guide_via):
                  "cities": top_cities, "campuses": top_camps, "ex": examples}
 
 print("scene pages", len(pages_scene), "guides with data", len(guides), file=sys.stderr)
-if want("food-scene"):
-    with open(os.path.join(REPO, "scripts", "data", "food-scene.json"), "w") as f:
-        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": pages_scene, "guides": guides},
-                  f, separators=(",", ":"), ensure_ascii=False)
+write("food-scene", {"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": pages_scene,
+                     "guides": guides})
 
 
 # ---------------------------------------------------------------------------
@@ -751,9 +779,10 @@ lost = published - {(x["campus"], x["food"]) for x in batch}
 print("campus x cuisine: eligible", eligible, "published", len(batch), "kept", len(published) - len(lost),
       "no longer qualifying", len(lost), sorted(lost), file=sys.stderr)
 if want("campus-cuisine"):
-    with open(CC_FILE, "w") as f:
-        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "eligible": eligible,
-                   "pages": batch}, f, separators=(",", ":"), ensure_ascii=False)
+    if "campus-cuisine" in ADD_ONLY:
+        sys.exit("campus-cuisine has its own rule for published pages; use --only for it")
+    write("campus-cuisine", {"source": f"Overture Maps Foundation, places release {RELEASE}", "eligible": eligible,
+                             "pages": batch})
 
 
 # ---------------------------------------------------------------------------
@@ -792,10 +821,8 @@ for c in campuses:
     directory[c["s"]] = {"r": r, "n": len(found), "rows": rows}
 print("campus directory", len(directory), "campuses,", sum(len(v["rows"]) for v in directory.values()), "places",
       file=sys.stderr)
-if want("campus-places"):
-    with open(os.path.join(REPO, "scripts", "data", "campus-places.json"), "w") as f:
-        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
-                   "pages": directory}, f, separators=(",", ":"), ensure_ascii=False)
+write("campus-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
+                        "pages": directory})
 
 
 # ---------------------------------------------------------------------------
@@ -862,7 +889,5 @@ for v in VENUES:
         spots = pick_spots(v["lat"], v["lng"], radii)
     venue_pages[v["s"]] = {"sc": sc, "spots": spots, "dir": page_dir}
 print("venue pages", len(venue_pages), "of", len(VENUES), file=sys.stderr)
-if want("near-places"):
-    with open(os.path.join(REPO, "scripts", "data", "near-places.json"), "w") as f:
-        json.dump({"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
-                   "pages": venue_pages}, f, separators=(",", ":"), ensure_ascii=False)
+write("near-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
+                      "pages": venue_pages})

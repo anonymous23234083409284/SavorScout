@@ -255,13 +255,13 @@ function systemOf(name) {
     || /^(University of [A-Z][A-Za-z .&]+?) at [A-Z]/.exec(name);
   if (m) return m[1].replace(/^The /, "");
   m = /^(.+?(?:University|College|System)(?: of [A-Z][A-Za-z .&]+)?)-[A-Z]/.exec(name);
-  if (m) return m[1].replace(/^The /, "");
+  if (m) return m[1].replace(/^The /, "").replace(/ Inc$/, "");
   return null;
 }
 
 const BY_SYSTEM = new Map();
 for (const c of CAMPUSES) {
-  const s = systemOf(c.n);
+  const s = systemOf(c.ipeds || c.n);
   if (!s) continue;
   if (!BY_SYSTEM.has(s)) BY_SYSTEM.set(s, []);
   BY_SYSTEM.get(s).push(c);
@@ -281,19 +281,47 @@ function campusCard(o, note) {
     `<span class="meta">${esc(o.c)}, ${esc(o.r)}${note ? ` · ${esc(note)}` : ""}</span></li>`;
 }
 
+/* A campus with no other campus within 60 miles appears in no "Nearby
+   campuses" list, so only its state's hub links to it. Each such campus links
+   to its three nearest, whatever the distance, and is listed on their pages. */
+const REMOTE = new Set(CAMPUSES.filter((c) => !nearestCampuses(c, 1, 60, c.s).length).map((c) => c.s));
+const FARTHER = new Map();
+for (const s of REMOTE) {
+  const c = CAMPUS.get(s);
+  for (const o of nearestCampuses(c, 3, 600, s)) {
+    if (!FARTHER.has(o.s)) FARTHER.set(o.s, []);
+    FARTHER.get(o.s).push({ ...c, miles: o.miles });
+  }
+}
+
 function neighboursHtml(c) {
   const near = nearestCampuses(c, 6, 60, c.s);
-  const system = systemOf(c.n);
+  const far = [...(REMOTE.has(c.s) ? nearestCampuses(c, 3, 600, c.s) : []), ...(FARTHER.get(c.s) || [])]
+    .filter((o, i, all) => !near.some((n) => n.s === o.s) && all.findIndex((x) => x.s === o.s) === i)
+    .sort((a, b) => a.miles - b.miles);
+  const system = systemOf(c.ipeds || c.n);
   const sisters = system
-    ? (BY_SYSTEM.get(system) || []).filter((o) => o.s !== c.s && !near.some((n) => n.s === o.s)).slice(0, 6)
+    ? (BY_SYSTEM.get(system) || []).filter((o) => o.s !== c.s && !near.some((n) => n.s === o.s) && !far.some((n) => n.s === o.s)).slice(0, 6)
     : [];
+  const cards = (l) => l.map((o) => campusCard(o, `${o.miles} ${o.miles === 1 ? "mile" : "miles"}`)).join("\n        ");
   let html = "";
   if (near.length) {
     html += `
       <h2>Nearby campuses</h2>
       <p>Comparing schools, or eating with friends across town? These are the closest campuses to ${esc(c.a || c.n)}.</p>
       <ul class="cards">
-        ${near.map((o) => campusCard(o, `${o.miles} ${o.miles === 1 ? "mile" : "miles"}`)).join("\n        ")}
+        ${cards(near)}
+      </ul>`;
+  }
+  if (far.length) {
+    html += near.length ? `
+      <h2>Farther afield</h2>
+      <p>No other campus is within 60 miles of these schools, and ${esc(c.a || c.n)} is one of the closest to each.</p>` : `
+      <h2>The closest campuses</h2>
+      <p>No other campus on Savor Scout is within 60 miles of ${esc(c.a || c.n)}; these are the nearest.</p>`;
+    html += `
+      <ul class="cards">
+        ${cards(far)}
       </ul>`;
   }
   if (sisters.length) {

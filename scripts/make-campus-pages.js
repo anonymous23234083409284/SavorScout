@@ -30,9 +30,14 @@
  * second batch (data/campuses-more.json, see fetch-campuses-more.js) adds every
  * two-year college of that size — community colleges were already earning
  * impressions through their four-year neighbours' pages — plus the forty
- * largest four-year campuses just under 5,000. Below that the query thins out
- * fast and we would be padding the count, which is the thing this whole
- * architecture is trying not to do.
+ * largest four-year campuses just under 5,000. The third batch
+ * (data/campuses-third.json, fetch-campuses-third.py) is the rest of the
+ * four-year schools of 1,000-4,999: liberal arts colleges, branch campuses,
+ * HBCUs, art and music schools. Their searches come from visits as much as
+ * from students: families on a campus tour, admitted-student days, move-in and
+ * graduation weekends. A school gets in only with 500 undergraduates and
+ * enough places around it for a list (12 within a mile or 25 within three),
+ * so none of these pages is a count padded with an empty page.
  */
 const fs = require("fs");
 const path = require("path");
@@ -654,8 +659,8 @@ const hubBody = `      ${crumbHtml(hubTrail)}
       <p class="note">
         Campus data from IPEDS, the US Department of Education's institutional survey (public
         domain). Degree-granting public and private not-for-profit institutions: four-year
-        campuses and two-year colleges of 5,000 students and up, plus the largest four-year
-        campuses just under that.
+        campuses and two-year colleges of 5,000 students and up, plus four-year campuses of
+        1,000 to 4,999 with at least 500 undergraduates and places to eat around them.
       </p>
 
       <h2>Most-searched campuses</h2>

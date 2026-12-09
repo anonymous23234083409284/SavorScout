@@ -17,8 +17,13 @@ const { esc, dataMonth } = require("./page");
 const FILE = path.join(__dirname, "..", "data", "nearby-places.json");
 const DATA = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { pages: {} };
 
+/* The month a page's listings come from: the file's release, or the newer one
+   a page added later was built from (fetch-nearby-places.py --add-only). */
+const monthOf = (data, key) => dataMonth(data.rel && data.rel[key] ? `release ${data.rel[key]}` : data.source);
+
 function spotsFor(key) {
-  return DATA.pages[key] || null;
+  const list = DATA.pages[key];
+  return list ? Object.assign([...list], { month: monthOf(DATA, key) }) : null;
 }
 
 function mapsLink(p) {
@@ -53,7 +58,7 @@ function spotsHtml(spots, { heading, from, appLink, ctaText }) {
       <p class="note">
         Chosen local-first, then listed by distance from ${esc(from)}: a starting point, not a
         ranking. Listings from <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a>
-        open data (${dataMonth(DATA.source)}); hours and openings change, so check before you go.
+        open data (${spots.month || dataMonth(DATA.source)}); hours and openings change, so check before you go.
         Want one picked for what you're craving instead? <a href="${appLink}">${esc(ctaText)}</a>.
       </p>`;
 }
@@ -110,6 +115,7 @@ function directoryFor(slug) {
   return {
     r: page.r,
     n: page.n,
+    month: monthOf(DIR, slug),
     /* "Genki Omakase | Sushi • Japanese": a listing's name, then its own tags. */
     rows: page.rows.map(([n, c, st, loc, reg, zip, lat, lng, mi, g, chain]) =>
       ({ n: n.split(/\s+[|•]\s+/)[0], c, st, loc, reg, zip, lat, lng, mi, ...(g ? { g } : {}), chain: !!chain })),
@@ -133,7 +139,7 @@ const milesWord = (r) => (r === 1 ? "a mile" : `${r} miles`);
 /* `heading` and `intro` replace the defaults for a list that is not simply
    the closest places (an airport's, which keeps only a few from the terminals). */
 function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = DIR.max, route = "a walk", heading: head, intro,
-  month = dataMonth(DIR.source) }) {
+  month = (dir && dir.month) || dataMonth(DIR.source) }) {
   if (!dir) return "";
   const { rows, n, r } = dir;
   const complete = n <= max;

@@ -838,7 +838,7 @@ def all_groups():
         members = [s for _, s in g["members"] if s not in ONLINE_ONLY]
         if g["s"] == "university-of-california":
             key, kind, which, head = "system:uc", "system", "Which UC campus", "UC campuses"
-            title = desc = f"All {len(members)} UC campuses"
+            title = desc = f"All {len(members)} undergraduate UC campuses"   # Dec 10: UC has 10; UCSF has no undergrads
             cta = "Send this to your friend at another UC."
         elif g["noun"] == "university":
             st = {v: k for k, v in STATES.items()}[g["name"]]
@@ -1581,14 +1581,17 @@ def rank_scene(c, i, num, label=None):
     p = SCENE[s]
     street = street_label((p.get("st") or [[None]])[0][0])
     ties = [short(t) for rr, t, _ in c["rows"] if rr == r and t != s]
-    sub = f"Busiest food street: {street}" if street else "Within half a mile of campus"
+    # Dec 10: grid addresses lose their directions in the data, so Rexburg's "W 2nd S" and "S 2nd W" (two streets)
+    # merged into a bare "2nd" for BYU-Idaho. A bare number names no one street: say neither.
+    sub = (f"Busiest food street: {street}" if street and not re.fullmatch(r"\d+(st|nd|rd|th)", street)
+           else "Within half a mile of campus")
     if c["metric"] == "street":
         sub = "Within a mile of campus"
     if c["metric"] == "mile":
         sub = f"Within a mile of campus · {METRICS['w']['value'](p)} within a 10-minute walk"
     if ties and num:
         sub = f"Tied with {' and '.join(ties)} for {ordinal(r)}. " + sub
-    sc = {"beats": 8 if num == "1" else 7, "style": "rank", "num": num, "text": short(s), "count": v, "sub": sub,
+    sc = {"beats": 8 if num == "1" else 7, "style": "rank", "num": num, "text": card_name(c, s), "count": v, "sub": sub,
           "map": s + ("@mile" if c["metric"] == "mile" else ""),
           "label": label or METRICS[c["metric"]]["label"] or f"places to eat on {street}"}
     return sc
@@ -1596,7 +1599,11 @@ def rank_scene(c, i, num, label=None):
 
 ACRONYMS = {"texas-a-and-m-university-college-station": "Texas A&M", "the-university-of-tennessee-knoxville": "UT Knoxville", "washington-state-university": "WSU", "university-of-kansas": "KU", "kansas-state-university": "K-State",
             "university-of-houston": "UH", "university-of-houston-downtown": "UH-Downtown",
-            "university-of-houston-clear-lake": "UH-Clear Lake", "oklahoma-state-university-main-campus": "Oklahoma State"}
+            "university-of-houston-clear-lake": "UH-Clear Lake", "oklahoma-state-university-main-campus": "Oklahoma State",
+            "indiana-university-bloomington": "IU Bloomington", "university-of-maryland-college-park": "UMD",
+            "university-of-michigan-ann-arbor": "UMich", "university-of-minnesota-twin-cities": "UMN Twin Cities",
+            "university-of-oklahoma-norman-campus": "OU", "university-of-washington-seattle-campus": "UW Seattle",
+            "university-of-wisconsin-madison": "UW-Madison"}
 
 
 def tease_name(slug, g):
@@ -1612,6 +1619,15 @@ def tease_name(slug, g):
         full = re.sub(r"\s*-\s*(Main Campus|Campus Immersion)$", "", CAMP.get(slug, {}).get("n", n))
         full = re.sub(r"^The (University of )", r"\1", full)    # "it's not the University of Alabama", not "The"
         return "the " + full if full.startswith("University of ") else full
+    return n
+
+
+def card_name(c, slug):
+    """Dec 10: in a state's own list a school whose short name is the state ("Indiana" for IU in a ranking of
+    Indiana universities) reads as the state on its card and in the voiceover: use the hint's name, without "the"."""
+    n, g = short(slug), c.get("group") or {}
+    if g.get("place") and n.lower() == g["place"].lower():
+        return re.sub(r"^the ", "", tease_name(slug, g))
     return n
 
 

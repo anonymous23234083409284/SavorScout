@@ -367,16 +367,24 @@
    "video": "philadelphia-pa-countdown",
    "experiment": "g_city",
    "what": "countdown: Philadelphia colleges with 5,000+ students by w (#1 Thomas Jefferson 562, tease Penn (3rd))",
-   "status": "posted",
-   "predicted": 1041
+   "status": "promote",
+   "predicted": 1041,
+   "views": 2098,
+   "watch_s": 12.76,
+   "shares": 27,
+   "scored": "2026-12-10"
   },
   {
    "date": "2026-12-06",
    "video": "public-ivies-countdown",
    "experiment": "g_famous",
    "what": "countdown: The 9 original Public Ivies by w (#1 UC Berkeley 277, tease UCLA (7th))",
-   "status": "posted",
-   "predicted": 5050
+   "status": "drop",
+   "predicted": 5050,
+   "views": 8,
+   "watch_s": 3.96,
+   "shares": 0,
+   "scored": "2026-12-10"
   },
   {
    "date": "2026-12-07",
@@ -597,6 +605,22 @@
    "what": "countdown: Every women's basketball champion since 2000 (10 schools) by w (#1 Baylor 49, tease Stanford (5th))",
    "status": "posted",
    "predicted": 5849
+  },
+  {
+   "date": "2026-12-19",
+   "video": "plains-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: Great Plains universities with 20,000+ students by w (#1 Iowa 132, tease Kansas (6th))",
+   "status": "posted",
+   "predicted": 2247
+  },
+  {
+   "date": "2026-12-19",
+   "video": "pnw-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
+   "status": "posted",
+   "predicted": 2038
   }
  ]
 }

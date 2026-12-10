@@ -325,6 +325,47 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **Dec 18 runs 12:21, 1:51, 3:22, 6:17, 7:50 and 9:23 pm** (b posts at 1:51 and 7:50 pm, 90+ minutes from every
   main post).
 
+## Lessons from the Dec 10 run
+
+- **Dec 19 (a Saturday)** runs UC (#1 UC Berkeley 277), the Great Plains (#1 Iowa 132; experiment), Hockey East (new;
+  #1 Northeastern 133) and Indiana (#1 IU Bloomington 138). Dec 19b runs the Pacific Northwest (#1 Portland State 119;
+  experiment) and Virginia (#1 VCU 130), both last run 18+ days before. No school is in two of them. Waiting: the
+  mid-Atlantic (it opens with George Washington at 280, the same #1 and number as Dec 18's DC video) and the Big East
+  (#1 DePaul 488; it shares UConn with Hockey East, so Dec 20 at the earliest). Skipped: the SEC (Vanderbilt again, a
+  near copy of Dec 16's SEC founders), Florida (Dec 15b's Florida system), New York (#1 Touro, Dec 7's NYC top five)
+  and the Penn State and IU campus lists (156 or 138 at the main campus, under 30 everywhere else).
+- **`script --out` writes no `experiments.json` row**, so the Pacific Northwest's (a b-batch experiment) was added by
+  hand with the lab's prediction (2,038 views).
+- **A school named like its state reads as the state in that state's list:** Indiana's #1 card said "Indiana" in a
+  ranking of Indiana universities. `card_name` now puts the hint's name on the card and in the voiceover ("IU
+  Bloomington"), and `ACRONYMS` gained IU Bloomington, UMD, UMich, UMN Twin Cities, OU, UW Seattle and UW-Madison.
+  Dec 19 was scripted before the change, so its Indiana card and say line were patched by hand.
+- **A bare number is not a street:** Rexburg's grid addresses ("W 2nd S" and "S 2nd W", two streets) lose their
+  directions in the data and merged into "2nd" as BYU-Idaho's busiest food street. A card whose street is only an
+  ordinal now says "Within half a mile of campus".
+- **UC has 10 campuses, but UCSF has no undergraduates:** the UC list says "All 9 undergraduate UC campuses" (the lab's
+  title now counts the members; Dec 19's was patched by hand).
+- **Three of six first clips went back, each plain only at full size:** UC's teppanyaki chef wore a face mask
+  (29561895; its Pexels title doesn't say so, so `UNSUITABLE` let it through), the Great Plains' spread of dishes had a
+  branded water bottle (41313066), and Hockey East's street cook stood before a fridge with a Panasonic logo and a
+  promo poster (40383693). Picked by eye from a contact sheet of unused candidates: a wok flambé (34129124), a pancake
+  stack at an outdoor café (40047446) and a cheeseburger with a sauce pour (19106944). An end scene with `"reuse": 1`
+  replays scene 1's clip by design; that is not a repeat to repick.
+- **Tracks:** Dec 19 plays disco-105, 108, 111 and 114; Dec 19b is pinned to disco-117 (Pacific Northwest) and
+  disco-135 (Virginia), last played Dec 17b.
+- **Buffer at 1:25 pm ET:** the top-up scheduled Dec 11's four (TikTok and Instagram; YouTube already held three) and
+  Dec 11b's Eagles (4:48 pm Dec 11) before TikTok and Instagram were full. `topup` then said "NOT SCHEDULED:
+  eagles-countdown huskies-countdown": it names a video if any channel refused it, and Eagles was refused only by
+  YouTube (3 a day). Dec 11b's Huskies (7:48 pm Dec 11) waits for a second top-up after the 3:17 pm post.
+- **The Dec 10 stats pull** (25 requests) brought the report to 102 TikToks (Nov 1 to Dec 9). Last 7 days: median 35
+  views, 3 of 27 at 1,000+. Philadelphia was promoted and the public Ivies dropped.
+- **ElevenLabs still has 64 characters** (resets Dec 15, 2:10 am ET), so Dec 19 and 19b use the local voice for the
+  hooks.
+- **Dec 19 runs 12:18, 1:49, 3:19, 6:19, 7:51 and 9:23 pm** (b posts at 1:49 and 7:51 pm, 90+ minutes from every
+  main post).
+- **Next:** the Big East on Dec 20; the mid-Atlantic once its #1 is not a fresh repeat; and the schools of recent
+  Heisman winners after the Dec 12 ceremony (check the winner first).
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

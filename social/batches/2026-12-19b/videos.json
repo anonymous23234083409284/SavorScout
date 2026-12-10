@@ -1,0 +1,241 @@
+{
+ "date": "2026-12-19",
+ "batch": "2026-12-19b",
+ "videos": [
+  {
+   "id": "pnw-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "portland-state-university",
+     "text": "Which big Pacific Northwest university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Washington State.",
+     "say": "Which Pacific Northwest university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "Pacific Northwest universities with 20,000+ students",
+     "rows": [
+      [
+       "7",
+       "Washington State",
+       "8"
+      ],
+      [
+       "6",
+       "Boise State",
+       "15"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Washington State, with just 8. Boise State, 15."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Oregon State",
+     "count": 38,
+     "sub": "Busiest food street: NW Monroe Ave",
+     "map": "oregon-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Oregon State. 38. Busiest food street: Monroe Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "BYU-Idaho",
+     "count": 44,
+     "sub": "Within half a mile of campus",
+     "map": "brigham-young-university-idaho",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: BYU-Idaho. 44."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Oregon",
+     "count": 57,
+     "sub": "Busiest food street: Willamette St",
+     "map": "university-of-oregon",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Oregon. 57. Busiest food street: Willamette Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Washington",
+     "count": 70,
+     "sub": "Busiest food street: University Way NE",
+     "map": "university-of-washington-seattle-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Washington. 70. Busiest food street: University Way."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Portland State",
+     "count": 119,
+     "sub": "Busiest food street: 6th Ave",
+     "map": "portland-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Portland State. 119."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Pacific Northwest school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "region:pnw",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "region:pnw|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-117"
+  },
+  {
+   "id": "va-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/campus/va",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "virginia-commonwealth-university",
+     "text": "Which big Virginia university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UVA.",
+     "say": "Which Virginia university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "Virginia universities with 10,000+ students",
+     "rows": [
+      [
+       "8",
+       "Regent",
+       "9"
+      ],
+      [
+       "7",
+       "JMU",
+       "11"
+      ],
+      [
+       "6",
+       "George Mason",
+       "17"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Regent, with just 9. JMU, 11. George Mason, 17."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Old Dominion",
+     "count": 35,
+     "sub": "Busiest food street: Hampton Blvd",
+     "map": "old-dominion-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Old Dominion. 35. Busiest food street: Hampton Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Liberty",
+     "count": 40,
+     "sub": "Busiest food street: Wards Rd",
+     "map": "liberty-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Liberty. 40. Busiest food street: Wards Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "UVA",
+     "count": 58,
+     "sub": "Busiest food street: W Main St",
+     "map": "university-of-virginia-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: UVA. 58. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Virginia Tech",
+     "count": 64,
+     "sub": "Busiest food street: Main St",
+     "map": "virginia-polytechnic-institute-and-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Virginia Tech. 64. Busiest food street: Main Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "VCU",
+     "count": 130,
+     "sub": "Busiest food street: Broad St",
+     "map": "virginia-commonwealth-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: VCU. 130."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Virginia school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "state:VA",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "state:VA|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-135"
+  }
+ ]
+}

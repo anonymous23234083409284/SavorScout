@@ -1,0 +1,297 @@
+{
+ "tiktok": [
+  {
+   "video": "uc-countdown",
+   "at": "2026-12-19T12:18:00-05:00",
+   "text": "UCLA is 5th 👀 Which UC campus has the most restaurants within a 10-minute walk? Send this to your friend at another UC.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#ucberkeley #ucdavis #ucirvine #collegelife #collegefood"
+  },
+  {
+   "video": "plains-countdown",
+   "at": "2026-12-19T15:19:00-05:00",
+   "text": "Kansas is 6th 👀 Which big Great Plains university has the most restaurants within a 10-minute walk? Send this to your friend at another Great Plains school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#iowa #nebraska #oklahoma #collegelife #collegefood"
+  },
+  {
+   "video": "hockey-east-countdown",
+   "at": "2026-12-19T18:19:00-05:00",
+   "text": "Boston College is tied for 8th 👀 Which Hockey East school has the most restaurants within a 10-minute walk? Send this to your friend at another Hockey East school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#northeastern #bu #newhampshire #collegelife #collegefood"
+  },
+  {
+   "video": "in-countdown",
+   "at": "2026-12-19T21:23:00-05:00",
+   "text": "Notre Dame is 5th 👀 Which big Indiana university has the most restaurants within a 10-minute walk? Send this to your friend at another Indiana school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#indiana #purdue #iuindianapolis #collegelife #collegefood"
+  }
+ ],
+ "twitter": [
+  {
+   "id": "x-uc-countdown",
+   "at": "2026-12-19T16:40:00-05:00",
+   "card": "uc-countdown",
+   "thread": [
+    "UC Berkeley has more restaurants within a 10-minute walk of campus than UC Davis, UC Irvine and UC San Diego combined.\n\nAll 9 UC campuses:",
+    "1. UC Berkeley: 277\n2. UC Davis: 43\n3. UC Irvine: 37\n4. UC San Diego: 29\n5. UCLA: 14\n6. UC Riverside: 12\n7. UC Santa Barbara: 2\n8. UC Santa Cruz: 1\n9. UC Merced: 0",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/university-of-california/"
+   ]
+  },
+  {
+   "id": "x-plains-countdown",
+   "at": "2026-12-19T17:37:00-05:00",
+   "card": "plains-countdown",
+   "thread": [
+    "Iowa has the most restaurants within a 10-minute walk of campus of any big Great Plains university. Nebraska is 30 behind.\n\nEvery Great Plains university with 20,000+ students:",
+    "1. Iowa: 132\n2. Nebraska: 102\n3. Oklahoma: 64\n4. Iowa State: 49\n5. Oklahoma State: 24\n6. Kansas: 11",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-hockey-east-countdown",
+   "at": "2026-12-19T18:38:00-05:00",
+   "card": "hockey-east-countdown",
+   "thread": [
+    "Northeastern has more restaurants within a 10-minute walk of campus than BU, New Hampshire and UMass Lowell combined.\n\n10 of the 11 Hockey East schools:",
+    "1. Northeastern: 133\n2. BU: 61\n3. New Hampshire: 26\n4. UMass Lowell: 23\n5. UConn: 17\n6. UMass Amherst: 15\n7. Vermont: 9\n8. Boston College: 8\n8. Merrimack College: 8\n10. Maine: 0",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-in-countdown",
+   "at": "2026-12-19T19:42:00-05:00",
+   "card": "in-countdown",
+   "thread": [
+    "Indiana has more restaurants within a 10-minute walk of campus than Purdue, IU Indianapolis and Ball State combined.\n\nEvery Indiana university with 10,000+ students:",
+    "1. Indiana: 138\n2. Purdue: 61\n3. IU Indianapolis: 27\n4. Ball State: 25\n5. Notre Dame: 6\n6. Vincennes: 4",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/campus/in"
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "t-uc-countdown",
+   "at": "2026-12-19T17:11:00-05:00",
+   "card": "uc-countdown",
+   "topic": "UC",
+   "thread": [
+    "UC Berkeley has more restaurants within a 10-minute walk of campus than UC Davis, UC Irvine and UC San Diego combined. All 9 UC campuses:\n\nUC Berkeley 277, UC Davis 43, UC Irvine 37, UC San Diego 29, UCLA 14, UC Riverside 12, UC Santa Barbara 2, UC Santa Cruz 1, UC Merced 0.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/university-of-california/"
+   ]
+  },
+  {
+   "id": "t-plains-countdown",
+   "at": "2026-12-19T18:09:00-05:00",
+   "card": "plains-countdown",
+   "topic": "Great Plains",
+   "thread": [
+    "Iowa has the most restaurants within a 10-minute walk of campus of any big Great Plains university. Nebraska is 30 behind. Every Great Plains university with 20,000+ students:\n\nIowa 132, Nebraska 102, Oklahoma 64, Iowa State 49, Oklahoma State 24, Kansas 11.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-hockey-east-countdown",
+   "at": "2026-12-19T19:11:00-05:00",
+   "card": "hockey-east-countdown",
+   "topic": "Hockey East",
+   "thread": [
+    "Northeastern has more restaurants within a 10-minute walk of campus than BU, New Hampshire and UMass Lowell combined. 10 of the 11 Hockey East schools:\n\nNortheastern 133, BU 61, New Hampshire 26, UMass Lowell 23, UConn 17, UMass Amherst 15, Vermont 9, Boston College 8, Merrimack College 8, Maine 0.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-in-countdown",
+   "at": "2026-12-19T20:08:00-05:00",
+   "card": "in-countdown",
+   "topic": "Indiana",
+   "thread": [
+    "Indiana has more restaurants within a 10-minute walk of campus than Purdue, IU Indianapolis and Ball State combined. Every Indiana university with 10,000+ students:\n\nIndiana 138, Purdue 61, IU Indianapolis 27, Ball State 25, Notre Dame 6, Vincennes 4.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/campus/in"
+   ]
+  }
+ ],
+ "cards": {
+  "uc-countdown": {
+   "type": "ranking",
+   "title": "UC campuses ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "All 9 UC campuses. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "UC Berkeley",
+     277
+    ],
+    [
+     "2",
+     "UC Davis",
+     43
+    ],
+    [
+     "3",
+     "UC Irvine",
+     37
+    ],
+    [
+     "4",
+     "UC San Diego",
+     29
+    ],
+    [
+     "5",
+     "UCLA",
+     14
+    ],
+    [
+     "6",
+     "UC Riverside",
+     12
+    ],
+    [
+     "7",
+     "UC Santa Barbara",
+     2
+    ],
+    [
+     "8",
+     "UC Santa Cruz",
+     1
+    ],
+    [
+     "9",
+     "UC Merced",
+     0
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "plains-countdown": {
+   "type": "ranking",
+   "title": "Big Great Plains universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "Every Great Plains university with 20,000+ students. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Iowa",
+     132
+    ],
+    [
+     "2",
+     "Nebraska",
+     102
+    ],
+    [
+     "3",
+     "Oklahoma",
+     64
+    ],
+    [
+     "4",
+     "Iowa State",
+     49
+    ],
+    [
+     "5",
+     "Oklahoma State",
+     24
+    ],
+    [
+     "6",
+     "Kansas",
+     11
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "hockey-east-countdown": {
+   "type": "ranking",
+   "title": "Hockey East schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "10 of the 11 Hockey East schools. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Northeastern",
+     133
+    ],
+    [
+     "2",
+     "BU",
+     61
+    ],
+    [
+     "3",
+     "New Hampshire",
+     26
+    ],
+    [
+     "4",
+     "UMass Lowell",
+     23
+    ],
+    [
+     "5",
+     "UConn",
+     17
+    ],
+    [
+     "6",
+     "UMass Amherst",
+     15
+    ],
+    [
+     "7",
+     "Vermont",
+     9
+    ],
+    [
+     "8",
+     "Boston College",
+     8
+    ],
+    [
+     "8",
+     "Merrimack College",
+     8
+    ],
+    [
+     "10",
+     "Maine",
+     0
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "in-countdown": {
+   "type": "ranking",
+   "title": "Big Indiana universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "Every Indiana university with 10,000+ students. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Indiana",
+     138
+    ],
+    [
+     "2",
+     "Purdue",
+     61
+    ],
+    [
+     "3",
+     "IU Indianapolis",
+     27
+    ],
+    [
+     "4",
+     "Ball State",
+     25
+    ],
+    [
+     "5",
+     "Notre Dame",
+     6
+    ],
+    [
+     "6",
+     "Vincennes",
+     4
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

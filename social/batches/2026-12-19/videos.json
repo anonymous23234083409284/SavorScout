@@ -1,0 +1,463 @@
+{
+ "date": "2026-12-19",
+ "videos": [
+  {
+   "id": "uc-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/university-of-california/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-california-berkeley",
+     "text": "Which UC campus has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UCLA.",
+     "say": "Which UC campus has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 6,
+     "style": "list",
+     "title": "All 9 undergraduate UC campuses",
+     "rows": [
+      [
+       "9",
+       "UC Merced",
+       "0"
+      ],
+      [
+       "8",
+       "UC Santa Cruz",
+       "1"
+      ],
+      [
+       "7",
+       "UC Santa Barbara",
+       "2"
+      ],
+      [
+       "6",
+       "UC Riverside",
+       "12"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: UC Merced. Zero. Pack a lunch. UC Santa Cruz, 1. UC Santa Barbara, 2. UC Riverside, 12.",
+     "clip": 34129124
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UCLA",
+     "count": 14,
+     "sub": "Busiest food street: Gayley Ave",
+     "map": "university-of-california-los-angeles",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UCLA. 14. Busiest food street: Gayley Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UC San Diego",
+     "count": 29,
+     "sub": "Busiest food street: Villa La Jolla Dr",
+     "map": "university-of-california-san-diego",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UC San Diego. 29. Busiest food street: Villa La Jolla Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "UC Irvine",
+     "count": 37,
+     "sub": "Busiest food street: Campus Dr",
+     "map": "university-of-california-irvine",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: UC Irvine. 37. Busiest food street: Campus Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UC Davis",
+     "count": 43,
+     "sub": "Busiest food street: G St",
+     "map": "university-of-california-davis",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UC Davis. 43. Busiest food street: G Street."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "UC Berkeley",
+     "count": 277,
+     "sub": "Busiest food street: Shattuck Ave",
+     "map": "university-of-california-berkeley",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: UC Berkeley. 277. More than the next three combined."
+    }
+   ],
+   "lab": {
+    "key": "system:uc",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "system:uc|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "plains-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-iowa",
+     "text": "Which big Great Plains university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Kansas.",
+     "say": "Which Great Plains university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "Great Plains universities with 20,000+ students",
+     "rows": [
+      [
+       "6",
+       "Kansas",
+       "11"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Kansas, with 11.",
+     "clip": 40047446
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Oklahoma State",
+     "count": 24,
+     "sub": "Busiest food street: Main St",
+     "map": "oklahoma-state-university-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Oklahoma State. 24. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Iowa State",
+     "count": 49,
+     "sub": "Busiest food street: Lincoln Way",
+     "map": "iowa-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Iowa State. 49. Busiest food street: Lincoln Way."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Oklahoma",
+     "count": 64,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-oklahoma-norman-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Oklahoma. 64. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Nebraska",
+     "count": 102,
+     "sub": "Busiest food street: O St",
+     "map": "university-of-nebraska-lincoln",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Nebraska. 102. Busiest food street: O Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Iowa",
+     "count": 132,
+     "sub": "Busiest food street: S Clinton St",
+     "map": "university-of-iowa",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Iowa. 132."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Great Plains school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "region:plains",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "region:plains|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "hockey-east-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "northeastern-university",
+     "text": "Which Hockey East school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Boston College.",
+     "say": "Which Hockey East school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "list",
+     "title": "10 of the 11 Hockey East schools",
+     "rows": [
+      [
+       "10",
+       "Maine",
+       "0"
+      ],
+      [
+       "8",
+       "Merrimack College",
+       "8"
+      ],
+      [
+       "8",
+       "Boston College",
+       "8"
+      ],
+      [
+       "7",
+       "Vermont",
+       "9"
+      ],
+      [
+       "6",
+       "UMass Amherst",
+       "15"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Maine. Zero. Pack a lunch. Merrimack College, 8. Boston College, 8. Vermont, 9. UMass Amherst, 15.",
+     "clip": 19106944
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UConn",
+     "count": 17,
+     "sub": "Busiest food street: Storrs Rd",
+     "map": "university-of-connecticut",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: UConn. 17. Busiest food street: Storrs Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "UMass Lowell",
+     "count": 23,
+     "sub": "Busiest food street: Merrimack St",
+     "map": "university-of-massachusetts-lowell",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: UMass Lowell. 23. Busiest food street: Merrimack Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "New Hampshire",
+     "count": 26,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-new-hampshire-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: New Hampshire. 26. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "BU",
+     "count": 61,
+     "sub": "Busiest food street: Commonwealth Ave",
+     "map": "boston-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: BU. 61. Busiest food street: Commonwealth Avenue."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "Northeastern",
+     "count": 133,
+     "sub": "Busiest food street: Boylston St",
+     "map": "northeastern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Northeastern. 133. More than the next three combined."
+    }
+   ],
+   "lab": {
+    "key": "conf:hockey-east",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "conf:hockey-east|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "in-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/campus/in",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "indiana-university-bloomington",
+     "text": "Which big Indiana university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Notre Dame.",
+     "say": "Which Indiana university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "Indiana universities with 10,000+ students",
+     "rows": [
+      [
+       "6",
+       "Vincennes",
+       "4"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Vincennes, with just 4. Pack a lunch."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Notre Dame",
+     "count": 6,
+     "sub": "Busiest food street: N Eddy St",
+     "map": "university-of-notre-dame",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Notre Dame. Just 6. Busiest food street: Eddy Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Ball State",
+     "count": 25,
+     "sub": "Busiest food street: W University Ave",
+     "map": "ball-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Ball State. 25. Busiest food street: University Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "IU Indianapolis",
+     "count": 27,
+     "sub": "Busiest food street: Washington St",
+     "map": "indiana-university-purdue-university-indianapolis",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: IU Indianapolis. 27. Busiest food street: Washington Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Purdue",
+     "count": 61,
+     "sub": "Busiest food street: State St",
+     "map": "purdue-university-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Purdue. 61. Busiest food street: State Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "IU Bloomington",
+     "count": 138,
+     "sub": "Busiest food street: Kirkwood Ave",
+     "map": "indiana-university-bloomington",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: IU Bloomington. 138. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Indiana school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "state:IN",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "state:IN|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  }
+ ]
+}

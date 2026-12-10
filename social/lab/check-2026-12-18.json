@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-18",
+ "videos": [
+  {
+   "id": "al-countdown",
+   "score": 70,
+   "issues": [
+    "36 s long; breakouts cluster at 6-24 s",
+    "12 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "co-countdown",
+   "score": 70,
+   "issues": [
+    "35 s long; breakouts cluster at 6-24 s",
+    "12 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "washington-dc-countdown",
+   "score": 70,
+   "issues": [
+    "37 s long; breakouts cluster at 6-24 s",
+    "13 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "wbb-champs-countdown",
+   "score": 70,
+   "issues": [
+    "42 s long; breakouts cluster at 6-24 s",
+    "12 words on the opening frame; winners use 6 or fewer"
+   ]
+  }
+ ]
+}

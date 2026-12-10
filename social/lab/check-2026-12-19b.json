@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-19b",
+ "videos": [
+  {
+   "id": "pnw-countdown",
+   "score": 70,
+   "issues": [
+    "38 s long; breakouts cluster at 6-24 s",
+    "13 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "va-countdown",
+   "score": 70,
+   "issues": [
+    "39 s long; breakouts cluster at 6-24 s",
+    "12 words on the opening frame; winners use 6 or fewer"
+   ]
+  }
+ ]
+}

@@ -28,6 +28,7 @@
 module.exports = [
   {
     s: "tacos",
+    qa: ["How can you tell if a taco place is good?", "Look at the tortillas first: fresh corn tortillas pressed and griddled to order are the biggest difference between a good taco and a forgettable one. A working trompo for al pastor, several house salsas and named cuts like suadero or lengua are strong signs too. Reviews describing soft, soggy shells are the warning."],
     n: "tacos",
     h1: "How to find genuinely good tacos",
     title: "How to Find Good Tacos Near You — What to Look For",
@@ -58,6 +59,7 @@ module.exports = [
 
   {
     s: "pizza",
+    qa: ["How can you tell if a pizza place is good?", "Decide which style you want, then read the crust. Leoparding — irregular dark blisters on the rim — means a very hot oven and properly fermented dough, the mark of good Neapolitan; an even golden rim is what New York style wants. A uniformly pale crust usually means a conveyor oven. Long-fermented dough tastes of something on its own."],
     n: "pizza",
     h1: "How to find good pizza",
     title: "How to Find Good Pizza Near You — Styles and What to Look For",
@@ -118,6 +120,7 @@ module.exports = [
 
   {
     s: "ramen",
+    qa: ["What are the main types of ramen?", "Tonkotsu is a rich, opaque pork-bone broth from Kyushu; shoyu is soy-based, lighter and the Tokyo classic; miso is the sweeter, nuttier Hokkaido style, often with corn and butter; and shio is salt-based, the lightest and hardest to make well. Tsukemen serves the noodles separately with a concentrated broth for dipping."],
     n: "ramen",
     h1: "How to find good ramen",
     title: "How to Find Good Ramen Near You — Broth Styles Explained",
@@ -148,6 +151,7 @@ module.exports = [
 
   {
     s: "pho",
+    qa: ["What is the difference between pho tai and pho dac biet?", "Pho tai is rare beef sliced thin and cooked by the hot broth at the table — the default order, and the clearest test of how hot the broth really is. Pho dac biet is the combination: rare beef, brisket, tendon, tripe and meatballs, ordered to see everything the kitchen can do. Pho ga is chicken."],
     n: "pho",
     h1: "How to find good pho",
     title: "How to Find Good Pho Near You — What Makes a Good Bowl",
@@ -177,6 +181,7 @@ module.exports = [
 
   {
     s: "burgers",
+    qa: ["What makes a good burger?", "The crust on the patty comes first: browning is flavour, and a patty pressed hard onto a hot flat-top develops a dark crust across its whole surface. Then meat ground close to service with about a fifth fat, on a soft, lightly toasted bun just big enough to hold it. Height is not quality."],
     n: "burgers",
     h1: "How to find a genuinely good burger",
     title: "How to Find a Good Burger Near You — Smash, Pub and Diner Styles",
@@ -206,6 +211,7 @@ module.exports = [
 
   {
     s: "bbq",
+    qa: ["What are the main styles of American barbecue?", "Central Texas smokes brisket, beef ribs and sausage with salt, pepper and post oak, no sauce. North Carolina chops whole hog with vinegar and pepper; South Carolina uses mustard. Memphis means pork ribs, wet or dry; Kansas City means thick sweet sauce and burnt ends; Alabama puts white sauce on smoked chicken."],
     n: "barbecue",
     h1: "How to find good barbecue",
     title: "How to Find Good Barbecue Near You — Regional Styles Explained",
@@ -236,6 +242,7 @@ module.exports = [
 
   {
     s: "fried-chicken",
+    qa: ["How can you tell if fried chicken is good?", "Listen to the first bite: a crust that shatters audibly was fried correctly, while one that gives softly sat too long or went into oil that wasn't hot enough. Good fried chicken is fried to order, which takes twelve to eighteen minutes, and is seasoned through the meat by brining or buttermilk, not just on the crust."],
     n: "fried chicken",
     h1: "How to find good fried chicken",
     title: "How to Find Good Fried Chicken Near You",
@@ -265,6 +272,7 @@ module.exports = [
 
   {
     s: "sandwiches",
+    qa: ["What makes a good sandwich shop?", "Bread that holds its structure and tastes of something — a shop that names its bakery has thought about it. A slicer running behind the counter, because pre-sliced meat goes leathery within hours. And something acidic, like pickles, giardiniera or a sharp dressing, which is the component most often missing from a disappointing sandwich."],
     n: "sandwiches",
     h1: "How to find a great sandwich",
     title: "How to Find a Great Sandwich Near You",
@@ -295,6 +303,7 @@ module.exports = [
 
   {
     s: "dumplings",
+    qa: ["How can you tell if dumplings are handmade?", "Look at the wrapper before you taste anything. Hand-rolled wrappers are slightly uneven — thicker at the pleat, thin at the centre — while machine wrappers are perfectly uniform and usually thicker overall. Handmade soup dumplings hold their juice when lifted, and good potstickers have both a crisp base and a soft, steamed top."],
     n: "dumplings",
     h1: "How to find good dumplings",
     title: "How to Find Good Dumplings Near You — Styles and What to Order",
@@ -325,6 +334,7 @@ module.exports = [
 
   {
     s: "noodles",
+    qa: ["What is wok hei?", "Wok hei is the smoky char that comes from a very hot wok, and for fried noodles — pad see ew, char kway teow, chow fun, lo mein — it is the whole point. It needs a powerful burner and fast cooking. Its absence usually means an underpowered stove, and no amount of sauce makes up the difference."],
     n: "noodles",
     h1: "How to find good noodles",
     title: "How to Find Good Noodles Near You — Beyond Ramen and Pho",
@@ -355,6 +365,7 @@ module.exports = [
 
   {
     s: "soup",
+    qa: ["Where can you find good soup?", "At places where soup is the reason the restaurant exists: pho and ramen shops, Jewish delis, Polish milk bars, birrierias and menudo places, Thai boat noodle shops. A daily soup that rotates is made in the kitchen; a list of eight available all year is being reheated. Weekend-only menudo, pozole and birria are a good sign."],
     n: "soup",
     h1: "Where to find genuinely good soup",
     title: "Where to Find Good Soup Near You",
@@ -385,6 +396,7 @@ module.exports = [
 
   {
     s: "seafood",
+    qa: ["How can you tell if a seafood restaurant is fresh?", "Ask what came in today, and notice whether staff can answer without checking. A short menu that changes with the season, oysters listed by name and origin and shucked to order, and whole fish on the menu all point the right way. A laminated menu with twenty species available all year is serving frozen fish."],
     n: "seafood",
     h1: "How to find good seafood",
     title: "How to Find Good Seafood Near You — What to Look For",
@@ -414,6 +426,7 @@ module.exports = [
 
   {
     s: "steak",
+    qa: ["Which steak cut should you order?", "Ribeye if you're unsure — its marbling makes it the most forgiving and flavourful. New York strip is firmer and beefier with less fat; filet is the tenderest and least flavourful. Hanger, skirt, bavette and flat iron are full of flavour and common on bistro menus. Order medium rare unless you know otherwise."],
     n: "steak",
     h1: "How to find a good steakhouse",
     title: "How to Find a Good Steak Near You — What Actually Matters",
@@ -444,6 +457,7 @@ module.exports = [
 
   {
     s: "brunch",
+    qa: ["How do you find a good brunch place?", "Judge it on the eggs: glossy soft-scrambled eggs or a poached egg with a liquid yolk tell you the kitchen can cook. Look for bread and pastry baked there, a short menu, coffee someone thought about, and brunch served on weekdays too. Go at 9am or 2pm — the queue depends on the hour more than the restaurant."],
     n: "brunch",
     h1: "How to find good brunch",
     title: "How to Find Good Brunch Near You — Without the 90-Minute Wait",
@@ -473,6 +487,7 @@ module.exports = [
 
   {
     s: "breakfast",
+    qa: ["How do you find a good breakfast place?", "Look for a full counter at 7am — regulars eating alone on a weekday is the strongest signal there is. A flat-top that has been running for decades, crisp, seasoned home fries, coffee that keeps coming and hand-written specials all point the same way. Order eggs and judge them: if they arrive exactly as asked, trust the rest."],
     n: "breakfast",
     h1: "How to find a good breakfast",
     title: "How to Find a Good Breakfast Near You — Diners and Beyond",
@@ -501,6 +516,7 @@ module.exports = [
 
   {
     s: "salad",
+    qa: ["Where can you get a good salad at a restaurant?", "At cuisines that take vegetables seriously: Levantine fattoush and tabbouleh, Thai and Lao som tam and larb, Italian panzanella, Korean banchan, or a composed bistro salad like niçoise. Wherever you order one, look for dressing made in-house, something substantial such as grains, beans or cheese, crunch against softness, and vegetables in season."],
     n: "salads",
     h1: "Where to find a salad worth eating",
     title: "Where to Find a Good Salad Near You",
@@ -530,6 +546,7 @@ module.exports = [
 
   {
     s: "curry",
+    qa: ["What are the main types of curry?", "Curry covers very different traditions: South Indian, with coconut, curry leaf and tamarind; North Indian and Punjabi, like butter chicken and dal makhani; Thai green, red, massaman and panang, from freshly pounded paste; mild, sweet Japanese kare with rice and katsu; and Malaysian, Burmese and Sri Lankan curries. A thali makes a good introduction."],
     n: "curry",
     h1: "How to find good curry",
     title: "How to Find Good Curry Near You — Indian, Thai, Japanese and More",
@@ -560,6 +577,7 @@ module.exports = [
 
   {
     s: "wings",
+    qa: ["What makes a good chicken wing?", "Crisp, rendered skin, which takes a double fry, a long rest or an overnight dry brine — soft, pale skin can't be rescued by any sauce. Wings should be fresh rather than frozen and tossed in sauce when you order, not held in a warmer. Real Buffalo sauce is cayenne hot sauce and butter, not a thick sweet one."],
     n: "wings",
     h1: "How to find good wings",
     title: "How to Find Good Chicken Wings Near You",
@@ -590,6 +608,7 @@ module.exports = [
 
   {
     s: "mexican-food",
+    qa: ["What are the regional cuisines of Mexico?", "Oaxacan cooking means moles and tlayudas; Yucatecan means cochinita pibil with achiote, sour orange and habanero; Poblano means mole poblano and chiles en nogada; Sinaloa and Nayarit bring aguachile and pescado zarandeado; and Jalisco gives birria. The standard American version is a narrow slice of northern border cooking, and Tex-Mex is its own cuisine."],
     n: "Mexican food",
     h1: "How to find good Mexican food",
     title: "How to Find Good Mexican Food Near You — Beyond Tacos",
@@ -620,6 +639,7 @@ module.exports = [
 
   {
     s: "chinese-food",
+    qa: ["What are the regional styles of Chinese food?", "Sichuan is numbing and hot — mapo tofu, dan dan noodles. Cantonese is restrained: dim sum, roast meats, steamed fish. Hunan is hotter without the numbing, Shanghainese is sweeter and richer, Dongbei is wheat-based with cumin lamb and dumplings, and Xinjiang brings Uyghur hand-pulled laghman. American Chinese is a genuine cuisine of its own."],
     n: "Chinese food",
     h1: "How to find good Chinese food",
     title: "How to Find Good Chinese Food Near You — Regional Cuisines Explained",
@@ -651,6 +671,7 @@ module.exports = [
 
   {
     s: "indian-food",
+    qa: ["What is the difference between North and South Indian food?", "North Indian and Punjabi cooking is the tandoor-and-dairy tradition most restaurants abroad serve: naan, butter chicken, dal makhani, rogan josh. South Indian food is rice- and lentil-based and often fermented — dosa, idli, uttapam, sambar, rasam — with coconut, curry leaf and tamarind, and much of it is vegetarian. Chettinad and Andhra cooking are the hottest."],
     n: "Indian food",
     h1: "How to find good Indian food",
     title: "How to Find Good Indian Food Near You — Regions and What to Order",
@@ -681,6 +702,7 @@ module.exports = [
 
   {
     s: "thai-food",
+    qa: ["What should you order at a Thai restaurant?", "Som tam, green papaya salad pounded to order, is the clearest test of an Isaan kitchen; larb should be dry and sharp; khao soi is Northern Thailand's coconut curry noodle soup; and boat noodles come in small bowls ordered several at a time. Good Thai food is as sour and salty as it is sweet."],
     n: "Thai food",
     h1: "How to find good Thai food",
     title: "How to Find Good Thai Food Near You — Regional Styles and Real Heat",
@@ -711,6 +733,7 @@ module.exports = [
 
   {
     s: "japanese-food",
+    qa: ["What Japanese food is there besides sushi?", "Plenty: izakaya small plates like karaage and agedashi tofu, charcoal-grilled yakitori, panko-crusted tonkatsu, handmade soba and udon, teishoku set meals, and Japanese curry. Japanese restaurant culture is built on specialising, so a shop that sells only one of these is usually a good sign, and a lunch set is the everyday way to eat."],
     n: "Japanese food",
     h1: "How to find good Japanese food",
     title: "How to Find Good Japanese Food Near You — Beyond Sushi",
@@ -741,6 +764,7 @@ module.exports = [
 
   {
     s: "korean-food",
+    qa: ["What should you order at a Korean restaurant?", "Barbecue cooked at the table — samgyeopsal, galbi or chadolbagi — but also the everyday food: kimchi jjigae or sundubu arriving still boiling, dolsot bibimbap with rice crisped against the hot stone, cold naengmyeon in hot weather, and Korean fried chicken. Varied, clearly house-made banchan, refilled without asking, are the fastest sign of a good kitchen."],
     n: "Korean food",
     h1: "How to find good Korean food",
     title: "How to Find Good Korean Food Near You — Barbecue and Everything Else",
@@ -771,6 +795,7 @@ module.exports = [
 
   {
     s: "vietnamese-food",
+    qa: ["What Vietnamese food should you try besides pho?", "Bun cha, Hanoi's grilled pork in a warm dipping broth with cold rice noodles; bun bo Hue, a lemongrass-and-chilli beef noodle soup; com tam, broken rice with grilled pork chop; banh xeo, crisp turmeric crepes wrapped in herbs; banh mi, judged on the bread; and ca kho to, fish braised in a clay pot with caramel."],
     n: "Vietnamese food",
     h1: "How to find good Vietnamese food",
     title: "How to Find Good Vietnamese Food Near You — Beyond Pho",
@@ -801,6 +826,7 @@ module.exports = [
 
   {
     s: "italian-food",
+    qa: ["What are the regional cuisines of Italy?", "Roman cooking gives cacio e pepe, carbonara, amatriciana and gricia; Emilian means fresh egg pasta, ragù and tortellini in brodo; Sicilian shows Arab and North African influence in pasta con le sarde, caponata and arancini; Neapolitan goes well beyond pizza; and Tuscan and Pugliese add beans, grilled meat and orecchiette. Italian-American is its own cuisine."],
     n: "Italian food",
     h1: "How to find good Italian food",
     title: "How to Find Good Italian Food Near You — Regional, Not Generic",
@@ -831,6 +857,7 @@ module.exports = [
 
   {
     s: "mediterranean-food",
+    qa: ["What does Mediterranean food mean on a restaurant sign?", "Usually one of several distinct cuisines flattened into one word: Lebanese, Turkish, Persian, Palestinian, Syrian, Egyptian, Israeli or Greek. A place that names its country is making a specific claim. The good signs are pita or lavash baked on site, smooth warm hummus, ten or more mezze, and kebabs grilled over charcoal."],
     /* Title reads "Mediterranean & Middle Eastern Restaurants Near You".
        "middle eastern foods near me" reaches this page and there is no separate
        Middle Eastern guide — this page already covers Lebanese, Turkish, Persian,
@@ -866,6 +893,7 @@ module.exports = [
 
   {
     s: "greek-food",
+    qa: ["What should you order at a Greek restaurant?", "Several mezedes — taramasalata, tirokafteri, saganaki, grilled octopus, dolmades — then horta, wild greens with olive oil and lemon, and a whole grilled fish such as branzino or sea bream. Slow-cooked kleftiko, stifado or youvetsi show the winter side of the cuisine, and souvlaki should come in soft, oiled, grilled pita."],
     n: "Greek food",
     h1: "How to find good Greek food",
     title: "How to Find Good Greek Food Near You — Taverna, Not Diner",

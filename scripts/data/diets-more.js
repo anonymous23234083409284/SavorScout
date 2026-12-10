@@ -43,6 +43,7 @@ module.exports = [
   },
   {
     s: "soy-allergy",
+    qa: ["How do you eat out with a soy allergy?", "Ask whether the marinade or sauce contains soy sauce, teriyaki or hoisin, whether the bread uses soy flour or lecithin, and whether dressings and mayonnaise are made in-house, since bought-in versions often contain soy. Ask what the fryer oil is and check refined soybean oil with your allergist. Mexican, Indian and Middle Eastern kitchens are easier."],
     n: "soy-free",
     h1: "Eating out with a soy allergy",
     title: "Eating Out With a Soy Allergy — Where Soy Hides and What to Ask",
@@ -105,6 +106,7 @@ module.exports = [
   },
   {
     s: "pescatarian",
+    qa: ["How do you eat out as a pescatarian?", "Fish-forward cuisines make it easy: Japanese, Greek and Mediterranean, Portuguese, Spanish, Peruvian and seafood restaurants. The traps are invisible meat — chicken or beef stock in soups, rice and risotto, bacon or ham in greens, beans and chowder, and lard in Mexican beans and tortillas. Ask about the stock, and ask for the catch of the day."],
     n: "pescatarian",
     h1: "Eating out as a pescatarian",
     title: "Eating Out as a Pescatarian — Best Cuisines and What to Ask",
@@ -134,6 +136,7 @@ module.exports = [
   },
   {
     s: "low-sodium",
+    qa: ["How do you eat low-sodium at a restaurant?", "Ask whether a made-to-order dish can be cooked without added salt, get sauces and dressings on the side, and choose plainly grilled protein that hasn't been brined. Skip or share the soup, bread and pickles, and use lemon, herbs or vinegar for flavour. Soy sauce, fish sauce, miso and cured meats are big sources. Follow your own doctor's guidance."],
     n: "low-sodium",
     h1: "Eating out on a low-sodium diet",
     title: "Eating Out on a Low-Sodium Diet — What to Order and Ask",
@@ -163,6 +166,7 @@ module.exports = [
   },
   {
     s: "diabetes-friendly",
+    qa: ["What can you eat at a restaurant if you have diabetes?", "Plates built around protein and vegetables — steakhouses, Mediterranean and Greek grills, Korean barbecue light on rice, sashimi and seafood restaurants. Ask to swap rice or fries for vegetables, request a half portion of pasta or rice, get sauce on the side, and ask whether glazes or marinades contain sugar. Your own care team's guidance comes first."],
     n: "diabetes-friendly",
     h1: "Eating out with diabetes",
     title: "Eating Out With Diabetes — What to Order and What to Ask",
@@ -192,6 +196,7 @@ module.exports = [
   },
   {
     s: "paleo",
+    qa: ["How do you eat paleo at a restaurant?", "Order grilled meat or fish with no sauce or butter, swap the starch for vegetables or a salad, and ask for olive oil and lemon instead of a bought-in dressing. Ask whether sauces contain flour and whether marinades use soy or sugar. Steakhouses, churrascarias, seafood restaurants and Greek or Levantine grills — skipping the pita — are the easiest."],
     n: "paleo",
     h1: "Eating out on a paleo diet",
     title: "Eating Out Paleo — What to Order and Where It's Easy",
@@ -221,6 +226,7 @@ module.exports = [
   },
   {
     s: "high-protein",
+    qa: ["How do you get enough protein when eating out?", "Choose places where protein is the centre of the plate: steakhouses, churrascarias, Korean barbecue, Middle Eastern grills and shawarma plates, rotisserie chicken, sashimi, poke and seafood. Ask to add extra protein, order double meat and half rice at bowl and burrito places, and prefer grilled to fried. Pasta, pizza and pastry-heavy menus make it harder."],
     n: "high-protein",
     h1: "Eating out on a high-protein diet",
     title: "High-Protein Restaurant Meals — What to Order Where",
@@ -250,6 +256,7 @@ module.exports = [
   },
   {
     s: "heart-healthy",
+    qa: ["How do you eat heart-healthy at a restaurant?", "Lean toward cuisines that do it by default — Greek, Lebanese and broader Mediterranean, Japanese, Vietnamese, Ethiopian vegetarian dishes. Order fish or chicken grilled, steamed or baked rather than fried, ask for olive oil instead of butter, get dressings on the side and request less salt on made-to-order dishes. Follow your doctor's or dietitian's specific advice."],
     n: "heart-healthy",
     h1: "Eating out heart-healthy",
     title: "Heart-Healthy Restaurant Eating — What to Order and Avoid",

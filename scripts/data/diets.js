@@ -91,6 +91,7 @@ module.exports = [
 
   {
     s: "shellfish-allergy",
+    qa: ["How do you eat out with a shellfish allergy?", "Name the allergen precisely — crustacean, mollusc or both — then ask about what never appears on a menu: fish sauce, oyster sauce and shrimp paste by name, seafood stock, and whether the fryer is shared. Southeast Asian and seafood restaurants carry the highest risk; North Indian, Ethiopian and Levantine grills are generally easier."],
     n: "shellfish allergy",
     h1: "Eating out with a shellfish allergy",
     title: "Eating Out With a Shellfish Allergy — What to Watch For",
@@ -125,6 +126,7 @@ module.exports = [
 
   {
     s: "dairy-free",
+    qa: ["How do you eat out dairy-free?", "Ask about butter specifically, not dairy: 'Is this finished with butter?' gets the right answer, because restaurant vegetables, steaks and sauces are routinely finished in it. Ask for oil instead before the dish is cooked, and check the bread. Most Chinese, Vietnamese, Thai and Japanese cooking is structurally easier; French and northern Italian are harder."],
     n: "dairy-free",
     h1: "Eating out dairy-free",
     title: "Eating Out Dairy-Free or Lactose Intolerant — Where to Go",
@@ -159,6 +161,7 @@ module.exports = [
 
   {
     s: "egg-allergy",
+    qa: ["How do you eat out with an egg allergy?", "Assume egg is anywhere something is bound, glazed, emulsified or breaded: ask about egg wash on breading and buns, whether the pasta is fresh or dried, and what's in any creamy sauce, since mayonnaise and aioli are egg-based. Mexican taquerias, most Indian cooking and grills are generally easier; French, Italian, brunch places and bakeries are harder."],
     n: "egg allergy",
     h1: "Eating out with an egg allergy",
     title: "Eating Out With an Egg Allergy — Where Eggs Hide",
@@ -193,6 +196,7 @@ module.exports = [
 
   {
     s: "sesame-allergy",
+    qa: ["How do you eat out with a sesame allergy?", "Ask about tahini by name at Middle Eastern restaurants and about finishing oil at Chinese, Korean and Japanese ones, since sesame oil is added after cooking and is easy to leave off if asked in advance. Check buns, breads and spice blends like za'atar and dukkah, and say clearly that it's an allergy, not a preference."],
     n: "sesame allergy",
     h1: "Eating out with a sesame allergy",
     title: "Eating Out With a Sesame Allergy — What to Look For",
@@ -227,6 +231,7 @@ module.exports = [
 
   {
     s: "vegan",
+    qa: ["How do you eat out as a vegan?", "Search for cuisines where vegetables were always the point — Ethiopian fasting menus, South Indian dosa and sambar, Levantine mezze, Buddhist temple cooking — rather than only vegan restaurants. Then ask about the hidden animal products: stock in soups and rice, fish sauce and shrimp paste in Southeast Asian dishes, lard in refried beans, and ghee."],
     n: "vegan",
     h1: "Eating out as a vegan",
     title: "Eating Out Vegan — How to Find Restaurants Worth Going To",
@@ -261,6 +266,7 @@ module.exports = [
 
   {
     s: "vegetarian",
+    qa: ["How do you find good vegetarian food at restaurants?", "Choose cuisines with deep vegetarian traditions — South Indian, Gujarati, Levantine and Turkish mezze, Ethiopian, Sichuan, southern Italian — and count the vegetarian mains: more than three means somebody cared. Ask whether the soup is vegetarian rather than whether it has meat in it, since only the first covers stock, and check dressings for anchovy."],
     n: "vegetarian",
     h1: "Eating out as a vegetarian",
     title: "Eating Out Vegetarian — Beyond the One Pasta Dish",
@@ -295,6 +301,7 @@ module.exports = [
 
   {
     s: "halal",
+    qa: ["How do you know if a restaurant is fully halal?", "Ask directly, because the sign rarely says whether the whole kitchen is halal or only the meat. Ask which body certified it, whether fryers and grills are shared, and whether wine or mirin goes into the cooking. Turkish, Lebanese, Pakistani, Afghan, Malaysian, Somali and Uyghur restaurants are frequently fully halal. Standards vary between certifiers."],
     n: "halal",
     h1: "Eating out halal",
     title: "Eating Out Halal — How to Find Restaurants Near You",
@@ -399,6 +406,7 @@ module.exports = [
 
   {
     s: "keto-and-low-carb",
+    qa: ["How do you eat keto or low-carb at a restaurant?", "Ask for it grilled with the sauce on the side, and swap the starch for a vegetable — almost always possible, rarely offered. The hidden carbohydrate is usually sugar in something savoury: marinades, dressings and anything glazed, sticky, crispy or teriyaki. Steakhouses, Korean barbecue, churrascarias and Greek or Levantine grills are the easy rooms."],
     n: "keto and low-carb",
     h1: "Eating out on keto or low-carb",
     title: "Eating Out on Keto or Low-Carb — What to Order",

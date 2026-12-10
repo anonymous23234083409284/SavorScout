@@ -46,3 +46,14 @@ up (Pauley Pavilion, the Palestra, the Greek Theatre, J.W. Ruby Memorial Hospita
 of another new one (Hard Rock Biloxi by Beau Rivage, the Dena'ina Center by the Alaska Center for the
 Performing Arts); and 12 with fewer than 10 places to eat around them (Big Sky, Taos, Sunday River, Mammoth,
 Copper Mountain and four other ski resorts; Maui Ocean Center, Winterthur, Pima Air & Space).
+
+Dec 9, 2026 wave: 200 of the 371 in `held.py` went up (no new matching was needed: each was already checked
+against Overture, had at least 10 places to eat around it and no other page within 0.3 miles). Taken out of
+`HELD`, then `finalize.py` and `fetch-nearby-places.py --only near-places`. Picked the states with the fewest
+venue pages first, round-robin, at most 25 of a kind (the most of any kind was 15 fairgrounds), across 43 states.
+The 0.3-mile rule was checked again against all 1,254 pages: no pair closer. 171 are still held. None of them is in
+WY, DE, RI, WV, AK, ID, NE or DC, so those states need new candidates in a later wave.
+The same day `fetch-nearby-places.py` began dropping 35 yearly festivals and shows that Overture files as
+restaurants (`NOT_PLACES`; the Indiana State Fairgrounds page had listed a beer festival, the Akron Zoo page the
+National Hamburger Festival). That changed 54 venue pages a little: a count one lower, a listing gone, or a
+"more common here" ratio 0.1 different, since the national baseline moved.

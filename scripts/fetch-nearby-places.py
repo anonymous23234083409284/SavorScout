@@ -138,6 +138,25 @@ FOODISH = re.compile(r"(?i)restaurant|cafe|café|grill|kitchen|diner|pizz|bbq|ba
                      r"house|cocina|thai|indian|chinese|mexican|italian|sandwich|subs?\b|bowl|grub|eats|food")
 HALL = re.compile(r"(?i)\b(hall|residence|dormitory|dorm)\b")
 DINING = re.compile(r"(?i)dining|food|kitchen|cafe|café|grill|market|eatery")
+# Yearly festivals, shows and one arena's management office that Overture
+# files as restaurants: not somewhere to eat on an ordinary day. Checked by
+# hand in December 2026 against every name in the data ending in "Festival"
+# or "Fest", plus the few found on venue pages. Real restaurants with those
+# words in their names (Sombrero Festival, Great Khan's Mongolian Festival,
+# Chicken Festival, Happy Fest, A Cake Fest) stay. The September 2026 files, which can't be rebuilt, had the three rows
+# these left there (Kutztown University, Marian University) taken out by hand.
+NOT_PLACES = {n.lower() for n in [
+    "Anime Expo", "Bayshore Greek Festival", "Blue Ridge BBQ Festival", "Boca Raton Seafood & Music Festival",
+    "Brewers Guild Of Indiana Guild Winterfest", "Cleveland Bites Food Festival", "Columbus Italian Festival",
+    "Cortez Stone Crab & Music Festival", "Cozy Cove Bluegrass Festival", "Das Wurst Haus at the Kutztown Folk Festival",
+    "Destin Seafood Festival", "FWB BBQ Festival", "Festival of the Lion King", "Galveston Island Wild Texas Shrimp Festival",
+    "Grecian Festival", "Greek Festival (Huntington, WV)", "Illinois BBQ Fest", "Indy Taco Fest", "Minneapolis Greek Festival",
+    "Mobile Greek Fest", "National Hamburger Festival", "Ohio Fish and Shrimp Festival", "Philadelphia Marathon",
+    "Pin Point Seafood Festival", "Portland Seafood & Wine Festival", "Roanoke Greek Festival",
+    "San Diego Tet Festival - VAYA SDTET", "Smg - Chesapeake Energy Arena/cox Convention Center",
+    "South Beach Seafood Festival", "South Carolina BBQ Shag Festival", "Spring Valley Tailgate & BBQ Festival",
+    "Taco Fest", "Temecula Greek Festival", "The National Fried Chicken Festival", "West Coast Country Music Festival",
+]}
 
 def clean(r):
     if r["status"] == "permanently_closed" or r["status"] == "temporarily_closed":
@@ -147,7 +166,7 @@ def clean(r):
     if r["conf"] < 0.7:
         return None
     name = (r["name"] or "").strip()
-    if not (2 <= len(name) <= 60) or BAD_NAME.search(name):
+    if not (2 <= len(name) <= 60) or BAD_NAME.search(name) or name.lower() in NOT_PLACES:
         return None
     if CATERING_ONLY.search(name) and not FOODISH.search(name):
         return None

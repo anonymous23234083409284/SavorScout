@@ -23,6 +23,7 @@ module.exports = [
   /* ---- cuisines ----------------------------------------------------------- */
   {
     s: "ethiopian-food",
+    qa: ["What should you order at an Ethiopian restaurant?", "Start with the vegetarian combination: six to ten stews — misir wat, gomen, shiro, atakilt — on one injera, the sour fermented teff flatbread you tear and scoop with. Add doro wat, the chicken-and-berbere national dish, or tibs, sautéed beef or lamb with onion. Order kitfo leb leb, lightly warmed, if raw beef worries you."],
     n: "Ethiopian food",
     h1: "How to find good Ethiopian food",
     title: "How to Find Good Ethiopian Food Near You",
@@ -51,6 +52,7 @@ module.exports = [
   },
   {
     s: "filipino-food",
+    qa: ["What should you order at a Filipino restaurant?", "Sisig, chopped pork served sizzling with calamansi and chilli; adobo, braised in vinegar, soy, garlic and bay; sinigang, the sour tamarind soup that is the most distinctly Filipino dish on the menu; crisp-skinned lechon kawali; and halo-halo, shaved ice with ube, beans and leche flan. Good Filipino sourness is genuinely sour."],
     n: "Filipino food",
     h1: "How to find good Filipino food",
     title: "How to Find Good Filipino Food Near You",
@@ -79,6 +81,7 @@ module.exports = [
   },
   {
     s: "peruvian-food",
+    qa: ["What is leche de tigre?", "The citrus marinade left in the bowl after ceviche is cured: lime, salt, chilli, red onion and the juices of the fish. Good Peruvian places sell it as a shot on its own. It goes with ceviche cured to order, for about fifteen minutes rather than four hours, which is how good ceviche is made."],
     n: "Peruvian food",
     h1: "How to find good Peruvian food",
     title: "How to Find Good Peruvian Food Near You",
@@ -107,6 +110,7 @@ module.exports = [
   },
   {
     s: "cuban-food",
+    qa: ["What should you order at a Cuban restaurant?", "A cubano pressed until the bread is thin and crisp, ropa vieja — shredded beef braised with peppers and tomato — and lechon asado, mojo-marinated roast pork, with black beans, rice and tostones or maduros. Finish at the ventanita, the walk-up window, with a cafecito and a guava pastelito."],
     n: "Cuban food",
     h1: "How to find good Cuban food",
     title: "How to Find Good Cuban Food Near You",
@@ -135,6 +139,7 @@ module.exports = [
   },
   {
     s: "turkish-food",
+    qa: ["What should you order at a Turkish restaurant?", "Adana kebab, hand-minced spiced lamb grilled over charcoal on a flat skewer, is the benchmark. Then lahmacun, thin flatbread with spiced lamb rolled up with lemon and parsley; pide; İskender, döner over bread with tomato sauce, yoghurt and browned butter; and, in the morning, kahvaltı, the huge Turkish breakfast spread."],
     n: "Turkish food",
     h1: "How to find good Turkish food",
     title: "How to Find Good Turkish Food Near You",
@@ -163,6 +168,7 @@ module.exports = [
   },
   {
     s: "lebanese-food",
+    qa: ["What should you order at a Lebanese restaurant?", "A mezze spread — hummus, moutabal, tabbouleh, fattoush, labneh, muhammara and kibbeh with hot bread — then shish taouk, garlic-marinated chicken skewers with toum. Manakish, flatbread baked with za'atar or cheese, is breakfast food served all day, and knafeh, a warm cheese pastry in syrup, is worth saving room for."],
     n: "Lebanese food",
     h1: "How to find good Lebanese food",
     title: "How to Find Good Lebanese Food Near You",
@@ -191,6 +197,7 @@ module.exports = [
   },
   {
     s: "brazilian-food",
+    qa: ["What is picanha?", "The top sirloin cap, cut with its fat layer intact, salted with coarse rock salt and grilled — the cut a churrascaria is judged on. At a rodizio it's worth waving the other meats through until the picanha arrives. Traditional churrasco is seasoned with salt and nothing else, so heavy marinades are a departure from the tradition."],
     n: "Brazilian food",
     h1: "How to find good Brazilian food",
     title: "How to Find Good Brazilian Food Near You",
@@ -219,6 +226,7 @@ module.exports = [
   },
   {
     s: "jamaican-food",
+    qa: ["What should you order at a Jamaican restaurant?", "Jerk chicken or pork smoked over pimento wood, with the pan drippings and hard dough bread; oxtail braised until gelatinous, with butter beans and rice and peas; bone-in curry goat; and ackee and saltfish, the national dish, traditionally eaten at breakfast. Festival, slightly sweet fried cornmeal dumplings, goes with the jerk."],
     n: "Jamaican food",
     h1: "How to find good Jamaican food",
     title: "How to Find Good Jamaican Food Near You",
@@ -247,6 +255,7 @@ module.exports = [
   },
   {
     s: "caribbean-food",
+    qa: ["What are the main Caribbean cuisines?", "Caribbean is a region, not a cuisine: Trinidadian, Haitian, Dominican, Guyanese, Bajan, Puerto Rican and Jamaican cooking all differ. Trinidad has doubles, curried chickpeas in fried bread; Haiti has griot with pikliz; the Dominican Republic has sancocho; Puerto Rico has mofongo; Guyana has cassareep-braised pepperpot. A restaurant that names its country is the better sign."],
     n: "Caribbean food",
     h1: "How to find good Caribbean food",
     title: "How to Find Good Caribbean Food Near You",
@@ -275,6 +284,7 @@ module.exports = [
   },
   {
     s: "polish-food",
+    qa: ["What should you order at a Polish restaurant?", "Pierogi ruskie, filled with potato and farmer's cheese and finished with butter and fried onion, is the baseline. Then bigos, hunter's stew of sauerkraut and several meats; żurek, sour rye soup with sausage and egg; kotlet schabowy, a breaded pork cutlet with potatoes and dill; and pączki, filled doughnuts at their peak around Lent."],
     n: "Polish food",
     h1: "How to find good Polish food",
     title: "How to Find Good Polish Food Near You",
@@ -303,6 +313,7 @@ module.exports = [
   },
   {
     s: "german-food",
+    qa: ["What is the difference between wiener schnitzel and jägerschnitzel?", "Wiener schnitzel is served plain with lemon and is traditionally veal; jägerschnitzel comes with a mushroom gravy. Either way, good schnitzel is pounded no thicker than a coin, wide enough to overhang the plate, with a dry, puffed crust that blisters and lifts slightly from the meat. A thick, dense cutlet wasn't pounded properly."],
     n: "German food",
     h1: "How to find good German food",
     title: "How to Find Good German Food Near You",
@@ -331,6 +342,7 @@ module.exports = [
   },
   {
     s: "salvadoran-food",
+    qa: ["What should you order at a Salvadoran restaurant?", "Pupusas first: a revuelta, with cheese, beans and chicharrón, and one de queso con loroco, cheese with an edible flower bud, eaten with curtido, a fermented cabbage slaw. Then yuca con chicharrón, panes con pollo — a stewed chicken sandwich — and horchata, which in El Salvador is made with morro seed, not rice."],
     n: "Salvadoran food",
     h1: "How to find good Salvadoran food",
     title: "How to Find Good Salvadoran Food Near You",
@@ -359,6 +371,7 @@ module.exports = [
   },
   {
     s: "colombian-food",
+    qa: ["What should you order at a Colombian restaurant?", "Ajiaco santafereño, the Bogotá chicken and potato soup with corn, capers and cream, is often the high point of the menu. Bandeja paisa piles beans, rice, chicharrón, chorizo, steak, plantain and avocado onto one plate — order it once. Add an arepa de choclo, the sweet corn arepa with cheese, and a fresh lulo juice."],
     n: "Colombian food",
     h1: "How to find good Colombian food",
     title: "How to Find Good Colombian Food Near You",
@@ -387,6 +400,7 @@ module.exports = [
   },
   {
     s: "persian-food",
+    qa: ["What is tahdig?", "Tahdig is the crisp, golden crust of rice from the bottom of the pot, and in Persian cooking it is the prize. A restaurant that offers it is proud of its rice. If it's on the menu, order it early, because it often sells out. The rice around it should be fluffy, separate and streaked with saffron."],
     n: "Persian food",
     h1: "How to find good Persian food",
     title: "How to Find Good Persian Food Near You",
@@ -415,6 +429,7 @@ module.exports = [
   },
   {
     s: "afghan-food",
+    qa: ["What should you order at an Afghan restaurant?", "Kabuli pulao, the national dish: long-grain rice steamed with lamb and topped with caramelised carrot and raisins, ideally with lamb shank. Then mantu, beef dumplings with yoghurt and split peas, or aushak, leek dumplings with garlic-and-mint yoghurt. Bolani, a griddled stuffed flatbread, makes a good starter. Afghan food is aromatic rather than hot."],
     n: "Afghan food",
     h1: "How to find good Afghan food",
     title: "How to Find Good Afghan Food Near You",
@@ -443,6 +458,7 @@ module.exports = [
   },
   {
     s: "malaysian-food",
+    qa: ["What should you order at a Malaysian restaurant?", "Nasi lemak, coconut rice with sambal, anchovies, peanuts, egg and cucumber; roti canai, flipped and stretched to order, with dhal and curry for dipping; curry laksa or the sour asam laksa; char kway teow, flat noodles hard-fried with real wok char; and Hainanese chicken rice. House-made sambal is the backbone of the cuisine."],
     n: "Malaysian food",
     h1: "How to find good Malaysian food",
     title: "How to Find Good Malaysian Food Near You",
@@ -471,6 +487,7 @@ module.exports = [
   },
   {
     s: "west-african-food",
+    qa: ["What should you order at a West African restaurant?", "Jollof rice with chicken or fish — ask whether the kitchen is Nigerian or Ghanaian, and let them explain the difference. Egusi soup, a thick ground-melon-seed stew, with pounded yam is the dish to order if you order one thing. Add suya, grilled beef skewers dusted with yaji spice, and puff puff while you wait."],
     n: "West African food",
     h1: "How to find good West African food",
     title: "How to Find Good West African Food Near You",
@@ -499,6 +516,7 @@ module.exports = [
   },
   {
     s: "spanish-food",
+    qa: ["What is socarrat?", "Socarrat is the caramelised, slightly crisp layer of rice that forms on the bottom of a paella pan, and it is the point of the dish. It only develops when paella is cooked to order, which takes thirty to forty minutes, so good places say so and suggest ordering early. Paella that arrives quickly was made ahead."],
     n: "Spanish food",
     h1: "How to find good Spanish food and tapas",
     title: "How to Find Good Spanish Food and Tapas Near You",
@@ -529,6 +547,7 @@ module.exports = [
   /* ---- dishes and formats -------------------------------------------------- */
   {
     s: "banh-mi",
+    qa: ["What is in a banh mi?", "A light, crackly Vietnamese baguette made partly with rice flour, spread with liver pâté and butter or mayonnaise, then filled with cold cuts or grilled pork, pickled daikon and carrot, cilantro and fresh chilli. The dac biet, or combination, is the one to judge a shop by, and chay is the vegetarian version, usually tofu."],
     n: "banh mi",
     h1: "How to find a good banh mi",
     title: "How to Find a Good Banh Mi Near You",
@@ -557,6 +576,7 @@ module.exports = [
   },
   {
     s: "birria",
+    qa: ["What is birria?", "A Jalisco stew of goat or beef braised for hours in a sauce of dried chillies such as guajillo and ancho, until it shreds without effort. It's served with its consommé, the skimmed braising liquid, for dipping. Quesabirria tacos — tortillas dipped in the fat and griddled red and crisp with cheese — made it famous; goat is the original."],
     n: "birria",
     h1: "How to find good birria",
     title: "How to Find Good Birria Near You",
@@ -585,6 +605,7 @@ module.exports = [
   },
   {
     s: "pupusas",
+    qa: ["What is a pupusa?", "A thick Salvadoran corn tortilla, patted by hand and stuffed before it goes on the griddle — most often a revuelta, with cheese, beans and chicharrón, or queso con loroco, cheese with an edible flower bud. It comes with curtido, a sour fermented cabbage slaw, and a thin tomato salsa. Order two: one is a snack."],
     n: "pupusas",
     h1: "How to find good pupusas",
     title: "How to Find Good Pupusas Near You",
@@ -613,6 +634,7 @@ module.exports = [
   },
   {
     s: "arepas",
+    qa: ["What is the difference between Venezuelan and Colombian arepas?", "Venezuelan arepas are split and stuffed, like the reina pepiada with chicken and avocado or the pabellón with shredded beef, black beans and plantain. Colombian arepas are usually thinner and less stuffed, including the sweet corn arepa de choclo with cheese and the coastal arepa de huevo, which has a whole egg fried inside."],
     n: "arepas",
     h1: "How to find good arepas",
     title: "How to Find Good Arepas Near You",
@@ -641,6 +663,7 @@ module.exports = [
   },
   {
     s: "shawarma",
+    qa: ["What is the difference between shawarma and a gyro?", "Both are meat shaved from a turning spit, but shawarma is Levantine — chicken, beef or lamb served with toum garlic sauce or tahini, pickles and pink turnips in pita or saj bread. A gyro is Greek, usually pork in Greece, wrapped in thick grilled pita with tzatziki and often fries."],
     n: "shawarma",
     h1: "How to find good shawarma",
     title: "How to Find Good Shawarma Near You",
@@ -669,6 +692,7 @@ module.exports = [
   },
   {
     s: "gyros",
+    qa: ["What is in a gyro?", "Meat shaved from a vertical spit — pork is the default in Greece, while chicken and beef-and-lamb cones are common in the US — crisped on the flat-top, then wrapped in thick, oiled, grilled pita with tomato, onion and thick, garlicky tzatziki. Asking for fries inside is the Greek way. Limp, grey meat and watery tzatziki are warning signs."],
     n: "gyros",
     h1: "How to find a good gyro",
     title: "How to Find a Good Gyro Near You",
@@ -697,6 +721,7 @@ module.exports = [
   },
   {
     s: "falafel",
+    qa: ["What is falafel made of?", "Dried chickpeas soaked raw — never cooked or canned — then ground with plenty of parsley, cilantro and other herbs, which is why good falafel is green inside. It should be fried to order, a wait of three to four minutes, with a crisp, craggy shell, and served with tahini thinned with lemon and water."],
     n: "falafel",
     h1: "How to find good falafel",
     title: "How to Find Good Falafel Near You",
@@ -725,6 +750,7 @@ module.exports = [
   },
   {
     s: "empanadas",
+    qa: ["What is the difference between Argentine and Colombian empanadas?", "Argentine and Chilean empanadas use a wheat pastry and are usually baked, with fillings like beef, onion, egg, olive and cumin; the Chilean pino is larger. Colombian empanadas have a corn shell, are fried, and come with a thin ají chilli sauce. Either way, the filling should be cooked separately and the edges crimped by hand."],
     n: "empanadas",
     h1: "How to find good empanadas",
     title: "How to Find Good Empanadas Near You",
@@ -753,6 +779,7 @@ module.exports = [
   },
   {
     s: "tamales",
+    qa: ["How can you tell if tamales are good?", "The masa should be light, almost fluffy, from fat beaten through it — real lard gives the flavour — and spread thin, because the masa is the vehicle, not the meal. Tamales should arrive steamed and hot, not microwaved. Order rojo and verde the first time, rajas con queso as the vegetarian option, and a Oaxacan mole tamal in banana leaf."],
     n: "tamales",
     h1: "How to find good tamales",
     title: "How to Find Good Tamales Near You",
@@ -781,6 +808,7 @@ module.exports = [
   },
   {
     s: "poke",
+    qa: ["What is traditional Hawaiian poke?", "Cubed raw fish, classically ahi tuna, dressed with restraint: shoyu, sesame oil, sweet onion, limu seaweed and inamona, roasted kukui nut. Shoyu ahi is the order to judge the fish by. Fresh ahi looks slightly translucent rather than flat bright red, and a counter that cuts to order and keeps toppings to a few is doing it properly."],
     n: "poke",
     h1: "How to find good poke",
     title: "How to Find Good Poke Near You",
@@ -809,6 +837,7 @@ module.exports = [
   },
   {
     s: "hot-pot",
+    qa: ["How do you eat hot pot?", "Order a split pot — mala broth on one side, a bone or mushroom broth on the other — then cook thin-sliced fatty beef and lamb for seconds, hand-made shrimp paste and fish balls a little longer, and greens like napa and enoki throughout. Mix a dipping sauce at the sauce bar, and cook the noodles last, when the broth is richest."],
     n: "hot pot",
     h1: "How to find good hot pot",
     title: "How to Find Good Hot Pot Near You",
@@ -837,6 +866,7 @@ module.exports = [
   },
   {
     s: "dim-sum",
+    qa: ["What should you order at dim sum?", "Har gow and siu mai, always: they are the two benchmarks, and good har gow has a translucent skin with at least seven pleats. Then cheung fun rice noodle rolls, crisp pan-fried turnip cake and just-steamed char siu bao, with warm egg tarts at the end. Go before noon — by 2pm you're eating what's left."],
     n: "dim sum",
     h1: "How to find good dim sum",
     title: "How to Find Good Dim Sum Near You",
@@ -865,6 +895,7 @@ module.exports = [
   },
   {
     s: "bibimbap",
+    qa: ["What is dolsot bibimbap?", "Bibimbap served in a heated stone bowl that is still sizzling when it reaches you, so the rice crisps against the stone into nurungji, the prized crust at the bottom. Mix it thoroughly right away, then let it sit to crisp. Gochujang should come on the side, and each vegetable should be seasoned separately."],
     n: "bibimbap",
     h1: "How to find good bibimbap",
     title: "How to Find Good Bibimbap Near You",
@@ -893,6 +924,7 @@ module.exports = [
   },
   {
     s: "udon",
+    qa: ["What should you order at an udon shop?", "Kake udon, plain noodles in dashi, is the purest test of both broth and noodle. After that: niku udon with sweet simmered beef, kitsune udon with sweet fried tofu, thick Japanese curry udon in cold weather, or zaru udon, served cold with a dipping sauce, which shows off the noodle's springy chew, called koshi."],
     n: "udon",
     h1: "How to find good udon",
     title: "How to Find Good Udon Near You",
@@ -921,6 +953,7 @@ module.exports = [
   },
   {
     s: "congee",
+    qa: ["What is congee?", "A rice porridge cooked until no distinct grains are left, ideally in chicken or pork stock rather than water, and served scalding hot. The classic Cantonese order is century egg and pork; fish congee is made by stirring raw sliced fish into the hot porridge. Ginger, scallion, white pepper and youtiao, fried dough for dipping, go on at the table."],
     n: "congee",
     h1: "How to find good congee",
     title: "How to Find Good Congee Near You",
@@ -949,6 +982,7 @@ module.exports = [
   },
   {
     s: "bagels",
+    qa: ["What makes a good bagel?", "It is boiled before it is baked, which gives a shiny, slightly blistered crust; it feels heavy for its size; and it has a chew you have to work at. Bagels fade within hours of baking, so go before 10am, start with plain or sesame to judge the bagel itself, and skip the toaster if it's fresh."],
     n: "bagels",
     h1: "How to find a good bagel",
     title: "How to Find a Good Bagel Near You",
@@ -977,6 +1011,7 @@ module.exports = [
   },
   {
     s: "deli",
+    qa: ["How do you order at a Jewish deli?", "Pastrami on rye with mustard only — no mayonnaise, no lettuce — is the benchmark, ideally hand-carved in thick slices onto seeded rye with a real crust. Order corned beef as the comparison, matzo ball soup, and a knish if they bake their own. Half-sour and full-sour pickles should come from a barrel to the table."],
     n: "delis",
     h1: "How to find a good deli",
     title: "How to Find a Good Deli Near You",
@@ -1005,6 +1040,7 @@ module.exports = [
   },
   {
     s: "diner",
+    qa: ["What should you order at a diner?", "Eggs exactly how you want them — over easy, over medium — because if they arrive right, everything else will be too. Add a short stack of pancakes as the second test, whatever is on the hand-written board, or a patty melt on rye with griddled onions and American cheese. Order pie only if the case is clearly turning over."],
     n: "diners",
     h1: "How to find a good diner",
     title: "How to Find a Good Diner Near You",
@@ -1033,6 +1069,7 @@ module.exports = [
   },
   {
     s: "boba",
+    qa: ["How can you tell if a boba shop is good?", "Fresh tapioca pearls, cooked within the last few hours, are chewy with a soft centre — ask when they were made. Good shops brew real tea rather than using powders, let you choose sweetness and ice, and make their brown sugar syrup in house. Order a classic milk tea at half sugar first: if that's good, the rest will be."],
     n: "boba",
     h1: "How to find good boba",
     title: "How to Find Good Boba Tea Near You",
@@ -1061,6 +1098,7 @@ module.exports = [
   },
   {
     s: "oysters",
+    qa: ["How do you know if oysters are fresh at a raw bar?", "A good raw bar names its oysters by origin — Kumamoto, Wellfleet, Blue Point — shucks them to order in view, and serves them with the liquor still in the shell and the muscle cut cleanly. High turnover matters, because a busy raw bar is a fresher one. Start with a half dozen from two beds, East Coast and West Coast."],
     n: "oysters",
     h1: "How to find good oysters",
     title: "How to Find Good Oysters Near You",
@@ -1089,6 +1127,7 @@ module.exports = [
   },
   {
     s: "halal-food",
+    qa: ["What is halal cart food?", "The halal cart is its own genre, made famous in New York: chicken or lamb over rice with white sauce and hot sauce, served from a street cart, often late into the night. A cart with a queue at 1am is the signal to look for. Beyond the carts, halal kitchens serve biryani, nihari, karahi and Uyghur laghman."],
     n: "halal food",
     h1: "How to find good halal food",
     title: "How to Find Good Halal Food Near You",

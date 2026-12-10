@@ -45,10 +45,11 @@ function label(food) {
 
 /* A dish name mid-sentence: "Italian food" keeps its capital, "pizza" does not. */
 function inSentence(n) {
+  if (/^[A-Z]{2}/.test(n)) return n;   // BBQ stays BBQ mid-sentence
   if (/ food$/.test(n) && !/^(Soul|Halal|Southern) /.test(n)) return n;
   return /^(Korean|Nashville|Peking|Chinese|Pad|Neapolitan|New|Detroit|Italian|Cuban)/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
 }
-const sentenceLabel = (food) => { const t = LABEL[food] ? LABEL[food][0] : DISH.get(food).n; return t[0] + t.slice(1).toLowerCase().replace(/\bbbq\b/, "BBQ"); };
+const sentenceLabel = (food) => { const t = LABEL[food] ? LABEL[food][0] : DISH.get(food).n; return (t[0] + t.slice(1).toLowerCase()).replace(/\bbbq\b/i, "BBQ"); };
 
 const shortOf = (c) => c.a || c.n;
 const titleName = (c) => c.t || shortOf(c);

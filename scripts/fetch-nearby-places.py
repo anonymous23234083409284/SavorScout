@@ -158,6 +158,14 @@ NOT_PLACES = {n.lower() for n in [
     "Taco Fest", "Temecula Greek Festival", "The National Fried Chicken Festival", "West Coast Country Music Festival",
 ]}
 
+def fix_case(name):
+    """What str.title() and some sources get wrong: "Kia'S Eats", "Joey's Bbq",
+    "China Bistro Ii". The stored data files were put through this too (Dec 2026)."""
+    name = re.sub(r"(?<=[A-Za-z][a-z])(['’])S\b", r"\1s", name)
+    name = re.sub(r"\bBbq\b", "BBQ", name)
+    name = re.sub(r"\bIii\b", "III", name)
+    return re.sub(r"\bIi\b", "II", name)
+
 def clean(r):
     if r["status"] == "permanently_closed" or r["status"] == "temporarily_closed":
         return None
@@ -174,6 +182,7 @@ def clean(r):
         return None
     if name.isupper() and len(name) > 4:
         name = name.title()
+    name = fix_case(name)
     a = next((a for a in (r["addr"] or []) if a and a.get("freeform")), None)
     if not a or a.get("country") not in ("US", "PR"):
         return None

@@ -45,6 +45,7 @@ module.exports = [
   },
   {
     s: "graduation",
+    qa: ["Where should you go for a graduation dinner?", "Book well ahead at a restaurant that takes large groups, ideally with a private or semi-private space, a broad menu for every generation and easy access for grandparents: parking, a step-free entrance and comfortable chairs. A set menu helps above eight people. Ten minutes from campus is calmer than the restaurants next to it that weekend."],
     h1: "Where to eat for a graduation dinner",
     title: "Graduation Dinner — How to Pick a Restaurant (and Get a Table)",
     desc: "Graduation weekend is the hardest weekend of the year to book. How to choose a restaurant for a mixed family group, and how to actually get a table.",
@@ -72,6 +73,7 @@ module.exports = [
   },
   {
     s: "valentines-day",
+    qa: ["Where should you eat on Valentine's Day?", "Book early at a restaurant you already trust, and ask whether it serves the full menu or a fixed one that night. 6pm and 9:30pm are calmer than 7:30. Keep a plan B — a counter or bar that doesn't take reservations — and remember that a taco place you both love beats a mediocre fixed menu that costs a lot."],
     h1: "Where to eat on Valentine's Day",
     title: "Valentine's Day Dinner — How to Pick a Restaurant That's Worth It",
     desc: "Valentine's Day is the most overbooked, overpriced restaurant night of the year. How to pick well, when to avoid the fixed menu, and better alternatives.",
@@ -98,6 +100,7 @@ module.exports = [
   },
   {
     s: "mothers-day",
+    qa: ["Where should you eat on Mother's Day?", "Plan around her favourite food, not what an ad suggests. Mother's Day is one of the busiest restaurant days of the year, so book ahead and aim for an early lunch or late afternoon rather than 11am brunch. Choose a calm room where she can relax instead of managing the table, and skip fixed holiday menus."],
     h1: "Where to eat on Mother's Day",
     title: "Mother's Day Brunch or Dinner — How to Pick a Restaurant",
     desc: "Mother's Day is the busiest restaurant day of the year. How to pick somewhere she will actually enjoy, and when to book.",
@@ -125,6 +128,7 @@ module.exports = [
   },
   {
     s: "fathers-day",
+    qa: ["Where should you eat on Father's Day?", "Start from what he actually enjoys — barbecue, steak, seafood or a favourite cuisine — at a relaxed place where he can stay as long as he likes. Book or arrive early, since steakhouses fill up and barbecue sells out. Outdoor seating is often the pick in June, and a screen matters if there's a game he wants to watch."],
     h1: "Where to eat on Father's Day",
     title: "Father's Day Dinner or Lunch — How to Pick a Restaurant",
     desc: "How to pick a Father's Day restaurant around what he actually enjoys: barbecue, steak, a long lunch or watching the game.",
@@ -211,6 +215,7 @@ module.exports = [
   },
   {
     s: "new-years-eve",
+    qa: ["Where should you eat on New Year's Eve?", "Pick the restaurant around the rest of the night: an early seating close to where you'll be at midnight, or a late one if dinner is the party. Book ahead, make sure the fixed menu, drinks and service charges are stated up front, and plan your transport home, because getting a car after midnight is hard."],
     h1: "Where to eat on New Year's Eve",
     title: "New Year's Eve Dinner — How to Pick a Restaurant",
     desc: "Choosing a New Year's Eve restaurant: fixed menus, timing, getting home after midnight, and how to avoid paying a premium for a crowded room.",
@@ -237,6 +242,7 @@ module.exports = [
   },
   {
     s: "watching-the-game",
+    qa: ["What makes a good place to watch the game?", "Screens you can see from every seat, the sound on for big games — ask, because many bars mute them — and food that's better than it needs to be: wings, burgers, barbecue or pizza done well. Shareable plates suit a group. For a big game, book ahead or arrive early rather than at kickoff."],
     h1: "Where to eat while watching the game",
     title: "Where to Watch the Game and Eat Well — How to Pick a Spot",
     desc: "How to find a bar or restaurant to watch the game where the food is actually good, you can see a screen, and you can hear the commentary.",
@@ -264,6 +270,7 @@ module.exports = [
   },
   {
     s: "after-a-funeral",
+    qa: ["Where should you eat after a funeral?", "A calm restaurant close to the service, with a private or semi-private room where people can talk without an audience. A group menu or buffet saves the family dozens of decisions. Look for short-notice flexibility, since funerals are rarely planned weeks ahead, plus parking and step-free access, and avoid places needing long lead times or large deposits."],
     h1: "Where to eat after a funeral",
     title: "Where to Eat After a Funeral — Choosing a Place for the Gathering",
     desc: "How to choose a restaurant for a meal after a funeral or memorial: a private room, simple food, and a place where family can talk.",
@@ -323,6 +330,7 @@ module.exports = [
   },
   {
     s: "with-grandparents",
+    qa: ["What should you look for in a restaurant for grandparents?", "A quiet room with carpets, booths and low music; parking close by, no steps and accessible restrooms; chairs with backs and arms rather than stools; lighting good enough to read the menu; and a familiar menu with some classics done well. Avoid loud, trendy rooms, communal tables, high-tops and long waits without seating."],
     h1: "Where to eat with grandparents",
     title: "Restaurants Good for Grandparents — What to Look For",
     desc: "How to pick a restaurant that works for older relatives: comfortable seating, quiet rooms, easy access, and menus they'll enjoy.",
@@ -350,6 +358,7 @@ module.exports = [
   },
   {
     s: "with-a-dog",
+    qa: ["Can you take your dog to a restaurant?", "Usually only to the patio, because health codes in most places keep pet dogs out of indoor dining. Look for a real outdoor space with room under or beside the table, shade, water bowls, space between tables and distance from traffic. Check the patio is open the day you go, and avoid tiny, crowded patios at peak times."],
     h1: "Where to eat with your dog",
     title: "Dog-Friendly Restaurants — How to Find One That Works",
     desc: "How to find dog-friendly restaurants and patios, what to check before you go, and how to make it work for you, your dog and other diners.",
@@ -376,6 +385,7 @@ module.exports = [
   },
   {
     s: "with-teenagers",
+    qa: ["Where should you eat with teenagers?", "Ask them first, then choose a casual place with food they're genuinely excited about and portions big enough that nobody leaves hungry. Interactive formats — grilling at the table, hot pot, build-your-own — work well, and a dessert or boba shop nearby gives the evening an afterwards. Skip formal rooms, long courses and tiny tasting portions."],
     h1: "Where to eat with teenagers",
     title: "Restaurants Teenagers Actually Like — How to Pick One",
     desc: "How to choose a restaurant teenagers will enjoy: big portions, food they're excited about, and somewhere that doesn't feel like a family obligation.",
@@ -402,6 +412,7 @@ module.exports = [
   },
   {
     s: "wheelchair-access",
+    qa: ["How can you tell if a restaurant is wheelchair accessible?", "Call ahead, because 'wheelchair accessible' on a listing often means only that the front door is step-free. Ask about the route from the parking lot, whether there's an accessible restroom on the same level, how much space there is between tables, and whether there are standard-height tables rather than only high-tops or booths."],
     h1: "Where to eat with a wheelchair or mobility needs",
     title: "Wheelchair-Accessible Restaurants — What to Check Before You Go",
     desc: "How to find accessible restaurants, what to ask before you go, and the details listings often get wrong: entrances, restrooms and table space.",
@@ -430,6 +441,7 @@ module.exports = [
   /* ---- everyday decisions ------------------------------------------------ */
   {
     s: "too-tired-to-cook",
+    qa: ["What should you eat when you're too tired to cook?", "Order from somewhere close and reliable — a place you know, or one with consistent reviews — and pick food that travels well, like curries, stews, rice dishes or roast chicken. Get enough for leftovers so tomorrow's lunch is solved too. Avoid forty minutes of app scrolling, untested places and fried food that will arrive soggy."],
     h1: "What to eat when you're too tired to cook",
     title: "Too Tired to Cook? What to Eat and Where to Get It",
     desc: "When you're too tired to cook, the best answer is food that's quick, comforting and doesn't need a decision. How to choose fast.",
@@ -456,6 +468,7 @@ module.exports = [
   },
   {
     s: "quick-lunch",
+    qa: ["Where can you get a quick lunch?", "At counters and specialists that make one thing fast, within a ten-minute walk, rather than sit-down restaurants trying to be quick. Short menus mean faster kitchens, and ordering online skips the queue. Bowls, soups and sandwiches fill you up without the 3pm slump. Avoid the 12:15 rush at the most popular place nearby."],
     h1: "Where to get a quick lunch",
     title: "Quick Lunch Near You — How to Eat Well in 30 Minutes",
     desc: "How to get a good lunch fast: counters, bowls and sandwiches that are ready in minutes, and how to avoid the lunch rush.",
@@ -482,6 +495,7 @@ module.exports = [
   },
   {
     s: "breakfast-meeting",
+    qa: ["Where should you have a breakfast meeting?", "Somewhere that opens by 7am, is quiet enough to talk, has table service or a quick counter, and makes good coffee. Order food that's easy to eat while you're focused on the conversation, like eggs, pastries or oatmeal. Avoid popular brunch spots with queues, loud cafés, shared tables and anything messy you'll feel self-conscious eating."],
     h1: "Where to have a breakfast meeting",
     title: "Breakfast Meeting Spots — How to Pick a Place to Talk",
     desc: "How to choose a café or restaurant for a breakfast meeting: quiet enough to talk, fast service, and food that's easy to eat while you work.",
@@ -508,6 +522,7 @@ module.exports = [
   },
   {
     s: "eating-healthy",
+    qa: ["How can you eat healthy at a restaurant?", "Choose a cuisine where vegetables, lean protein and whole grains are the default rather than an effort. Look for vegetables in the dish, not only on the side; grilled, steamed or roasted options; sauces on the side; rice or whole grains instead of only fries; and portions you can share. Skip menus where everything is fried or creamy."],
     h1: "Where to eat when you're trying to eat healthy",
     title: "Healthy Restaurants Near You — How to Eat Out and Eat Well",
     desc: "How to eat out healthily without ordering a sad salad: the cuisines that make it easy, what to ask for, and what to avoid.",
@@ -534,6 +549,7 @@ module.exports = [
   },
   {
     s: "trying-something-new",
+    qa: ["How do you try a new cuisine?", "Go to a small, busy restaurant run by people from that culture, with a focused menu, and order the dish the kitchen is proudest of. Ask for help — almost every restaurant is happy to give it — and share several dishes. Skip fusion menus as an introduction, and try another restaurant before judging the whole cuisine."],
     h1: "How to try a new cuisine",
     title: "Trying a New Cuisine — How to Pick a Restaurant and What to Order",
     desc: "How to try a cuisine you've never had: choosing the right restaurant, what to order the first time, and how to ask for help.",
@@ -560,6 +576,7 @@ module.exports = [
   },
   {
     s: "traveling-for-work",
+    qa: ["Where should you eat when traveling for work?", "Walk ten minutes from the hotel instead of defaulting to the hotel restaurant or room service. Look for somewhere open late, since meetings run over, with bar or counter seating that's easy for one, and order a regional speciality you can't get at home. Recent, consistent reviews matter more than fame. Skip chains and long taxi rides."],
     h1: "Where to eat when you're traveling for work",
     title: "Eating Well on a Work Trip — How to Find Good Food Fast",
     desc: "How to eat well on a business trip: finding good food near your hotel, eating alone comfortably, and avoiding the hotel restaurant trap.",
@@ -586,6 +603,7 @@ module.exports = [
   },
   {
     s: "new-in-town",
+    qa: ["How do you find places to eat when you're new in town?", "Build a short list of reliable everyday places close to home first — a lunch spot, a takeaway, a weekend breakfast — then explore outward. Favour places popular with locals over ones reviewed mainly by visitors, try the city's local speciality, and keep a range of prices for different nights. Tourist areas and familiar chains won't teach you the city."],
     h1: "Where to eat when you're new in town",
     title: "New in Town? How to Find the Good Restaurants Fast",
     desc: "How to find good restaurants in a new city: building a short list of reliable places, finding local favourites, and avoiding the tourist traps.",
@@ -612,6 +630,7 @@ module.exports = [
   },
   {
     s: "outdoor-dining",
+    qa: ["What makes a good restaurant patio?", "Distance from traffic — a garden, courtyard or rooftop rather than pavement tables on a busy road — plus shade, comfortable seating and the full menu served outside. Heaters extend the season in cooler months. Avoid sunny patios with no shade at midday, and don't assume a patio is open in the off-season; check first."],
     h1: "Where to eat outside",
     title: "Outdoor Dining Near You — How to Find a Great Patio",
     desc: "How to find a restaurant with good outdoor seating: patios, rooftops and gardens, and what makes one worth sitting on.",
@@ -638,6 +657,7 @@ module.exports = [
   },
   {
     s: "somewhere-quiet",
+    qa: ["How do you find a quiet restaurant?", "Look for soft furnishings — carpets, curtains, upholstered booths — plus space between tables, low or no music, and smaller rooms or separate dining areas. Reviews reveal noise levels quite reliably, so search them for it. Go early or mid-week, and avoid open-plan rooms with concrete floors, bar scenes and peak weekend evenings at popular places."],
     h1: "Where to find a quiet restaurant",
     title: "Quiet Restaurants Near You — Where You Can Actually Talk",
     desc: "How to find a restaurant quiet enough for conversation: what makes a room loud, what to look for, and the best times to go.",
@@ -664,6 +684,7 @@ module.exports = [
   },
   {
     s: "catching-up",
+    qa: ["Where should you go to catch up with a friend?", "Somewhere relaxed with no pressure to leave, quiet enough to talk, with comfortable seats and small plates you can order as you go. Pick a place that's easy for both of you to reach, ideally a middle point. Skip loud bars, table time limits, long queues and anywhere so trendy you spend the evening waiting."],
     h1: "Where to eat when catching up with a friend",
     title: "Catching Up With a Friend — Where to Eat and Talk",
     desc: "How to pick a restaurant for catching up with an old friend: somewhere you can talk for hours without being rushed.",
@@ -691,6 +712,7 @@ module.exports = [
   },
   {
     s: "second-date",
+    qa: ["Where should you go on a second date?", "Somewhere more personal than the first — a favourite place or a cuisine you love — that's lively but not loud. Shared plates give you something to do together, and bar seating puts you side by side. Check for dietary restrictions, skip expensive tasting menus and loud bars, and have somewhere nearby for afterwards: a bar, dessert or a walk."],
     h1: "Where to go on a second date",
     title: "Second Date Ideas — How to Pick the Restaurant",
     desc: "How to choose a second-date restaurant: a step up from a first date, somewhere you can talk, and a chance to show a bit more of yourself.",
@@ -717,6 +739,7 @@ module.exports = [
   },
   {
     s: "date-night",
+    qa: ["Where should you go for date night?", "Somewhere that feels different from everyday life — new, atmospheric, or a place you both love and don't visit often enough. Look for good lighting and music, a table for two or seats at the counter, interesting drinks and somewhere nice to stroll afterwards. Skip your usual takeaway spot, family-oriented restaurants, loud sports bars and harsh lighting."],
     h1: "Where to go for date night",
     title: "Date Night Restaurants — How to Pick the Right One",
     desc: "How to choose a date night restaurant when you're already together: somewhere that feels like an occasion without the pressure of one.",
@@ -743,6 +766,7 @@ module.exports = [
   },
   {
     s: "proposal",
+    qa: ["How do you plan a proposal at a restaurant?", "Choose somewhere with personal meaning, quiet enough to hear each other, and ask for a corner, a booth or a private room. Tell the restaurant your plan when you book so the staff can help, and have somewhere to go afterwards. Avoid loud, crowded rooms, and don't put the ring in the food — it's a choking risk."],
     h1: "Where to propose at a restaurant",
     title: "Proposing at a Restaurant — How to Pick the Place and Plan It",
     desc: "How to choose a restaurant for a proposal, what to tell the restaurant ahead of time, and how to keep it personal rather than a performance.",
@@ -769,6 +793,7 @@ module.exports = [
   },
   {
     s: "cheat-day",
+    qa: ["What should you eat on a cheat day?", "The version of something you genuinely love that you can't make at home — fried chicken, wood-fired pizza, fresh doughnuts — from a specialist that makes it to order and serves it hot. It's worth going further than the nearest option. Skip chains, reheated fast food and anything you'd eat anyway: a merely convenient cheat meal is wasted."],
     h1: "What to eat on a cheat day",
     title: "Cheat Day Food — What's Actually Worth It",
     desc: "If you're only going to indulge once a week, make it count: the foods that are worth it, and how to pick the best version near you.",
@@ -795,6 +820,7 @@ module.exports = [
   },
   {
     s: "early-morning",
+    qa: ["Where can you eat early in the morning?", "Diners, bakeries, breakfast taquerias, Chinese bakeries, dim sum houses and doughnut shops — the places that keep dawn hours by design. Confirm the hours before you go, since listed hours are often wrong at that time of day, and choose quick counter service or something to take away, like a breakfast burrito or pastry, when you're short on time."],
     h1: "Where to eat early in the morning",
     title: "Breakfast Open Early — Where to Eat Before 7am",
     desc: "How to find somewhere good to eat early in the morning: diners, bakeries, taquerias and cafés that open before most of the city wakes up.",

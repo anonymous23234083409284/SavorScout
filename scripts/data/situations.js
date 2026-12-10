@@ -20,6 +20,7 @@
 module.exports = [
   {
     s: "hungover",
+    qa: ["What should I eat when I'm hungover?", "Something hot, salty and brothy from a place close by with no wait: pho, ramen, congee, menudo, tortilla soup or matzo ball soup. A kitchen that will put a fried egg on anything lets you make it heavier if you need to. Order a normal portion — the giant plate is for the person you were last night."],
     h1: "What to eat when you're hungover",
     title: "What to Eat When You're Hungover — And Where to Get It",
     desc:
@@ -82,6 +83,7 @@ module.exports = [
 
   {
     s: "cant-decide",
+    qa: ["How do you decide where to eat when nobody can choose?", "Name a sensation instead of a cuisine — 'something crispy and spicy' narrows the field faster than 'Asian food'. Then react to one concrete suggestion rather than generating ideas from nothing. In a group, have everyone veto the one thing they won't eat instead of voting: vetoes produce a shortlist in one round, open votes a ninety-minute thread."],
     h1: "What to do when you can't decide where to eat",
     title: "Can't Decide Where to Eat? Here's How to Actually Settle It",
     desc:
@@ -112,6 +114,7 @@ module.exports = [
 
   {
     s: "first-date",
+    qa: ["Where should you go on a first date?", "Somewhere with background noise you can talk over, warm lighting that isn't dark, and a menu with both a cheap and an expensive option so nobody's order makes a statement. Bar seating keeps the format open-ended, and somewhere to walk to afterwards matters most of all. Skip fixed menus, two-hour table limits, ribs and whole fish."],
     h1: "Where to eat on a first date",
     title: "Best Restaurants for a First Date — What to Actually Look For",
     desc:
@@ -142,6 +145,7 @@ module.exports = [
 
   {
     s: "with-picky-eaters",
+    qa: ["Where should you eat with a picky eater?", "Somewhere that serves a plain version of its house dish, or a build-your-own format — burritos, poke, pizza, grain bowls — where everyone assembles a safe plate. Good bread, rice or fries give a fallback that isn't embarrassing, and a kitchen relaxed about sauce on the side helps most. Decide in advance, not at the table."],
     h1: "Where to eat with picky eaters",
     title: "Where to Eat With Picky Eaters — Restaurants That Actually Work",
     desc:
@@ -174,6 +178,7 @@ module.exports = [
 
   {
     s: "big-group",
+    qa: ["How do you choose a restaurant for a big group?", "Book a place that can seat you at one long table rather than two round ones, with family-style or shared plates, a wide price range and a room loud enough that your table isn't the loudest thing in it. Skip twenty-seat restaurants and strict table-turn times, and don't put the choice to an open vote."],
     h1: "Where to eat with a big group",
     title: "Where to Eat With a Big Group — How to Pick Without a 90-Minute Thread",
     desc:
@@ -268,6 +273,7 @@ module.exports = [
 
   {
     s: "on-a-budget",
+    qa: ["Where can you eat out when you're broke?", "Kitchens with short menus, lunch specials or set menus, counter service, and cuisines built on rice, bread, noodles or beans. Long-established family-run places with no website are often the strongest value in a neighbourhood. Skip delivery apps entirely, since fees and inflated menu prices eat the budget, and watch for places charging separately for rice."],
     h1: "Where to eat when you're broke",
     title: "Cheap Places to Eat Near You — How to Eat Well on Very Little",
     desc:
@@ -298,6 +304,7 @@ module.exports = [
 
   {
     s: "meeting-the-parents",
+    qa: ["Where should you eat when meeting the parents?", "Somewhere quiet enough for a four-way conversation, mid-priced so nobody thinks about money, with a recognisable menu — Italian, American, a good steakhouse or a neighbourhood bistro. Book early for a corner table and chairs that are comfortable for two hours. Send the menu link in advance so nobody arrives anxious about what they can eat."],
     h1: "Where to eat when you're meeting the parents",
     title: "Meeting the Parents — Choosing a Restaurant That Doesn't Make It Worse",
     desc:
@@ -328,6 +335,7 @@ module.exports = [
 
   {
     s: "work-team-lunch",
+    qa: ["Where should you take your team for lunch?", "Somewhere walkable from the office that gets food on the table within fifteen minutes, with at least two real vegetarian or vegan options that aren't both salads. Decide between a single bill and an easy split before booking, and pick a room quiet enough to talk shop. Don't poll the team by email — the loudest person wins."],
     h1: "Where to take the team for lunch",
     title: "Where to Go for a Work Team Lunch — Without the Email Thread",
     desc:
@@ -360,6 +368,7 @@ module.exports = [
 
   {
     s: "business-dinner",
+    qa: ["Where should you take a client to dinner?", "A genuinely quiet room with spaced tables, a reservation honoured on time, service that paces itself to the table and a menu of recognisable dishes at a clear range of prices. Arrange a way to settle the bill without a performance. Avoid communal tables, queues and loud rooms, and never choose somewhere you haven't been yourself."],
     h1: "Where to take a client to dinner",
     title: "Best Restaurants for a Business Dinner — What to Look For",
     desc:
@@ -390,6 +399,7 @@ module.exports = [
 
   {
     s: "job-interview-lunch",
+    qa: ["What should you order at an interview lunch?", "Something that needs only one hand and a fork, like grilled protein, a rice bowl or a simple pasta — nothing with a sauce that travels, nothing eaten with your hands and nothing you've never had. Match their course count and rough price, stick to water, and read the menu online beforehand so you can decide fast."],
     h1: "What to eat at an interview lunch",
     title: "Interview Lunch — What to Order and How to Get Through It",
     desc:
@@ -420,6 +430,7 @@ module.exports = [
 
   {
     s: "with-a-toddler",
+    qa: ["Where can you eat out with a toddler?", "Somewhere busy and a bit loud that puts something on the table immediately — bread, rice, edamame, chips or fruit. A booth or corner helps, high chairs are worth confirming, and you want to be able to pay and leave quickly. Go at 5:30pm: the same restaurant is far easier then than at 7:30."],
     h1: "Where to eat with a toddler",
     title: "Eating Out With a Toddler — Restaurants That Actually Work",
     desc:
@@ -451,6 +462,7 @@ module.exports = [
 
   {
     s: "vegetarians-and-meat-eaters",
+    qa: ["Where should you eat when half the group is vegetarian?", "Pick a cuisine with real vegetable traditions — Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai or southern Italian — where the vegetarian dishes are specialities, not substitutes. Shared plates like mezze, thali or injera make the division disappear. Look for more than three vegetarian mains, and skip steakhouses, barbecue joints and anywhere built around one animal."],
     h1: "Where to eat when half the group is vegetarian",
     title: "Where to Eat With Vegetarians and Meat Eaters in One Group",
     desc:
@@ -481,6 +493,7 @@ module.exports = [
 
   {
     s: "birthday-dinner",
+    qa: ["Where should you go for a birthday dinner?", "A room with energy, where a table can be loud and late without disapproval, that is flexible if the numbers shift and has no hard table-turn time. Ask about the cake policy when you book, since almost nowhere improvises on the night. Pick somewhere with a second stop within walking distance, because the evening usually wants one."],
     h1: "Where to go for a birthday dinner",
     title: "Where to Go for a Birthday Dinner — Picking the Right Room",
     desc:
@@ -513,6 +526,7 @@ module.exports = [
 
   {
     s: "celebrating",
+    qa: ["Where should you go to celebrate something?", "Somewhere new to everyone at the table, in a room you'd happily sit in for three hours, with something to watch — an open kitchen, a counter or a grill at the table. Choose a neighbourhood where the evening can continue on foot, and tell the restaurant what you're celebrating when you book. Novelty does more than money."],
     h1: "Where to eat when you're celebrating something",
     title: "Where to Eat to Celebrate — Promotions, Good News and Small Wins",
     desc:
@@ -543,6 +557,7 @@ module.exports = [
 
   {
     s: "sad",
+    qa: ["What should you eat after a bad day?", "Something you've eaten before that is warm, soft and salty — noodles, rice, stew, dumplings or roast chicken. Go somewhere with a short menu, or where you already know your order, and sit at a counter in a busy room for company without obligation. Walk there if you can, and don't order more than you want."],
     h1: "What to eat when you've had a bad day",
     title: "What to Eat When You've Had a Bad Day | Savor Scout",
     desc:
@@ -573,6 +588,7 @@ module.exports = [
 
   {
     s: "stressed",
+    qa: ["What should you eat when you're stressed?", "Something from a short menu, or one you already know, at a place with a fast kitchen, no queue and no reservation. A low hum of background noise is easier than silence, and you want somewhere you can sit for a while. Skip anywhere new and the delivery app — twenty minutes of scrolling is its own stressor."],
     h1: "What to eat when you're stressed",
     title: "What to Eat When You're Stressed — And Where to Eat It",
     desc:
@@ -634,6 +650,7 @@ module.exports = [
 
   {
     s: "after-a-workout",
+    qa: ["What should you eat after a workout?", "Grilled protein at the centre of the plate — chicken, beef, lamb, fish, tofu or eggs — with a real portion of rice, bread or potato, plus salt and something sharp like pickles, kimchi, lemon or salsa. Counter service gets it to you fast, and reviews that mention huge portions are the most reliable signal."],
     h1: "What to eat after a workout",
     title: "What to Eat After the Gym — Real Food, Not a Shake",
     desc:
@@ -664,6 +681,7 @@ module.exports = [
 
   {
     s: "finals-week",
+    qa: ["What should you eat during finals week?", "Filling food from specialised places within walking distance of where you study: rice plates, noodle soups, burritos, gyros, dosa or halal plates, ideally with something green in the dish. Check recent reviews rather than posted hours before a late run. Don't build the week around delivery, and don't save all your eating for one huge late dinner."],
     h1: "What to eat during finals week",
     title: "What to Eat During Finals Week — Cheap, Fast, and Open Late",
     desc:
@@ -694,6 +712,7 @@ module.exports = [
 
   {
     s: "friends-visiting",
+    qa: ["Where should you take friends visiting from out of town?", "One regional dish done properly at a place locals go, plus one place you go anyway — that's the meal they'll remember. Choose a neighbourhood to walk around, not just a restaurant, mix a cheap lunch with a proper dinner, and ask what they can't get at home. Skip the rooftop with the view and the mediocre food."],
     h1: "Where to take friends visiting from out of town",
     title: "Where to Take Out-of-Town Visitors to Eat",
     desc:
@@ -724,6 +743,7 @@ module.exports = [
 
   {
     s: "road-trip",
+    qa: ["How do you find good food on a road trip?", "Drive one to three miles off the ramp toward town rather than stopping on the retail strip by the exit. Main streets serve repeat local customers; frontage roads serve one-time traffic. Look for a regional dish and a car park full of local plates, and pick your stop forty minutes before you're hungry, not at the next exit."],
     h1: "Where to eat on a road trip",
     title: "Where to Eat on a Road Trip — Getting Off the Interstate",
     desc:
@@ -754,6 +774,7 @@ module.exports = [
 
   {
     s: "before-a-flight",
+    qa: ["What should you eat before a flight?", "Work out your timing to the gate first, then eat about fifteen minutes from the airport rather than in the terminal. Keep the salt moderate, since salty food and dry cabin air make for a long flight, and choose something not too heavy or rich, with no strong aroma. Flight day is the wrong day to try a new cuisine."],
     h1: "Where to eat before a flight",
     title: "Where to Eat Before a Flight — Near the Airport, Not In It",
     desc:
@@ -784,6 +805,7 @@ module.exports = [
 
   {
     s: "sunday-night",
+    qa: ["What restaurants are open on Sunday night?", "Family-run restaurants are the most likely — Chinese, Indian, Greek, Turkish, Vietnamese and Mexican places are often open and busy on Sundays, and some all-day spots serve brunch into the evening. Sunday hours differ from the rest of the week and listings are often stale, so check recent reviews and go around 6pm rather than 8:45."],
     h1: "Where to eat on a Sunday night",
     title: "Where to Eat on a Sunday Night — What's Even Open",
     desc:
@@ -814,6 +836,7 @@ module.exports = [
 
   {
     s: "after-a-shift",
+    qa: ["Where can you eat after a late shift?", "Near hospitals, markets and depots rather than the bar strip — the reliable late-night geography in almost every city. Look for kitchens open by design and for cooks, nurses and drivers eating in work clothes. Choose somewhere you can sit down, order a moderate bowl rather than a platter, and avoid nightlife streets at closing time."],
     h1: "Where to eat after a late shift",
     title: "Where to Eat After a Late Shift — Food at the End of the Day",
     desc:
@@ -844,6 +867,7 @@ module.exports = [
 
   {
     s: "hot-day",
+    qa: ["What should you eat when it's too hot to eat?", "Cold noodles first — soba, naengmyeon, bun cha, liangpi or cold sesame noodles. Then sharp, acidic dishes like ceviche, som tam, larb or gazpacho; raw fish such as sashimi, poke or crudo; and cold, salty yoghurt dishes like tzatziki or raita. Or go the other way: hot and spicy food indoors. Skip cream and deep-frying."],
     h1: "What to eat when it's too hot to eat",
     title: "What to Eat When It's Too Hot — Cold Food Worth Leaving For",
     desc:
@@ -874,6 +898,7 @@ module.exports = [
 
   {
     s: "cold-rainy-night",
+    qa: ["What should you eat on a cold rainy night?", "Something cooked at the table, like hotpot, Korean barbecue or shabu-shabu, or something long-braised: stew, tagine, birria or curry. Choose a warm, busy room with steamed-up windows, close parking and no queue outside, because the walk and the wait matter more than usual tonight. Save raw bars and famous terraces for another evening."],
     h1: "What to eat on a cold rainy night",
     title: "What to Eat on a Cold Rainy Night — Somewhere Worth the Walk",
     desc:
@@ -904,6 +929,7 @@ module.exports = [
 
   {
     s: "moving-day",
+    qa: ["What should you eat on moving day?", "Handheld food that needs no plates or cutlery — burritos, sandwiches, banh mi, gyros, tacos or pizza — and that holds at room temperature for twenty minutes. Keep it light enough that nobody needs a nap, include a real vegetarian option, order drinks in quantity, and start ordering before everyone is starving. Don't try to cook in the new kitchen."],
     h1: "What to eat on moving day",
     title: "What to Eat on Moving Day — Feeding Everyone Who Helped",
     desc:

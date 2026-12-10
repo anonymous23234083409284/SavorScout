@@ -294,8 +294,23 @@ for (const s of REMOTE) {
   }
 }
 
+/* Dec 10: 20 campuses with a neighbour inside 60 miles were in no "Nearby campuses" list either (each neighbour had
+   six closer ones), so only their state's hub, and sometimes a ranking, linked to them: Elizabeth City State, Williams,
+   Niagara and others. Each is also listed on the page of the campus nearest to it. */
+const ALSO = new Map();
+{
+  const listed = new Set();
+  for (const c of CAMPUSES) nearestCampuses(c, 6, 60, c.s).forEach((o) => listed.add(o.s));
+  for (const c of CAMPUSES) {
+    if (listed.has(c.s) || REMOTE.has(c.s)) continue;
+    const o = nearestCampuses(c, 1, 60, c.s)[0];
+    if (!ALSO.has(o.s)) ALSO.set(o.s, []);
+    ALSO.get(o.s).push({ ...c, miles: o.miles });
+  }
+}
+
 function neighboursHtml(c) {
-  const near = nearestCampuses(c, 6, 60, c.s);
+  const near = [...nearestCampuses(c, 6, 60, c.s), ...(ALSO.get(c.s) || [])].sort((a, b) => a.miles - b.miles);
   const far = [...(REMOTE.has(c.s) ? nearestCampuses(c, 3, 600, c.s) : []), ...(FARTHER.get(c.s) || [])]
     .filter((o, i, all) => !near.some((n) => n.s === o.s) && all.findIndex((x) => x.s === o.s) === i)
     .sort((a, b) => a.miles - b.miles);

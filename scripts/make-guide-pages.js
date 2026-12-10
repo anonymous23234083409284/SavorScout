@@ -41,23 +41,44 @@ const DIET_DATA = { vegetarian: "diet:vegetarian", vegan: "diet:vegan", "gluten-
 /* Group advice that is really a pitch for the parked rooms feature. Shown only
    while rooms are switched on; plain advice about eating as a group stays. */
 const ROOM_PITCH = /\broom\b|\brooms\b|veto|share (a|the) link/i;
-const SITUATIONS = [...require("./data/situations"), ...require("./data/situations-more")];
+/* Dec 10: 50 dish guides, 6 situations and 5 diets were in no other guide's related list, so their hub was the
+   only page linking to them. Related links now run both ways: a guide also lists up to three of the guides that
+   list it (least linked first), so birria, which lists tacos, is listed on the tacos guide. */
+function backlinks(list, most = 3) {
+  const bySlug = new Map(list.map((x) => [x.s, x]));
+  const inbound = new Map();
+  list.forEach((x) => (x.related || []).forEach((r) => inbound.set(r, (inbound.get(r) || 0) + 1)));
+  const extra = new Map();
+  const order = list.map((x, i) => [x, i])
+    .sort((a, b) => (inbound.get(a[0].s) || 0) - (inbound.get(b[0].s) || 0) || a[1] - b[1]);
+  for (const [x] of order) {
+    for (const r of x.related || []) {
+      const to = bySlug.get(r);
+      const add = extra.get(r) || [];
+      if (!to || (to.related || []).includes(x.s) || add.length >= most) continue;
+      add.push(x.s);
+      extra.set(r, add);
+    }
+  }
+  return list.map((x) => (extra.has(x.s) ? { ...x, related: [...(x.related || []), ...extra.get(x.s)] } : x));
+}
+const SITUATIONS = backlinks([...require("./data/situations"), ...require("./data/situations-more")]);
 /* Two files, one list. dishes.js is the original 29; dishes-more.js is the 39
    added after Search Console showed /food/korean-food out-pulling all 627
    campus pages combined. Split only so neither file becomes unmanageable to
    edit — the generator sees one array and nothing downstream knows. */
-const DISHES = [
+const DISHES = backlinks([
   ...require("./data/dishes"),
   ...require("./data/dishes-more"),
   ...require("./data/dishes-cuisines"),
   ...require("./data/dishes-formats"),
   ...require("./data/dishes-formats-2"),
-];
+]);
 
 /* A slug ending in -food is a cuisine; anything else is a dish or a format.
    With 68 entries a flat list on the hub is a wall, so they are grouped. */
 const isCuisine = (d) => /-food$/.test(d.s);
-const DIETS = [...require("./data/diets"), ...require("./data/diets-more")];
+const DIETS = backlinks([...require("./data/diets"), ...require("./data/diets-more")]);
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
 
 const shell = shellOrDie(WHO);

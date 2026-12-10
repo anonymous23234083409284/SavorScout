@@ -497,6 +497,9 @@ function stateHub(st) {
   const name = STATES[st] || st;
   const url = `${ORIGIN}/eat/${st.toLowerCase()}`;
   const trail = [HOME, HUB, { name, url }];
+  /* Dec 10: five states have one city (DC, Hawaii, Alaska, Maine, Vermont), and their hubs read "1 Cities",
+     "across 1 Hawaii cities" and "together home to". One city gets its own wording. */
+  const only = list.length === 1 ? list[0] : null;
 
   const withData = list.map((c) => DINING.cities[c.s]).filter(Boolean);
   const totalPop = list.reduce((n, c) => n + c.p, 0);
@@ -522,14 +525,17 @@ function stateHub(st) {
   const statsBlock = medDens ? `
       <h2>Eating out in ${esc(name)}, by the numbers</h2>
       <p>
-        Across the ${counties.size} ${counties.size === 1 ? "county" : "counties"} these cities sit in,
-        the median works out at <strong>${medDens} food businesses per 10,000 residents</strong>
+        ${only
+          ? `Counted at county level, ${esc(only.c)} has <strong>${medDens} food businesses per 10,000
+        residents</strong>`
+          : `Across the ${counties.size} ${counties.size === 1 ? "county" : "counties"} these cities sit in,
+        the median works out at <strong>${medDens} food businesses per 10,000 residents</strong>`}
         against a national median of ${nat.per10k}.
         ${medDens >= nat.per10k * 1.1
-          ? `${esc(name)} is better supplied than the country as a whole.`
+          ? `${esc(only ? only.c : name)} is better supplied than the country as a whole.`
           : medDens <= nat.per10k * 0.9
           ? `That is on the thin side, so the search radius matters more here than it does elsewhere.`
-          : `That puts ${esc(name)} close to the national middle.`}
+          : `That puts ${esc(only ? only.c : name)} close to the national middle.`}
       </p>
 ${top && bottom && top.c.s !== bottom.c.s ? `      <p>
         The densest of them is <a href="/eat/${top.c.s}">${esc(top.c.c)}</a> at ${top.d.per10k} per
@@ -543,14 +549,17 @@ ${top && bottom && top.c.s !== bottom.c.s ? `      <p>
   const body = `      ${crumbHtml(trail)}
       <h1>Where to eat in ${esc(name)}</h1>
       <p class="lede">
-        Savor Scout covers ${list.length} ${esc(name)} ${list.length === 1 ? "city" : "cities"},
+        ${only
+          ? `Savor Scout covers <a href="/eat/${only.s}">${esc(only.c)}</a>, home to about
+        ${fmt(totalPop)} people. Its page opens with the location already set.`
+          : `Savor Scout covers ${list.length} ${esc(name)} cities,
         together home to about ${fmt(totalPop)} people. Pick one and it opens with the location
-        already set.
+        already set.`}
       </p>
       <p><a class="cta" href="/">Find somewhere to eat &rarr;</a></p>
 ${statsBlock}
 
-      <h2>${esc(name)} cities</h2>
+      <h2>${only ? `The ${esc(name)} city we cover` : `${esc(name)} cities`}</h2>
       <ul class="cols">
 ${rows}
       </ul>
@@ -568,13 +577,16 @@ ${CAMPUS_BY_STATE[st] ? `        <li><a href="/campus/${st.toLowerCase()}">Campu
   return {
     url,
     html: render(shell, {
-      title: fitTitle([
+      title: fitTitle(only ? [`Where to Eat in ${name} | Savor Scout`, `Where to Eat in ${name}`] : [
         `Where to Eat in ${name} — ${list.length} Cities | Savor Scout`,
         `Where to Eat in ${name} — ${list.length} Cities`,
         `Where to Eat in ${name}`,
       ]),
-      desc: `Where to eat across ${list.length} ${name} cities. Savor Scout picks one restaurant ` +
-        `instead of a list of thirty, plus Census figures on how well supplied each city is.`,
+      desc: only
+        ? `Where to eat in ${only.c}, ${name}: Savor Scout picks one restaurant, not a list of ` +
+          `thirty, with Census figures on how well supplied the city is.`
+        : `Where to eat across ${list.length} ${name} cities. Savor Scout picks one restaurant ` +
+          `instead of a list of thirty, plus Census figures on how well supplied each city is.`,
       url, body, who: WHO,
       ld: JSON.stringify({
         "@context": "https://schema.org",

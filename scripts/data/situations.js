@@ -23,7 +23,7 @@ module.exports = [
     h1: "What to eat when you're hungover",
     title: "What to Eat When You're Hungover — And Where to Get It",
     desc:
-      "Grease, salt, soup or eggs? What actually works when you're hungover, why the classic advice is half wrong, and how to find the place near you that's still serving it.",
+      "Grease, salt, soup or eggs? What actually works when you're hungover, why the classic advice is half wrong, and how to find a place near you that serves it.",
     lede:
       "A hangover does not make you hungry so much as it makes you suggestible. Anything anyone names out loud starts to sound correct, which is why the group chat produces eleven ideas and nobody moves for an hour.",
     why: [
@@ -85,7 +85,7 @@ module.exports = [
     h1: "What to do when you can't decide where to eat",
     title: "Can't Decide Where to Eat? Here's How to Actually Settle It",
     desc:
-      "Why picking a restaurant is genuinely hard, why lists and star ratings make it worse, and three methods that end the argument — including one that takes ninety seconds.",
+      "Why picking a restaurant is hard, why lists and star ratings make it worse, and three methods that end the argument — including one that takes ninety seconds.",
     lede:
       "Nobody is short of restaurants. The problem is that every tool built for this hands you thirty options ranked by a number that has almost nothing to do with whether you personally want to eat there tonight.",
     why: [
@@ -177,7 +177,7 @@ module.exports = [
     h1: "Where to eat with a big group",
     title: "Where to Eat With a Big Group — How to Pick Without a 90-Minute Thread",
     desc:
-      "Picking a restaurant for eight or more people, the constraints nobody thinks about until it's too late, and a way to decide it in one round instead of forty messages.",
+      "Picking a restaurant for eight or more people: the constraints nobody thinks about until it's too late, and a way to decide in one round, not forty messages.",
     lede:
       "Above about six people, choosing a restaurant stops being a question of taste and becomes a logistics problem. The constraint is no longer what everyone likes. It is what the room can physically do.",
     why: [

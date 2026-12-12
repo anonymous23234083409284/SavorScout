@@ -373,8 +373,14 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   `topup` reports these as "never scheduled and its time has passed". They were moved to the next day with free
   slots, Dec 20b (4:48 and 7:51 pm), rather than squeezed into a day already full. Dec 12's run then built two days
   (Dec 20 + 20b and Dec 21 + 21b), so the batches run through Dec 21 again.
-- **YouTube took 2 posts a day on Dec 12 and 13**, not 3. `topup` already treats a YouTube refusal as "not a full
-  queue" and goes on; TikTok and Instagram still get all six.
+- **YouTube took 2 posts a day on Dec 12, 13 and 14**, not 3 (Buffer: "the maximum number of posts YouTube allows
+  in a day (2)"). `topup` already treats a YouTube refusal as "not a full queue" and goes on; TikTok and Instagram
+  still get all six. YouTube gets each day's first two posts, so it never has a free day for a missed one.
+- **Buffer at the end of the Dec 12 run (23:50Z):** a worker restart cost the 20:18Z top-up, so one ran at 23:50Z.
+  MAAC (Dec 13b, 7:51 pm) went on TikTok and Instagram; UL and Bobcats (Dec 14) on all three; `verify` read all 10
+  back with no problems. Texas A&M and Cougars (Dec 14) were refused for a full 10-post queue; the next `topup`
+  adds them (it finishes a part-scheduled day with `add_posts`), and the Dec 13 run's top-up comes after the
+  12:23 pm post frees a slot.
 - **Dec 20 (a Sunday)** runs Houston (12:20), Hawks (3:16, #1 Hunter 388), Devils and Demons (6:19, #1 DePaul 488)
   and the mythical-creature names (9:23, Dragons, Phoenix and Thunderbirds, #1 Drexel 135), with Dec 20b's
   land-grant and Huskies. Tracks disco-123, 126, 129 and 132; 20b keeps 120 and 117. Keiser is left out of the Hawks:

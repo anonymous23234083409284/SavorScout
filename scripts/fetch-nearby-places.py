@@ -130,7 +130,12 @@ BAD_NAME = re.compile(
     r"consulting|management|marketing|properties|technology|holdings|advisors|services|investments?|"
     r"partners|group|ventures|solutions|hospitality|vending|janitorial|liquors?|wine & spirits|spirits|"
     r"candy|candies|smoke shop|vape|tobacco|cigars?|convenience|gas station|fuel|lottery|answers|realty|insurance|"
-    r"repair|plumbing|hvac|salon|nails|dental|dentist|clinic|attorney|law firm|storage|cleaners|laundromat)\b|https?://|@|\d{6,}")
+    r"repair|plumbing|hvac|salon|nails|dental|dentist|clinic|attorney|law firm|storage|cleaners|laundromat|"
+    # Schools, police and a heliport that Overture files as restaurants or cafes (Dec 12, 2026: every name in the
+    # data with these words was checked by hand and none was somewhere the public eats; school-district kitchens
+    # like "Toledo Public Schools Food Services" go too). "Tacos El Sheriff" and the like stay.
+    r"heliport|helipad|elementary school|early school|public schools|police department|sheriff's office|county sheriff)\b"
+    r"|https?://|@|\d{6,}")
 CATERING_ONLY = re.compile(r"(?i)catering")
 FOODISH = re.compile(r"(?i)restaurant|cafe|café|grill|kitchen|diner|pizz|bbq|bar\b|deli|taco|bistro|eatery|"
                      r"trattoria|osteria|cantina|taqueria|sushi|ramen|pho|noodle|burger|wings|chicken|bagel|bakery|"
@@ -156,6 +161,8 @@ NOT_PLACES = {n.lower() for n in [
     "San Diego Tet Festival - VAYA SDTET", "Smg - Chesapeake Energy Arena/cox Convention Center",
     "South Beach Seafood Festival", "South Carolina BBQ Shag Festival", "Spring Valley Tailgate & BBQ Festival",
     "Taco Fest", "Temecula Greek Festival", "The National Fried Chicken Festival", "West Coast Country Music Festival",
+    # A post office and a bank branch filed as restaurants (Dec 12, 2026).
+    "US Post Office", "Bank of America",
 ]}
 
 def fix_case(name):

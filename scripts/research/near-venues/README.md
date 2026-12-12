@@ -63,4 +63,23 @@ taken out of `HELD`, then `finalize.py` and `fetch-nearby-places.py --only near-
 cover 28 states (27 in CA, 19 each in NY and FL, 17 in TX); the most of one kind was 27 hospitals, then 22 airports,
 21 malls, 20 museums and 19 race tracks. Each was checked again: none is within 0.3 miles of another page, and the
 fewest places to eat around one is 20 (Martinsville Speedway). `held.py` is now empty, so the next run needs a new
-wave, aimed first at WY, DE, RI, WV, AK, ID, NE and DC, which still have no venue page.
+wave, aimed first at the states with the fewest venue pages (WY 7, DE 8, RI 9, WV 9, AK, SD and MT 10 each).
+
+Dec 12, 2026 wave (three new kinds, MLS and NWSL soccer stadiums, minor league ballparks and spring training
+ballparks, and more of the earlier kinds in the states with the fewest pages: `venues.ALL6`):
+`python3 extract_venues6.py`, then `python3 match.py wave6` (writes `matched-wave6.json`), then hand points in
+`finalize.py`'s `FIX` for 16 venues whose best match was another building (Fifth Third Field matched the Dayton
+ballpark of the same old name, Concord Hospital its Laconia campus; each point is the Overture record of the venue
+itself), then `finalize.py` and
+`fetch-nearby-places.py --only near-places`. Of 250 candidates, 200 went up across 44 states (12 each in FL and
+SC, 10 in AZ; 4 to 7 in each of WY, DE, RI, WV, AK, SD, MT, ID and NE): 45 minor league ballparks, 38 hospitals,
+31 attractions, 20 spring training ballparks, 20 malls, 19 soccer stadiums, 13 museums and 14 others, 1,625 pages
+in all. Dropped: 20 with no Overture record of the venue itself (`venues.NOT6`; Harbor Park has only its light-rail
+stop), 19 within 0.3 miles of another page (`NEAR6`; BMO Stadium beside the Coliseum), and 8 with fewer than 10
+places to eat around them (`FEW6`; Wall Drug, Big Sky, Sugarbush, Winterthur). Three that passed every check, two in
+FL and one in NY, the states with the most pages, wait in `held.py` for a later day.
+The same day `fetch-nearby-places.py` began dropping schools, police offices, a heliport, a post office and a bank
+branch that Overture files as restaurants (`BAD_NAME` and `NOT_PLACES`; the Dick's Sporting Goods Park page had named
+the Bulk Mail Center Heliport in its description). Venue data was rebuilt with it, and the three such rows in the
+September campus files (Arkansas Elementary School twice, near two Aurora campuses, and the Gettysburg Borough Police
+Department) were removed by hand with their counts lowered.

@@ -163,10 +163,22 @@ const KINDS = {
     hubTitle: "Restaurants Near State Fairgrounds",
     hubIntro: (n) => `${n} US fairgrounds, from the Minnesota State Fairgrounds and Fair Park in Dallas to the Big E, each with the places to eat around it, closest first: for fair days, shows and expos.`,
     hubDesc: (n) => `Places to eat near ${n} US state fairgrounds, from the Minnesota State Fairgrounds to Fair Park, closest first, with addresses and distances.` },
+  soccer: { hub: "soccer-stadiums", crumb: "Soccer stadiums", one: "stadium", label: "Soccer stadium", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near MLS and NWSL Soccer Stadiums",
+    hubIntro: (n) => `${n} soccer stadiums, the grounds MLS and NWSL clubs play in, from Q2 Stadium and Allianz Field to Providence Park, each with the places to eat around it, closest first: before kickoff or after the final whistle.`,
+    hubDesc: (n) => `Places to eat near ${n} MLS and NWSL soccer stadiums, from Q2 Stadium to Providence Park and Audi Field, closest first, with addresses and distances.` },
+  minorballpark: { hub: "minor-league-ballparks", crumb: "Minor league ballparks", one: "ballpark", label: "Minor league ballpark", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near Minor League Ballparks",
+    hubIntro: (n) => `${n} minor league ballparks, from Triple-A parks like Victory Field and Sahlen Field to Parkview Field in Fort Wayne, each with the places to eat around it, closest first: before first pitch or after the last out.`,
+    hubDesc: (n) => `Places to eat near ${n} minor league ballparks, from Sahlen Field to Victory Field and Parkview Field, closest first, with addresses and distances.` },
+  springtraining: { hub: "spring-training-ballparks", crumb: "Spring training ballparks", one: "ballpark", label: "Spring training ballpark", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near Spring Training Ballparks",
+    hubIntro: (n) => `${n} spring training ballparks in Arizona's Cactus League and Florida's Grapefruit League, from Salt River Fields and Sloan Park to JetBlue Park, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} spring training ballparks in Arizona and Florida, from Salt River Fields to JetBlue Park and Clover Park, closest first, with addresses and distances.` },
 };
 /* Measured from the middle of a big site, so the first half mile is the site itself. */
 const WIDE = new Set(["themepark", "natpark", "racetrack"]);
-const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "arena", "collegearena", "racetrack", "concert", "casino", "ski",
+const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "soccer", "minorballpark", "springtraining", "arena", "collegearena", "racetrack", "concert", "casino", "ski",
   "mall", "zoo", "aquarium", "museum", "natpark", "fairground", "convention", "airport", "cruiseport", "station", "hospital"];
 
 /* Names these venues had until recently, which people still search by. Each
@@ -377,7 +389,7 @@ function page(v) {
     : LEDE[v.k]
       ? `${esc(v.n)}${v.area ? `, ${esc(inArea(v.area))}` : ""}: ${count}${LEDE[v.k].why || ""}.${close(0.25) && LEDE[v.k].inside
         ? ` ${LEDE[v.k].inside}` : ""}`
-      : `${esc(v.n)}${v.teams ? `, home of the ${esc(v.teams)}` : ""}: ${count}.${close(0.25) ? ` The very closest listings
+      : `${esc(v.n)}${v.teams ? `, home of ${v.k === "soccer" ? "" : "the "}${esc(v.teams)}` : ""}: ${count}.${close(0.25) ? ` The very closest listings
         can be inside the ${esc(KINDS[v.k].one)} itself.` : ""}`;
 
   /* The other venues near this one (the ballpark beside the stadium, the

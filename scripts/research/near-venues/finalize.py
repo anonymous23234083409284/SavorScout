@@ -112,6 +112,24 @@ FIX = {
  "The Legacy Museum": (32.38003, -86.31043), "Fox Theater Oakland": (37.80804, -122.27023),
  "Rehoboth Beach Boardwalk": (38.71664, -75.07671), "Christiana Hospital": (39.68761, -75.67063),
  "Sonoma Raceway": (38.16087, -122.45470), "Thomas & Mack Center": (36.10479, -115.14410),
+ # Dec 12 wave: where the densest cluster was a clinic or another place of the same name, the point is the
+ # Overture record of the venue itself (its own name and street address).
+ "Fifth Third Field": (41.64856, -83.53867),               # 406 Washington St, Toledo (the cluster was Dayton's old park)
+ "Parkview Field": (41.07370, -85.14334),                  # 1301 Ewing St, Fort Wayne (not the Bedford field)
+ "Frawley Stadium": (39.73151, -75.56303),                 # 801 Shipyard Dr, Wilmington
+ "Saint Alphonsus Regional Medical Center": (43.61358, -116.25566),   # 1055 N Curtis Rd, Boise (not Nampa)
+ "Southern New Hampshire Medical Center": (42.75639, -71.46250),      # 8 Prospect St, Nashua
+ "Portland Head Light": (43.62305, -70.20803),             # 12 Captain Strout Cir, Cape Elizabeth
+ "Kansas State Capitol": (39.04811, -95.67789),            # 201 SW 8th Ave, Topeka (not the visitor center lot)
+ "Hilo Benioff Medical Center": (19.71821, -155.11295),    # 1190 Waianuenue Ave, Hilo
+ "ONEOK Field": (36.16039, -95.98819),                     # 201 N Elgin Ave, Tulsa (the cluster was a pipeline office)
+ "Kent Hospital": (41.70552, -71.47923),                   # 455 Toll Gate Rd, Warwick
+ "Concord Hospital": (43.19751, -71.56450),                # 250-264 Pleasant St, Concord (not its Laconia campus)
+ "Field of Dreams Movie Site": (42.49744, -91.05437),      # 28995 Lansing Rd, Dyersville
+ "Hanauma Bay Nature Preserve": (21.27354, -157.69482),    # 100 Hanauma Bay Rd
+ "Banner Wyoming Medical Center": (42.84860, -106.30834),  # 1233 E 2nd St, Casper (not the east campus)
+ "St. Vincent Regional Hospital": (45.79333, -108.51883),  # 1233 N 30th St, Billings
+ "Sandia Peak Tramway": (35.19072, -106.47946),            # 30 Tramway Rd NE, the lower terminal
 }
 sys.path.insert(0, HERE)
 from venues import ALL, ALL3   # ALL leaves out the venues held for a later day (held.py)

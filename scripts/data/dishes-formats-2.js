@@ -10,6 +10,7 @@ module.exports = [
   /* ---- pizza and Italian-American ----------------------------------------- */
   {
     s: "neapolitan-pizza",
+    qa: ["What makes a pizza Neapolitan?", "Neapolitan pizza follows rules from Naples: a soft dough of flour, water, salt and yeast, stretched by hand, topped simply, and baked for 60 to 90 seconds in a wood-fired oven near 900 degrees. The crust puffs and chars in spots, called leopard spotting, and the center stays soft and a little soupy."],
     n: "Neapolitan pizza",
     near: "Neapolitan pizza",
     h1: "How to find good Neapolitan pizza",
@@ -36,6 +37,7 @@ module.exports = [
   },
   {
     s: "new-york-pizza",
+    qa: ["How do you eat a New York slice?", "Fold it. A New York slice is a wide, thin wedge from a large pie, with a crust that is crisp underneath but flexible, so folding it lengthwise keeps the cheese and grease from sliding off. Classic shops sell it by the slice, reheated in the deck oven, with garlic powder, oregano and red pepper flakes on the counter."],
     n: "New York pizza",
     near: "New York-style pizza",
     h1: "How to find good New York-style pizza",
@@ -62,6 +64,7 @@ module.exports = [
   },
   {
     s: "deep-dish-pizza",
+    qa: ["Why does Chicago deep-dish pizza take so long?", "Chicago deep-dish pizza is baked in a tall, oiled pan with a thick, buttery crust and the layers upside down: cheese on the bottom, then fillings like sausage, then chunky tomato sauce on top, so the cheese does not burn. A pie that deep needs 30 to 45 minutes in the oven, so many places let you order ahead."],
     n: "Deep-dish pizza",
     near: "deep-dish pizza",
     h1: "How to find good Chicago deep-dish pizza",
@@ -88,6 +91,7 @@ module.exports = [
   },
   {
     s: "detroit-style-pizza",
+    qa: ["What is Detroit-style pizza?", "Detroit-style pizza is a rectangular pan pizza first baked in blue steel pans once used for auto parts. The airy, focaccia-like dough is topped edge to edge with Wisconsin brick cheese, which melts down the sides and fries into a crisp, caramelized crust. The tomato sauce goes on last, in stripes across the top."],
     n: "Detroit-style pizza",
     near: "Detroit-style pizza",
     h1: "How to find good Detroit-style pizza",
@@ -114,6 +118,7 @@ module.exports = [
   },
   {
     s: "pasta",
+    qa: ["What is the difference between fresh and dried pasta?", "Fresh pasta is usually made with eggs and soft wheat flour, so it is tender and cooks in two or three minutes; it suits butter and cream sauces and filled shapes like ravioli. Dried pasta is made from durum semolina and water, firmer and chewier when cooked al dente, and holds up to olive oil and tomato sauces."],
     n: "Pasta",
     near: "pasta",
     h1: "How to find good pasta",
@@ -172,6 +177,7 @@ module.exports = [
   /* ---- burgers and barbecue ---------------------------------------------- */
   {
     s: "smash-burgers",
+    qa: ["What is a smash burger?", "A smash burger is a ball of ground beef pressed hard and thin onto a very hot griddle in its first seconds of cooking. That wide contact gives a deep brown, crispy crust with lacy edges while the inside stays juicy. Smash burgers are usually stacked as doubles with American cheese on a soft bun."],
     n: "Smash burgers",
     near: "smash burgers",
     h1: "How to find a good smash burger",
@@ -198,6 +204,7 @@ module.exports = [
   },
   {
     s: "brisket",
+    qa: ["What is the difference between lean and moist brisket?", "A whole brisket has two muscles. The flat is leaner and slices neatly; the point, also called the deckle, is fattier, so it is sold as moist or fatty brisket. Central Texas barbecue joints ask which you want, sell it by weight and season it with little more than salt and coarse black pepper."],
     n: "Brisket",
     h1: "How to find good brisket",
     title: "How to Find Good Brisket Near You",
@@ -223,6 +230,7 @@ module.exports = [
   },
   {
     s: "ribs",
+    qa: ["What is the difference between baby back and spare ribs?", "Baby back ribs come from the top of the rib cage near the spine: shorter, curved, leaner and quicker to cook. Spare ribs come from the belly side, larger and fattier, with more flavor; trimmed square, they are called St. Louis cut. Memphis ribs are often served with a dry rub, Kansas City ribs glazed with sauce."],
     n: "Ribs",
     near: "ribs",
     h1: "How to find good ribs",
@@ -249,6 +257,7 @@ module.exports = [
   },
   {
     s: "pulled-pork",
+    qa: ["What cut is pulled pork?", "Pulled pork is pork shoulder, usually the Boston butt, smoked low and slow for 10 hours or more until the collagen melts and the meat shreds by hand. In the Carolinas it is served with a vinegar and pepper sauce, or a tomato or mustard sauce, often on a bun with coleslaw on top."],
     n: "Pulled pork",
     near: "pulled pork",
     h1: "How to find good pulled pork",
@@ -275,6 +284,7 @@ module.exports = [
   },
   {
     s: "prime-rib",
+    qa: ["What is the difference between prime rib and ribeye?", "Both come from the same rib section of beef. Prime rib is a large roast cooked whole, slowly, then carved into thick slices, usually served medium-rare with au jus and horseradish cream. A ribeye is a steak cut from that section before cooking and grilled or seared on its own. Prime rib does not have to be USDA Prime grade."],
     n: "Prime rib",
     near: "prime rib",
     h1: "How to find good prime rib",
@@ -303,6 +313,7 @@ module.exports = [
   /* ---- breakfast ---------------------------------------------------------- */
   {
     s: "pancakes",
+    qa: ["What makes pancakes fluffy?", "Fluffy pancakes come from a batter mixed only until combined, lumps and all, so the gluten stays relaxed, and from enough leavening: baking powder, or buttermilk with baking soda. Letting the batter rest helps too. Diner pancakes are cooked on a buttered griddle until bubbles pop on top, then flipped once."],
     n: "Pancakes",
     near: "pancakes",
     h1: "How to find good pancakes",
@@ -329,6 +340,7 @@ module.exports = [
   },
   {
     s: "waffles",
+    qa: ["What is the difference between Belgian and American waffles?", "Belgian waffles, as served in the US, are thick, with deep pockets and a light, crisp outside, often made with a yeast or whipped egg white batter. American waffles are thinner and denser, made from a batter like pancake batter. In Belgium, the Liege waffle is a sweet, chewy one studded with pearl sugar."],
     n: "Waffles",
     near: "waffles",
     h1: "How to find good waffles",
@@ -355,6 +367,7 @@ module.exports = [
   },
   {
     s: "chicken-and-waffles",
+    qa: ["Where did chicken and waffles come from?", "Chicken and waffles has roots in the Pennsylvania Dutch dish of waffles with stewed chicken and gravy, and in Black American cooking. A Harlem supper club served fried chicken and waffles to late-night jazz crowds in the 1930s, and Los Angeles made the pairing famous again in the 1970s. Syrup and hot sauce both work."],
     n: "Chicken and waffles",
     near: "chicken and waffles",
     h1: "How to find good chicken and waffles",
@@ -381,6 +394,7 @@ module.exports = [
   },
   {
     s: "biscuits-and-gravy",
+    qa: ["What is in sausage gravy?", "Southern sausage gravy is a white, peppery gravy made by browning crumbled pork breakfast sausage, stirring flour into the fat, then whisking in milk until thick, with plenty of black pepper. It is poured over split buttermilk biscuits, which should be flaky and tall. Some places also make red-eye gravy from ham drippings and coffee."],
     n: "Biscuits and gravy",
     near: "biscuits and gravy",
     h1: "How to find good biscuits and gravy",
@@ -407,6 +421,7 @@ module.exports = [
   },
   {
     s: "eggs-benedict",
+    qa: ["What is hollandaise sauce?", "Hollandaise is a warm, rich sauce of egg yolks whisked with melted butter and lemon juice until thick and creamy. On eggs Benedict it covers poached eggs and Canadian bacon or ham on a toasted English muffin. Variations swap in smoked salmon, crab cakes or spinach, which makes eggs Florentine. It should be smooth, never greasy or split."],
     n: "Eggs Benedict",
     near: "eggs Benedict",
     h1: "How to find good eggs Benedict",
@@ -433,6 +448,7 @@ module.exports = [
   },
   {
     s: "breakfast-burritos",
+    qa: ["What is in a breakfast burrito?", "A breakfast burrito wraps scrambled eggs, potatoes and cheese in a flour tortilla, usually with bacon, sausage or chorizo. In New Mexico, where it is said to have been popularized, it comes smothered in red or green chile; in Southern California it is handheld, with salsa. Many places will make it vegetarian with beans instead."],
     n: "Breakfast burritos",
     near: "breakfast burritos",
     h1: "How to find a good breakfast burrito",
@@ -459,6 +475,7 @@ module.exports = [
   },
   {
     s: "donuts",
+    qa: ["What is the difference between yeast and cake donuts?", "Yeast donuts are made from a raised dough, so they are light, airy and chewy, like glazed rings and filled donuts. Cake donuts are made from a sweet batter leavened with baking powder, denser and crumbly, like old-fashioned and sour cream donuts. Crullers use choux pastry. All of them are freshest early in the day."],
     n: "Donuts",
     near: "donuts",
     h1: "How to find good donuts",
@@ -485,6 +502,7 @@ module.exports = [
   },
   {
     s: "bakery",
+    qa: ["When should you go to a bakery?", "Early. Most bakeries bake overnight and fill their cases before opening, so the widest choice and freshest bread and pastries are there in the first hours of the morning. Popular items like croissants and specialty loaves often sell out by midday. Many bakeries also take preorders for whole cakes and large orders."],
     n: "Bakeries",
     near: "bakeries",
     h1: "How to find a good bakery",
@@ -513,6 +531,7 @@ module.exports = [
   /* ---- sweets and drinks -------------------------------------------------- */
   {
     s: "ice-cream",
+    qa: ["What is the difference between ice cream and gelato?", "Gelato has more milk and less cream than American ice cream, so it has less fat, and it is churned slowly to whip in less air, which makes it dense and silky. It is served slightly warmer, so flavors taste stronger. Frozen custard adds egg yolks, and soft serve is lighter and comes straight from the machine."],
     n: "Ice cream",
     near: "ice cream",
     h1: "How to find good ice cream",
@@ -568,6 +587,7 @@ module.exports = [
   },
   {
     s: "cheesecake",
+    qa: ["What is the difference between New York and Italian cheesecake?", "New York cheesecake is dense, rich and tangy, made with cream cheese, eggs and sour cream or heavy cream on a graham cracker crust. Italian cheesecake uses ricotta, so it is lighter, drier and a little grainy, often with citrus zest. Japanese cheesecake is a fluffy, souffle-like version, and Basque cheesecake is baked hot until scorched on top."],
     n: "Cheesecake",
     h1: "How to find good cheesecake",
     title: "How to Find Good Cheesecake Near You",
@@ -593,6 +613,7 @@ module.exports = [
   },
   {
     s: "crepes",
+    qa: ["What is the difference between sweet and savory crepes?", "In France, sweet crepes are made from wheat flour and filled with sugar, butter and lemon, chocolate hazelnut spread, jam or fruit. Savory galettes from Brittany use buckwheat flour, which makes them darker and nuttier, and are filled with ham, cheese and egg, called a galette complete. Creperies often serve them with hard cider."],
     n: "Crêpes",
     near: "crepes",
     h1: "How to find good crêpes",
@@ -619,6 +640,7 @@ module.exports = [
   },
   {
     s: "mochi",
+    qa: ["What is mochi made of?", "Mochi is made from glutinous rice, a short-grain sticky rice with no gluten despite the name, steamed and pounded, or from sweet rice flour, into a soft, stretchy dough. Daifuku is mochi filled with sweet red bean paste or fruit, and mochi ice cream wraps a ball of ice cream. The chewy, bouncy texture is the point."],
     n: "Mochi",
     h1: "How to find good mochi",
     title: "How to Find Good Mochi Near You",
@@ -644,6 +666,7 @@ module.exports = [
   },
   {
     s: "shaved-ice",
+    qa: ["What is the difference between shave ice and a snow cone?", "Hawaiian shave ice is shaved from a block of ice into fine, fluffy flakes that soak up flavored syrup, often over ice cream or sweet azuki beans, with a snowcap of condensed milk. A snow cone uses coarse crushed ice, so the syrup runs to the bottom. Korean bingsu and Taiwanese shaved ice add fruit, beans and mochi."],
     n: "Shaved ice",
     near: "shaved ice",
     h1: "How to find good shaved ice",
@@ -670,6 +693,7 @@ module.exports = [
   },
   {
     s: "dessert",
+    qa: ["How do you find a good dessert spot?", "Look for a place that makes its desserts in house, with a case that changes with the seasons rather than the same frozen cakes everywhere. A short menu done well usually beats a long one. Dessert-only spots such as bakeries, gelato shops and patisseries tend to stay busy after dinner, so check their hours before you go."],
     n: "Dessert",
     near: "dessert",
     h1: "How to find good dessert",
@@ -696,6 +720,7 @@ module.exports = [
   },
   {
     s: "coffee",
+    qa: ["What is the difference between a latte, a cappuccino and a flat white?", "All three are espresso with steamed milk. A latte has the most milk and a thin layer of foam. A cappuccino is smaller, with roughly equal parts espresso, steamed milk and thick foam. A flat white, from Australia and New Zealand, is small and strong, with silky microfoam and no thick foam layer on top."],
     n: "Coffee",
     near: "coffee shops",
     h1: "How to find a good coffee shop",
@@ -722,6 +747,7 @@ module.exports = [
   },
   {
     s: "matcha",
+    qa: ["What is the difference between matcha and green tea?", "Matcha is green tea grown in shade for a few weeks before harvest, then steamed, dried and stone-ground into a fine powder. You whisk the powder into water and drink the whole leaf, so it is stronger, more caffeinated and more vegetal than steeped green tea. Ceremonial grade is for drinking straight; culinary grade is for lattes."],
     n: "Matcha",
     h1: "How to find good matcha",
     title: "How to Find Good Matcha Near You",
@@ -747,6 +773,7 @@ module.exports = [
   },
   {
     s: "smoothies",
+    qa: ["Are smoothies healthy?", "It depends on what goes in. A smoothie made with whole fruit, greens, plain yogurt or protein and no added sugar can be a filling meal. Many shop smoothies use juice, sherbet, sweetened bases or honey, so a large one can carry as much sugar as a dessert. Ask what is in the base and choose a small size."],
     n: "Smoothies",
     near: "smoothies",
     h1: "How to find a good smoothie",
@@ -773,6 +800,7 @@ module.exports = [
   },
   {
     s: "acai-bowls",
+    qa: ["What is an acai bowl?", "An acai bowl is frozen acai, a purple palm berry from the Amazon, blended thick with banana or other fruit and served in a bowl topped with granola, sliced fruit, coconut and honey or nut butter. In Brazil acai is often eaten as a dense frozen treat. Bowls can be high in sugar, so ask about sweetened bases."],
     n: "Açaí bowls",
     near: "açaí bowls",
     h1: "How to find a good açaí bowl",
@@ -801,6 +829,7 @@ module.exports = [
   /* ---- comfort and casual ----------------------------------------------- */
   {
     s: "mac-and-cheese",
+    qa: ["What cheese is used in mac and cheese?", "Sharp cheddar is the classic, for its tang and color, often mixed with a smooth melter like Gruyere, Monterey Jack, fontina or American cheese, which keeps the sauce creamy. Southern baked mac and cheese is set with eggs and milk and cut into squares; stovetop versions use a cheese sauce. A crunchy breadcrumb top is common."],
     n: "Mac and cheese",
     near: "mac and cheese",
     h1: "How to find good mac and cheese",
@@ -827,6 +856,7 @@ module.exports = [
   },
   {
     s: "wraps",
+    qa: ["What is the difference between a wrap and a burrito?", "A burrito is a Mexican-American dish: a flour tortilla wrapped around rice, beans, meat and salsa, usually served warm. A wrap is a broader cafe and deli term for any sandwich filling, like chicken Caesar, turkey or falafel, rolled in a flatbread or tortilla and often served cold. Lavash, pita and spinach tortillas are common wraps."],
     n: "Wraps",
     near: "wraps",
     h1: "How to find a good wrap",
@@ -853,6 +883,7 @@ module.exports = [
   },
   {
     s: "grain-bowls",
+    qa: ["What is a grain bowl?", "A grain bowl is a one-bowl meal built on a base of grains like brown rice, quinoa, farro or barley, topped with roasted or raw vegetables, a protein such as chicken, tofu, salmon or eggs, and a dressing or sauce. Many places let you build your own, which makes it easy to eat vegetarian, vegan or gluten-free."],
     n: "Grain bowls",
     near: "healthy bowls",
     h1: "How to find a good grain bowl",
@@ -879,6 +910,7 @@ module.exports = [
   },
   {
     s: "chili",
+    qa: ["Does chili have beans?", "Texas says no: a bowl of red is chunks of beef simmered in a dried-chile sauce, with no beans or tomatoes. Most other American chili adds beans, tomatoes and ground beef. Cincinnati chili is a thin, spiced meat sauce with cinnamon and allspice, served over spaghetti and topped with shredded cheddar, onions or beans."],
     n: "Chili",
     h1: "How to find good chili",
     title: "How to Find Good Chili Near You",
@@ -904,6 +936,7 @@ module.exports = [
   },
   {
     s: "gumbo",
+    qa: ["What is the difference between gumbo and jambalaya?", "Gumbo is a Louisiana stew served over rice: it starts with a dark roux of flour and fat, plus onion, celery and bell pepper, and is thickened with okra or file powder. Jambalaya cooks the rice in the pot with the meat and seafood, more like a paella. Both often include andouille sausage, chicken or shrimp."],
     n: "Gumbo",
     h1: "How to find good gumbo",
     title: "How to Find Good Gumbo Near You",
@@ -929,6 +962,7 @@ module.exports = [
   },
   {
     s: "jambalaya",
+    qa: ["What is the difference between Creole and Cajun jambalaya?", "Creole jambalaya, from New Orleans, is red: it adds tomatoes to the rice, chicken, sausage and seafood. Cajun jambalaya, from the countryside, has no tomatoes and gets its brown color from browning the meat, usually pork, chicken and andouille, in a cast-iron pot. Both start with onion, celery and bell pepper."],
     n: "Jambalaya",
     h1: "How to find good jambalaya",
     title: "How to Find Good Jambalaya Near You",
@@ -954,6 +988,7 @@ module.exports = [
   },
   {
     s: "po-boys",
+    qa: ["What is a po' boy?", "A po' boy is a New Orleans sandwich on light, crackly-crusted French bread, usually filled with fried shrimp or oysters, or roast beef in gravy called debris. Ordered dressed, it comes with lettuce, tomato, pickles and mayonnaise. The name is often traced to free sandwiches a local restaurant gave striking streetcar workers in 1929."],
     n: "Po' boys",
     near: "po' boys",
     h1: "How to find a good po' boy",
@@ -980,6 +1015,7 @@ module.exports = [
   },
   {
     s: "beignets",
+    qa: ["What are beignets?", "Beignets are square pillows of fried yeast dough, puffed and hollow inside, served hot under a thick layer of powdered sugar. They came to Louisiana with French settlers and are the signature pastry of New Orleans, usually ordered in threes with cafe au lait made with chicory coffee. Expect powdered sugar on everything."],
     n: "Beignets",
     near: "beignets",
     h1: "How to find good beignets",
@@ -1038,6 +1074,7 @@ module.exports = [
   /* ---- formats ------------------------------------------------------------ */
   {
     s: "buffet",
+    qa: ["How do you pick a good buffet?", "Look for steady turnover: a busy buffet refills trays often, so food has not sat under heat lamps for long. Hot food should be steaming and cold food on ice, with sneeze guards, clean serving spoons and staff watching the line. Going near the start of lunch or dinner service usually gets the freshest trays."],
     n: "Buffets",
     near: "buffets",
     h1: "How to find a good buffet",
@@ -1064,6 +1101,7 @@ module.exports = [
   },
   {
     s: "all-you-can-eat",
+    qa: ["What are the usual rules at all-you-can-eat restaurants?", "Most all-you-can-eat restaurants charge one set price per person with a time limit, often 90 minutes to two hours. Many charge extra for food left uneaten, so order a few plates at a time. The price usually differs for lunch, dinner, weekends and kids, and drinks and some premium items can cost extra."],
     n: "All-you-can-eat",
     near: "all-you-can-eat restaurants",
     h1: "How to find a good all-you-can-eat restaurant",
@@ -1090,6 +1128,7 @@ module.exports = [
   },
   {
     s: "food-trucks",
+    qa: ["How do you find food trucks near you?", "Most food trucks post their location and hours each day on social media, since they move around. They cluster at food truck parks, breweries, office districts at lunch, college campuses and weekend events, and many cities run regular food truck nights. Check before you go, because trucks can sell out or change plans with the weather."],
     n: "Food trucks",
     near: "food trucks",
     h1: "How to find good food trucks",
@@ -1116,6 +1155,7 @@ module.exports = [
   },
   {
     s: "food-halls",
+    qa: ["What is a food hall?", "A food hall is a large indoor market of independent food stalls sharing seating, often in a restored building. Unlike a mall food court of chains, it usually features local restaurants, bakeries, butchers and bars. It works well for groups that want different things, since everyone can order from a different counter and still eat together."],
     n: "Food halls",
     near: "food halls",
     h1: "How to find a good food hall",
@@ -1172,6 +1212,7 @@ module.exports = [
   },
   {
     s: "tapas",
+    qa: ["How do you order tapas?", "Tapas are small Spanish plates meant for sharing. Order two or three per person to start, then add more as you go. Classics include patatas bravas, garlic shrimp (gambas al ajillo), Spanish tortilla, croquetas and cured jamon. In parts of Spain, like Granada, a small tapa comes free with each drink; in the US they are ordered."],
     n: "Tapas",
     h1: "How to find good tapas",
     title: "How to Find Good Tapas Near You",
@@ -1197,6 +1238,7 @@ module.exports = [
   },
   {
     s: "pierogi",
+    qa: ["What are pierogi filled with?", "Pierogi are Polish half-moon dumplings, boiled and often pan-fried in butter with onions. The classic filling is ruskie, potato and farmer's cheese, followed by sauerkraut and mushroom, and meat. Sweet pierogi are filled with fruit or sweet cheese. They are served with sour cream, and pierogi is already plural in Polish."],
     n: "Pierogi",
     h1: "How to find good pierogi",
     title: "How to Find Good Pierogi Near You",
@@ -1222,6 +1264,7 @@ module.exports = [
   },
   {
     s: "cuban-sandwich",
+    qa: ["What is on a Cuban sandwich?", "A Cuban sandwich layers roast pork, ham, Swiss cheese, pickles and yellow mustard on Cuban bread, then presses it flat on a hot plancha until crisp. Tampa's version, from its cigar-factory era, adds Genoa salami, a nod to the city's Italian immigrants, while Miami's leaves it off. Both cities claim the sandwich as their own."],
     n: "Cuban sandwich",
     near: "Cuban sandwiches",
     h1: "How to find a good Cuban sandwich",
@@ -1248,6 +1291,7 @@ module.exports = [
   },
   {
     s: "shakshuka",
+    qa: ["What is shakshuka?", "Shakshuka is eggs poached in a simmering sauce of tomatoes, peppers, onion and garlic, spiced with cumin and paprika, cooked and served in the pan. It comes from North Africa, especially Tunisia and Libya, and is a breakfast staple in Israel. It is eaten with bread to mop up the sauce; green versions use spinach and herbs."],
     n: "Shakshuka",
     h1: "How to find good shakshuka",
     title: "How to Find Good Shakshuka Near You",

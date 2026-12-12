@@ -57,3 +57,10 @@ The same day `fetch-nearby-places.py` began dropping 35 yearly festivals and sho
 restaurants (`NOT_PLACES`; the Indiana State Fairgrounds page had listed a beer festival, the Akron Zoo page the
 National Hamburger Festival). That changed 54 venue pages a little: a count one lower, a listing gone, or a
 "more common here" ratio 0.1 different, since the national baseline moved.
+
+Dec 12, 2026: the last 171 held venues went up (the Dec 10 and Dec 11 runs had not run), the same way as Dec 9:
+taken out of `HELD`, then `finalize.py` and `fetch-nearby-places.py --only near-places`, 1,425 pages in all. They
+cover 28 states (27 in CA, 19 each in NY and FL, 17 in TX); the most of one kind was 27 hospitals, then 22 airports,
+21 malls, 20 museums and 19 race tracks. Each was checked again: none is within 0.3 miles of another page, and the
+fewest places to eat around one is 20 (Martinsville Speedway). `held.py` is now empty, so the next run needs a new
+wave, aimed first at WY, DE, RI, WV, AK, ID, NE and DC, which still have no venue page.

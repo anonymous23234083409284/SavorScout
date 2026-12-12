@@ -83,6 +83,7 @@ module.exports = [
   },
   {
     s: "taiwanese-food",
+    qa: ["What should you order at a Taiwanese restaurant?", "Beef noodle soup, the national dish and the benchmark, with a deep, beefy broth. Then lu rou fan, fatty braised pork over rice; five-spice popcorn chicken with fried basil; gua bao, a steamed bun with braised pork belly, pickled greens and peanut powder; and three-cup chicken. If they serve breakfast, order soy milk with youtiao."],
     n: "Taiwanese food",
     h1: "How to find good Taiwanese food",
     title: "How to Find Good Taiwanese Food Near You",
@@ -111,6 +112,7 @@ module.exports = [
   },
   {
     s: "cantonese-food",
+    qa: ["What should you order at a Cantonese restaurant?", "A steamed whole fish from the tank, finished with ginger, scallion and hot oil; a roast meat combination of char siu, roast duck and crispy pork over rice; beef chow fun with real wok hei; wonton noodle soup in a clear broth; and salt and pepper squid, which should be dry and crisp, not greasy."],
     n: "Cantonese food",
     h1: "How to find good Cantonese food",
     title: "How to Find Good Cantonese Food Near You",
@@ -139,6 +141,7 @@ module.exports = [
   },
   {
     s: "nepali-food",
+    qa: ["What should you order at a Nepali restaurant?", "Momo, hand-pleated dumplings with tomato-sesame achar — steamed first, then jhol momo in a spiced soup. Dal bhat is the everyday set meal of lentils, rice, vegetable curry, greens and pickle, often refilled on request. Add thukpa, a Himalayan noodle soup, sekuwa skewers, and Newari chatamari or bara if the menu has them."],
     n: "Nepali food",
     h1: "How to find good Nepali food",
     title: "How to Find Good Nepali Food Near You",
@@ -167,6 +170,7 @@ module.exports = [
   },
   {
     s: "pakistani-food",
+    qa: ["What should you order at a Pakistani restaurant?", "Chicken or goat karahi, cooked to order with tomato, ginger and green chilli and sold by the half or full kilo for sharing. Nihari, beef shank stewed overnight, often a weekend dish, with naan to scoop it. Seekh kebab from the grill, haleem, a thick porridge of wheat, lentils and meat, and strong, milky chai to finish."],
     n: "Pakistani food",
     h1: "How to find good Pakistani food",
     title: "How to Find Good Pakistani Food Near You",
@@ -195,6 +199,7 @@ module.exports = [
   },
   {
     s: "bangladeshi-food",
+    qa: ["What should you order at a Bangladeshi restaurant?", "A fish curry — hilsa, rui or pabda, whatever they have — because freshwater fish cooked in pungent mustard oil is the heart of the cuisine. Add a bhorta platter, several mashed vegetables or fish with plain rice; kacchi biryani, if it's on that day; garlicky dal; and mishti doi, sweet yoghurt, or roshogolla to finish."],
     n: "Bangladeshi food",
     h1: "How to find good Bangladeshi food",
     title: "How to Find Good Bangladeshi Food Near You",
@@ -223,6 +228,7 @@ module.exports = [
   },
   {
     s: "sri-lankan-food",
+    qa: ["What are hoppers?", "Hoppers are bowl-shaped Sri Lankan pancakes made from a fermented rice-and-coconut batter, crisp at the edges and soft in the middle, and they should be made to order. An egg hopper has an egg cooked into the base and is eaten with pol sambol and a curry. String hoppers are different: steamed nests of rice noodles."],
     n: "Sri Lankan food",
     h1: "How to find good Sri Lankan food",
     title: "How to Find Good Sri Lankan Food Near You",
@@ -251,6 +257,7 @@ module.exports = [
   },
   {
     s: "burmese-food",
+    qa: ["What is tea leaf salad?", "Burma's signature dish: fermented tea leaves mixed at the table with fried beans, peanuts, sesame, tomato, cabbage, garlic and chilli, so it is sour, crunchy and savoury at once. It's the essential order at a Burmese restaurant. Alongside it, try mohinga, the fish-and-lemongrass noodle soup that is the national breakfast, and ohn no khao swe."],
     n: "Burmese food",
     h1: "How to find good Burmese food",
     title: "How to Find Good Burmese Food Near You",
@@ -279,6 +286,7 @@ module.exports = [
   },
   {
     s: "cambodian-food",
+    qa: ["What is fish amok?", "Cambodia's national dish: fish in a coconut custard flavoured with kroeung, a fresh yellow paste built on lemongrass, steamed in banana leaf until just set. Fresh kroeung is the sign of a serious Cambodian kitchen. Kuy teav noodle soup, peppery lok lak beef and bai sach chrouk, grilled pork with broken rice, are worth ordering too."],
     n: "Cambodian food",
     h1: "How to find good Cambodian food",
     title: "How to Find Good Cambodian Food Near You",
@@ -307,6 +315,7 @@ module.exports = [
   },
   {
     s: "laotian-food",
+    qa: ["What should you order at a Lao restaurant?", "Larb — minced chicken, beef or pork with lime, fish sauce, herbs and toasted ground rice — with sticky rice from a woven basket. Then Lao papaya salad made with padaek, the fermented fish sauce; khao piak sen, a thick, chewy rice noodle soup; sai oua, herbal sausage with lemongrass and galangal; and ping gai, grilled chicken."],
     n: "Laotian food",
     h1: "How to find good Laotian food",
     title: "How to Find Good Laotian Food Near You",
@@ -335,6 +344,7 @@ module.exports = [
   },
   {
     s: "indonesian-food",
+    qa: ["What is beef rendang?", "Beef simmered for hours in coconut milk and spices until the liquid cooks away and the meat is coated in a dark, dry, intensely flavoured paste. Proper rendang is cooked dry rather than served as a saucy curry. Eat it with rice and sambal, and add nasi goreng, chicken satay over charcoal, gado-gado or soto ayam."],
     n: "Indonesian food",
     h1: "How to find good Indonesian food",
     title: "How to Find Good Indonesian Food Near You",
@@ -363,6 +373,7 @@ module.exports = [
   },
   {
     s: "hawaiian-food",
+    qa: ["What is a Hawaiian plate lunch?", "The everyday format of Hawaiian food: two scoops of rice, one scoop of soft, mayonnaise-heavy macaroni salad and a main — kalua pig with cabbage, chicken katsu, garlic shrimp or loco moco, which is rice, a hamburger patty, a fried egg and brown gravy. Spam musubi, poke and shave ice round out the counter."],
     n: "Hawaiian food",
     h1: "How to find good Hawaiian food",
     title: "How to Find Good Hawaiian Food Near You",
@@ -424,6 +435,7 @@ module.exports = [
   },
   {
     s: "uzbek-food",
+    qa: ["What is plov?", "Uzbekistan's national dish: rice cooked with lamb, carrots, onions and cumin in one large kazan, a heavy cauldron. It's made in big batches, so ask whether it is fresh today. Alongside it, order hand-pulled lagman noodles, samsa pastries baked in a tandoor, lamb shashlik with raw onion and vinegar, and manti, large steamed dumplings."],
     n: "Uzbek food",
     h1: "How to find good Uzbek food",
     title: "How to Find Good Uzbek Food Near You",
@@ -484,6 +496,7 @@ module.exports = [
   },
   {
     s: "russian-food",
+    qa: ["What should you order at a Russian restaurant?", "Pelmeni, small meat dumplings made in-house and served with sour cream; borscht with rye bread; blini, thin pancakes with sour cream and caviar or a meat or farmer cheese filling; beef stroganoff in a sour-cream mushroom sauce; and herring under a fur coat, layered with beets, potato and mayonnaise. Fresh dill should be everywhere."],
     n: "Russian food",
     h1: "How to find good Russian food",
     title: "How to Find Good Russian Food Near You",
@@ -512,6 +525,7 @@ module.exports = [
   },
   {
     s: "ukrainian-food",
+    qa: ["What should you order at a Ukrainian restaurant?", "Borscht with pampushky, soft rolls brushed with garlic and oil, is the essential pairing, and Ukrainian borscht is a national dish. Then varenyky, hand-pinched dumplings with potato and cheese, or cherry for dessert; holubtsi, cabbage rolls; chicken Kyiv; and deruny, potato pancakes with sour cream. Many Ukrainian churches sell handmade varenyky too."],
     n: "Ukrainian food",
     h1: "How to find good Ukrainian food",
     title: "How to Find Good Ukrainian Food Near You",
@@ -540,6 +554,7 @@ module.exports = [
   },
   {
     s: "hungarian-food",
+    qa: ["What is real Hungarian goulash?", "Gulyás is a beef soup rather than a thick stew: beef with sweet Hungarian paprika, potatoes and caraway, eaten with bread. The thick, saucy dish many Americans call goulash is closer to pörkölt. Paprika should be the main flavour. Also order chicken paprikash with nokedli dumplings and sour cream, stuffed cabbage and lángos."],
     n: "Hungarian food",
     h1: "How to find good Hungarian food",
     title: "How to Find Good Hungarian Food Near You",
@@ -568,6 +583,7 @@ module.exports = [
   },
   {
     s: "portuguese-food",
+    qa: ["What is bacalhau?", "Bacalhau is salt cod, Portugal's national obsession, with hundreds of preparations. The one to start with is bacalhau à Brás: shredded salt cod with eggs, onion and straw potatoes. A Portuguese kitchen that cooks it several ways is serious. Also look for grilled sardines in season, piri-piri chicken and pastéis de nata with scorched tops."],
     n: "Portuguese food",
     h1: "How to find good Portuguese food",
     title: "How to Find Good Portuguese Food Near You",
@@ -596,6 +612,7 @@ module.exports = [
   },
   {
     s: "irish-food",
+    qa: ["What should you order at an Irish pub?", "Fish and chips with battered cod or haddock, shepherd's or cottage pie, Irish stew with brown soda bread, bangers and mash with onion gravy, and a full Irish breakfast on a weekend — rashers, sausages, black and white pudding, eggs and beans. Bread baked in-house is a good sign, and stout should be poured in two stages."],
     n: "Irish food",
     near: "Irish pubs",
     h1: "How to find a good Irish pub and Irish food",
@@ -625,6 +642,7 @@ module.exports = [
   },
   {
     s: "moroccan-food",
+    qa: ["What should you order at a Moroccan restaurant?", "A tagine — chicken with preserved lemon and olives is the classic, lamb with prunes the sweet, rich one — with meat tender enough to pull apart with bread. Add couscous royale, steamed rather than boiled; pastilla, the flaky chicken-and-almond pie, if available; and harira, a tomato, lentil and chickpea soup. Finish with mint tea."],
     n: "Moroccan food",
     h1: "How to find good Moroccan food",
     title: "How to Find Good Moroccan Food Near You",
@@ -653,6 +671,7 @@ module.exports = [
   },
   {
     s: "egyptian-food",
+    qa: ["What is koshari?", "Egypt's national street dish: rice, lentils, pasta and chickpeas layered together and topped with a sharp tomato sauce and crisp fried onions. It's the essential first order at an Egyptian restaurant. Alongside it, try ful medames, slow-cooked fava beans; ta'ameya, falafel made with fava beans instead of chickpeas; and hawawshi, bread baked around spiced meat."],
     n: "Egyptian food",
     h1: "How to find good Egyptian food",
     title: "How to Find Good Egyptian Food Near You",
@@ -681,6 +700,7 @@ module.exports = [
   },
   {
     s: "israeli-food",
+    qa: ["What is sabich?", "An Iraqi-Israeli pita sandwich of fried aubergine, hard-boiled egg, hummus, salad and amba, the pickled mango sauce, often with schug, a green chilli paste. A place that makes sabich, amba and schug is cooking Israeli food rather than generic Mediterranean. Warm hummus served as a main and a spread of salatim are other good signs."],
     n: "Israeli food",
     h1: "How to find good Israeli food",
     title: "How to Find Good Israeli Food Near You",
@@ -709,6 +729,7 @@ module.exports = [
   },
   {
     s: "syrian-food",
+    qa: ["What should you order at a Syrian restaurant?", "Fried kibbeh, crisp bulgur shells stuffed with spiced lamb and pine nuts; muhammara, the red pepper, walnut and pomegranate molasses dip made with Aleppo pepper; a chicken shawarma plate with garlic toum and pickles; fattoush with toasted bread and sumac; and knafeh, warm cheese pastry in syrup, often from an in-house sweet counter."],
     n: "Syrian food",
     h1: "How to find good Syrian food",
     title: "How to Find Good Syrian Food Near You",
@@ -737,6 +758,7 @@ module.exports = [
   },
   {
     s: "armenian-food",
+    qa: ["What should you order at an Armenian restaurant?", "A khorovats platter — pork, lamb or chicken grilled on long skewers over coals — with grilled vegetables and fresh lavash. Then several lahmajun, thin flatbreads with minced meat, tomato and herbs, rolled up to eat; small baked manti with garlic yoghurt; dolma; and basturma, cured spiced beef, with eggs at breakfast."],
     n: "Armenian food",
     h1: "How to find good Armenian food",
     title: "How to Find Good Armenian Food Near You",
@@ -765,6 +787,7 @@ module.exports = [
   },
   {
     s: "iraqi-food",
+    qa: ["What is quzi?", "Quzi is an Iraqi celebration dish: lamb slow-cooked on a bed of spiced rice with nuts and raisins, the centrepiece of a feast. If it's on the menu, order it. Alongside it, look for samoon, the diamond-shaped bread baked in-house; Iraqi dolma, stuffed and cooked together in one pot; kubba; and masgouf, butterflied grilled carp."],
     n: "Iraqi food",
     h1: "How to find good Iraqi food",
     title: "How to Find Good Iraqi Food Near You",
@@ -793,6 +816,7 @@ module.exports = [
   },
   {
     s: "yemeni-food",
+    qa: ["What is mandi?", "Mandi is Yemen's signature rice dish: lamb or chicken slow-roasted until tender and served on fragrant spiced rice. Lamb mandi is the essential order. Alongside it, try fahsa or saltah, stews bubbling in a stone pot under a frothy fenugreek foam, with huge fresh flatbread, zhug, and spiced Yemeni coffee with cardamom and ginger."],
     n: "Yemeni food",
     h1: "How to find good Yemeni food",
     title: "How to Find Good Yemeni Food Near You",
@@ -821,6 +845,7 @@ module.exports = [
   },
   {
     s: "somali-food",
+    qa: ["Why is a banana served with Somali food?", "A banana on the side of a rice plate is a Somali tradition: you eat it with the rice, mixing sweetness into the spiced basmati bariis. Seeing one served is a good sign about the kitchen. The classic plate is slow-cooked goat with bariis and basbaas, a fresh green chilli sauce, with sambusa to start."],
     n: "Somali food",
     h1: "How to find good Somali food",
     title: "How to Find Good Somali Food Near You",
@@ -849,6 +874,7 @@ module.exports = [
   },
   {
     s: "haitian-food",
+    qa: ["What is griot?", "A beloved Haitian dish: pork shoulder marinated in sour orange and epis, the green seasoning of parsley, garlic and peppers, then braised and fried until crisp outside and tender inside. It comes with pikliz, a fiery pickled cabbage and Scotch bonnet slaw, and bannann peze, twice-fried plantains. Diri djon djon, black mushroom rice, is worth ordering too."],
     n: "Haitian food",
     h1: "How to find good Haitian food",
     title: "How to Find Good Haitian Food Near You",
@@ -877,6 +903,7 @@ module.exports = [
   },
   {
     s: "puerto-rican-food",
+    qa: ["What is mofongo?", "Fried green plantain mashed to order with garlic and chicharrón, served with shrimp or pork, sometimes in broth or stuffed. It's the dish to judge a Puerto Rican kitchen by. Also order pernil, slow-roasted pork shoulder with crackling, and arroz con gandules, ideally with pegao, the crisp rice from the bottom of the pot."],
     n: "Puerto Rican food",
     h1: "How to find good Puerto Rican food",
     title: "How to Find Good Puerto Rican Food Near You",
@@ -905,6 +932,7 @@ module.exports = [
   },
   {
     s: "dominican-food",
+    qa: ["What is la bandera?", "La bandera, 'the flag', is the Dominican lunch plate: white rice, red beans and stewed chicken or beef. A busy lunch service is the sign of a good Dominican spot. For breakfast, order mangú con los tres golpes — mashed green plantain with fried salami, cheese and eggs — and try chicharrón de pollo with tostones."],
     n: "Dominican food",
     h1: "How to find good Dominican food",
     title: "How to Find Good Dominican Food Near You",
@@ -933,6 +961,7 @@ module.exports = [
   },
   {
     s: "venezuelan-food",
+    qa: ["What is pabellón criollo?", "Venezuela's national dish: shredded beef, black beans, white rice and fried sweet plantain on one plate, and the balance between them is the test. Alongside it, order a reina pepiada arepa with chicken and avocado, a cachapa — a sweet fresh-corn pancake folded over queso de mano — and tequeños, cheese wrapped in dough and fried."],
     n: "Venezuelan food",
     h1: "How to find good Venezuelan food",
     title: "How to Find Good Venezuelan Food Near You",
@@ -961,6 +990,7 @@ module.exports = [
   },
   {
     s: "argentinian-food",
+    qa: ["What is an Argentine parrilla?", "A parrilla is a grill over wood or charcoal embers, and the restaurant built around it. Order a parrillada, a mixed grill for two or more, or a single cut like entraña (skirt) or vacío (flank) with fresh chimichurri of parsley, oregano, garlic, vinegar and oil. Start with baked beef empanadas, and finish with dulce de leche."],
     n: "Argentinian food",
     h1: "How to find good Argentinian food",
     title: "How to Find Good Argentinian Food Near You",
@@ -989,6 +1019,7 @@ module.exports = [
   },
   {
     s: "ecuadorian-food",
+    qa: ["What is encebollado?", "Ecuador's national hangover cure: a tuna and yuca soup topped with pickled red onions, eaten for breakfast or lunch. Ecuadorian ceviche differs from Peruvian too — soupier, often made with shrimp, and served with chifles and popcorn. Hornado, whole roast pork with llapingachos potato cakes, and bolón de verde are the other dishes to know."],
     n: "Ecuadorian food",
     h1: "How to find good Ecuadorian food",
     title: "How to Find Good Ecuadorian Food Near You",
@@ -1017,6 +1048,7 @@ module.exports = [
   },
   {
     s: "guatemalan-food",
+    qa: ["What is pepián?", "Pepián is Guatemala's national stew: chicken or beef in a thick sauce of toasted seeds, dried chillies and roasted tomato, served with rice and small, thick handmade tortillas. Also look for chuchitos, firm little tamales in corn husk; desayuno chapín, the breakfast of eggs, black beans, plantains, cream and cheese; and rellenitos for dessert."],
     n: "Guatemalan food",
     h1: "How to find good Guatemalan food",
     title: "How to Find Good Guatemalan Food Near You",
@@ -1045,6 +1077,7 @@ module.exports = [
   },
   {
     s: "honduran-food",
+    qa: ["What is a baleada?", "Honduras's everyday street food: a thick, soft handmade flour tortilla folded over refried beans, crema and crumbled cheese. Start with a baleada sencilla to judge the tortilla, then add eggs or meat. Plato típico — grilled steak, beans, rice, plantains, cream and cheese — and pescado frito with tajadas are the other dishes to order."],
     n: "Honduran food",
     h1: "How to find good Honduran food",
     title: "How to Find Good Honduran Food Near You",
@@ -1073,6 +1106,7 @@ module.exports = [
   },
   {
     s: "oaxacan-food",
+    qa: ["What is a tlayuda?", "A large, thin Oaxacan tortilla spread with asiento, unrefined pork lard, then beans, quesillo string cheese and grilled tasajo or cecina, toasted crisp over charcoal. It's often called a Oaxacan pizza. A kitchen with several moles — negro, rojo, coloradito, amarillo, verde — and chapulines on the menu is cooking Oaxacan food in earnest."],
     n: "Oaxacan food",
     h1: "How to find good Oaxacan food",
     title: "How to Find Good Oaxacan Food Near You",
@@ -1166,6 +1200,7 @@ module.exports = [
   },
   {
     s: "soul-food",
+    qa: ["What should you order at a soul food restaurant?", "Fried chicken seasoned to the bone with two or three sides — long-cooked collard greens and baked mac and cheese firm enough to cut, at minimum. Smothered pork chops in onion gravy, braised oxtails with rice and cornmeal-crusted catfish are the other mains to know, with fresh cornbread and peach cobbler or sweet potato pie."],
     n: "Soul food",
     near: "soul food",
     h1: "How to find good soul food",
@@ -1195,6 +1230,7 @@ module.exports = [
   },
   {
     s: "southern-food",
+    qa: ["What should you order at a Southern restaurant?", "Fried chicken with biscuits made from scratch, with honey or gravy; shrimp and grits, the Lowcountry classic, made with coarse stone-ground grits; country fried steak with cream gravy; a vegetable plate of seasonal sides like okra, butter beans and field peas; and whatever pie is fresh — pecan, chess, buttermilk or sweet potato."],
     n: "Southern food",
     near: "Southern food",
     h1: "How to find good Southern food",
@@ -1256,6 +1292,7 @@ module.exports = [
   },
   {
     s: "american-food",
+    qa: ["How can you tell if an American restaurant is good?", "A short menu, first: a long one with pasta, tacos, sushi rolls and burgers is buying most of it in. Order the burger medium and see whether it arrives medium, look for sides made that day, and check whether the menu changes with the seasons. A roast chicken, if there is one, is often the dish to order."],
     n: "American food",
     h1: "How to find a good American restaurant",
     title: "How to Find a Good American Restaurant Near You",
@@ -1284,6 +1321,7 @@ module.exports = [
   },
   {
     s: "tibetan-food",
+    qa: ["What should you order at a Tibetan restaurant?", "Steamed beef momo, hand-pleated dumplings, with the house sepen chilli sauce, then thenthuk, a hearty soup of flat hand-torn noodles with meat and vegetables. Shapale, crisp fried pockets of seasoned meat, and laphing, cold spicy mung bean noodles, are worth ordering too. Butter tea, salty and churned with butter, is worth trying once."],
     n: "Tibetan food",
     h1: "How to find good Tibetan food",
     title: "How to Find Good Tibetan Food Near You",
@@ -1312,6 +1350,7 @@ module.exports = [
   },
   {
     s: "trinidadian-food",
+    qa: ["What are doubles?", "Trinidad's breakfast street food: two soft pieces of fried bara holding curried channa, or chickpeas, topped with cucumber, tamarind and pepper sauce. Order them with slight pepper at first, because Trini pepper sauce is very hot. A queue on a weekend morning marks a good doubles and roti shop; curry goat roti and pelau come next."],
     n: "Trinidadian food",
     h1: "How to find good Trinidadian food",
     title: "How to Find Good Trinidadian Food Near You",
@@ -1340,6 +1379,7 @@ module.exports = [
   },
   {
     s: "nigerian-food",
+    qa: ["What should you order at a Nigerian restaurant?", "Smoky party jollof rice with chicken and dodo, fried plantain; egusi, a ground melon seed soup with greens, palm oil and meat, with fresh pounded yam, eba or amala to scoop it by hand; suya, thin beef skewers rubbed with peanut-chilli yaji; and goat pepper soup, thin, fiery and aromatic. Finish with puff-puff."],
     n: "Nigerian food",
     h1: "How to find good Nigerian food",
     title: "How to Find Good Nigerian Food Near You",
@@ -1368,6 +1408,7 @@ module.exports = [
   },
   {
     s: "asian-fusion-food",
+    qa: ["What makes good Asian fusion food?", "A clear starting point: good fusion begins with one cuisine — Korean, Filipino, Japanese — and builds from it, rather than mixing everything at once. Look for technique you can taste, like sauces built from scratch and real wok heat, a short menu, and balance beyond sweet. Order the dish the chef is known for, plus something rice- or noodle-based."],
     n: "Asian fusion food",
     near: "Asian fusion",
     h1: "How to find good Asian fusion food",

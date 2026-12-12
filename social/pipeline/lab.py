@@ -76,6 +76,14 @@ CAMP = {}
 for _f in ("campuses.json", "campuses-more.json"):
     for _c in jload(os.path.join(DATA, _f), []):
         CAMP[_c["s"]] = _c
+# Dec 12: the site's third campus file (708 small colleges) only for names and map points, so a list of small
+# schools (NESCAC, senior military colleges) gets its maps. Kept out of CAMP: in CAMP they changed the candidates
+# (Caltech, in it, joined the guess rounds).
+CAMP3 = {_c["s"]: _c for _c in jload(os.path.join(DATA, "campuses-third.json"), []) if _c["s"] not in CAMP}
+
+
+def camp(slug):
+    return CAMP.get(slug) or CAMP3.get(slug, {})
 SCENE = {k[7:]: v for k, v in jload(os.path.join(DATA, "food-scene.json"), {}).get("pages", {}).items()
          if k.startswith("campus/")}
 NAMES = jload(os.path.join(HERE, "social-names.json"), {})
@@ -138,7 +146,16 @@ RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
 # Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
 # "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
-EXTRA_NAMES.update({"indiana-university-northwest": "IU Northwest", "minnesota-state-university-moorhead": "Minnesota State Moorhead", "austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "west-texas-a-and-m-university": "West Texas A&M", "georgia-college-and-state-university": "Georgia College", "st-thomas-university": "St. Thomas (Florida)", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+EXTRA_NAMES.update({"st-lawrence-university": "St. Lawrence", "virginia-military-institute": "VMI",
+    "citadel-military-college-of-south-carolina": "The Citadel", "amherst-college": "Amherst", "williams-college": "Williams",
+    "middlebury-college": "Middlebury", "bowdoin-college": "Bowdoin", "bates-college": "Bates", "colby-college": "Colby",
+    "connecticut-college": "Conn College", "hamilton-college": "Hamilton", "trinity-college": "Trinity (Conn.)",
+    "dickinson-college": "Dickinson", "franklin-and-marshall-college": "Franklin & Marshall", "gettysburg-college": "Gettysburg",
+    "bryn-mawr-college": "Bryn Mawr", "swarthmore-college": "Swarthmore", "haverford-college": "Haverford",
+    "mcdaniel-college": "McDaniel", "muhlenberg-college": "Muhlenberg", "ursinus-college": "Ursinus",
+    "union-college": "Union", "vassar-college": "Vassar", "hobart-william-smith-colleges": "Hobart and William Smith",
+    "skidmore-college": "Skidmore", "bard-college": "Bard", "clarkson-university": "Clarkson",
+    "indiana-university-northwest": "IU Northwest", "minnesota-state-university-moorhead": "Minnesota State Moorhead", "austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "west-texas-a-and-m-university": "West Texas A&M", "georgia-college-and-state-university": "Georgia College", "st-thomas-university": "St. Thomas (Florida)", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
     "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
     "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
     "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
@@ -194,7 +211,7 @@ def short(slug):
     for table in (EXTRA_NAMES, RANK_NAMES, NAMES):
         if slug in table:
             return table[slug]
-    c = CAMP.get(slug, {})
+    c = camp(slug)
     n = c.get("n") or slug.replace("-", " ").title()
     n = re.sub(r"\s*-\s*(Main Campus|Campus Immersion)$", "", n)
     n = re.sub(r"^The ", "", n)
@@ -858,6 +875,51 @@ NEW_GROUPS = [
      "Dragons, Phoenix or Thunderbirds school",
      ["drexel-university", "suny-cortland", "southern-utah-university", "elon-university",
       "minnesota-state-university-moorhead", "university-of-wisconsin-green-bay", "suny-oneonta"]),
+    # Dec 12: seven more for Dec 21-22. The six senior military colleges named in federal law (10 U.S.C. 2111a);
+    # the six schools that founded the WAC in 1962 and the six that founded the Big Sky in 1963; Big East football's
+    # first season, 1991 (Virginia Tech is in it and in the senior military list, so the two run on different days);
+    # NESCAC (all 11), the Liberty League (all 11) and the Centennial Conference (10 of 11: Washington College is not in
+    # our data). The small colleges' map points come from campuses-third.json (CAMP3). Not yet: ECAC Hockey (Yale, its
+    # #1, topped Dec 17), the Patriot League (Army and Navy are not in our data), basketball's blue bloods (Indiana,
+    # its #1, is a recent #1).
+    ("group:senior-military", "famous", "Which senior military college", "Senior military colleges",
+     "The {n} senior military colleges", "Send this to a friend at another senior military college.",
+     "senior military college",
+     ["texas-a-and-m-university-college-station", "virginia-polytechnic-institute-and-state-university",
+      "virginia-military-institute", "citadel-military-college-of-south-carolina", "norwich-university",
+      "university-of-north-georgia"]),
+    ("conf:wac-1962", "conference", "Which original WAC school", "The original WAC",
+     "The {n} schools that founded the WAC in 1962", "Send this to your friend at another original WAC school.",
+     "original WAC school",
+     ["university-of-arizona", "arizona-state-university-campus-immersion", "brigham-young-university",
+      "university-of-new-mexico-main-campus", "university-of-utah", "university-of-wyoming"]),
+    ("conf:big-sky-1963", "conference", "Which original Big Sky school", "The original Big Sky",
+     "The {n} schools that founded the Big Sky in 1963", "Send this to your friend at another original Big Sky school.",
+     "original Big Sky school",
+     ["gonzaga-university", "university-of-idaho", "idaho-state-university", "the-university-of-montana",
+      "montana-state-university", "weber-state-university"]),
+    ("conf:big-east-football-1991", "conference", "Which 1991 Big East football school", "Big East football, 1991",
+     "The {n} schools of Big East football's first season, 1991", "Send this to your friend at another old Big East school.",
+     "1991 Big East football school",
+     ["boston-college", "university-of-miami", "university-of-pittsburgh-pittsburgh-campus",
+      "rutgers-university-new-brunswick", "syracuse-university", "temple-university",
+      "virginia-polytechnic-institute-and-state-university", "west-virginia-university"]),
+    ("conf:nescac", "conference", "Which NESCAC school", "NESCAC schools", "All {n} NESCAC schools",
+     "Send this to your friend at another NESCAC school.", "NESCAC school",
+     ["amherst-college", "bates-college", "bowdoin-college", "colby-college", "connecticut-college",
+      "hamilton-college", "middlebury-college", "trinity-college", "tufts-university", "wesleyan-university",
+      "williams-college"]),
+    ("conf:liberty", "conference", "Which Liberty League school", "Liberty League schools", "All {n} Liberty League schools",
+     "Send this to your friend at another Liberty League school.", "Liberty League school",
+     ["bard-college", "clarkson-university", "hobart-william-smith-colleges", "ithaca-college",
+      "rensselaer-polytechnic-institute", "rochester-institute-of-technology", "university-of-rochester",
+      "st-lawrence-university", "skidmore-college", "union-college", "vassar-college"]),
+    ("conf:centennial", "conference", "Which Centennial Conference school", "Centennial Conference schools",
+     "{n} Centennial Conference schools", "Send this to your friend at another Centennial school.",
+     "Centennial Conference school",
+     ["bryn-mawr-college", "dickinson-college", "franklin-and-marshall-college", "gettysburg-college",
+      "haverford-college", "johns-hopkins-university", "mcdaniel-college", "muhlenberg-college",
+      "swarthmore-college", "ursinus-college"]),
 ]
 
 def all_groups():
@@ -1644,7 +1706,7 @@ def tease_name(slug, g):
     if place and place.lower() in n.lower():
         if slug in ACRONYMS:
             return ACRONYMS[slug]
-        full = re.sub(r"\s*-\s*(Main Campus|Campus Immersion)$", "", CAMP.get(slug, {}).get("n", n))
+        full = re.sub(r"\s*-\s*(Main Campus|Campus Immersion)$", "", camp(slug).get("n", n))
         full = re.sub(r"^The (University of )", r"\1", full)    # "it's not the University of Alabama", not "The"
         return "the " + full if full.startswith("University of ") else full
     return n
@@ -2089,9 +2151,9 @@ def cmd_maps(date):
             slug = s.get("map")
             base = (slug or "").split("@")[0]
             wants_street = street_metric and s.get("style") == "rank"     # a street video's hook shares #1's map
-            if slug and (slug not in seen or (wants_street and '"' not in seen[slug])) and base in CAMP:
+            if slug and (slug not in seen or (wants_street and '"' not in seen[slug])) and camp(base).get("lat"):
                 street = (SCENE.get(base, {}).get("st") or [[None]])[0][0] if street_metric and s.get("style") == "rank" else None
-                seen[slug] = f"{slug} {CAMP[base]['lat']} {CAMP[base]['lng']}" + (f' "{street}"' if street else " --mile" if slug.endswith("@mile") else "")
+                seen[slug] = f"{slug} {camp(base)['lat']} {camp(base)['lng']}" + (f' "{street}"' if street else " --mile" if slug.endswith("@mile") else "")
     print("\n".join(seen.values()))
 
 

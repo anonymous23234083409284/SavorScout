@@ -366,6 +366,45 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
 - **Next:** the Big East on Dec 20; the mid-Atlantic once its #1 is not a fresh repeat; and the schools of recent
   Heisman winners after the Dec 12 ceremony (check the winner first).
 
+## Lessons from the Dec 12 run
+
+- **The Dec 11 run never ran, and Dec 12's started late:** the session sat idle while both scheduled runs queued.
+  Two posts missed their slots without ever reaching Buffer (land-grant, Dec 12 at 12:22 pm, and Huskies, Dec 11b);
+  `topup` reports these as "never scheduled and its time has passed". They were moved to the next day with free
+  slots, Dec 20b (4:48 and 7:51 pm), rather than squeezed into a day already full. Dec 12's run then built two days
+  (Dec 20 + 20b and Dec 21 + 21b), so the batches run through Dec 21 again.
+- **YouTube took 2 posts a day on Dec 12 and 13**, not 3. `topup` already treats a YouTube refusal as "not a full
+  queue" and goes on; TikTok and Instagram still get all six.
+- **Dec 20 (a Sunday)** runs Houston (12:20), Hawks (3:16, #1 Hunter 388), Devils and Demons (6:19, #1 DePaul 488)
+  and the mythical-creature names (9:23, Dragons, Phoenix and Thunderbirds, #1 Drexel 135), with Dec 20b's
+  land-grant and Huskies. Tracks disco-123, 126, 129 and 132; 20b keeps 120 and 117. Keiser is left out of the Hawks:
+  its Seahawks play at its West Palm Beach campus and our data has only its Fort Lauderdale address.
+- **Dec 21 is all new groups:** the WAC's six 1962 founders (12:23, #1 Arizona 84, hint "it's not Utah"), the six
+  senior military colleges (3:20, #1 Virginia Tech 64, hint "it's not Texas A&M"), the Centennial Conference (6:21,
+  10 of 11, #1 Johns Hopkins 76) and all 11 NESCAC schools (9:22, #1 Amherst 46). Dec 21b: the Big Sky's six 1963
+  founders (4:50, #1 Gonzaga 38) and all 11 Liberty League schools (7:51, #1 Union 23). Tracks disco-102, 105, 108
+  and 111; 21b disco-114 and 135. Each b post sits 90+ minutes from every main post.
+- **A list row is on screen too:** Norwich (1 place, the senior military list) and Wyoming (14, the WAC list) count as
+  shown that day, so no other video on Dec 21 or 21b may name them. Big East football's 1991 line-up shares
+  Virginia Tech with the senior military colleges, so it waits for Dec 22.
+- **Small colleges now have names and map points:** the NESCAC, Liberty League, Centennial and senior military lists
+  need schools that are only in `campuses-third.json` (708 small colleges). `lab.py` reads it as `CAMP3`, used
+  through `camp(slug)` for names and map points only. Loading it into `CAMP` changed the day's candidates (Caltech
+  joined the guess rounds), so it stays separate; the candidate list was the same before and after.
+- **Write the say text for the ear:** Utah's busiest street shows as "S 1300 E" on screen, and its say line spells
+  it out as "Busiest food street: 1300 East"; the NESCAC list says "Trinity, 13" while the screen keeps
+  "Trinity (Conn.)".
+- **A clip can be shorter than Pexels says:** the 21b build stopped on Pexels 4828264 (4.6 s; the scene needs 5.9 s),
+  which the search listed as long enough. Adding it to the batch's `used-clips.json` and `rejected-clips.json` and
+  building again picked another.
+- **A printed liner is a logo:** the WAC list's first clip (40304286, a tray of fried snacks) sat on a paper liner
+  with a printed mark, seen only at full size. Repicked by eye to eggplants in a bowl (37489515). The senior military
+  clip from the same shoot (40304285) never shows the liner, so it stays.
+- **ElevenLabs still has 64 characters** until the Dec 15 reset, so Dec 20, 21 and 21b use the local voice.
+- **Waiting:** Big East football 1991 (Dec 22), ECAC Hockey (Yale #1, which topped Dec 17: after Dec 31), the
+  basketball blue bloods (Indiana #1, a recent #1) and the schools of recent Heisman winners (check the Dec 12
+  winner first).
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

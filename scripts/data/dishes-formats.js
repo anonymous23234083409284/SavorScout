@@ -10,6 +10,7 @@ module.exports = [
   /* ---- seafood ------------------------------------------------------------ */
   {
     s: "fish-and-chips",
+    qa: ["What fish is used for fish and chips?", "Cod and haddock are the classics: cod is mild and flaky, haddock slightly sweeter and firmer. Some shops use pollock, halibut or hake. The fish is dipped in a batter, often made with beer for a lighter crunch, fried until golden and served with thick-cut chips, malt vinegar, salt and tartar sauce or mushy peas."],
     n: "Fish and chips",
     near: "fish and chips",
     h1: "How to find good fish and chips",
@@ -36,6 +37,7 @@ module.exports = [
   },
   {
     s: "fish-tacos",
+    qa: ["What is a Baja fish taco?", "A Baja fish taco comes from Ensenada and the Baja California coast: strips of white fish, often cod or mahi-mahi, battered and fried, then tucked into a corn tortilla with shredded cabbage, a creamy white sauce, pico de gallo and a squeeze of lime. Grilled fish tacos are a lighter version of the same idea."],
     n: "Fish tacos",
     near: "fish tacos",
     h1: "How to find good fish tacos",
@@ -62,6 +64,7 @@ module.exports = [
   },
   {
     s: "ceviche",
+    qa: ["Is ceviche raw fish?", "Ceviche starts with raw fish or shellfish, but it is not served plain. It is cured in lime or other citrus juice, which firms the flesh and turns it opaque, much as heat would. Peruvian ceviche is mixed with red onion and chili and served with sweet potato and corn, while Mexican versions often add tomato and cilantro."],
     n: "Ceviche",
     h1: "How to find good ceviche",
     title: "How to Find Good Ceviche Near You",
@@ -117,6 +120,7 @@ module.exports = [
   },
   {
     s: "seafood-boil",
+    qa: ["What comes in a seafood boil?", "A seafood boil is shellfish cooked in a big pot of seasoned water, then poured out on the table to eat with your hands. Shrimp, crawfish, crab legs, clams and mussels are common, with corn on the cob, red potatoes and smoked sausage. Many places let you choose the spice level and a garlic butter sauce."],
     n: "Seafood boil",
     near: "seafood boil",
     h1: "How to find a good seafood boil",
@@ -172,6 +176,7 @@ module.exports = [
   },
   {
     s: "clam-chowder",
+    qa: ["What is the difference between New England and Manhattan clam chowder?", "New England clam chowder is the creamy one: clams, potatoes, onions and salt pork or bacon in a milk or cream broth. Manhattan clam chowder swaps the dairy for a tomato broth with more vegetables, so it is red and thinner. Rhode Island makes a clear version with neither cream nor tomato."],
     n: "Clam chowder",
     near: "clam chowder",
     h1: "How to find good clam chowder",
@@ -198,6 +203,7 @@ module.exports = [
   },
   {
     s: "shrimp-and-grits",
+    qa: ["Where does shrimp and grits come from?", "Shrimp and grits started as a simple breakfast in the Lowcountry of South Carolina and coastal Georgia, where shrimp were plentiful. Chefs turned it into a dinner dish in the 1980s. It usually means creamy stone-ground grits, often with cheese, topped with sauteed shrimp, bacon or andouille and a pan sauce of peppers and onions."],
     n: "Shrimp and grits",
     near: "shrimp and grits",
     h1: "How to find good shrimp and grits",
@@ -224,6 +230,7 @@ module.exports = [
   },
   {
     s: "crab",
+    qa: ["What kinds of crab do restaurants serve?", "In the US the common ones are blue crab, steamed whole with spicy seasoning around the Chesapeake Bay or served soft-shell in spring; Dungeness on the West Coast; snow and king crab legs from Alaska; and stone crab claws in Florida, served cold with mustard sauce. Crab cakes are usually blue crab or Dungeness."],
     n: "Crab",
     h1: "How to find good crab",
     title: "How to Find Good Crab Near You",
@@ -249,6 +256,7 @@ module.exports = [
   },
   {
     s: "lobster",
+    qa: ["How do you eat a whole lobster?", "Twist off the claws, crack them with a shell cracker and pull out the meat. Bend the tail back from the body until it snaps, push the meat out from the fan end and remove the dark vein. Dip everything in melted butter. The small walking legs hold sweet meat you can squeeze or suck out."],
     n: "Lobster",
     h1: "How to find good lobster",
     title: "How to Find Good Lobster Near You",
@@ -274,6 +282,7 @@ module.exports = [
   },
   {
     s: "fried-catfish",
+    qa: ["What is Southern fried catfish served with?", "Southern fried catfish is usually coated in seasoned cornmeal and fried until crisp, then served with hushpuppies, coleslaw, fries or white beans, plus tartar sauce, hot sauce and lemon wedges. Most catfish in restaurants is farm-raised, much of it in Mississippi, Alabama and Arkansas, which keeps the flavor clean and mild."],
     n: "Fried catfish",
     near: "fried catfish",
     h1: "How to find good fried catfish",
@@ -300,6 +309,7 @@ module.exports = [
   },
   {
     s: "mariscos",
+    qa: ["What is a mariscos restaurant?", "Mariscos means seafood in Spanish, and a mariscos restaurant serves Mexican seafood, often in the style of Sinaloa or Nayarit. Expect ceviche and aguachile, shrimp cocktails in a sweet and spicy tomato broth, tostadas piled with seafood, whole fried fish, and caldo de siete mares, a seafood soup. Many serve micheladas too."],
     n: "Mariscos",
     h1: "How to find good mariscos",
     title: "How to Find Good Mariscos Near You",
@@ -327,6 +337,7 @@ module.exports = [
   /* ---- sandwiches and American classics ------------------------------------ */
   {
     s: "hot-dogs",
+    qa: ["What is a Chicago-style hot dog?", "A Chicago-style hot dog is an all-beef frank on a poppy seed bun, dragged through the garden: yellow mustard, bright green relish, chopped onion, tomato slices, a pickle spear, sport peppers and a dash of celery salt. Ketchup is famously left off. Other cities have their own, like New York's dog with sauerkraut and onions."],
     n: "Hot dogs",
     near: "hot dogs",
     h1: "How to find a good hot dog",
@@ -353,6 +364,7 @@ module.exports = [
   },
   {
     s: "cheesesteak",
+    qa: ["What cheese goes on a Philly cheesesteak?", "Three are standard in Philadelphia: Whiz, the jarred cheese sauce, white American and provolone. The steak is thinly sliced ribeye, chopped and cooked on a flat-top grill, usually with fried onions, and piled into a long hoagie roll. Ordering 'wit' means with onions and 'witout' means without, so 'whiz wit' is Whiz with onions."],
     n: "Cheesesteak",
     near: "cheesesteaks",
     h1: "How to find a good cheesesteak",
@@ -379,6 +391,7 @@ module.exports = [
   },
   {
     s: "hot-chicken",
+    qa: ["How hot is Nashville hot chicken?", "It depends on the level you order. Nashville hot chicken is fried chicken brushed with a paste of frying fat and cayenne pepper, and most places offer levels from plain or mild up to extra hot, sometimes made with ghost peppers or Carolina Reapers. It is served on white bread with pickle chips to cool things down."],
     n: "Nashville hot chicken",
     near: "Nashville hot chicken",
     h1: "How to find good Nashville hot chicken",
@@ -405,6 +418,7 @@ module.exports = [
   },
   {
     s: "chicken-sandwich",
+    qa: ["What goes on a classic fried chicken sandwich?", "The classic Southern-style chicken sandwich is a fried, often buttermilk-brined chicken breast or thigh on a soft, buttered brioche or potato bun, with pickles and mayonnaise. Variations add a spicy coating, slaw, honey or hot sauce. Thigh meat stays juicier than breast, and a crust that stays crunchy under the sauce is a good sign."],
     n: "Chicken sandwich",
     near: "fried chicken sandwiches",
     h1: "How to find a good fried chicken sandwich",
@@ -431,6 +445,7 @@ module.exports = [
   },
   {
     s: "rotisserie-chicken",
+    qa: ["What is Peruvian rotisserie chicken?", "Pollo a la brasa is Peru's rotisserie chicken: a whole bird marinated in garlic, cumin, soy sauce, lime and spices, then roasted on a spit over charcoal or wood so the skin turns dark and crisp. It is served with fries and salad, plus green aji sauce, a creamy blend of chili, herbs and cheese or mayonnaise."],
     n: "Rotisserie chicken",
     near: "rotisserie chicken",
     h1: "How to find good rotisserie chicken",
@@ -457,6 +472,7 @@ module.exports = [
   },
   {
     s: "korean-fried-chicken",
+    qa: ["What makes Korean fried chicken different?", "Korean fried chicken is usually fried twice, which renders more fat from the skin and leaves a thin, glassy crust that stays crisp even under sauce. It comes plain, coated in a sweet and spicy gochujang glaze, or in soy garlic, and is often served with pickled radish cubes. Eating it with beer is called chimaek."],
     n: "Korean fried chicken",
     near: "Korean fried chicken",
     h1: "How to find good Korean fried chicken",
@@ -485,6 +501,7 @@ module.exports = [
   /* ---- Japanese and Korean formats ----------------------------------------- */
   {
     s: "katsu",
+    qa: ["What is katsu?", "Katsu is the Japanese word for a breaded cutlet: meat pounded thin, coated in flour, egg and panko breadcrumbs, then deep-fried. Tonkatsu is pork, the most common; chicken katsu is a popular alternative. It is served sliced with shredded cabbage, rice, miso soup and a thick, tangy tonkatsu sauce, or over rice with Japanese curry."],
     n: "Katsu",
     h1: "How to find good katsu",
     title: "How to Find Good Katsu Near You",
@@ -510,6 +527,7 @@ module.exports = [
   },
   {
     s: "tempura",
+    qa: ["What makes tempura different from other fried food?", "Tempura batter is made with ice-cold water, flour and sometimes egg, mixed only briefly so little gluten forms. That gives a thin, lacy coating rather than a thick crust. Shrimp and vegetables like sweet potato, kabocha squash and shiso leaves are fried in small batches and served with a light dipping broth and grated daikon."],
     n: "Tempura",
     h1: "How to find good tempura",
     title: "How to Find Good Tempura Near You",
@@ -535,6 +553,7 @@ module.exports = [
   },
   {
     s: "yakitori",
+    qa: ["What is yakitori?", "Yakitori is chicken grilled on bamboo skewers over charcoal, a staple of Japanese izakaya pubs. Nearly every part of the bird is used: thigh with scallion (negima), meatballs (tsukune), skin, hearts, gizzards and wings. Each skewer is seasoned either with salt (shio) or a sweet soy glaze (tare). Order a few at a time with a drink."],
     n: "Yakitori",
     h1: "How to find good yakitori",
     title: "How to Find Good Yakitori Near You",
@@ -618,6 +637,7 @@ module.exports = [
   },
   {
     s: "teriyaki",
+    qa: ["Why is teriyaki so common in Seattle?", "Seattle teriyaki began in 1976, when a Japanese immigrant opened a small shop selling grilled chicken thigh glazed in sweet soy sauce, sliced over white rice with a simple salad. Similar shops spread across the city and it became Seattle's everyday takeout. In Japan, teriyaki means fish or meat glazed with soy, mirin and sugar."],
     n: "Teriyaki",
     h1: "How to find good teriyaki",
     title: "How to Find Good Teriyaki Near You",
@@ -643,6 +663,7 @@ module.exports = [
   },
   {
     s: "okonomiyaki",
+    qa: ["What is okonomiyaki?", "Okonomiyaki is a savory Japanese pancake; the name means grilled as you like it. Osaka style mixes shredded cabbage, batter and fillings like pork belly, shrimp or squid, cooked on a griddle and topped with a sweet sauce, mayonnaise, seaweed flakes and bonito flakes. Hiroshima style layers the ingredients over a bed of noodles."],
     n: "Okonomiyaki",
     h1: "How to find good okonomiyaki",
     title: "How to Find Good Okonomiyaki Near You",
@@ -668,6 +689,7 @@ module.exports = [
   },
   {
     s: "soba",
+    qa: ["What is the difference between soba and udon?", "Soba are thin noodles made from buckwheat flour, often mixed with some wheat flour, with a nutty flavor and gray-brown color. Udon are thick, chewy and white, made from wheat. Soba is often served cold on a bamboo mat with a soy-based dipping sauce, or hot in broth. People with celiac disease should ask, because most soba contains wheat."],
     n: "Soba",
     h1: "How to find good soba",
     title: "How to Find Good Soba Near You",
@@ -723,6 +745,7 @@ module.exports = [
   },
   {
     s: "tteokbokki",
+    qa: ["Is tteokbokki spicy?", "Usually, yes. Tteokbokki is chewy, cylinder-shaped rice cakes simmered in a sauce of gochujang, Korean chili paste, with chili flakes, sugar and fish cake, so it is sweet and spicy. Milder versions include rose tteokbokki, made with cream, and gungjung tteokbokki, a soy-based royal court style with no chili. It is classic Korean street food."],
     n: "Tteokbokki",
     h1: "How to find good tteokbokki",
     title: "How to Find Good Tteokbokki Near You",
@@ -748,6 +771,7 @@ module.exports = [
   },
   {
     s: "sundubu",
+    qa: ["What is sundubu jjigae?", "Sundubu jjigae is a Korean stew of extra-soft, uncurdled tofu in a spicy broth made with chili flakes, served bubbling in a stone pot. It comes with seafood, beef, pork or vegetables, and you crack a raw egg into it while it is still boiling. Most places let you choose the spice level, and it comes with rice and banchan."],
     n: "Sundubu",
     near: "soft tofu stew",
     h1: "How to find good sundubu (Korean soft tofu stew)",
@@ -806,6 +830,7 @@ module.exports = [
   },
   {
     s: "peking-duck",
+    qa: ["How is Peking duck served?", "Peking duck is roasted until the skin is thin and crackling, then carved at the table or in the kitchen. You wrap slices of skin and meat in thin pancakes with scallion, cucumber and sweet bean sauce or hoisin. Many restaurants need it ordered in advance, and some serve the rest of the duck as a second course."],
     n: "Peking duck",
     near: "Peking duck",
     h1: "How to find good Peking duck",
@@ -832,6 +857,7 @@ module.exports = [
   },
   {
     s: "hand-pulled-noodles",
+    qa: ["What are hand-pulled noodles?", "Hand-pulled noodles, la mian in Chinese, are made by stretching and folding a ball of wheat dough again and again until it divides into long, even strands, often right in front of you. They are chewy and springy. Lanzhou beef noodle soup is the classic dish; biang biang noodles are wide, hand-pulled belts from Shaanxi."],
     n: "Hand-pulled noodles",
     near: "hand-pulled noodles",
     h1: "How to find good hand-pulled noodles",
@@ -858,6 +884,7 @@ module.exports = [
   },
   {
     s: "chinese-bbq",
+    qa: ["What is Cantonese barbecue?", "Cantonese barbecue, siu mei, is roast meat sold by weight or over rice, usually hanging in the shop window. The classics are char siu, sweet glazed roast pork; siu yuk, roast pork belly with crackling skin; and roast duck. Shops chop it to order, and a two-meat combination over rice with greens is a standard lunch."],
     n: "Chinese BBQ",
     near: "Chinese BBQ",
     h1: "How to find good Chinese BBQ (siu mei)",
@@ -884,6 +911,7 @@ module.exports = [
   },
   {
     s: "fried-rice",
+    qa: ["How is restaurant fried rice made?", "Restaurant fried rice uses cooked rice that has cooled, often from the day before, so the grains are dry and separate instead of mushy. It is tossed in a very hot wok with oil, egg, scallions and soy sauce, plus meat, shrimp or vegetables. The high heat gives it a light smoky flavor called wok hei."],
     n: "Fried rice",
     near: "fried rice",
     h1: "How to find good fried rice",
@@ -910,6 +938,7 @@ module.exports = [
   },
   {
     s: "pad-thai",
+    qa: ["What is in pad Thai?", "Pad Thai is stir-fried flat rice noodles with egg, tofu or shrimp, bean sprouts and garlic chives, in a sauce of tamarind, fish sauce and palm sugar that makes it sweet, sour and salty. It is topped with crushed peanuts and served with lime and chili flakes, so you can adjust the flavor at the table."],
     n: "Pad Thai",
     near: "pad Thai",
     h1: "How to find good pad Thai",
@@ -965,6 +994,7 @@ module.exports = [
   },
   {
     s: "bun-bo-hue",
+    qa: ["What is the difference between bun bo Hue and pho?", "Bun bo Hue is a spicy beef and pork noodle soup from Hue, central Vietnam's old imperial capital. Its broth is flavored with lemongrass, shrimp paste and chili oil, and it uses round, thick rice noodles. Pho has a clear, spiced beef broth and flat noodles. Bun bo Hue often includes pork hock and cubes of pork blood."],
     n: "Bún bò Huế",
     near: "bun bo hue",
     h1: "How to find good bún bò Huế",
@@ -991,6 +1021,7 @@ module.exports = [
   },
   {
     s: "spring-rolls",
+    qa: ["What is the difference between spring rolls and egg rolls?", "Spring rolls use a thin wrapper and come fresh or fried. Vietnamese fresh rolls are rice paper filled with shrimp, herbs and noodles, served cold with peanut sauce, and fried spring rolls are light and crisp. Egg rolls, an American Chinese invention, use a thicker wheat wrapper that fries up bubbly around cabbage and pork."],
     n: "Spring rolls",
     near: "spring rolls",
     h1: "How to find good spring rolls",
@@ -1019,6 +1050,7 @@ module.exports = [
   /* ---- South Asian -------------------------------------------------------- */
   {
     s: "biryani",
+    qa: ["What is the difference between biryani and pulao?", "Biryani layers partly cooked rice with marinated meat or vegetables, then cooks them together sealed on low heat, called dum, so the rice takes on saffron, fried onion and spice. Pulao cooks the rice and other ingredients together in one pot with milder spicing. Hyderabadi, Lucknowi and Kolkata biryani are well-known regional styles."],
     n: "Biryani",
     h1: "How to find good biryani",
     title: "How to Find Good Biryani Near You",
@@ -1044,6 +1076,7 @@ module.exports = [
   },
   {
     s: "dosa",
+    qa: ["What is a dosa?", "A dosa is a thin, crisp South Indian crepe made from a fermented batter of rice and black lentils, which gives it a slight sourness. The masala dosa is filled with spiced potatoes. Dosas come with sambar, a lentil and vegetable stew, and coconut chutney. Plain dosa batter has no wheat, but rava dosa is made with semolina."],
     n: "Dosa",
     h1: "How to find good dosa",
     title: "How to Find Good Dosa Near You",
@@ -1069,6 +1102,7 @@ module.exports = [
   },
   {
     s: "tandoori",
+    qa: ["What is a tandoor?", "A tandoor is a cylindrical clay oven, fired with charcoal, wood or gas, that reaches very high heat. Tandoori chicken is marinated in yogurt and spices, often colored red, and roasted on long skewers lowered inside it. Naan is slapped onto the hot inner wall, where it puffs and blisters in a minute or two."],
     n: "Tandoori",
     near: "tandoori chicken",
     h1: "How to find good tandoori",
@@ -1095,6 +1129,7 @@ module.exports = [
   },
   {
     s: "chaat",
+    qa: ["What is chaat?", "Chaat is a family of Indian street snacks that mix crunchy, soft, sweet, sour and spicy in one bite. Pani puri are hollow crisp shells filled with spiced water; bhel puri is puffed rice tossed with chutneys; samosa chaat is a samosa topped with chickpeas, yogurt and tamarind and mint chutneys. Most chaat is vegetarian."],
     n: "Chaat",
     h1: "How to find good chaat",
     title: "How to Find Good Chaat Near You",
@@ -1150,6 +1185,7 @@ module.exports = [
   },
   {
     s: "momos",
+    qa: ["What is the difference between momos and other dumplings?", "Momos are the dumplings of Tibet and Nepal, related to Chinese jiaozi and baozi. They are usually steamed, filled with spiced ground chicken, buffalo or vegetables with onion, garlic and ginger, and served with a fiery tomato and sesame chutney called achar. Jhol momos come in a soupy sauce, and kothey momos are pan-fried."],
     n: "Momos",
     near: "momos",
     h1: "How to find good momos",
@@ -1207,6 +1243,7 @@ module.exports = [
   /* ---- Middle Eastern and Caribbean -------------------------------------- */
   {
     s: "kebabs",
+    qa: ["What is the difference between shish kebab and doner kebab?", "Shish kebab is cubes of meat, often lamb or chicken, threaded on skewers and grilled. Doner kebab is meat stacked on a vertical rotisserie and shaved off as it turns, served in bread or on a plate; shawarma and gyros are its cousins. Adana kebab is spiced minced lamb pressed onto a wide, flat skewer."],
     n: "Kebabs",
     near: "kebabs",
     h1: "How to find good kebabs",
@@ -1233,6 +1270,7 @@ module.exports = [
   },
   {
     s: "hummus",
+    qa: ["What should good hummus taste like?", "Good hummus is very smooth and creamy, with a clear taste of tahini and chickpeas, bright lemon and a little garlic, never gritty or sour. Restaurants that make it fresh often serve it in a shallow bowl with olive oil, paprika or whole chickpeas on top and warm pita on the side, sometimes topped with spiced meat."],
     n: "Hummus",
     h1: "How to find good hummus",
     title: "How to Find Good Hummus Near You",
@@ -1258,6 +1296,7 @@ module.exports = [
   },
   {
     s: "mezze",
+    qa: ["What is mezze?", "Mezze is a spread of small dishes shared at the start of a meal across the Eastern Mediterranean and Middle East. Common ones include hummus, baba ghanoush, tabbouleh, labneh, stuffed grape leaves, falafel, olives and pickles, eaten with warm bread. Ordering several mezze and a grill plate to share is a good way to try a menu."],
     n: "Mezze",
     h1: "How to find good mezze",
     title: "How to Find Good Mezze Near You",
@@ -1283,6 +1322,7 @@ module.exports = [
   },
   {
     s: "jerk-chicken",
+    qa: ["What is jerk seasoning made of?", "Jerk seasoning is a Jamaican marinade built on Scotch bonnet peppers and allspice, called pimento in Jamaica, with scallions, thyme, garlic, ginger and often cinnamon and nutmeg. The chicken is marinated, then cooked slowly over pimento wood or in a steel drum grill so it picks up smoke. It comes with festival, bread or rice and peas."],
     n: "Jerk chicken",
     near: "jerk chicken",
     h1: "How to find good jerk chicken",
@@ -1309,6 +1349,7 @@ module.exports = [
   },
   {
     s: "oxtail",
+    qa: ["What does oxtail taste like?", "Oxtail is beef tail, cut into rounds of meat around a bone with plenty of collagen. Slow braising makes it rich, tender and gelatinous, with a deep beefy flavor. Jamaican oxtail is stewed with butter beans and allspice, Korean kkori gomtang is a clear soup, and Cuban rabo encendido braises it in a tomato and wine sauce."],
     n: "Oxtail",
     h1: "How to find good oxtail",
     title: "How to Find Good Oxtail Near You",
@@ -1334,6 +1375,7 @@ module.exports = [
   },
   {
     s: "roti",
+    qa: ["What is the difference between Indian and Caribbean roti?", "In India, roti is an everyday unleavened flatbread of whole wheat flour cooked on a griddle. In Trinidad and Guyana, roti also means a meal: a soft flatbread like dhalpuri, filled with ground split peas, wrapped around curried chicken, goat, potato or chickpeas. Buss up shut is flaky paratha roti, torn up and served with curry."],
     n: "Roti",
     h1: "How to find good Caribbean roti",
     title: "How to Find Good Roti Near You",
@@ -1361,6 +1403,7 @@ module.exports = [
   /* ---- Mexican canon ----------------------------------------------------- */
   {
     s: "mole",
+    qa: ["What is mole?", "Mole is a family of Mexican sauces made by grinding dried chiles with nuts, seeds, spices and often fruit or chocolate, then cooking them slowly for hours. Mole poblano from Puebla is dark and slightly sweet, and Oaxaca is known for its seven moles, from black to yellow. Mole is usually served over chicken or turkey with rice."],
     n: "Mole",
     h1: "How to find good mole",
     title: "How to Find Good Mole Near You",
@@ -1386,6 +1429,7 @@ module.exports = [
   },
   {
     s: "pozole",
+    qa: ["What is pozole?", "Pozole is a Mexican hominy stew: big, chewy kernels of nixtamalized corn simmered with pork or chicken. Pozole rojo uses a red chile broth, blanco is clear, and verde gets tomatillos and pumpkin seeds. It is served with shredded cabbage, radishes, onion, oregano, lime and tostadas on the side, and is a favorite at holidays."],
     n: "Pozole",
     h1: "How to find good pozole",
     title: "How to Find Good Pozole Near You",
@@ -1411,6 +1455,7 @@ module.exports = [
   },
   {
     s: "menudo",
+    qa: ["What is menudo?", "Menudo is a Mexican soup of beef tripe and hominy in a red chile broth, simmered for hours until the tripe is tender. It is a weekend tradition and a popular morning-after meal, so many places make it only on Saturdays and Sundays. It is served with chopped onion, oregano, lime and chile flakes, plus warm tortillas."],
     n: "Menudo",
     h1: "How to find good menudo",
     title: "How to Find Good Menudo Near You",
@@ -1436,6 +1481,7 @@ module.exports = [
   },
   {
     s: "carnitas",
+    qa: ["How are carnitas made?", "Carnitas are pork, usually shoulder, simmered slowly in its own lard for hours in a big copper pot, a style from Michoacan. The meat turns tender, then crisps at the edges as the fat gets hotter. It is chopped and sold by weight or in tacos with onion, cilantro, salsa verde and lime."],
     n: "Carnitas",
     h1: "How to find good carnitas",
     title: "How to Find Good Carnitas Near You",
@@ -1461,6 +1507,7 @@ module.exports = [
   },
   {
     s: "al-pastor",
+    qa: ["What is al pastor?", "Tacos al pastor are pork marinated in dried chiles, achiote and spices, stacked on a vertical spit called a trompo and shaved off as it turns, a technique that Lebanese immigrants brought to Mexico with shawarma. In Mexico City it is served on small corn tortillas with pineapple, onion, cilantro and salsa."],
     n: "Tacos al pastor",
     near: "tacos al pastor",
     h1: "How to find good tacos al pastor",
@@ -1487,6 +1534,7 @@ module.exports = [
   },
   {
     s: "burritos",
+    qa: ["What is a Mission-style burrito?", "The Mission-style burrito comes from San Francisco's Mission District: a huge flour tortilla, steamed so it stretches, filled with rice, beans, meat, cheese, salsa, sour cream and guacamole, then wrapped in foil. Burritos in northern Mexico are usually smaller and simpler, often just meat or beans and a little cheese in a thin tortilla."],
     n: "Burritos",
     near: "burritos",
     h1: "How to find a good burrito",
@@ -1513,6 +1561,7 @@ module.exports = [
   },
   {
     s: "enchiladas",
+    qa: ["What is the difference between enchiladas and burritos?", "Enchiladas are corn tortillas briefly fried, dipped in chile sauce and rolled around chicken, cheese or beef, then covered in more sauce and cheese and baked or served hot on a plate. Burritos use a large flour tortilla, wrapped tightly and eaten by hand. Enchiladas suizas come in a creamy green sauce."],
     n: "Enchiladas",
     near: "enchiladas",
     h1: "How to find good enchiladas",
@@ -1539,6 +1588,7 @@ module.exports = [
   },
   {
     s: "tortas",
+    qa: ["What is a torta?", "A torta is a Mexican sandwich on a crusty white roll, usually a bolillo or a softer telera, split, toasted and spread with beans, then filled with meat such as milanesa, carnitas or al pastor, plus avocado, tomato, onion, jalapenos and mayonnaise. Tortas ahogadas from Guadalajara are drowned in a spicy tomato sauce."],
     n: "Tortas",
     near: "tortas",
     h1: "How to find a good torta",
@@ -1565,6 +1615,7 @@ module.exports = [
   },
   {
     s: "chilaquiles",
+    qa: ["What are chilaquiles?", "Chilaquiles are a Mexican breakfast of fried tortilla pieces simmered briefly in red or green salsa until they soften at the edges. They are topped with crema, crumbled cheese and onion, and often a fried egg, shredded chicken or beef. Rojos use red chile salsa, verdes use tomatillo salsa, and beans usually come on the side."],
     n: "Chilaquiles",
     h1: "How to find good chilaquiles",
     title: "How to Find Good Chilaquiles Near You",
@@ -1590,6 +1641,7 @@ module.exports = [
   },
   {
     s: "carne-asada",
+    qa: ["What cut of beef is carne asada?", "Carne asada is usually skirt or flank steak, sometimes flap meat, marinated with lime or orange juice, garlic and spices and grilled over high heat, ideally charcoal. It is chopped for tacos and burritos or served as a plate with grilled onions, beans and tortillas. In northern Mexico, carne asada also means a backyard cookout."],
     n: "Carne asada",
     h1: "How to find good carne asada",
     title: "How to Find Good Carne Asada Near You",
@@ -1615,6 +1667,7 @@ module.exports = [
   },
   {
     s: "nachos",
+    qa: ["Where were nachos invented?", "Nachos were invented in 1943 in Piedras Negras, Mexico, across the border from Eagle Pass, Texas, by Ignacio 'Nacho' Anaya, who topped fried tortilla chips with melted cheese and pickled jalapenos for visitors. Today nachos range from that simple version to big platters with beans, meat, guacamole, sour cream and pico de gallo."],
     n: "Nachos",
     near: "nachos",
     h1: "How to find good nachos",
@@ -1641,6 +1694,7 @@ module.exports = [
   },
   {
     s: "churros",
+    qa: ["Where do churros come from?", "Churros are fried dough from Spain, piped through a fluted nozzle so the ridges turn crunchy. In Spain they are eaten for breakfast or late at night, dipped in thick hot chocolate. Mexican churros are rolled in cinnamon sugar and sometimes filled with cajeta or chocolate. Either way they should be crisp outside and soft inside."],
     n: "Churros",
     near: "churros",
     h1: "How to find good churros",
@@ -1667,6 +1721,7 @@ module.exports = [
   },
   {
     s: "quesadillas",
+    qa: ["Do quesadillas always have cheese?", "Not in Mexico City, where a quesadilla is a folded tortilla, often fresh blue corn masa, filled with anything from squash blossoms and huitlacoche to mushrooms or meat, and cheese costs extra. In most of Mexico and the US, a quesadilla is a tortilla folded around melted cheese, often Oaxaca cheese, and griddled until crisp."],
     n: "Quesadillas",
     near: "quesadillas",
     h1: "How to find good quesadillas",

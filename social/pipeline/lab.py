@@ -138,7 +138,7 @@ RANK_NAMES = {s: n for g in RANKINGS for n, s in g["members"]}
 
 # Clear short names (Nov 21): lists showed "California State" four times, "Wisconsin" six times, "Missouri" next to
 # "Mizzou", "North Carolina" for UNC Greensboro. Every school a viewer could misread gets the name students use.
-EXTRA_NAMES.update({"austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "west-texas-a-and-m-university": "West Texas A&M", "georgia-college-and-state-university": "Georgia College", "st-thomas-university": "St. Thomas (Florida)", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
+EXTRA_NAMES.update({"indiana-university-northwest": "IU Northwest", "minnesota-state-university-moorhead": "Minnesota State Moorhead", "austin-peay-state-university": "Austin Peay", "oregon-institute-of-technology": "Oregon Tech", "university-of-arkansas-at-little-rock": "UA Little Rock", "university-of-arkansas-fort-smith": "UA Fort Smith", "auburn-university-at-montgomery": "Auburn Montgomery", "university-of-louisiana-at-lafayette": "UL Lafayette", "university-of-louisiana-at-monroe": "UL Monroe", "university-of-michigan-dearborn": "UM-Dearborn", "university-of-michigan-flint": "UM-Flint", "university-of-minnesota-duluth": "Minnesota Duluth", "university-of-nebraska-at-omaha": "Nebraska Omaha", "university-of-nebraska-at-kearney": "Nebraska Kearney", "rutgers-university-camden": "Rutgers-Camden", "state-university-of-new-york-at-new-paltz": "SUNY New Paltz", "state-university-of-new-york-at-oswego": "SUNY Oswego", "the-university-of-tennessee-martin": "UT Martin", "texas-a-and-m-university-commerce": "East Texas A&M", "west-texas-a-and-m-university": "West Texas A&M", "georgia-college-and-state-university": "Georgia College", "st-thomas-university": "St. Thomas (Florida)", "texas-a-and-m-university-corpus-christi": "Texas A&M-Corpus Christi", "texas-a-and-m-university-kingsville": "Texas A&M-Kingsville", "colorado-state-university-pueblo": "CSU Pueblo", "texas-a-and-m-university-san-antonio": "Texas A&M-San Antonio", "the-university-of-texas-at-tyler": "UT Tyler", "texas-a-and-m-international-university": "Texas A&M International", "texas-a-and-m-university-college-station": "Texas A&M", "prairie-view-a-and-m-university": "Prairie View A&M", "embry-riddle-aeronautical-university-daytona-beach": "Embry-Riddle", "keiser-university-ft-lauderdale": "Keiser", "seminole-state-college-of-florida": "Seminole State", "florida-state-college-at-jacksonville": "FSC Jacksonville",
     "california-state-university-chico": "Chico State", "california-state-university-long-beach": "Long Beach State",
     "california-state-university-fresno": "Fresno State", "california-state-university-fullerton": "Cal State Fullerton",
     "california-state-university-bakersfield": "CSU Bakersfield", "california-state-university-channel-islands": "CSU Channel Islands",
@@ -830,6 +830,34 @@ NEW_GROUPS = [
      ["boston-college", "boston-university", "university-of-connecticut", "university-of-maine",
       "university-of-massachusetts-amherst", "university-of-massachusetts-lowell", "merrimack-college",
       "university-of-new-hampshire-main-campus", "northeastern-university", "university-of-vermont"]),
+    # Dec 12: three more team-name lists for Dec 20, checked against each school's athletics name. No school is in two
+    # of them or on screen in Dec 20b's land-grant and Huskies videos. Hawks: every team with a hawk in its name
+    # (Hawks, Hawkeyes, Jayhawks, RedHawks, Red Hawks, Redhawks, River Hawks, RiverHawks, Mountain Hawks, Crimson
+    # Hawks, Seahawks, Skyhawks, Warhawks, Fighting Hawks). Not in our data: Maryland Eastern Shore, Stonehill and
+    # Wagner. Keiser's Seahawks play at its West Palm Beach campus and our data has only its Fort Lauderdale address,
+    # so it is left out. Devils and Demons: Blue Devils, Sun Devils, Blue Demons, Demons and Demon Deacons (not in our
+    # data: Fredonia, Dickinson, Mississippi Valley State). Dragons, Phoenix and Thunderbirds are the mythical-creature
+    # names (Titans and Argonauts are gods and heroes, so not here; not in our data: Tiffin, Lane).
+    ("group:hawks", "famous", "Which Hawks school", "Hawks schools", "{n} schools with a hawk in the team name",
+     "Send this to a friend at another Hawks school.", "Hawks school",
+     ["cuny-hunter-college", "seattle-university", "university-of-iowa", "lehigh-university",
+      "indiana-university-of-pennsylvania-main-campus", "state-university-of-new-york-at-new-paltz",
+      "southeast-missouri-state-university", "university-of-wisconsin-whitewater", "university-of-massachusetts-lowell",
+      "university-of-north-carolina-wilmington", "university-of-louisiana-at-monroe", "northeastern-state-university",
+      "saint-joseph-s-university", "miami-university-oxford", "the-university-of-tennessee-martin", "university-of-kansas",
+      "indiana-university-northwest", "montclair-state-university", "university-of-north-dakota", "university-of-hartford",
+      "auburn-university-at-montgomery", "monmouth-university"]),
+    ("group:devils", "famous", "Which Devils or Demons school", "Devils and Demons schools",
+     "{n} schools with a devil or demon in the team name", "Send this to a friend at another Devils or Demons school.",
+     "Devils or Demons school",
+     ["depaul-university", "arizona-state-university-campus-immersion", "university-of-wisconsin-stout",
+      "central-connecticut-state-university", "northwestern-state-university-of-louisiana", "duke-university",
+      "wake-forest-university"]),
+    ("group:myth", "famous", "Which Dragons, Phoenix or Thunderbirds school", "Dragons, Phoenix and Thunderbirds schools",
+     "{n} schools whose teams are Dragons, Phoenix or Thunderbirds", "Send this to a friend whose team is a mythical creature.",
+     "Dragons, Phoenix or Thunderbirds school",
+     ["drexel-university", "suny-cortland", "southern-utah-university", "elon-university",
+      "minnesota-state-university-moorhead", "university-of-wisconsin-green-bay", "suny-oneonta"]),
 ]
 
 def all_groups():

@@ -391,8 +391,12 @@
    "video": "new-york-ny-countdown",
    "experiment": "g_city",
    "what": "countdown: New York colleges with 5,000+ students by w (#1 Touro 1478, tease Columbia (9th))",
-   "status": "posted",
-   "predicted": 850
+   "status": "drop",
+   "predicted": 850,
+   "views": 257,
+   "watch_s": 7.95,
+   "shares": 2,
+   "scored": "2026-12-12"
   },
   {
    "date": "2026-12-01",
@@ -621,6 +625,30 @@
    "what": "countdown: Pacific Northwest universities with 20,000+ students by w (#1 Portland State 119, tease Washington State (7th))",
    "status": "posted",
    "predicted": 2038
+  },
+  {
+   "date": "2026-12-20",
+   "video": "hawks-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 22 schools with a hawk in the team name by w (#1 Hunter College 388, tease Kansas (16th))",
+   "status": "posted",
+   "predicted": 567
+  },
+  {
+   "date": "2026-12-20",
+   "video": "devils-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 7 schools with a devil or demon in the team name by w (#1 DePaul 488, tease Duke (6th))",
+   "status": "posted",
+   "predicted": 3126
+  },
+  {
+   "date": "2026-12-20",
+   "video": "myth-countdown",
+   "experiment": "g_famous",
+   "what": "countdown: 7 schools whose teams are Dragons, Phoenix or Thunderbirds by w (#1 Drexel 135)",
+   "status": "posted",
+   "predicted": 656
   }
  ]
 }

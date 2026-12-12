@@ -1,0 +1,476 @@
+{
+ "date": "2026-12-20",
+ "videos": [
+  {
+   "id": "houston-tx-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/campus/tx",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "university-of-houston-downtown",
+     "text": "Which college in Houston has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UH.",
+     "say": "Which college in Houston has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "UH-Clear Lake",
+     "count": 0,
+     "sub": "Busiest food street: Bay Area Blvd",
+     "map": "university-of-houston-clear-lake",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Dead last: UH-Clear Lake. Zero restaurants. Pack a lunch."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Rice",
+     "count": 4,
+     "sub": "Busiest food street: Morningside Dr",
+     "map": "rice-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Rice. Just 4. Busiest food street: Morningside Drive."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Texas Southern",
+     "count": 7,
+     "sub": "Busiest food street: Blodgett St",
+     "map": "texas-southern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Texas Southern. Just 7. Busiest food street: Blodgett Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "UH",
+     "count": 20,
+     "sub": "Busiest food street: Scott St",
+     "map": "university-of-houston",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: UH. 20. Busiest food street: Scott Street."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "UH-Downtown",
+     "count": 114,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-houston-downtown",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: UH-Downtown. 114. More than the next three combined."
+    }
+   ],
+   "lab": {
+    "key": "city:Houston-TX",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "city:Houston-TX|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-123"
+  },
+  {
+   "id": "hawks-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "cuny-hunter-college",
+     "text": "Which Hawks school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Kansas.",
+     "say": "Which Hawks school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 14,
+     "style": "list",
+     "title": "22 schools with a hawk in the team name: the bottom 12",
+     "rows": [
+      [
+       "22",
+       "Monmouth",
+       "1"
+      ],
+      [
+       "20",
+       "University of Hartford",
+       "4"
+      ],
+      [
+       "20",
+       "Auburn Montgomery",
+       "4"
+      ],
+      [
+       "19",
+       "North Dakota",
+       "6"
+      ],
+      [
+       "18",
+       "Montclair State",
+       "8"
+      ],
+      [
+       "16",
+       "Kansas",
+       "11"
+      ],
+      [
+       "16",
+       "IU Northwest",
+       "11"
+      ],
+      [
+       "15",
+       "UT Martin",
+       "12"
+      ],
+      [
+       "13",
+       "Saint Joseph's",
+       "13"
+      ],
+      [
+       "13",
+       "Miami (Ohio)",
+       "13"
+      ],
+      [
+       "12",
+       "Northeastern State",
+       "18"
+      ],
+      [
+       "11",
+       "UL Monroe",
+       "19"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Monmouth, with just 1. Pack a lunch. University of Hartford, 4. And Kansas? Only tied for sixteenth."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "IUP",
+     "count": 44,
+     "sub": "Busiest food street: Philadelphia St",
+     "map": "indiana-university-of-pennsylvania-main-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: IUP. 44. Busiest food street: Philadelphia Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Lehigh",
+     "count": 64,
+     "sub": "Busiest food street: 4th St",
+     "map": "lehigh-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Lehigh. 64. Busiest food street: 4th Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Iowa",
+     "count": 132,
+     "sub": "Busiest food street: S Clinton St",
+     "map": "university-of-iowa",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Iowa. 132. Busiest food street: Clinton Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Seattle U",
+     "count": 241,
+     "sub": "Busiest food street: Broadway",
+     "map": "seattle-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Seattle U. 241. Busiest food street: Broadway."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "Hunter College",
+     "count": 388,
+     "sub": "Busiest food street: 2nd Ave",
+     "map": "cuny-hunter-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Hunter College. 388."
+    }
+   ],
+   "lab": {
+    "key": "group:hawks",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:hawks|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-126"
+  },
+  {
+   "id": "devils-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "depaul-university",
+     "text": "Which Devils or Demons school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Duke.",
+     "say": "Which Devils or Demons school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "7 schools with a devil or demon in the team name",
+     "rows": [
+      [
+       "7",
+       "Wake Forest",
+       "6"
+      ],
+      [
+       "6",
+       "Duke",
+       "9"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Wake Forest, with just 6. Duke, 9."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Northwestern State",
+     "count": 11,
+     "sub": "Busiest food street: Front St",
+     "map": "northwestern-state-university-of-louisiana",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Northwestern State. 11. Busiest food street: Front Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Central Connecticut State",
+     "count": 16,
+     "sub": "Busiest food street: Fenn Rd",
+     "map": "central-connecticut-state-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Central Connecticut State. 16. Busiest food street: Fenn Road."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "UW-Stout",
+     "count": 21,
+     "sub": "Busiest food street: Main St",
+     "map": "university-of-wisconsin-stout",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: UW-Stout. 21. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Arizona State",
+     "count": 76,
+     "sub": "Busiest food street: Mill Ave",
+     "map": "arizona-state-university-campus-immersion",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Arizona State. 76. Busiest food street: Mill Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "DePaul",
+     "count": 488,
+     "sub": "Busiest food street: Michigan Ave",
+     "map": "depaul-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: DePaul. 488. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend at another Devils or Demons school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:devils",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:devils|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-129"
+  },
+  {
+   "id": "myth-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "drexel-university",
+     "text": "Which Dragons, Phoenix or Thunderbirds school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which Dragons, Phoenix or Thunderbirds school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "7 schools whose teams are Dragons, Phoenix or Thunderbirds",
+     "rows": [
+      [
+       "6",
+       "UW-Green Bay",
+       "0"
+      ],
+      [
+       "6",
+       "SUNY Oneonta",
+       "0"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Tied for dead last: UW-Green Bay and SUNY Oneonta. Zero. Pack a lunch."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Minnesota State Moorhead",
+     "count": 4,
+     "sub": "Busiest food street: Main Ave",
+     "map": "minnesota-state-university-moorhead",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Minnesota State Moorhead. Just 4. Busiest food street: Main Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Elon",
+     "count": 15,
+     "sub": "Busiest food street: Haggard Ave",
+     "map": "elon-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Elon. 15. Busiest food street: Haggard Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Southern Utah",
+     "count": 17,
+     "sub": "Busiest food street: Main St",
+     "map": "southern-utah-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Southern Utah. 17. Busiest food street: Main Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "SUNY Cortland",
+     "count": 35,
+     "sub": "Busiest food street: Main St",
+     "map": "suny-cortland",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: SUNY Cortland. 35. Busiest food street: Main Street."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Drexel",
+     "count": 135,
+     "sub": "Busiest food street: Chestnut St",
+     "map": "drexel-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one, by a mile: Drexel. 135. More than the next three combined."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to a friend whose team is a mythical creature.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:myth",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:myth|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   },
+   "track": "disco-132"
+  }
+ ]
+}

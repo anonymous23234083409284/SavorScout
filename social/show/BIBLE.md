@@ -10,8 +10,8 @@ assistant running the daily job) who follows it can write, check and ship an epi
   Rescue), `no-way` (the Withheld Reveal), `five-stages` (a no-face video: narrator over memes).
 - Engine: `python social/pipeline/show.py lint|build <episode.json>` (voices, timing, sound,
   captions, render). `show.py`'s header documents every kind of beat.
-- Voices: ElevenLabs performs the lines (`show.py lines`, then `show.py takes`; section 10); the
-  local voice reads anything without a take.
+- Voices: the local open-source voice (Kokoro, `tts.py`) reads every line, in each character's voice
+  from `cast.json` (section 10). ElevenLabs is retired for the show since Dec 13.
 - Drawings: `social/video/src/skit/` (cast, sets, props) and `Skit.tsx` (shots, captions, memes).
 - Memes: `social/pipeline/klipy.py` finds them for `{"meme": ...}` beats.
 
@@ -41,21 +41,18 @@ names, because there is no team". So:
 ## 0. The fast path: the script bank
 
 `social/show/bank/` holds 138 finished scripts that pass the rules (16 of them the Dec 13 mascot skits). On a normal day nobody
-writes anything: pick from the bank, make, voice, build.
+writes anything: pick from the bank, make, build (the build voices it).
 
 ```
 python social/pipeline/show.py bank list                      every script, its cast, length, and how often it's been made
 python social/pipeline/show.py bank make <id> <campus> <date> writes social/show/episodes/<date>-<id>-<campus>.json
-python social/pipeline/show.py lines <episode>                the ElevenLabs prompts (skip for no-face scripts)
 python social/pipeline/show.py build <episode> --render
 ```
 
-- **Four files, four costs.** `01-june-theo` (two voices, about 350-450 ElevenLabs characters
-  each), `03-series-and-scout` (the one-voice series are about 250), `02-no-face` (the free
-  local voice over Klipy memes: 0 characters; parked since Nov 18), `04-scout-mascot` (Scout and
-  one student, about 250-300 characters; from Dec 13 every skit uses the free local voice). A month of 10,000 characters is about 25 skits;
-  no-face videos are unlimited. Plan the week so the characters last: for example one skit and
-  one no-face video a day.
+- **Four files, no cost.** `01-june-theo` (two voices), `03-series-and-scout` (the one-voice
+  series), `02-no-face` (the narrator over Klipy memes; parked since Nov 18) and `04-scout-mascot`
+  (Scout and one student; the lead format from Dec 13). Every voice is the local one, so there is no
+  character budget: make as many as the day's mix asks for (`perf.py mix`).
 - **Repeatable.** A script that states a number takes any campus, so the same script makes a
   new video for every school (`bank list` shows "campus"). Don't reuse a script for the same
   campus, and leave two weeks before reusing a script at all (`made Nx` in the list).
@@ -210,11 +207,12 @@ Formats sketched earlier and not built yet (each needs its own skeleton and, whe
 8. **Cut.** Every line under 9 words where possible, 16 at most. 55-125 words in all.
 9. **Say it out loud, fast.** If a line trips you, it trips the voice. No capitals in `say`
    (the local voice would spell them out): mark the caption's coloured word with `*stars*`, and
-   put a shouted word in capitals in `"voice"` (the text ElevenLabs performs) and in `"cap"`.
-10. **Direct the actors.** Give every line an `"act"`: the ElevenLabs tag for how it's said
-    (`[panicking]`, `[deadpan]`, `[shocked] [shouting]`, `[sarcastic]`, `[sighs]`...). Milo is
-    always a little too much; Scout is flat until the blow-up.
-11. `python social/pipeline/show.py lint <file>`, voice it (section 10), `build <file> --render`,
+   put a shouted word in capitals in `"cap"` only. The local voice reads punctuation, not tags:
+   a question mark rises, a full stop lands, a short line hits harder than a long one.
+10. **Direct with the words.** `"act"` and `"voice"` were ElevenLabs directions; the local voice
+    ignores them (keep them if you like, for the record). Milo is always a little too much; Scout
+    is flat until the blow-up: write that into the lines themselves.
+11. `python social/pipeline/show.py lint <file>`, `build <file> --render`,
     then look at the frames: the opening frame must show the problem, and no caption may be
     cut off.
 
@@ -243,22 +241,25 @@ the joke. Prefer animals and anonymous reactions to film, TV and celebrities.
 
 ## 10. Voices
 
-1. `python social/pipeline/show.py lines <episode.json>` prints one prompt per character: every
-   line with its acting tag, `[long pause]` between lines, and the voice to use (`cast.json`).
-2. Generate each prompt once with the ElevenLabs connector: model `eleven_v4`, that voice,
-   **one take** (the default is two; a second take doubles the cost). If it says the free queue
-   is busy, wait a minute and send it again; one generation runs at a time.
-3. Download the audio (the link is on elevenlabsusercontent.com) and run
-   `python social/pipeline/show.py takes <episode.json> <who> <file>`. It cuts the recording at
-   the pauses and prints each line's length; a line flagged `<-- check this cut` means a pause
-   inside a line was mistaken for a break (rewrite that line without a full stop in the middle,
-   or generate again).
-4. The lines are kept in `social/show/takes/<id>/`, so a rebuild costs nothing. Change a line's
-   words and it needs a new take; until then the local voice reads it.
+Since Dec 13 every line is the local open-source voice (Kokoro v1.0, Apache-2.0, run by `tts.py`).
+The owner: "Use an open-source voice model run locally for the skits and hooks, so voices can be
+generated in bulk without the ElevenLabs character limit. The goal is a Cluely-style, very
+attention-grabbing tone that pulls people to the website." So:
 
-Cost: a bank skit is 250-450 characters (the first long pilots were 900). The free plan gives
-10,000 a month (about 25 skits) and does not license commercial use; the Starter plan does. With no ElevenLabs at
-all, episodes still build with the local voice (flatter, but free and unlimited).
+1. `cast.json` gives each character a Kokoro voice, a speed and a pitch: Scout `af_heart` at 1.08,
+   Milo `am_puck` at 1.18 (pitch 1.05), June `af_bella` at 1.12, Theo `am_fenrir` at 1.15 (pitch
+   1.04), the narrator `am_michael` at 1.2. Faster than before on purpose: the Nov skits lost their
+   viewers in the first two seconds.
+2. `show.py build` voices the episode itself: each line is spoken, pitched, then put through
+   `tts.POLISH` (compressed, bright, close, like creator audio), and levelled. Lines are cached by
+   voice, speed and words, so a rebuild is quick and a reworded line is simply spoken again.
+3. The mouths follow each line before the compressor, so they open and close as before.
+4. `show.py lines` and `show.py takes` (the ElevenLabs steps) are retired and say so. Takes recorded
+   before Dec 13 stay in `social/show/takes/<id>/` and still play in those old episodes.
+
+To change how a character sounds, change `cast.json` and rebuild; to try a voice first,
+`python social/pipeline/tts.py say "line" out.wav` with `SAVORSCOUT_TTS_VOICE` and
+`SAVORSCOUT_TTS_SPEED` set (a blend is written `af_heart:0.6+af_sarah:0.4`). Never ElevenLabs.
 
 ## 11. How the show learns
 

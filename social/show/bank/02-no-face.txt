@@ -1,7 +1,7 @@
 # THE SCRIPT BANK, file 2: no-face videos. The narrator over memes (klipy.py finds each one).
 #
-# These cost NO ElevenLabs characters: the narrator is the free local voice (cast.json). Make
-# these on any day the month's ElevenLabs characters are low.
+# The narrator is the local voice (cast.json), like every voice since Dec 13. Parked since Nov 18:
+# make these only if the owner asks for meme videos again.
 # The narrator talks to "you", fast and sure, like a friend telling you something outrageous.
 #   MEME search words | TEXT ABOVE THE MEME | N > the spoken line
 # Search words: animals and anonymous reactions ("shocked cat", "dog side eye"), never film, TV

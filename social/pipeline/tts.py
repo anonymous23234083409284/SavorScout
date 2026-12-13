@@ -21,8 +21,19 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VOICE = os.environ.get("SAVORSCOUT_TTS_VOICE", "af_heart")
-SPEED = float(os.environ.get("SAVORSCOUT_TTS_SPEED", "1.2"))
+# Dec 13 (owner): "Use an open-source voice model run locally for the skits and hooks, so voices can be generated in
+# bulk without the ElevenLabs character limit. The goal is a Cluely-style, very attention-grabbing tone." Kokoro is
+# that model (Apache-2.0, runs here on the CPU, no character limit). The countdown voice, hook included, is a blend:
+# 60% af_heart (Kokoro's clearest voice) and 40% af_sarah, at 1.25x. Measured on Dec 13 against 22 voices, blends
+# and speeds: about 20% more pitch movement than af_heart alone (3.25 vs 2.73 semitones), a brighter pitch (~200 Hz)
+# and a question that doesn't fall flat at the end, at ~195 words a minute. A voice is a name ("af_heart") or a
+# blend ("af_heart:0.6+af_sarah:0.4", weights adding up to 1).
+VOICE = os.environ.get("SAVORSCOUT_TTS_VOICE", "af_heart:0.6+af_sarah:0.4")
+SPEED = float(os.environ.get("SAVORSCOUT_TTS_SPEED", "1.25"))
+# Every local line then goes through the same chain, so it cuts through music the way creator audio does: rumble
+# and mud out, presence and air up, then compressed (even, close, loud) and limited.
+POLISH = ("highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=3,highshelf=f=9000:g=2,"
+          "acompressor=threshold=-30dB:ratio=5:attack=2:release=40:makeup=4,alimiter=limit=0.93:level=false")
 
 # Names a text-to-speech engine would misread: spoken the way students say them.
 SAY_AS = {"UMass": "You Mass", "UAlbany": "U Albany", "UMaryland": "U Maryland", "WashU": "Wash U", "UChicago": "U Chicago", "UConn": "You Conn", "Eau Claire": "Oh Claire", "UPenn": "U Penn", "CU Boulder": "C U Boulder",
@@ -64,18 +75,30 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 job = json.load(sys.stdin)
 k = Kokoro(job["dir"] + "/kokoro-v1.0.onnx", job["dir"] + "/voices-v1.0.bin")
+voice = job["voice"]
+if ":" in voice or "+" in voice:            # a blend: "af_heart:0.6+af_sarah:0.4"
+    parts = [p.partition(":") for p in voice.split("+")]
+    voice = sum(k.get_voice_style(n) * float(w or 1) for n, _, w in parts).astype("float32")
 out = []
 for line in job["lines"]:
-    audio, sr = k.create(line["text"], voice=job["voice"], speed=job["speed"], lang="en-us")
+    audio, sr = k.create(line["text"], voice=voice, speed=job["speed"], lang="en-us")
     sf.write(line["out"], audio, sr)
     out.append({"out": line["out"], "seconds": len(audio) / sr})
 print(json.dumps(out))
 """
 
 
-def synth(texts, cache_dir, voice=VOICE, speed=SPEED):
+def polish(path):
+    """The line through POLISH (cached beside it; the length doesn't change)."""
+    out = path[:-4] + f"-pol{hashlib.sha1(POLISH.encode()).hexdigest()[:6]}.wav"
+    if not os.path.exists(out):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-af", POLISH, out], check=True)
+    return out
+
+
+def synth(texts, cache_dir, voice=VOICE, speed=SPEED, polished=True):
     """Speak each text (cached by wording and voice). Returns [(wav path, seconds)], or None without
-    an engine."""
+    an engine. The paths are the POLISH versions unless polished=False."""
     eng = engine()
     if not eng:
         return None
@@ -99,7 +122,7 @@ def synth(texts, cache_dir, voice=VOICE, speed=SPEED):
         for x in todo:
             meta[x["key"]] = {"seconds": done[x["out"]], "text": x["text"]}
         json.dump(meta, open(meta_path, "w"), indent=1)
-    return [(p, meta[k]["seconds"]) for p, k in paths]
+    return [(polish(p) if polished else p, meta[k]["seconds"]) for p, k in paths]
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 # BROKE FOOD (Theo, alone, to camera): total sincerity about something very small. He is a
 # cooking-show host and the dish is one ingredient. No jokes in his tone: he is proud.
 # CONFESSIONS (June, alone, to camera): she admits something unhinged as if reading the weather.
-# One voice means one ElevenLabs prompt of about 250 characters: make these when characters are low.
+# One voice, read by the local voice like every skit since Dec 13 (no character budget).
 # SCOUT knows every place to eat near every campus. Calm, flat, one true number, and at most one
 # blow-up per episode ("What the HELL is this?!"). Scout never states a number that isn't a slot.
 

@@ -4,8 +4,6 @@
     python show.py lint <episode.json>              check a script against the show's rules
     python show.py build <episode.json> [--render]  voices, timing, sound, captions -> out/show/<id>/
     python show.py cast                             the cast and their voices
-    python show.py lines <episode.json>             each character's lines as one ElevenLabs prompt
-    python show.py takes <episode.json> <who> <audio file>   cut that recording into the lines
     python show.py bank [list|lint]                 the script bank (social/show/bank/*.txt): list it, or check every script
     python show.py bank make <script id> [campus slug] [date]   turn a bank script into an episode file
     python show.py batch <batch id> <episode.json>... [--day YYYY-MM-DD] [--times 13:51,19:50|auto]
@@ -37,12 +35,13 @@ a list of beats. social/show/BIBLE.md says how to write one; this file turns it 
   {"end": true}
         the site's name.
 
-VOICES. Two engines. ElevenLabs is the performance (shock, panic, sarcasm): `show.py lines` prints
-one prompt per character, with the acting directions ("act", and "voice" when the spoken text needs
-capitals for emphasis) and a pause between lines; generate it once with the ElevenLabs connector
-(model eleven_v4, the voice in cast.json, one take), download it, and `show.py takes` cuts it into
-the lines and keeps them in social/show/takes/<id>/. Any line without a take is read by the local
-voice (tts.py), so an episode always builds.
+VOICES. One engine since Dec 13: the local open-source voice (Kokoro, tts.py), which has no character
+limit. The owner: "Use an open-source voice model run locally for the skits and hooks, so voices can be
+generated in bulk without the ElevenLabs character limit. The goal is a Cluely-style, very
+attention-grabbing tone that pulls people to the website." cast.json gives each character a Kokoro voice,
+speed and pitch, and every line goes through tts.POLISH (compressed, bright, close). ElevenLabs is
+retired for the show: `show.py lines` and `takes` say so and stop. Takes recorded before Dec 13 stay in
+social/show/takes/<id>/ and still play in the old episodes that have them.
 
 HOW IT'S BUILT. Each line is spoken by its character's voice (tts.py; social/show/cast.json sets
 voice, speed and pitch). A shot lasts as long as its line plus the pause the script asks for, so
@@ -220,14 +219,16 @@ def store_takes(ep, who, audio):
         print(f"  {len(x) / SR:5.2f} s  {rate:4.1f} ch/s {'  <-- check this cut' if not 5 <= rate <= 28 else ''}  {text}")
 
 
-def speak(who, text, work, ep_id=None):
-    """One line in a character's voice: (mono samples trimmed to the speech, levelled). A recorded
-    take (ElevenLabs) wins; otherwise the local voice reads it."""
+def speak(who, text, work, ep_id=None, raw=False):
+    """One line in a character's voice: (mono samples trimmed to the speech, levelled). The local voice
+    reads it, pitched as cast.json says and then through tts.POLISH. (A take recorded before Dec 13 still
+    wins for the old episodes that have one; no new takes are made.) raw=True skips POLISH: the mouth
+    follows that, because the compressed line is so even that mouths would hang open (79% of frames vs 59%)."""
     c = cast()[who]
     take = take_for(ep_id, who, text) if ep_id else None
     if take:
         return level(read_wav(take), c)
-    res = tts.synth([text], os.path.join(work, "voice"), voice=c["voice"], speed=float(c.get("speed", 1.0)))
+    res = tts.synth([text], os.path.join(work, "voice"), voice=c["voice"], speed=float(c.get("speed", 1.0)), polished=False)
     if not res:
         return None
     path = res[0][0]
@@ -240,7 +241,7 @@ def speak(who, text, work, ep_id=None):
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-af",
                             f"asetrate={int(sr * pitch)},aresample={sr},atempo={1 / pitch:.5f}", shifted], check=True)
         path = shifted
-    return level(read_wav(path), c)                    # every line at the same level
+    return level(read_wav(path if raw else tts.polish(path)), c)        # every line at the same level
 
 
 def meme_file(spec, pub):
@@ -532,7 +533,7 @@ def compile_episode(ep, work):
                 if "shake" in b["fx"]:
                     events.append(("thump", t / FPS, 0.55))
         if speech is not None:
-            shot["mouth"] = mouth_shape(speech, shot["dur"], LEAD)
+            shot["mouth"] = mouth_shape(speak(b["who"], re.sub(r"[*]", "", line), work, ep["id"], raw=True), shot["dur"], LEAD)
             if shot["kind"] != "map":
                 shot["caps"] = captions(cap_text, frames, LEAD, shot["dur"])
                 if b.get("punch"):
@@ -924,10 +925,9 @@ if __name__ == "__main__":
         sys.exit(1 if probs else 0)
     elif a[0] == "build" and len(a) > 1:
         build(a[1], render="--render" in a)
-    elif a[0] == "lines" and len(a) > 1:
-        print_lines(jload(a[1]))
-    elif a[0] == "takes" and len(a) > 3:
-        store_takes(jload(a[1]), a[2], a[3])
+    elif a[0] in ("lines", "takes"):
+        sys.exit("Retired on Dec 13: the show is voiced by the local open-source voice only (tts.py), never ElevenLabs. "
+                 "Just build: python show.py build <episode.json> --render")
     elif a[0] == "search" and len(a) > 2:      # show.py search <campus slug> <date>
         out, ep = search_episode(a[1], a[2])
         probs = lint(ep)

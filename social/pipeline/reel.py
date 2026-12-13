@@ -262,7 +262,7 @@ def build(video, date, lib, sounds_dir, rank_dir, work, used_clips, seed, key=No
     lines = [(i, sc["say"]) for i, sc in enumerate(video["scenes"]) if sc.get("say")]
     if lines:
         import tts
-        import cdvoice                          # lines recorded with ElevenLabs win (cdvoice.py)
+        import cdvoice                          # a line recorded before Dec 13 still wins (cdvoice.py); the rest is the local voice
         rec = {i: cdvoice.take(date, video["id"], t) for i, t in lines}
         rest = [(i, t) for i, t in lines if not rec[i]]
         res = tts.synth([t for _, t in rest], os.path.join(work, "voice")) if rest else []

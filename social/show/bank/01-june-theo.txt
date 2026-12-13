@@ -9,9 +9,9 @@
 #                                  face (neutral panic shock deadpan smug happy sad squint plead determined),
 #                                  pose (idle headgrab armsup point shrug phone paper chin facepalm present),
 #                                  2 (both in frame), shake, cam (looks at us), hold=0.6 (pause after)
-#   *stars* colour a caption word. A word in CAPITALS is shouted (ElevenLabs) and coloured.
-#   [deadpan] at the end of a line is the ElevenLabs acting tag. Use it only where the delivery
-#   is the joke: every tag costs characters.
+#   *stars* colour a caption word. A word in CAPITALS is coloured and shown in capitals in the caption
+#   (the local voice reads it normally). [deadpan] at the end of a line is an acting tag from the
+#   ElevenLabs days (before Dec 13): the local voice ignores it, so the words must carry the delivery.
 #   ! J deadpan 1.2                a silent stare (every script needs one pause: this or hold=0.5+)
 #   MAP w S > There are {w} ...    the real map and number for whatever campus the episode is made for
 #   MEME cat falling | TEXT ABOVE | N > line     a meme with the narrator over it (file 3)

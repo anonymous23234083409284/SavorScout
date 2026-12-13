@@ -434,6 +434,15 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   closed in a loop (`< /dev/null`): the renderer reads stdin and ate the rest of a `while read` loop's list.
 - **`show.py batch --times auto`** puts a day's b posts in the middle of its widest gaps between main posts
   (90+ minutes from each), the first gap and the last. It matched the hand-picked b times on 6 of 7 days.
+- **Voices went fully local** (the owner, later on Dec 13; "Voices (from Dec 13)" above). The Dec 15-21 skits
+  were built just before, with the local voice at the old speeds and without POLISH; they stay as built. Videos
+  built from Dec 22 on get the new voice. A test rebuild of the NYU mascot skit came out 0.4 s shorter, at the
+  same -14 LUFS, with mouths moving as before.
+- **Voice choices are measured, not heard.** This session can't listen, so voices were compared on numbers: words
+  a minute, pitch movement in semitones (a YIN pitch track with octave jumps removed), loudness and crest. Kokoro's
+  own quality grades (af_heart A, af_bella A-, most others C) ruled out the lively but rough voices (af_kore,
+  af_sky), and a blend kept most of af_heart's clarity. If the owner hears a problem, `tts.VOICE` and `tts.SPEED`
+  change the countdown voice in one place.
 
 ## Lessons from the Nov 30 restart (read first)
 
@@ -540,8 +549,9 @@ The pipeline, every run:
      skits, so skits never drop to none without the owner's say);
    - formats: one slot to the format with the best median (2+ posts), one to the least tried; a format whose
      last 3 posts all scored under half the countdowns' median rests 14 days.
-3. **Countdowns** for `<date>` exactly as below (steps 0-5): the lab plans and scripts them, hooks in the girl
-   voice, build, QA, render.
+3. **Countdowns** for `<date>` exactly as below (steps 0-5): the lab plans and scripts them, build, QA, render.
+   There is no hook step any more: the build voices every line, the hook included, in the local voice (see
+   "Voices" below).
 4. **Skits** for `<date>b` from the script bank (`social/show/`, BIBLE.md section 0):
    ```bash
    python social/pipeline/show.py bank list                         # scripts, formats, times made
@@ -562,12 +572,37 @@ The pipeline, every run:
      Jan 10), `scout-new-pan` from Dec 28 to Jan 15.
    - **No team.** There is no SavorScout team: no intern, boss, founder, office or "our app" in any script.
      `show.py lint` refuses those words. Scout is the mascot; the students are made up.
-   - Skits use the free local voice. Narrator-over-meme formats (spiral, stages, withheld, search) stay parked
+   - Skits use the local voice too. Narrator-over-meme formats (spiral, stages, withheld, search) stay parked
      under the Nov 18 rule; the owner brought back skits, not meme videos.
    - When `perf.py mix` says "none fresh: write one", write a new script in that format's shape (FORMATS.md,
      BIBLE.md) and pass `show.py bank lint` before making it.
 5. **Post.** `make_day.py topup /tmp/sounds` schedules every built future batch, b batches of skits included,
    then `make_day.py verify <batch>` for each. `crawl.py record` and `lab2.py check` are for countdowns only.
+
+### Voices (from Dec 13): the local open-source voice only, tuned to grab attention
+
+The owner on Dec 13: "Use an open-source voice model run locally for the skits and hooks, so voices can be
+generated in bulk without the ElevenLabs character limit. The goal is a Cluely-style, very attention-grabbing tone
+that pulls people to the website."
+
+- **The model:** Kokoro v1.0 (open source, Apache-2.0), run here on the CPU by `tts.py`. No character limit, no
+  account, about a second a line. ElevenLabs is no longer used for any video: `cdvoice.py`'s hook commands and
+  `show.py lines`/`takes` are retired and say so. Never spend ElevenLabs characters on hooks or skits.
+- **Countdowns, hook included:** a blend of 60% `af_heart` (Kokoro's clearest voice) and 40% `af_sarah`, at
+  1.25x (`tts.VOICE`, `tts.SPEED`). Chosen on Dec 13 by measuring 22 voices, blends and speeds on a real hook:
+  about 20% more pitch movement than `af_heart` alone (3.25 vs 2.73 semitones), a brighter pitch (about 200 Hz),
+  a question that rises instead of falling flat, about 195 words a minute. A 38.4 s countdown read now takes 36.9 s.
+- **Skits:** each character keeps their voice in `cast.json`, faster: Scout 1.08 (was 1.0), Milo 1.18, June
+  1.12, Theo 1.15, the narrator 1.2. Faster is better: fewer quiet gaps in the first two seconds, when the Nov
+  skits lost their viewers.
+- **Every local line goes through `tts.POLISH`:** rumble cut, presence (3.5 kHz) and air (9 kHz) up, then a firm
+  compressor and a limiter, so the voice sits forward of the music like creator audio. Mouths in the skits follow
+  the line before the compressor (`speak(..., raw=True)`); after it, mouths hung open on 79% of frames instead of
+  59%.
+- **Old takes still play:** a line recorded with ElevenLabs before Dec 13 (countdown hooks up to Dec 9, one on
+  Dec 14b, and the Nov skits) is used when that old video is rebuilt. No new takes are made.
+- Can't download other models here: huggingface.co is blocked by this environment's network, so Kokoro (from
+  GitHub releases) is the open-source voice available.
 
 ## The daily mix (Nov 18 to Dec 12): countdowns only, with a girl-voice hook (superseded on Dec 13)
 

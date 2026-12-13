@@ -1,9 +1,22 @@
-# Link outreach: 40 emails a day (Nov 24): 20 to journalists, 20 to college page managers
+# Link outreach: college pages, journalist requests and local newsletters
 
 > **PAUSED Dec 9 to Dec 13 (the owner, Dec 9):** "For the next four days, I want you to stop making emails and not
 > send anything whatsoever, and spend most of your time doing sitewide SEO checks and making more pages." Send no
 > email of any kind (new, follow-up or reply) until Dec 14. The 10:43 am, 12:11 pm and 3:37 pm email tasks are
 > switched off; a reminder switches them back on at 9:31 am ET on Dec 14.
+
+> **From Dec 14 (the owner, Dec 13):** "Keep the campus pitches going. Cut journalists to 6 a day, and only answer
+> open journalist requests posted online that fit SavorScout's niche. Stop cold journalist outreach." And: "Add
+> Substack and Beehiiv newsletter outreach to the automated workflow, about 10 personalized pitches a day", each
+> offering "a pre-filtered SavorScout link that fits its readers". "Keep the existing safety gate and Gmail limit
+> checks." So:
+> - **College pages** (12:11 pm and 3:37 pm) carry on as below, and take only college follow-ups
+>   (`followups-due --kind college`).
+> - **Journalists** (10:43 am): at most 6 a day, and only answers to open requests posted online that fit (see
+>   "Journalist requests: up to 6 a day"). No cold pitches, and no follow-ups to the cold pitches already sent
+>   (41 were owed on Dec 13; they stay unsent). Replies from journalists are still answered.
+> - **Newsletters** (8:47 am): about 10 personalized pitches a day to local Substack and Beehiiv newsletters, plus
+>   their one follow-up (see "Local newsletters: about 10 a day").
 
 The goal is backlinks to savorscout.net from pages people trust: student newspapers first, then
 local food writers, campus blogs and "where to eat near X" guides. Ten personal emails every
@@ -111,49 +124,49 @@ many near-identical questions (College Recruiter), answer at most two, each with
   environment's network unless their host is on the allowed list (20 were added Nov 23); WebSearch can confirm an
   office's published email without Featured.
 
-## Journalists: 20 a day (the owner's direction, Nov 24: "40 emails a day, 20 to journalists, 20 to page managers")
+## Journalist requests: up to 6 a day (the owner's direction, Dec 13)
 
-The daily task "SavorScout daily journalist outreach (20)" runs at 10:43 am ET every day; the college pages
-run at 12:11 pm. Claude sends both.
+"Cut journalists to 6 a day, and only answer open journalist requests posted online that fit SavorScout's niche.
+Stop cold journalist outreach." The daily task "SavorScout journalist requests (up to 6 a day)" runs at 10:43 am ET.
+From Nov 24 to Dec 9 this task cold-pitched 20 journalists a day (title, outlet, a local number, a request for a link);
+that ended on Dec 13, and so did the follow-ups to those pitches.
 
-- **Who:** US journalists and writers whose recent work (last ~12 months) touches what our data measures:
-  restaurants and food in college towns or big-university cities, campus dining and student life, student money
-  and the cost of college, food trends and data lists, local news in a college town. Sources, in order: open
-  journalist requests that take a reply email and fit (see above); one Featured run a day for journalist profiles
-  with the email Featured shows; WebSearch for recent articles plus the author's work email on the outlet's own
-  site (author page, staff directory, contact page).
-- **Verify:** the article exists (title, outlet, date) and the address belongs to that outlet (its domain, or
-  printed on its site). Skip mismatches (an address at an unrelated company), personal webmail unless the outlet's
-  site lists it, non-US outlets, and anyone already in `outreach/journalists.jsonl` (`outreach.py jour-seen
-  "<name>" "<outlet>"`) or the sent log.
-- **Numbers:** `python outreach/campus_numbers.py --ranks "<school>"` gives the counts and every rank we can
-  quote ("3rd of 18 ACC schools"). Quote nothing else.
-- **The email** (the Nov 21-24 journalist drafts are the model):
+- **What counts:** a request a journalist or writer posted online for sources, open now (deadline not passed), that
+  takes a reply by email (an address printed on the request itself or on the outlet's own site) and fits what our data
+  measures: places to eat near US campuses, venues or neighborhoods; campus dining and student food; student money and
+  food; college towns; restaurant counts, food data and trend lists; local "where to eat" guides. Where they are
+  posted: Featured (one connector run a day: search and report only), HARO and Qwoted listings that show a reply email,
+  SourceBottle callouts, and public "looking for sources" posts (WebSearch). See "Journalist requests" above for the
+  log and the personal-exposure rules: text answers only, never posing as anyone but the student founder of a free site.
+- **At most 6 answers a day**, never padded. Most days fewer will fit (Nov 23-24: almost every open HARO request was a
+  gift guide, a video spot or "no AI answers"); send what fits and say how many.
+- **Before drafting:** `outreach.py req-seen "<outlet>" "<question>"` (exit 0: handled already). Every request judged
+  goes in the log: `req-log <platform> "<outlet>" "<question>" <pitched|skipped> "<reason or angle>"`.
+- **The answer** (short, to the question asked):
 
 ```
-Subject: <a local number as the hook, e.g. "A UNC number for your campus food coverage: 87 places within a 10-minute walk">
+Subject: <the request's own subject line, or "Re: <its title>" when it asks for that>
 
 Hi <first name>,
 
-I saw your <Outlet> piece "<title>", so I thought this might be useful for a future story.
+<Two to four sentences that answer the question, as the founder of a free site that maps places to eat near
+campuses and venues. One to three numbers from Savor Scout's data (campus_numbers.py --ranks, or the count on a
+live page), each with what it counts: "within a 10-minute walk", "within a mile".>
 
-I run Savor Scout, a free site that counts every place to eat within a 10-minute walk of US college campuses,
-using open map data. <one to three facts for their area or beat, from campus_numbers.py --ranks>.
-
-Every place near <School>, closest first: <campus URL>   (or the rankings page for a list story)
-
-Would you be open to linking it the next time you write about <their topic>? I'm glad to pull numbers for any
-campus in your area.
+<The live page those numbers come from (www.savorscout.net/...), if they want to link it.>
 
 Best,
 Charan Nukathoti (Savor Scout founder)
 savorscout.net
 ```
 
-- Mention their piece by title only unless you read it; no claims about why students eat where they do; no money,
-  no "best", one ask. After each send: `outreach.py log - <address> "<subject>"` and
-  `outreach.py jour-log "<name>" "<outlet>" <article-url> sent "<angle>"`. Replies: answer with numbers, log
-  `replied`, `linked` (after checking the link is live) or `declined` (never contact again).
+- No money, no "best", prices, ratings or "open now", no claims about why people eat where they do, no attachments,
+  no photos. Only pages that load on www.savorscout.net today (the site serves main; pages built since Dec 4 go live
+  only when the branch is pushed to main).
+- **After each send:** `outreach.py log - <address> "<subject>"` (hash only), `req-log ... pitched "<angle>"`, and
+  `jour-log "<name>" "<outlet>" <request-url|-> sent "request: <topic>"` so replies can be matched. A reply is answered
+  the same day with numbers from the same sources and logged `replied`, `linked` (after checking the link is live)
+  or `declined` (never contact again). No follow-up to an unanswered request: requests have deadlines.
 
 ## College resource pages: 20 a day (the owner's direction, Nov 24)
 
@@ -205,13 +218,94 @@ savorscout.net
   US law (CAN-SPAM) expects bulk commercial email to carry a postal address and an opt-out; these are
   one-to-one requests, but if replies ask how to stop, add a one-line opt-out (the owner's call).
 
+## Local newsletters: about 10 a day (the owner's direction, Dec 13)
+
+"Add Substack and Beehiiv newsletter outreach to the automated workflow, about 10 personalized pitches a day." The
+daily task "SavorScout newsletter outreach (about 10 a day)" runs at 8:47 am ET from Dec 14.
+
+- **Who** (the owner's list): local newsletters on Substack or Beehiiv (or their own domain, if they publish there) in
+  a US city or college town: city weekend and "things to do" roundups; independent local food critics and writers;
+  local real estate and relocation newsletters; date-night, parent and social club newsletters; university and
+  alumni newsletters. Active: a post in the last ~60 days. Not national newsletters, not ones whose only way in is a
+  paid placement or sponsorship form (no money, ever).
+- **Finding them:** WebSearch, varied by city and kind: `site:substack.com "<City> restaurants"`,
+  `site:beehiiv.com "<City> guide"`, "<City>" weekend newsletter substack, "moving to <City>" newsletter, "<City>"
+  parents newsletter, "<University>" alumni newsletter, date night "<City>" newsletter. The owner also suggested each
+  writer's Recommendations tab for more writers in the same city; this environment's network blocks substack.com and
+  beehiiv.com, so read only what search results show (names in a result that says "recommended by" count as leads).
+  Prefer cities where our pages are strongest (big college towns, cities with venue pages).
+- **Verify:** the newsletter exists and is local (its name, city, and one recent post's title and date, from search
+  results of its own pages); the contact address is one the newsletter publishes on its own site (about, contact or
+  footer text in a result from that site). Never guess or construct an address, never use one from a reply-to or a
+  sponsorship form, and skip it when no address can be confirmed. `outreach.py news-seen <newsletter-url>` (exit 0:
+  handled already), `outreach.py seen <address>` and Gmail `in:sent to:<address>` must all come back empty.
+- **The link: pre-filtered for its readers.** Pick the one SavorScout link that fits what the newsletter covers, and
+  say plainly what it opens:
+  - a university or alumni newsletter: the campus page, `https://www.savorscout.net/campus/<slug>` (numbers from
+    `campus_numbers.py`), or a campus-and-cuisine page when the newsletter is about one kind of food;
+  - a things-to-do roundup: the page for a venue it covers, `https://www.savorscout.net/near/<slug>` (an arena, a
+    ballpark, a theater, a museum: "every place to eat within a mile of <venue>, closest first");
+  - a city food writer or a relocation newsletter: the city page, `https://www.savorscout.net/eat/<city-st>`;
+  - a parent, date-night or late-night angle for a neighborhood: the site's search, already filled in,
+    `https://www.savorscout.net/#near=<Neighborhood, City, ST>&craving=<the situation guide's query>&go=1` (encode
+    both values; the queries live in `scripts/data/situations*.js`: with-a-toddler "family friendly, fast service,
+    booths, something to snack on straight away", date-night, late-night, with-teenagers, new-in-town...). Never
+    describe what it will show beyond the search ("opens Savor Scout's search for family-friendly places near X").
+  Every static link must load on www.savorscout.net today (`curl -s -o /dev/null -w "%{http_code}"` gives 200): the
+  live site serves main, so pages built since Dec 4 work only after the branch is pushed to main. Numbers come only
+  from the live page or `campus_numbers.py`; never "best", "cheapest", prices, ratings or "open now".
+- **The email** (one per newsletter, personal, short):
+
+```
+Subject: <specific to them, e.g. "For your <Newsletter> readers: places to eat near <Venue or Campus>">
+
+Hi <first name, or "<Newsletter> team">,
+
+I read your <Newsletter> post "<title>"<, and one true detail from it if the search result shows it>.
+
+I run Savor Scout, a free site that maps places to eat using open map data. I set up a link for your readers
+that opens <what it opens, e.g. "every place to eat within a mile of the Moody Center, closest first">:
+<link>
+<One true number from that page, if it has one: "It lists 119 places within a mile, with addresses and distances.">
+
+If it's useful, would you consider including it in a future issue? I'm glad to set one up for any neighborhood,
+venue or campus your readers care about.
+
+Best,
+Charan Nukathoti (Savor Scout founder)
+savorscout.net
+```
+
+- **Follow-up** (one ever, 7 or more days later, in the same thread, only if nothing in it came from them):
+
+```
+Hi <same greeting>,
+
+I wanted to make sure my earlier note reached you. Here is the link for your readers again: <the same link>
+
+And if it's not a fit, no problem at all.
+
+Best,
+Charan Nukathoti (Savor Scout founder)
+savorscout.net
+```
+
+- **Logging:** after the Gmail check comes back clean, `outreach.py log - <address> "<subject>"` (hash only) and
+  `outreach.py news-log <newsletter-url> "<name>" sent --city "<City>" --kind <weekend|food|realestate|parents|
+  datenight|social|alumni> --link <link> --post <post-url> "<angle>"`; skipped ones with `skipped "<reason>"`;
+  follow-ups with `news-log <newsletter-url> "<name>" followup "<first-email date>"`; replies `replied`, `linked`
+  (after seeing the link in an issue) or `declined` (never write again). `news-list` shows them all.
+  `newsletters.jsonl` never holds an address (news-log refuses one).
+
 ## Volume, follow-ups and the safety gate (the owner's direction, Nov 24: "add the follow-up and go to 60 a day")
 
-| Dates | Journalists (10:43 am) | College pages (12:11 pm) | College pages (3:37 pm) | Emails a day |
-|---|---|---|---|---|
-| Nov 25-30 | 20 | 20 | none | 40 |
-| Dec 1-18 | 20 | 20 | 20 (only if the gate passes) | 60 |
-| Dec 19-31 | 10 | 10 | none | 20 (university offices close for winter break) |
+| Dates | Newsletters (8:47 am) | Journalists (10:43 am) | College pages (12:11 pm) | College pages (3:37 pm) | Emails a day |
+|---|---|---|---|---|---|
+| Nov 25-30 | none | 20 | 20 | none | 40 |
+| Dec 1-8 | none | 20 | 20 | 20 (only if the gate passes) | 60 |
+| Dec 9-13 | paused | paused | paused | paused | 0 |
+| Dec 14-18 | up to 15 (10 new + newsletter follow-ups) | up to 6 (open requests only) | 20 | 20 (only if the gate passes) | up to 61 |
+| Dec 19-31 | up to 15 | up to 6 | 10 | none | up to 31 (university offices close for winter break) |
 
 **Since Dec 7 each run's number covers everything it sends:** the follow-ups still due first (any kind, oldest
 first), then new emails with what is left. Follow-ups used to go out on top of the 60, and on Dec 7 that took the
@@ -226,10 +320,12 @@ toward the number.
   7 days, never before Nov 24, when sending switched to verified addresses). If it fails, or Google warns about
   the account (unusual activity), or anyone replies that it's spam or asks to stop: skip the 3:37 pm batch, cut
   every task to 10 a day, and tell the owner.
-- **Follow-ups (one ever per person, college pages and journalists alike).** The owner's direction, Dec 7: "make
-  sure to send more follow ups and not just send new ones every time." `python outreach/outreach.py followups-due`
-  lists everyone owed one, oldest first: first email 7 or more days old, latest status still `sent`, no follow-up
-  or bounce logged. Every run sends them before any new email, from the top of the list, up to its number. Open
+- **Follow-ups (one ever per person).** The owner's direction, Dec 7: "make sure to send more follow ups and not just
+  send new ones every time." `python outreach/outreach.py followups-due` lists everyone owed one, oldest first: first
+  email 7 or more days old, latest status still `sent`, no follow-up or bounce logged. Since Dec 13 each run takes
+  its own kind: the college runs `followups-due --kind college`, the newsletter run `--kind newsletter`; journalists
+  get none (cold journalist outreach stopped). Every run sends them before any new email, from the top of its list,
+  up to its number. Open
   each original thread with `get_thread` and follow up only if nothing in it came from the person. An auto-reply
   (out of office, "we'll respond in X days", a holiday closure) is not a reply, so follow up anyway, unless it says
   they have left the role or are on long leave: then log `skipped` with that reason. Our own follow-up that Gmail
@@ -299,7 +395,8 @@ Ranked by how likely someone is to say yes. Always: one personal email, the scho
    lists places to eat near campus; ours is a free, always-current map of every one within a 10-minute walk", link the
    campus page. Highest yes-rate: it helps their readers and costs them one line. .edu links are the most valuable.
 2. **Writers who already wrote about food near that campus** (journalist matches, student papers, local news,
-   college-town food bloggers). Pitch a fresh number for a follow-up or an update to the old piece.
+   college-town food bloggers). Pitch a fresh number for a follow-up or an update to the old piece. *Cold pitches to
+   journalists stopped on Dec 13 (the owner); local newsletter writers are pitched instead (see "Local newsletters").*
 3. **Broken or outdated links**: on those resource pages, find dead links to closed restaurants or old guides and offer
    the campus page as the replacement. People fix broken things quickly.
 4. **Unlinked mentions**: anyone who quotes our numbers or names Savor Scout without a link gets a short thank-you

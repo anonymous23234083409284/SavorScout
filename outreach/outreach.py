@@ -19,8 +19,13 @@
     python outreach/outreach.py jour-seen "<name>" "<outlet>"       exit 0 if this journalist was already pitched or skipped
     python outreach/outreach.py jour-log "<name>" "<outlet>" <article-url|-> <sent|skipped|replied|linked|declined|followup> ["note"]
     python outreach/outreach.py jour-list         every journalist handled so far, with counts
-    python outreach/outreach.py followups-due [days]   college pages and journalists owed their one follow-up (first email
-                                                  7+ days old, latest status still sent, no follow-up or bounce logged), oldest first
+    python outreach/outreach.py followups-due [days] [--kind college|newsletter|journalist]
+                                                  everyone owed their one follow-up (first email 7+ days old, latest
+                                                  status still sent, no follow-up or bounce logged), oldest first
+    python outreach/outreach.py news-seen <newsletter-url>          exit 0 if this newsletter was already pitched or skipped
+    python outreach/outreach.py news-log <newsletter-url> "<name>" <sent|skipped|replied|linked|declined|followup> ["note"]
+                                      [--city C] [--kind K] [--link URL] [--post URL]   (never an address)
+    python outreach/outreach.py news-list         every newsletter handled so far, with counts
 
 PIPELINE.md has the daily routine and the rules. The sent log (outreach/sent.jsonl) is the memory:
 an address in it is never emailed again. Gmail's Sent folder is checked too, in case the log is
@@ -39,6 +44,7 @@ SENT = os.path.join(HERE, "sent.jsonl")
 JOURS = os.path.join(HERE, "journalists.jsonl")   # journalists pitched: name, outlet, article, status. Never an address
 PAGES = os.path.join(HERE, "pages.jsonl")    # college resource pages: school, page, status. Never an address (those live in sent.jsonl as hashes)
 REQS = os.path.join(HERE, "requests.jsonl")      # journalist requests (Featured/HARO/Connectively/Qwoted): one answer each, ever
+NEWS = os.path.join(HERE, "newsletters.jsonl")   # Substack/Beehiiv newsletters pitched (Dec 13): one per newsletter, never an address
 SIGN = "Charan Nukathoti (Savor Scout founder)\nsavorscout.net"
 
 
@@ -141,6 +147,25 @@ def reqs():
     return [json.loads(l) for l in open(REQS)] if os.path.exists(REQS) else []
 
 
+def news_key(url):
+    """One pitch per newsletter: its host (custom domains included), or host plus the first path segment for
+    profile-style addresses on the platforms' own hosts (substack.com/@name, beehiiv.com/p/...)."""
+    import re
+    u = re.sub(r"^https?://", "", url.strip().lower()).split("?")[0].split("#")[0]
+    host, _, path = u.partition("/")
+    host = host[4:] if host.startswith("www.") else host
+    if host == "open.substack.com" and path.startswith("pub/") and len(path.split("/")) > 1:
+        return path.split("/")[1] + ".substack.com"     # open.substack.com/pub/<name>/... is <name>.substack.com
+    if host in ("substack.com", "beehiiv.com", "open.substack.com"):
+        seg = path.split("/")[0]
+        return f"{host}/{seg}" if seg else host
+    return host
+
+
+def news():
+    return [json.loads(l) for l in open(NEWS) if l.strip()] if os.path.exists(NEWS) else []
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     opt = lambda k: a[a.index(k) + 1] if k in a else None
@@ -207,7 +232,11 @@ if __name__ == "__main__":
     elif a[0] == "followups-due":
         # The owner's direction, Dec 7: "send more follow ups and not just send new ones every time". Everyone gets one
         # follow-up (college pages and journalists alike) once the first email is 7+ days old, never a third email.
-        days = int(a[1]) if len(a) > 1 else 7
+        # Dec 13 (the owner): cold journalist outreach stopped, so the journalist runs take no follow-ups; the college
+        # runs take college pages and the newsletter run takes newsletters (--kind). Without --kind, everything owed.
+        kind_only = opt("--kind")
+        rest = [x for i, x in enumerate(a[1:], 1) if x != "--kind" and a[i - 1] != "--kind"]
+        days = int(rest[0]) if rest else 7
         cutoff = (dt.date.today() - dt.timedelta(days=days)).isoformat()
         load = lambda p: [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
         pages, jours = {}, {}
@@ -222,10 +251,20 @@ if __name__ == "__main__":
         due_j = sorted((rs[-1]["date"], rs[-1]["name"], rs[-1]["outlet"], rs[-1]["article"]) for rs in jours.values()
                        if rs[-1]["status"] == "sent" and "2026-11-24" <= rs[-1]["date"] <= cutoff
                        and not any(r["status"] == "followup" or "bounce" in r["note"].lower() for r in rs))
+        nws = {}
+        for r in news():
+            nws.setdefault(news_key(r["url"]), []).append(r)
+        due_n = sorted((rs[-1]["date"], rs[-1]["name"], rs[-1]["url"], rs[-1].get("link", "")) for rs in nws.values()
+                       if rs[-1]["status"] == "sent" and rs[-1]["date"] <= cutoff
+                       and not any(r["status"] == "followup" or "bounce" in r.get("note", "").lower() for r in rs))
         # One list, oldest first, so each run takes follow-ups from the top up to its number (Dec 7 sending limits).
         due = sorted([(d, "college", f"{s}  {u}  ({n})") for d, s, u, n in due_p]
-                     + [(d, "journalist", f"{n} | {o} | {u}") for d, n, o, u in due_j])
-        print(f"Follow-ups owed: {len(due_p)} college pages, {len(due_j)} journalists. Oldest first:")
+                     + [(d, "journalist", f"{n} | {o} | {u}") for d, n, o, u in due_j]
+                     + [(d, "newsletter", f"{n} | {u} | offered {l}") for d, n, u, l in due_n])
+        if kind_only:
+            due = [x for x in due if x[1] == kind_only]
+        print(f"Follow-ups owed: {len(due_p)} college pages, {len(due_j)} journalists (no longer followed up since Dec 13), "
+              f"{len(due_n)} newsletters." + (f" Showing {kind_only} only." if kind_only else "") + " Oldest first:")
         for d, kind, text in due:
             print(f"  {d}  {kind:10}  {text}")
     elif a[0] == "page-status" and len(a) > 1:
@@ -259,6 +298,29 @@ if __name__ == "__main__":
             print(f"{len(rows)} entries; " + ", ".join(f"{k} {v}" for k, v in c.items()))
         else:
             sys.exit(__doc__)
+    elif a[0] == "news-seen" and len(a) > 1:
+        hit = [r for r in news() if news_key(r["url"]) == news_key(a[1])]
+        print(json.dumps(hit[-1], ensure_ascii=False) if hit else "new")
+        sys.exit(0 if hit else 1)
+    elif a[0] == "news-log" and len(a) > 3:
+        if a[3] not in ("sent", "skipped", "replied", "linked", "declined", "followup"):
+            sys.exit("status must be sent, skipped, replied, linked, declined or followup")
+        import re
+        if re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", " ".join(a[1:])):   # substack.com/@name is fine
+            sys.exit("no addresses in newsletters.jsonl: log the address with `log - <address> <subject>` (hash only)")
+        note = a[4] if len(a) > 4 and not a[4].startswith("--") else ""
+        row = {"date": dt.date.today().isoformat(), "url": a[1], "key": news_key(a[1]), "name": a[2], "status": a[3],
+               "city": opt("--city") or "", "kind": opt("--kind") or "", "link": opt("--link") or "",
+               "post": opt("--post") or "", "note": note}
+        with open(NEWS, "a") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    elif a[0] == "news-list":
+        rows = news()
+        for r in rows:
+            print(f"{r['date']}  {r['status']:8} {r['name'][:30]:30} {r['city'][:18]:18} {r['kind'][:12]:12} {r['key'][:40]}")
+        from collections import Counter
+        c = Counter(r["status"] for r in rows)
+        print(f"{len({r['key'] for r in rows})} newsletters; " + ", ".join(f"{k} {v}" for k, v in c.items()))
     elif a[0] == "req-list":
         for r in reqs():
             print(f"{r['date']}  {r['status']:8} {r['platform']:12} {r['outlet']:30} {r['question'][:70]}")

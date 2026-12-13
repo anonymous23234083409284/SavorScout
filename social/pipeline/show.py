@@ -8,9 +8,11 @@
     python show.py takes <episode.json> <who> <audio file>   cut that recording into the lines
     python show.py bank [list|lint]                 the script bank (social/show/bank/*.txt): list it, or check every script
     python show.py bank make <script id> [campus slug] [date]   turn a bank script into an episode file
-    python show.py batch <batch id> <episode.json>... [--day YYYY-MM-DD]
+    python show.py batch <batch id> <episode.json>... [--day YYYY-MM-DD] [--times 13:51,19:50|auto]
                                                     put built episodes in a batch that make_day.py
-                                                    publish/verify can post (e.g. batch id 2026-11-16s)
+                                                    publish/verify can post. From Dec 14 the day's skits
+                                                    are its b batch (2026-12-22b), at the b slot times, so
+                                                    make_day.py topup schedules them like any other day
 
 WHAT AN EPISODE IS. A script (social/show/gold/*.json for the hand-written ones) is a campus and
 a list of beats. social/show/BIBLE.md says how to write one; this file turns it into a video:
@@ -80,6 +82,9 @@ STAT_LABEL = {"w": "places to eat within a 10-minute walk", "n": "places to eat 
 BANNED = ["foodie", "yummy", "nom nom", "delish", "taco 'bout", "lettuce", "nacho average", "you won't believe", "game changer",
           "hidden gem", "mouth-watering", "mouthwatering", "tasty treat", "bussin", "no cap", "slay", "rizz", "let's dive in",
           "best restaurant", "cheapest", "open now"]
+# There is no SavorScout team (the owner, Dec 13): no skit has an intern, a boss, a founder or an office.
+TEAM = ["intern", "our team", "the team", "my boss", "our boss", "founder", "ceo", "social media manager", "coworker",
+        "co-worker", "employee", "our office", "the office", "hr department"]
 
 
 def jload(path, default=None):
@@ -576,6 +581,20 @@ def lint(ep, built=None):
     text = " ".join((b["say"] + " " + b.get("cap", "")) for b in lines).lower()
     if len(re.findall(r"savor\s?scout", text)) < 1:
         P.append("the site's real name is never said")
+    for b in lines:                                       # the owner (Dec 13): there is no team, so no skit implies one
+        low = (b["say"] + " " + b.get("cap", "")).lower()
+        hit = next((t for t in TEAM if re.search(r"\b" + re.escape(t) + r"\b", low)), None)
+        if hit:
+            P.append(f"'{hit}' implies a SavorScout team; there is none (the owner, Dec 13): {b['say'][:50]}")
+    if ep.get("format") == "mascot":                      # the Duolingo-style bits (Dec 13): shorter and faster
+        if len(first.get("say", "").split()) > 7:
+            P.append("a mascot skit opens on a line of 7 words or fewer")
+        title = next((b["title"] for b in beats if b.get("title")), "")
+        if len(title.split()) > 6:
+            P.append(f"the hook on screen runs {len(title.split())} words; 6 at most: {title}")
+        n = sum(len(b["say"].split()) for b in lines)
+        if not 30 <= n <= 65:
+            P.append(f"{n} spoken words; a mascot skit runs 30-65 (about 12-28 seconds)")
     if ep.get("format", "rescue") == "rescue" and not any("map" in b for b in beats):
         P.append("no map beat: a Rescue states one real number from SavorScout's data")
     if any(re.search(r"\d", re.sub(r"\{\w+\}|10-minute", "", b["say"])) for b in lines if b.get("who") == "scout"):
@@ -595,6 +614,8 @@ def lint(ep, built=None):
         sec = built["total"] / FPS
         if not 15 <= sec <= 50:
             P.append(f"runs {sec:.1f} s; the show runs 15-50 s")
+        if ep.get("format") == "mascot" and sec > 30:
+            P.append(f"runs {sec:.1f} s; a mascot skit runs 30 s at most")
         if built["shots"][0]["dur"] > 4.0 * FPS:
             P.append("the opening shot is over 4 seconds; get to the first cut faster")
         longest = max([s["dur"] for s in built["shots"] if s["kind"] in ("solo", "two", "meme")] or [0]) / FPS
@@ -751,6 +772,8 @@ def bank_episode(sc, campus=None):
         import lab
         ep["campus"] = campus
         ep["id"] = f"{sc['id']}-{re.sub(r'[^a-z0-9]+', '-', lab.short(campus).lower()).strip('-')}"
+        # the school's own tag first (Dec 13): its students search and follow it; the map in the video is theirs
+        ep["caption"] = ep["caption"].replace("\n\n#", f"\n\n#{re.sub(r'[^a-z0-9]', '', lab.short(campus).lower())} #", 1)
     return ep
 
 
@@ -759,6 +782,8 @@ def bank_cmd(a):
     if not a or a[0] == "list":
         used = {}
         for f in os.listdir(os.path.join(SHOW, "episodes")) if os.path.isdir(os.path.join(SHOW, "episodes")) else []:
+            if not f.endswith(".json"):     # episodes/ready/ holds finished ones waiting for a slot
+                continue
             e = jload(os.path.join(SHOW, "episodes", f)) or {}
             if e.get("bank"):
                 used[e["bank"]] = used.get(e["bank"], 0) + 1
@@ -829,7 +854,23 @@ def search_episode(slug, date):
     return out, ep
 
 
-def batch(batch_id, paths, day=None):
+def b_slots(day, n, tz):
+    """Times for a day's b batch (--times auto): the middle of the widest gaps between the day's main posts
+    (batches/<day>/posts.json), each 90+ minutes from every main post, earliest first (13:49 and 19:51 when the
+    main posts are about 12:20, 3:18, 6:20 and 9:22 pm)."""
+    import datetime as dt
+    main = sorted(dt.datetime.fromisoformat(p["at"]).astimezone(tz)
+                  for p in (jload(os.path.join(SOCIAL, "batches", day, "posts.json")) or {}).get("tiktok", []))
+    if len(main) < 2:
+        sys.exit(f"no main batch for {day} to fit the b posts around (batches/{day}/posts.json)")
+    mids = [a + (b - a) / 2 for a, b in zip(main, main[1:]) if b - a >= dt.timedelta(minutes=180)]
+    if len(mids) < n:
+        sys.exit(f"{day} has {len(mids)} gap(s) of 3+ hours between main posts; {n} b posts need {n}. Give --times by hand.")
+    pick = [mids[round(i * (len(mids) - 1) / (n - 1))] for i in range(n)] if n > 1 else [mids[len(mids) // 2]]
+    return [m.strftime("%H:%M") for m in pick]   # spread over the day: the first gap and the last
+
+
+def batch(batch_id, paths, day=None, slots=None):
     """Hand built episodes to the publisher: batches/<id>/ (videos.json, posts.json) and
     out/batches/<id>/ (reels.json, the videos), the layout make_day.py publish and verify read.
     The batch id is the day plus a letter (2026-11-16s) so it sits beside that day's other batch.
@@ -841,9 +882,11 @@ def batch(batch_id, paths, day=None):
     os.makedirs(wdir, exist_ok=True)
     os.makedirs(out, exist_ok=True)
     cfg = jload(os.path.join(SOCIAL, "config.json"), {})
-    times = (cfg.get("slots") or {}).get("tiktok") or ["12:15", "15:15", "18:15", "21:15"]
     from zoneinfo import ZoneInfo
     tz = ZoneInfo(cfg.get("timezone", "America/New_York"))
+    if slots == ["auto"]:
+        slots = b_slots(day, len(paths), tz)
+    times = slots or (cfg.get("slots") or {}).get("tiktok") or ["12:15", "15:15", "18:15", "21:15"]
     rng = random.Random(batch_id)
     reels, shows, tiktok = [], [], []
     for k, path in enumerate(paths):
@@ -858,7 +901,9 @@ def batch(batch_id, paths, day=None):
         reels.append({"id": ep["id"], "track": rec["track"], "composition": "Skit", "props": {"scenes": []}})
         shows.append({"id": ep["id"], "script": os.path.relpath(path, SOCIAL), "format": ep.get("format"), "seconds": rec["seconds"], "voice": rec.get("voice")})
         hh, mm = map(int, str(times[k % len(times)]).split(":")[:2])
-        at = dt.datetime.fromisoformat(day).replace(hour=hh, minute=mm, tzinfo=tz) + dt.timedelta(minutes=rng.randint(0, int(cfg.get("jitter_minutes", 6))))
+        at = dt.datetime.fromisoformat(day).replace(hour=hh, minute=mm, tzinfo=tz)
+        if not slots:   # times given with --times are the day's b slots, already 90+ minutes from every main post
+            at += dt.timedelta(minutes=rng.randint(0, int(cfg.get("jitter_minutes", 6))))
         tiktok.append({"video": ep["id"], "at": at.isoformat(), "text": ep["caption"]})
     json.dump({"videos": reels}, open(os.path.join(out, "reels.json"), "w"), indent=1)
     json.dump({"date": day, "videos": [], "show": shows}, open(os.path.join(wdir, "videos.json"), "w"), indent=1)
@@ -891,7 +936,9 @@ if __name__ == "__main__":
         bank_cmd(a[1:])
     elif a[0] == "batch" and len(a) > 2:
         day = a[a.index("--day") + 1] if "--day" in a else None
-        batch(a[1], [x for i, x in enumerate(a[2:]) if x != "--day" and a[2:][i - 1] != "--day"], day)
+        slots = a[a.index("--times") + 1].split(",") if "--times" in a else None
+        flags = {"--day", "--times"}
+        batch(a[1], [x for i, x in enumerate(a[2:]) if x not in flags and (i == 0 or a[2:][i - 1] not in flags)], day, slots)
     elif a[0] == "cast":
         for k, c in cast().items():
             print(f"{c['name']:<6} {c['role']:<40} voice {c['voice']} x{c['speed']} pitch {c['pitch']}\n       {c['persona']}")

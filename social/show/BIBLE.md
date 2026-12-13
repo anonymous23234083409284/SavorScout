@@ -19,9 +19,28 @@ The owner's direction (Nov 15): forget polish, be funny. Paper-cutout animation,
 specific and slightly unhinged lines ("Breakfast: one three-week-old stale peanut"), and the
 site gets one or two lines at the end.
 
+The owner's direction (Dec 13): skits come back beside the countdowns, "funny, attention-grabbing skits in
+the style of Cluely or Duolingo's social videos", made from what the numbers say performs, and "no team member
+names, because there is no team". So:
+
+- **The mascot leads** (`bank/04-scout-mascot.txt`, format `mascot`). Duolingo's account works because its
+  mascot is a character with one too-strong trait, not a logo. Scout's is attachment: it knows what you ate,
+  it turns up in your fridge, your room and your calendar, it is "not mad", and it takes your dinner
+  personally. The menace stays calm ("I don't leave. I glow."), so Scout is still Scout: flat, then one
+  blow-up.
+- **Cold opens** (Cluely): an accusation or a question mid-scene ("You left me on read."). Nobody says
+  hello, and the first line is 7 words or fewer.
+- **Faster.** The Nov skits lost viewers in the first 2 seconds (average watch 1.9-5.9 s against 8.4 s for the
+  countdowns). A mascot skit runs 12-28 seconds, its hook is on screen from the first frame (6 words or fewer,
+  set big), and the first cut comes inside 2 seconds.
+- **No team.** No intern, boss, founder, coworker, office or "our app": `show.py lint` refuses the words. The
+  students are made up and Scout is the mascot; nobody in a video works for SavorScout.
+- **Measured.** `python social/pipeline/perf.py report` scores every format against the countdowns from the
+  Buffer numbers, and `perf.py mix <date>` gives each day's split and formats (DAILY.md, "The daily mix").
+
 ## 0. The fast path: the script bank
 
-`social/show/bank/` holds 122 finished scripts that pass the rules. On a normal day nobody
+`social/show/bank/` holds 138 finished scripts that pass the rules (16 of them the Dec 13 mascot skits). On a normal day nobody
 writes anything: pick from the bank, make, voice, build.
 
 ```
@@ -31,9 +50,10 @@ python social/pipeline/show.py lines <episode>                the ElevenLabs pro
 python social/pipeline/show.py build <episode> --render
 ```
 
-- **Three files, three costs.** `01-june-theo` (two voices, about 350-450 ElevenLabs characters
+- **Four files, four costs.** `01-june-theo` (two voices, about 350-450 ElevenLabs characters
   each), `03-series-and-scout` (the one-voice series are about 250), `02-no-face` (the free
-  local voice over Klipy memes: 0 characters). A month of 10,000 characters is about 25 skits;
+  local voice over Klipy memes: 0 characters; parked since Nov 18), `04-scout-mascot` (Scout and
+  one student, about 250-300 characters; from Dec 13 every skit uses the free local voice). A month of 10,000 characters is about 25 skits;
   no-face videos are unlimited. Plan the week so the characters last: for example one skit and
   one no-face video a day.
 - **Repeatable.** A script that states a number takes any campus, so the same script makes a

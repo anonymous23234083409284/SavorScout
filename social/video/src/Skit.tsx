@@ -89,12 +89,16 @@ const Captions: React.FC<{caps: Cap[]; y?: number}> = ({caps, y = 1236}) => {
 	);
 };
 
+// The hook on the opening shot (Dec 13): big and on screen from the first frame, because the Nov skits lost most
+// viewers in the first 2 seconds (average watch 1.9-5.9 s). Short titles (6 words or fewer) read in one glance.
 const TitleChip: React.FC<{text: string; dur: number}> = ({text, dur}) => {
 	const f = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const pop = spring({frame: f, fps, config: {damping: 12, stiffness: 220, mass: 0.6}});
 	const out = interpolate(f, [dur - 8, dur], [1, 0], clamp);
 	return (
-		<div style={{position: 'absolute', left: 0, right: 0, top: 196, display: 'flex', justifyContent: 'center', opacity: out}}>
-			<div style={{background: '#fff', color: INK, fontFamily: ROUND, fontWeight: 700, fontSize: 50, padding: '14px 34px 16px', borderRadius: 22, border: `7px solid ${INK}`, boxShadow: `0 10px 0 ${INK}`, transform: 'rotate(-2deg)'}}>
+		<div style={{position: 'absolute', left: 60, right: 60, top: 180, display: 'flex', justifyContent: 'center', opacity: out}}>
+			<div style={{background: '#fff', color: INK, fontFamily: ROUND, fontWeight: 800, fontSize: text.length > 28 ? 58 : 68, lineHeight: 1.12, textAlign: 'center', maxWidth: 940, padding: '16px 36px 20px', borderRadius: 26, border: `7px solid ${INK}`, boxShadow: `0 12px 0 ${INK}`, transform: `rotate(-2deg) scale(${0.85 + 0.15 * pop})`}}>
 				{text}
 			</div>
 		</div>

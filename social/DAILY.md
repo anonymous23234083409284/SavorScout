@@ -1,6 +1,7 @@
 # The daily batch
 
-Every day SavorScout posts **6 short videos** (countdowns) to TikTok, YouTube Shorts and Instagram Reels
+Every day SavorScout posts **6 short videos** (4 countdowns and 2 skits from Dec 15; `perf.py mix` moves the split
+with the numbers) to TikTok, YouTube Shorts and Instagram Reels
 through Buffer, all new. No X or Threads (retired Nov 22). The one thing that repeats is the soundtrack. The
 library on the `social-media` branch (`sounds/`) rotates, least recently used first.
 
@@ -16,7 +17,7 @@ videos' rows in experiments.json and lab/videos.jsonl, so the 14-day no-repeat r
 That is what happened to Nov 26-29: never posted, so on Nov 26 they became the 4 main videos of Dec 4-7.
 
 Each day is 6 videos: 4 in `<date>` and 2 in `<date>b`, posted between the main times and at least 90 minutes
-from every other post. Each run schedules every built batch whose posts are still in the future and that has no
+from every other post. From Dec 15 the b batch holds the day's skits (`show.py batch <date>b ... --times auto`). Each run schedules every built batch whose posts are still in the future and that has no
 `scheduled.json`, so the next few days are always in Buffer; a time that has passed is never scheduled.
 `make_day.py publish` no longer needs card images.
 
@@ -411,6 +412,29 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   basketball blue bloods (Indiana #1, a recent #1) and the schools of recent Heisman winners (check the Dec 12
   winner first).
 
+## Lessons from Dec 13 (skits come back; the pipeline reads the numbers)
+
+- **What the numbers say** (`perf.py report`, Buffer pull of Dec 12, TikTok posts 3+ days old). By kind:
+  rankings (the early `*-walkable` videos) median 2,144 views over 25 posts, watch 8.6 s; countdowns median 203
+  over 70, watch 8.4 s; the Nov 16-19 skits 0-320 views, watch 1.9-5.9 s. By week, the median fell from about
+  3,000 (rankings, week of Nov 2) and 1,200 (countdowns, week of Nov 9) to 81 (week of Nov 30) and 15 (week of
+  Dec 7). Six near-identical countdowns a day are not holding reach, so a different format is worth the slots.
+- **Why the Nov skits flopped:** viewers left in the first 2 seconds (watch 1.9-5.9 s). The mascot format answers
+  that: a cold-open line of 7 words or fewer, a big hook on screen from the first frame (`Skit.tsx` TitleChip,
+  68 px), 12-28 seconds, and the school's own hashtag first in the caption (`#nyu`).
+- **Skits start on Dec 15, not Dec 22.** The b batches of Dec 15-21 were built but never scheduled, so they
+  became skits (two a day, at the same b times), giving the numbers a week sooner. Their 14 countdowns are parked
+  in `batches/_parked/` and `out/batches/_parked/` (renders kept). The lab doesn't read `_parked`, so those groups
+  can be planned again; nothing in them ever posted.
+- **The 14 skits** (7 mascot, 2 hotline, 2 read, a reveal, a rescue, a premise), each at a big school no other
+  video names that day: Dec 15b NYU (1,462 places) and Ohio State; 16b Columbia and Yale; 17b UC Berkeley and
+  George Washington; 18b Michigan and Rutgers; 19b Northwestern and Harvard; 20b Indiana and Pitt; 21b Penn
+  State and Northeastern.
+- **A skit renders in about 3.5 minutes** (local voice, map, Remotion). Run renders one at a time, with stdin
+  closed in a loop (`< /dev/null`): the renderer reads stdin and ate the rest of a `while read` loop's list.
+- **`show.py batch --times auto`** puts a day's b posts in the middle of its widest gaps between main posts
+  (90+ minutes from each), the first gap and the last. It matched the hand-picked b times on 6 of 7 days.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every
@@ -497,10 +521,59 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   System (it overlaps the Florida list of Nov 30b) and the Texas A&M System. More team names work the same way
   (Cougars, Bears, Aggies, Rams, Bobcats, Owls): check each school, and keep a day's lists free of shared schools.
 
-## The daily mix (from Nov 18): countdowns only, with a girl-voice hook
+## The daily mix (from Dec 13): countdowns and skits, chosen by the numbers
+
+The owner's direction on Dec 13 (it replaces "countdowns only"): "Build an end-to-end marketing pipeline: pull
+Buffer data and analytics, use what performs to write video scripts, and make the videos. Add funny,
+attention-grabbing skits in the style of Cluely or Duolingo's social videos, which replaces the current
+countdowns-only rule. Use no team member names, because there is no team."
+
+The pipeline, every run:
+
+1. **Numbers in.** `make_day.py stats` (Buffer, at most 25 requests), `lab.py snapshot`, `crawl.py record`.
+2. **What performs.** `python social/pipeline/perf.py report` groups every post 3+ days old by kind (countdown,
+   ranking, each skit format) and channel: posts, median and mean views, TikTok watch time, best video.
+   `python social/pipeline/perf.py mix <date>` gives the day's split and the skit formats to make:
+   - 4 countdowns + 2 skits until 6 skits (posted from Dec 14) have 3 days of numbers;
+   - 3 + 3 once the skits' TikTok median matches the countdowns' over the last 14 days; 2 + 4 at twice;
+   - 5 + 1 if, after 10 skits, they sit under half the countdowns' median, and tell the owner (they asked for
+     skits, so skits never drop to none without the owner's say);
+   - formats: one slot to the format with the best median (2+ posts), one to the least tried; a format whose
+     last 3 posts all scored under half the countdowns' median rests 14 days.
+3. **Countdowns** for `<date>` exactly as below (steps 0-5): the lab plans and scripts them, hooks in the girl
+   voice, build, QA, render.
+4. **Skits** for `<date>b` from the script bank (`social/show/`, BIBLE.md section 0):
+   ```bash
+   python social/pipeline/show.py bank list                         # scripts, formats, times made
+   python social/pipeline/show.py bank make <script> <campus slug> <date>
+   python social/pipeline/show.py build social/show/episodes/<date>-<id>.json --render
+   python social/pipeline/show.py batch <date>b social/show/episodes/<date>-<id>.json ... --times auto
+   ```
+   - Pick from the formats `perf.py mix` names. Never reuse a script within 14 days, never two of one format in
+     a day, never a campus another video that day names (search that day's `videos.json` for it), and prefer
+     big, well-known schools with a high count (NYU 1,462; UC Berkeley 277; Michigan 224).
+   - Look at the opening frame, the map and the end card of every skit before batching. A skit with a lint
+     problem is fixed or swapped, never shipped.
+   - `--times auto` puts the b posts in the middle of the day's widest gaps, 90+ minutes from every main post.
+   - The new **mascot** format (`bank/04-scout-mascot.txt`) is the Duolingo-style one: Scout, the brand's
+     flame, is a little too attached (it read your calendar, it's in your fridge, it's "not mad"), with
+     Cluely-style cold opens. Short: an opening line of 7 words or fewer, a hook on screen of 6 or fewer,
+     12-28 seconds. Seasonal: `scout-year-in-food` in December, `scout-food-at-home` in winter break (Dec 20 to
+     Jan 10), `scout-new-pan` from Dec 28 to Jan 15.
+   - **No team.** There is no SavorScout team: no intern, boss, founder, office or "our app" in any script.
+     `show.py lint` refuses those words. Scout is the mascot; the students are made up.
+   - Skits use the free local voice. Narrator-over-meme formats (spiral, stages, withheld, search) stay parked
+     under the Nov 18 rule; the owner brought back skits, not meme videos.
+   - When `perf.py mix` says "none fresh: write one", write a new script in that format's shape (FORMATS.md,
+     BIBLE.md) and pass `show.py bank lint` before making it.
+5. **Post.** `make_day.py topup /tmp/sounds` schedules every built future batch, b batches of skits included,
+   then `make_day.py verify <batch>` for each. `crawl.py record` and `lab2.py check` are for countdowns only.
+
+## The daily mix (Nov 18 to Dec 12): countdowns only, with a girl-voice hook (superseded on Dec 13)
 
 The owner's direction on Nov 18: stop the meme format. No skits, no meme videos and no meme-based
-"where to eat near X" search videos (they lean on Klipy memes). Each day:
+"where to eat near X" search videos (they lean on Klipy memes). Items 1 and 2 still describe the countdowns;
+item 3 ended on Dec 13, when the owner brought skits back. Each day:
 
 1. **Four countdowns** from the lab (steps 0-5 below), 30-60 s each. Prefer famous schools, university
    systems, big states and rivalries (rivalry week is Nov 27-28); no part 2s. Improve the countdown
@@ -524,6 +597,8 @@ python social/pipeline/compete.py weekly    # competitors: their latest videos, 
 python social/pipeline/lab2.py analyze      # after a crawl: Lab v2 rebuilds the playbook from the footage
 python social/pipeline/lab.py score         # scores experiments 3+ days old (promote / retry / drop)
 python social/pipeline/lab.py report        # writes social/lab/report.md: read it
+python social/pipeline/perf.py report       # every kind side by side: countdowns, rankings, each skit format
+python social/pipeline/perf.py mix <date>   # the day's split (countdowns vs skits) and the skit formats to make
 ```
 
 **The lab** (`social/pipeline/lab.py`) is the producer's notebook. It turns

@@ -1,0 +1,186 @@
+# THE SCRIPT BANK, file 4: Scout the mascot (the owner's direction, Dec 13: funny, attention-grabbing skits in
+# the style of Duolingo's and Cluely's videos).
+#
+# What we take from Duolingo: the brand's mascot is the main character, and it is a little too attached. It knows
+# what you ate, it turns up where it shouldn't (your fridge, your room, your calendar), it is "not mad", and it
+# takes your dinner personally. What we take from Cluely: cold opens (an accusation or a question mid-scene, nobody
+# says hello) and one blunt character who says the thing out loud.
+#
+# Scout stays Scout: calm, flat, unbothered, then one blow-up. The menace is calm ("I don't leave. I glow.").
+# The student is the viewer: the hook is their own excuse ("I'll eat later", "there's nothing around here").
+#
+# No team (the owner, Dec 13): there is no SavorScout team, so no intern, boss, founder, office or "our app".
+# Scout is the brand's mascot; the students are made up. `show.py lint` checks the words.
+# Format "mascot" is shorter than the rest of the bank: opening line 7 words or fewer, a hook on screen of 6 words
+# or fewer, 30-65 spoken words (about 12-28 seconds). Short form explained in file 1's header.
+
+== scout-notification | mascot | theo,scout | dorm | POV: you left Scout on read | when you leave the flame on read and it comes to your room
+S deadpan cam 2 > You left me on read. [calm]
+T shock > How are you in my room?
+S > I sent one at six. Then nine. Then just now.
+T shrug > I was busy.
+S squint > You were eating dry cereal over the sink.
+! T deadpan 1.3
+MAP w S > There are {w} places to eat within a 10-minute walk of that sink.
+T sad > Can you leave?
+S deadpan > Savor Scout dot net. I don't leave. I glow.
+
+== scout-not-mad | mascot | june,scout | dorm | when you say "I'll just snack" | when you skip dinner and someone is "not mad"
+J happy phone > I'm skipping dinner. I'll just snack.
+! S deadpan 1.4
+S 2 > That's fine. I'm not mad. [calm]
+J > Okay. Good.
+S > I'm just going to stand here. Getting brighter. [calm]
+J squint > Why is it so hot in here?
+S shock shake > Because you said SNACK. [shouting]
+MAP w S > There are {w} places to eat within a 10-minute walk.
+J deadpan > Savor Scout dot net. Fine. I'll eat. Turn it down.
+
+== scout-fridge-2am | mascot | milo,scout | dorm | 2 a.m. fridge check | when you open the fridge at 2 a.m. and you're not alone
+M sad > Two a.m. Just checking the fridge.
+S deadpan 2 > Hello, Milo. [whispering]
+M shock shake > WHY are you in the fridge?
+S > Why are you? I checked. There's a lemon. [calm]
+M plead > The lemon is for later.
+S squint > The lemon is a decoration. [deadpan]
+! M deadpan 1.3
+MAP w S > There are {w} places to eat within a 10-minute walk of this fridge.
+M shrug > Savor Scout dot net. I'm still taking the lemon.
+
+== scout-group-chat | mascot | june,scout | quad | the group chat won't pick | when you ask the group chat where to eat and wait 40 minutes
+J phone > Asked the group chat where to eat.
+S 2 > How long ago?
+J sad > Forty minutes. Someone sent a thumbs up.
+! S deadpan 1.5
+S > A thumbs up is not a restaurant. [deadpan]
+MAP w S > There are {w} places to eat within a 10-minute walk. I'm the group chat now.
+J squint > You're a flame.
+S deadpan > Savor Scout dot net. A flame that answers.
+
+== scout-eat-later | mascot | theo,scout | quad | "I'll eat later" | when you say "I'll eat later" at 11 a.m. and it's now 9 p.m.
+T happy > I'll eat later. I'm in a zone.
+S deadpan 2 > You said that at eleven. [calm]
+T > And?
+S > It's nine. At night. The zone is hunger. [calm]
+T panic headgrab > Why are my hands shaking?
+! S deadpan 1.4
+MAP w S > There are {w} places to eat within a 10-minute walk of the zone.
+T plead > Pick one for me.
+S deadpan > Savor Scout dot net. Closest first. Go.
+
+== scout-listening | mascot | june,scout | wide | Scout is always listening | when you say "there's nothing to eat around here" and something hears you
+J deadpan > There's nothing to eat around here.
+! S squint 1.2
+S shock shake 2 > Excuse me? [shouting]
+J shock > Where did you come from?
+S > I'm always here. Every campus. Listening for that sentence. [calm]
+MAP w S > There are {w} places to eat within a 10-minute walk of you.
+J squint > I meant nothing good.
+S squint > You've tried two. [deadpan]
+J deadpan > Savor Scout dot net. Okay. Three.
+
+== scout-calendar | mascot | theo,scout | dorm | Scout read your calendar | when your calendar says "eat?" with a question mark
+S paper 2 > I read your calendar. [calm]
+T shock > That's private.
+S > Nine, class. Noon, class. Six, quote, eat, question mark.
+T shrug > It's flexible.
+S squint > It's been a question mark for three weeks. [deadpan]
+! T sad 1.3
+MAP w S > There are {w} places to eat within a 10-minute walk. Answer the question.
+T > Savor Scout dot net. Eat. Period. No question mark.
+
+== scout-year-in-food | mascot | milo,scout | door | your year in food, reviewed | your year in food, reviewed by someone who was watching
+S paper 2 > Your year in food. Let's review. [calm]
+M smug > Go ahead. Strong year.
+S > Most ordered: one burrito. Same burrito. All year. [deadpan]
+M > Consistency.
+S > Favorite mealtime: two-fifteen a.m. [deadpan]
+! S deadpan 1.4
+S shock shake > Vegetables eaten: ONE. It was a pickle. [shouting]
+MAP w S > There are {w} places to eat within a 10-minute walk. Next year, try two.
+M shrug > Savor Scout dot net. The pickle counts.
+
+== scout-across-street | mascot | june,scout | dorm | delivery from across the street | when you pay a delivery fee for food from across the street
+J phone > Delivery fee: more than the fries.
+S 2 > Where's the restaurant?
+J > Across the street.
+! S deadpan 1.6
+S shock shake > You paid a STRANGER to cross the street? [shouting]
+J sad > It was cold out.
+S > You'd be back by now. With warmer fries. [calm]
+MAP w S > There are {w} places to eat within a 10-minute walk of you.
+J deadpan > Savor Scout dot net. Okay. I'll wear a coat.
+
+== scout-new-pan | mascot | theo,scout | quad | new year, new pan | when your New Year's resolution is "cook more" again
+T determined > New year. New me. I'll cook.
+S 2 > You said that last year. [calm]
+T > This year I bought a pan.
+S > Have you used the pan?
+T sad > It's still in the bag. It's a nice bag.
+! S deadpan 1.4
+MAP w S > There are {w} places to eat within a 10-minute walk. They have pans.
+T > Savor Scout dot net. Resolution: walk to the pans.
+
+== scout-food-at-home | mascot | theo,scout | wide | "we have food at home" | home for winter break and "we have food at home"
+T happy > Home for break. Can we order food?
+S deadpan 2 > We have food at home. [deadpan]
+T squint > Why do you sound like my mom?
+S > The food at home is one frozen fish. From March. [calm]
+T > What about the casserole?
+S squint > That's not a casserole. That's a science project. [deadpan]
+! T deadpan 1.3
+T plead > So where do I eat?
+S deadpan > Savor Scout dot net. It works at home too.
+
+== scout-half-bar | mascot | june,scout | quad | Scout asks if you've eaten | when someone checks if you've eaten and you say "technically"
+S happy 2 > Hey. Just checking in. Have you eaten? [calm]
+J > Yes.
+S squint > What did you eat?
+J shrug > A granola bar. Technically half.
+S > Where's the other half? [calm]
+J > I'm saving it for dinner.
+! S deadpan 1.5
+S shock shake > Half a granola bar is not a DINNER plan. [shouting]
+MAP w S > There are {w} places to eat within a 10-minute walk of you.
+J deadpan > Savor Scout dot net. The other half is breakfast.
+
+== scout-not-hungry | mascot | theo,scout | spot | POV: "I'm not even hungry" | POV: you said you're not hungry and the flame heard your stomach
+T deadpan > I'm not even hungry.
+! S squint 1.2
+S 2 > Your stomach just growled. Twice. [calm]
+T > That's the radiator.
+S > You don't have a radiator. [deadpan]
+T sad > I know.
+MAP w S > There are {w} places to eat within a 10-minute walk. Feed the radiator.
+T > Savor Scout dot net. The radiator says thank you.
+
+== scout-stranger | mascot | june,scout | quad | a stranger online picked dinner | when a stranger online told you where to eat
+J phone > A stranger online picked my dinner.
+S 2 > Where? [deadpan]
+J > The place on the corner.
+S > Which corner?
+J squint > They didn't say.
+! S deadpan 1.5
+S shock shake > You trusted a STRANGER over me? [shouting]
+MAP w S > There are {w} places to eat within a 10-minute walk. I know every corner.
+J deadpan > Savor Scout dot net. Fine. You're the stranger now.
+
+== scout-moving-out | mascot | milo,scout | door | even the flame gives up | when your dinner is so bad even the flame wants to move
+S sad 2 > That's it. I'm moving to another campus. [calm]
+M shock > Over a sandwich?
+S > Over a sandwich made of two cookies. [deadpan]
+M smug > It's a cookie sandwich. It's valid.
+! S deadpan 1.4
+S > There's no middle. It's two cookies. Touching. [deadpan]
+MAP w S > There are {w} places to eat within a 10-minute walk. Please. For me.
+M plead > Savor Scout dot net. Stay. I'll eat a vegetable.
+
+== scout-coffee-dinner | mascot | theo,scout | quad | coffee is not dinner | when your fifth coffee is also your dinner
+T happy > Fifth coffee. I feel incredible.
+S 2 > Your eye is twitching. [calm]
+T > That's focus.
+S > When did you last eat something you chew? [calm]
+T squint > Ice counts.
+! S deadpan 1.4
+MAP coffee S > There are {coffee} coffee shops within a mile. Not one of them is dinner.
+T > Savor Scout dot net. Okay. A muffin. A big one.

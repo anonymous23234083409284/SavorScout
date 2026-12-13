@@ -1,0 +1,75 @@
+{
+ "id": "scout-pizza-count-george-washington",
+ "format": "reveal",
+ "bank": "scout-pizza-count",
+ "cast": [
+  "theo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when you think your campus has one pizza place\n\n#georgewashington #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "theo",
+   "say": "There's only one pizza place near campus. It's fine.",
+   "face": "sad",
+   "pose": "idle",
+   "title": "he thinks there's one pizza place",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "One?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Just the one. We've all accepted it.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "map": "pizza",
+   "who": "scout",
+   "say": "There are {pizza} pizza places within a mile of you."
+  },
+  {
+   "who": "theo",
+   "react": true,
+   "face": "shock",
+   "dur": 1.3
+  },
+  {
+   "who": "theo",
+   "say": "I've been loyal to a mediocre pizza. For years.",
+   "cap": "I've been loyal to a *mediocre* pizza. For years.",
+   "face": "panic",
+   "pose": "headgrab"
+  },
+  {
+   "who": "scout",
+   "say": "It didn't deserve you.",
+   "act": "[deadpan]",
+   "face": "deadpan",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "Savor Scout dot net. I have a lot of pizza to catch up on.",
+   "face": "determined",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-125",
+ "set": "quad",
+ "campus": "george-washington-university"
+}

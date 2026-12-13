@@ -1,0 +1,86 @@
+{
+ "id": "the-read-grocery-northeastern",
+ "format": "read",
+ "bank": "the-read-grocery",
+ "cast": [
+  "june",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when someone who knows food reads your grocery list\n\n#northeastern #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "I made a grocery list. Like an adult.",
+   "face": "happy",
+   "pose": "paper",
+   "title": "Scout reads her grocery list",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Let me see it. It can't be that bad.",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.6
+  },
+  {
+   "who": "scout",
+   "say": "What the hell is this?!",
+   "voice": "What the HELL is this?!",
+   "cap": "What the *HELL* is this?!",
+   "act": "[shocked] [shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "It's a list.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "It says chips. Other chips. And, quote, a vegetable, maybe.",
+   "cap": "It says chips. Other chips. And, quote, *a vegetable, maybe.*",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "june",
+   "say": "I'm keeping my options open.",
+   "face": "deadpan",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. Put the list down.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-101",
+ "set": "quad",
+ "campus": "northeastern-university"
+}

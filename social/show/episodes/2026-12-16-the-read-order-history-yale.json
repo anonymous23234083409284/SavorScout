@@ -1,0 +1,86 @@
+{
+ "id": "the-read-order-history-yale",
+ "format": "read",
+ "bank": "the-read-order-history",
+ "cast": [
+  "theo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when someone reads your delivery order history out loud\n\n#yale #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "theo",
+   "say": "My food spending is totally under control.",
+   "face": "happy",
+   "pose": "phone",
+   "title": "Scout reads his order history",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Show me the order history.",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.6
+  },
+  {
+   "who": "scout",
+   "say": "What the hell is this?!",
+   "voice": "What the HELL is this?!",
+   "cap": "What the *HELL* is this?!",
+   "act": "[shocked] [shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "who": "theo",
+   "say": "What?",
+   "face": "neutral",
+   "pose": "shrug"
+  },
+  {
+   "who": "scout",
+   "say": "The same burrito. Thirty-one times. You paid fees on a cookie.",
+   "cap": "The same burrito. Thirty-one times. You paid fees on a *cookie.*",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "It was a hard night.",
+   "face": "sad",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. Walk to the cookie.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-128",
+ "set": "quad",
+ "campus": "yale-university"
+}

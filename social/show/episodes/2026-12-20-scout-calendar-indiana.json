@@ -1,0 +1,76 @@
+{
+ "id": "scout-calendar-indiana",
+ "format": "mascot",
+ "bank": "scout-calendar",
+ "cast": [
+  "theo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when your calendar says \"eat?\" with a question mark\n\n#indiana #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "scout",
+   "say": "I read your calendar.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "paper",
+   "two": true,
+   "title": "Scout read your calendar",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "theo",
+   "say": "That's private.",
+   "face": "shock",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "scout",
+   "say": "Nine, class. Noon, class. Six, quote, eat, question mark.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "It's flexible.",
+   "face": "neutral",
+   "pose": "shrug"
+  },
+  {
+   "who": "scout",
+   "say": "It's been a question mark for three weeks.",
+   "act": "[deadpan]",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "react": true,
+   "face": "sad",
+   "dur": 1.3
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk. Answer the question."
+  },
+  {
+   "who": "theo",
+   "say": "Savor Scout dot net. Eat. Period. No question mark.",
+   "face": "neutral",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-125",
+ "set": "dorm",
+ "campus": "indiana-university-bloomington"
+}

@@ -1,0 +1,86 @@
+{
+ "id": "scout-across-street-penn-state",
+ "format": "mascot",
+ "bank": "scout-across-street",
+ "cast": [
+  "june",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when you pay a delivery fee for food from across the street\n\n#pennstate #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "Delivery fee: more than the fries.",
+   "face": "neutral",
+   "pose": "phone",
+   "title": "delivery from across the street",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Where's the restaurant?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Across the street.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.6
+  },
+  {
+   "who": "scout",
+   "say": "You paid a stranger to cross the street?",
+   "voice": "You paid a STRANGER to cross the street?",
+   "cap": "You paid a *STRANGER* to cross the street?",
+   "act": "[shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "It was cold out.",
+   "face": "sad",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "You'd be back by now. With warmer fries.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "june",
+   "say": "Savor Scout dot net. Okay. I'll wear a coat.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-104",
+ "set": "dorm",
+ "campus": "pennsylvania-state-university-main-campus"
+}

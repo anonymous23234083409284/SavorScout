@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-17",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-group-chat-uc-berkeley",
+   "script": "show/episodes/2026-12-17-scout-group-chat-uc-berkeley.json",
+   "format": "mascot",
+   "seconds": 19.3,
+   "voice": "local"
+  },
+  {
+   "id": "scout-pizza-count-george-washington",
+   "script": "show/episodes/2026-12-17-scout-pizza-count-george-washington.json",
+   "format": "reveal",
+   "seconds": 19.4,
+   "voice": "local"
+  }
+ ]
+}

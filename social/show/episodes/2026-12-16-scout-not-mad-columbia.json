@@ -1,0 +1,87 @@
+{
+ "id": "scout-not-mad-columbia",
+ "format": "mascot",
+ "bank": "scout-not-mad",
+ "cast": [
+  "june",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when you skip dinner and someone is \"not mad\"\n\n#columbia #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "I'm skipping dinner. I'll just snack.",
+   "face": "happy",
+   "pose": "phone",
+   "title": "when you say \"I'll just snack\"",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.4
+  },
+  {
+   "who": "scout",
+   "say": "That's fine. I'm not mad.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Okay. Good.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "I'm just going to stand here. Getting brighter.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "june",
+   "say": "Why is it so hot in here?",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "Because you said snack.",
+   "voice": "Because you said SNACK.",
+   "cap": "Because you said *SNACK*.",
+   "act": "[shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk."
+  },
+  {
+   "who": "june",
+   "say": "Savor Scout dot net. Fine. I'll eat. Turn it down.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-119",
+ "set": "dorm",
+ "campus": "columbia-university-in-the-city-of-new-york"
+}

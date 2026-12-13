@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-18",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-eat-later-michigan",
+   "script": "show/episodes/2026-12-18-scout-eat-later-michigan.json",
+   "format": "mascot",
+   "seconds": 19.4,
+   "voice": "local"
+  },
+  {
+   "id": "milo-rent-due-rutgers",
+   "script": "show/episodes/2026-12-18-milo-rent-due-rutgers.json",
+   "format": "rescue",
+   "seconds": 21.3,
+   "voice": "local"
+  }
+ ]
+}

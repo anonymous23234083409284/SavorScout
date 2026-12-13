@@ -1,0 +1,82 @@
+{
+ "id": "hotline-anything-harvard",
+ "format": "hotline",
+ "bank": "hotline-anything",
+ "cast": [
+  "theo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "calling for backup because she said \"anything is fine\"\n\n#harvard #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "scout",
+   "say": "Hunger emergency line. What's your situation?",
+   "face": "deadpan",
+   "pose": "phone",
+   "two": true,
+   "title": "she said \"anything is fine\"",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "theo",
+   "say": "She said anything is fine. I've suggested nine places.",
+   "face": "panic",
+   "pose": "phone",
+   "two": true
+  },
+  {
+   "who": "scout",
+   "say": "And?",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "She said no to all nine.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.3
+  },
+  {
+   "who": "scout",
+   "say": "Sir, you are in a negotiation. Do not suggest a tenth.",
+   "cap": "Sir, you are in a *negotiation.* Do not suggest a tenth.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "What do I do?",
+   "face": "plead",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places within a 10-minute walk. Read her the list. Slowly."
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. Good luck. We've lost people this way.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-122",
+ "set": "quad",
+ "campus": "harvard-university"
+}

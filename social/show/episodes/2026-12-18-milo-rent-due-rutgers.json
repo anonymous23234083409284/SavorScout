@@ -1,0 +1,85 @@
+{
+ "id": "milo-rent-due-rutgers",
+ "format": "rescue",
+ "bank": "milo-rent-due",
+ "cast": [
+  "milo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when rent is due and you bought a blender\n\n#rutgers #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "milo",
+   "say": "Rent is due Friday. I have nine dollars.",
+   "face": "panic",
+   "pose": "headgrab",
+   "title": "rent is due and he bought a blender",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Where did your money go?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "milo",
+   "say": "I bought a blender. To save money. On smoothies.",
+   "cap": "I bought a blender. To save money. On *smoothies.*",
+   "face": "smug",
+   "pose": "present"
+  },
+  {
+   "who": "scout",
+   "say": "What's in the smoothie?",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "milo",
+   "say": "Water. I can't afford fruit. Because of the blender.",
+   "face": "sad",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.5
+  },
+  {
+   "who": "scout",
+   "say": "What the hell is this plan?!",
+   "voice": "What the HELL is this plan?!",
+   "cap": "What the *HELL* is this plan?!",
+   "act": "[shocked] [shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "milo",
+   "say": "Savor Scout dot net. I'm keeping the blender, though.",
+   "face": "neutral",
+   "pose": "shrug",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-122",
+ "campus": "rutgers-university-new-brunswick"
+}

@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-20",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-calendar-indiana",
+   "script": "show/episodes/2026-12-20-scout-calendar-indiana.json",
+   "format": "mascot",
+   "seconds": 20.5,
+   "voice": "local"
+  },
+  {
+   "id": "two-step-plan-pitt",
+   "script": "show/episodes/2026-12-20-two-step-plan-pitt.json",
+   "format": "premise",
+   "seconds": 18.4,
+   "voice": "local"
+  }
+ ]
+}

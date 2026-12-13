@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-16",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-not-mad-columbia",
+   "script": "show/episodes/2026-12-16-scout-not-mad-columbia.json",
+   "format": "mascot",
+   "seconds": 20.8,
+   "voice": "local"
+  },
+  {
+   "id": "the-read-order-history-yale",
+   "script": "show/episodes/2026-12-16-the-read-order-history-yale.json",
+   "format": "read",
+   "seconds": 21.4,
+   "voice": "local"
+  }
+ ]
+}

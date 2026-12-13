@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-21",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-across-street-penn-state",
+   "script": "show/episodes/2026-12-21-scout-across-street-penn-state.json",
+   "format": "mascot",
+   "seconds": 20.5,
+   "voice": "local"
+  },
+  {
+   "id": "the-read-grocery-northeastern",
+   "script": "show/episodes/2026-12-21-the-read-grocery-northeastern.json",
+   "format": "read",
+   "seconds": 22.0,
+   "voice": "local"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "scout-year-in-food-northwestern",
+ "format": "mascot",
+ "bank": "scout-year-in-food",
+ "cast": [
+  "milo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "your year in food, reviewed by someone who was watching\n\n#northwestern #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "scout",
+   "say": "Your year in food. Let's review.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "paper",
+   "two": true,
+   "title": "your year in food, reviewed",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "milo",
+   "say": "Go ahead. Strong year.",
+   "face": "smug",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "scout",
+   "say": "Most ordered: one burrito. Same burrito. All year.",
+   "act": "[deadpan]",
+   "face": "deadpan",
+   "pose": "idle"
+  },
+  {
+   "who": "milo",
+   "say": "Consistency.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "Favorite mealtime: two-fifteen a.m.",
+   "act": "[deadpan]",
+   "face": "deadpan",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.4
+  },
+  {
+   "who": "scout",
+   "say": "Vegetables eaten: one. It was a pickle.",
+   "voice": "Vegetables eaten: ONE. It was a pickle.",
+   "cap": "Vegetables eaten: *ONE*. It was a pickle.",
+   "act": "[shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk. Next year, try two."
+  },
+  {
+   "who": "milo",
+   "say": "Savor Scout dot net. The pickle counts.",
+   "face": "neutral",
+   "pose": "shrug",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-101",
+ "set": "door",
+ "campus": "northwestern-university"
+}

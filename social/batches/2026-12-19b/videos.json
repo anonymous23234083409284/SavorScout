@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-19",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-year-in-food-northwestern",
+   "script": "show/episodes/2026-12-19-scout-year-in-food-northwestern.json",
+   "format": "mascot",
+   "seconds": 23.7,
+   "voice": "local"
+  },
+  {
+   "id": "hotline-anything-harvard",
+   "script": "show/episodes/2026-12-19-hotline-anything-harvard.json",
+   "format": "hotline",
+   "seconds": 24.6,
+   "voice": "local"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-15",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-notification-nyu",
+   "script": "show/episodes/2026-12-15-scout-notification-nyu.json",
+   "format": "mascot",
+   "seconds": 20.9,
+   "voice": "local"
+  },
+  {
+   "id": "hotline-cereal-ohio-state",
+   "script": "show/episodes/2026-12-15-hotline-cereal-ohio-state.json",
+   "format": "hotline",
+   "seconds": 22.4,
+   "voice": "local"
+  }
+ ]
+}

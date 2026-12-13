@@ -1,0 +1,74 @@
+{
+ "id": "scout-group-chat-uc-berkeley",
+ "format": "mascot",
+ "bank": "scout-group-chat",
+ "cast": [
+  "june",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when you ask the group chat where to eat and wait 40 minutes\n\n#ucberkeley #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "Asked the group chat where to eat.",
+   "face": "neutral",
+   "pose": "phone",
+   "title": "the group chat won't pick",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "How long ago?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Forty minutes. Someone sent a thumbs up.",
+   "face": "sad",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.5
+  },
+  {
+   "who": "scout",
+   "say": "A thumbs up is not a restaurant.",
+   "act": "[deadpan]",
+   "face": "deadpan",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk. I'm the group chat now."
+  },
+  {
+   "who": "june",
+   "say": "You're a flame.",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. A flame that answers.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-128",
+ "set": "quad",
+ "campus": "university-of-california-berkeley"
+}

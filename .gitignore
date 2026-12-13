@@ -48,3 +48,6 @@ social/lab/crawl/
 
 # outreach targets with addresses (never committed)
 outreach/*.local.jsonl
+
+# Outreach pacing state (outreach.py pace): when the last email went out. Local only.
+outreach/.pace.json

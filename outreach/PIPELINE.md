@@ -17,6 +17,10 @@
 >   (41 were owed on Dec 13; they stay unsent). Replies from journalists are still answered.
 > - **Newsletters** (8:47 am): about 10 personalized pitches a day to local Substack and Beehiiv newsletters, plus
 >   their one follow-up (see "Local newsletters: about 10 a day").
+> - **Every email waits 3 to 5 minutes after the one before**, from any run, replies and follow-ups included (the
+>   owner, Dec 13: "Space out email sends so Gmail's limits don't trip. Sends going out seconds apart are the likely
+>   cause. Add a real wait between each send in every email routine, a few minutes rather than seconds."). See
+>   "Pacing" under "Gmail sending limits".
 
 The goal is backlinks to savorscout.net from pages people trust: student newspapers first, then
 local food writers, campus blogs and "where to eat near X" guides. Ten personal emails every
@@ -384,6 +388,31 @@ with no trouble. Since then:
   stays due, and a refused new email can be retried another day even though Gmail keeps a copy in Sent); tell the
   owner.
 - **Gmail's notices are not bounces:** leave them out of the gate count.
+
+#### Pacing: 3 to 5 minutes between any two emails (the owner, Dec 13)
+
+"Space out email sends so Gmail's limits don't trip. Sends going out seconds apart are the likely cause. Add a real
+wait between each send in every email routine, a few minutes rather than seconds." One at a time still meant
+seconds apart, because each email went out as soon as the one before returned. Since Dec 14, every email from every
+run (new emails, follow-ups and replies alike) goes out at least 3 minutes after the one before, with a random gap
+of 3 to 5 minutes:
+
+```
+until python outreach/outreach.py pace --ok; do sleep 15; done     right before each send (returns within 5 minutes)
+python outreach/outreach.py pace --sent                            right after each send returns
+python outreach/outreach.py pace                                   when the last email went out, when the next may
+```
+
+- **The gap is shared by every run** (the state is `outreach/.pace.json`, local and gitignored), so the first
+  email of the 12:11 pm run still waits if the journalist run sent one two minutes earlier.
+- **Research and write the next email first, then wait, then send.** The wait runs in the foreground, so the run
+  keeps going and another scheduled task can't start in the middle of it. Never skip the wait to save time.
+- **Runs take longer, by design:** about 4 minutes an email, so 6 journalist answers take about 25 minutes, 15
+  newsletter emails about an hour, and a 20-email college run 80 to 100 minutes. The 12:11 pm college run usually
+  ends after 1:23 pm, so the daily social run starts when it finishes; that's fine, since it schedules posts for
+  later days.
+- The Gmail checks above stay exactly as they were (before the first send, after the first, after every 5 and
+  after the last).
 
 ## The backlink playbook (owner's goal, Nov 21: average position ~5-6 by Feb-Mar; 40 emails a day)
 

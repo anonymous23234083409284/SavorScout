@@ -26,6 +26,10 @@
     python outreach/outreach.py news-log <newsletter-url> "<name>" <sent|skipped|replied|linked|declined|followup> ["note"]
                                       [--city C] [--kind K] [--link URL] [--post URL]   (never an address)
     python outreach/outreach.py news-list         every newsletter handled so far, with counts
+    python outreach/outreach.py pace --ok         exit 0 once the next email may go out (3-5 minutes after the last one,
+                                                  from any routine). Wait with: until python outreach/outreach.py pace --ok; do sleep 15; done
+    python outreach/outreach.py pace --sent       record an email that just went out (right after every send, replies too)
+    python outreach/outreach.py pace              when the last email went out and when the next may
 
 PIPELINE.md has the daily routine and the rules. The sent log (outreach/sent.jsonl) is the memory:
 an address in it is never emailed again. Gmail's Sent folder is checked too, in case the log is
@@ -45,7 +49,11 @@ JOURS = os.path.join(HERE, "journalists.jsonl")   # journalists pitched: name, o
 PAGES = os.path.join(HERE, "pages.jsonl")    # college resource pages: school, page, status. Never an address (those live in sent.jsonl as hashes)
 REQS = os.path.join(HERE, "requests.jsonl")      # journalist requests (Featured/HARO/Connectively/Qwoted): one answer each, ever
 NEWS = os.path.join(HERE, "newsletters.jsonl")   # Substack/Beehiiv newsletters pitched (Dec 13): one per newsletter, never an address
-SIGN = "Charan Nukathoti (Savor Scout founder)\nsavorscout.net"
+# Dec 13 (owner): emails going out seconds apart tripped Gmail's sending limit, so any two emails, from any
+# routine, are now 3-5 minutes apart (a random gap each time). The state is local and gitignored.
+PACE = os.path.join(HERE, ".pace.json")
+GAP = (180, 300)
+SIGN ="Charan Nukathoti (Savor Scout founder)\nsavorscout.net"
 
 
 def sha(email):
@@ -326,5 +334,35 @@ if __name__ == "__main__":
             print(f"{r['date']}  {r['status']:8} {r['platform']:12} {r['outlet']:30} {r['question'][:70]}")
     elif a[0] == "seen" and len(a) > 1:
         sys.exit(0 if seen(a[1]) else 1)
+    elif a[0] == "pace":
+        import random, time
+        try:
+            st = json.load(open(PACE))
+        except (OSError, ValueError):
+            st = {}
+        now = time.time()
+        # A gap never runs past GAP[1] from the last send, so a bad clock can't hold the queue for hours.
+        ready = min(st.get("next", 0), st.get("last", 0) + GAP[1])
+        hhmm = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%H:%M:%S UTC")
+        if "--sent" in a:
+            gap = random.randint(*GAP)
+            today = dt.date.today().isoformat()
+            n = st.get("n", 0) + 1 if st.get("day") == today else 1
+            st = {"last": now, "next": now + gap, "gap": gap, "day": today, "n": n}
+            with open(PACE, "w") as f:
+                json.dump(st, f)
+            print(f"email {n} today at {hhmm(now)}; the next may go at {hhmm(now + gap)} (in {gap // 60} min {gap % 60} s)")
+        elif "--ok" in a:
+            if now >= ready:
+                print("ok to send")
+                sys.exit(0)
+            sys.exit(1)                       # quiet while waiting, so the wait loop stays short
+        else:
+            if not st:
+                print("no email recorded yet: ok to send")
+            else:
+                left = max(0, int(ready - now))
+                print(f"last email at {hhmm(st['last'])} ({st.get('n', 1)} today); "
+                      + (f"the next may go in {left // 60} min {left % 60} s, at {hhmm(ready)}" if left else "ok to send now"))
     else:
         sys.exit(__doc__)

@@ -165,8 +165,8 @@ savorscout.net
 ```
 
 - No money, no "best", prices, ratings or "open now", no claims about why people eat where they do, no attachments,
-  no photos. Only pages that load on www.savorscout.net today (the site serves main; pages built since Dec 4 go live
-  only when the branch is pushed to main).
+  no photos. Only pages that load on www.savorscout.net today (the site serves main; everything built up to Dec 13
+  went live when the owner had the branch pushed to main that day, and later pages go live at the next push).
 - **After each send:** `outreach.py log - <address> "<subject>"` (hash only), `req-log ... pitched "<angle>"`, and
   `jour-log "<name>" "<outlet>" <request-url|-> sent "request: <topic>"` so replies can be matched. A reply is answered
   the same day with numbers from the same sources and logged `replied`, `linked` (after checking the link is live)
@@ -256,7 +256,8 @@ daily task "SavorScout newsletter outreach (about 10 a day)" runs at 8:47 am ET 
     booths, something to snack on straight away", date-night, late-night, with-teenagers, new-in-town...). Never
     describe what it will show beyond the search ("opens Savor Scout's search for family-friendly places near X").
   Every static link must load on www.savorscout.net today (`curl -s -o /dev/null -w "%{http_code}"` gives 200): the
-  live site serves main, so pages built since Dec 4 work only after the branch is pushed to main. Numbers come only
+  live site serves main (pushed on Dec 13, with 2,387 new campus and venue pages), so a page built later works
+  only after the next push to main. Numbers come only
   from the live page or `campus_numbers.py`; never "best", "cheapest", prices, ratings or "open now".
 - **The email** (one per newsletter, personal, short):
 

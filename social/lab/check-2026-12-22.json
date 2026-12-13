@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-22",
+ "videos": [
+  {
+   "id": "big-east-football-1991-countdown",
+   "score": 70,
+   "issues": [
+    "40 s long; breakouts cluster at 6-24 s",
+    "13 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "flsus-short",
+   "score": 85,
+   "issues": [
+    "12 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "mw-1999-countdown",
+   "score": 70,
+   "issues": [
+    "38 s long; breakouts cluster at 6-24 s",
+    "13 words on the opening frame; winners use 6 or fewer"
+   ]
+  },
+  {
+   "id": "swc-old-countdown",
+   "score": 70,
+   "issues": [
+    "37 s long; breakouts cluster at 6-24 s",
+    "13 words on the opening frame; winners use 6 or fewer"
+   ]
+  }
+ ]
+}

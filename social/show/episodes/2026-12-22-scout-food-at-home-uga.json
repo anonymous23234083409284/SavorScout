@@ -1,0 +1,83 @@
+{
+ "id": "scout-food-at-home-uga",
+ "format": "mascot",
+ "bank": "scout-food-at-home",
+ "cast": [
+  "theo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "home for winter break and \"we have food at home\"\n\n#uga #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "theo",
+   "say": "Home for break. Can we order food?",
+   "face": "happy",
+   "pose": "idle",
+   "title": "\"we have food at home\"",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "We have food at home.",
+   "act": "[deadpan]",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Why do you sound like my mom?",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "The food at home is one frozen fish. From March.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "What about the casserole?",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "That's not a casserole. That's a science project.",
+   "act": "[deadpan]",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.3
+  },
+  {
+   "who": "theo",
+   "say": "So where do I eat?",
+   "face": "plead",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. It works at home too.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-119",
+ "set": "wide",
+ "campus": "university-of-georgia"
+}

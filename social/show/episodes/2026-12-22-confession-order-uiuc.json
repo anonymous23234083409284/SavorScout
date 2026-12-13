@@ -1,0 +1,73 @@
+{
+ "id": "confession-order-uiuc",
+ "format": "confession",
+ "bank": "confession-order",
+ "cast": [
+  "june",
+  "theo"
+ ],
+ "music": "cozy",
+ "caption": "confession: I have ordered the same thing for 2 years out of fear\n\n#uiuc #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "I've ordered the same thing for two years.",
+   "face": "deadpan",
+   "pose": "idle",
+   "look": "cam",
+   "title": "I panic-order the same thing",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "I don't even like it. I said it once, in a panic. Now it's my identity.",
+   "cap": "I don't even like it. I said it once, in a panic. Now it's my *identity.*",
+   "face": "neutral",
+   "pose": "idle",
+   "look": "cam"
+  },
+  {
+   "who": "june",
+   "say": "The cashier starts making it when I walk in. I can't hurt her.",
+   "face": "squint",
+   "pose": "idle",
+   "look": "cam"
+  },
+  {
+   "who": "june",
+   "say": "Yesterday I wanted soup. I looked her in the eyes. I said, the usual.",
+   "face": "neutral",
+   "pose": "idle",
+   "look": "cam"
+  },
+  {
+   "who": "june",
+   "react": true,
+   "face": "sad",
+   "dur": 1.3
+  },
+  {
+   "who": "june",
+   "say": "I'm trapped in a chicken wrap.",
+   "face": "neutral",
+   "pose": "idle",
+   "look": "cam"
+  },
+  {
+   "who": "june",
+   "say": "Savor Scout dot net. A place where nobody knows me.",
+   "face": "deadpan",
+   "pose": "idle",
+   "look": "cam",
+   "chip": true
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-119",
+ "set": "quad",
+ "campus": "university-of-illinois-urbana-champaign"
+}

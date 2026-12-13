@@ -771,7 +771,7 @@ NEW_GROUPS = [
     # the Big Ten's founders are the 7 schools of the 1896 Western Conference; the ACC's are its 7 charter members of
     # May 1953 (Virginia joined that December); the SEC's are its 13 founders of 1932 (Sewanee, the University of the
     # South, is not in our data); the Southwest Conference's are its 8 members when it ended in 1996 (Arkansas had left
-    # in 1991); the Mountain West's are its 8 founders of 1999 (Air Force is not in our data).
+    # in 1991, so the title says "the last 8", Dec 13); the Mountain West's are its 8 founders of 1999 (Air Force is not in our data).
     ("conf:pac10-old", "conference", "Which old Pac-10 school", "The old Pac-10", "The {n} schools of the old Pac-10",
      "Send this to your friend at another old Pac-10 school.", "old Pac-10 school",
      ["university-of-arizona", "arizona-state-university-campus-immersion", "university-of-california-berkeley",
@@ -798,7 +798,7 @@ NEW_GROUPS = [
       "mississippi-state-university", "the-university-of-tennessee-knoxville", "tulane-university-of-louisiana",
       "vanderbilt-university"]),
     ("conf:swc-old", "conference", "Which old Southwest Conference school", "The old Southwest Conference",
-     "The {n} schools of the old Southwest Conference", "Send this to your friend at another old Southwest Conference school.",
+     "The last {n} schools of the old Southwest Conference", "Send this to your friend at another old Southwest Conference school.",
      "old Southwest Conference school",
      ["baylor-university", "university-of-houston", "rice-university", "southern-methodist-university",
       "texas-christian-university", "the-university-of-texas-at-austin", "texas-a-and-m-university-college-station",
@@ -1083,7 +1083,7 @@ def past_videos():
             lab = v.get("lab", {})
             key, metric = (lab.get("key"), lab.get("metric")) if lab.get("key") else infer_key(v)
             rows.append({"date": spec.get("date", d[:10]), "id": v["id"], "video": v, "at": at.get(v["id"]),
-                         "key": key, "metric": metric, "format": lab.get("format") or video_format(v)})
+                         "key": key, "metric": metric, "format": lab.get("format") or video_format(v), "batch": d})
     return rows
 
 
@@ -1529,7 +1529,9 @@ def adjustments(c, date, history):
 def plan(date, seed=None, draws=300):
     m = fit()
     rng = np.random.default_rng(seed if seed is not None else int(date.replace("-", "")))
-    history = past_videos()
+    # Dec 13: not the batch being planned. Re-scripting a day (script --force) used to read that day's own
+    # videos as "used 0 days ago", drop every pin and pick four other videos.
+    history = [h for h in past_videos() if h.get("batch") != date]
     o = m["views"]
     cands = []
     for c in candidates(date):
@@ -2102,6 +2104,9 @@ def cmd_script(date, force=False, out_dir=None):
     times = slot_times(date)
     videos, posts = [], {"tiktok": [], "twitter": [], "threads": [], "cards": {}}
     exps = jload(os.path.join(SOCIAL, "experiments.json"), {})
+    old = {v["id"] for v in jload(os.path.join(out_dir, "videos.json"), {}).get("videos", [])}
+    if old:       # re-scripting replaces the batch's own experiments, even ones whose video is no longer picked
+        exps["results"] = [r for r in exps.get("results", []) if not (r.get("date") == date and r.get("video") in old)]
     for i, c in enumerate(chosen[:4]):
         base = re.sub(r"[^a-z0-9]+", "-", (c["group"]["key"].split(":")[1] if c.get("group") else c["key"].split(":")[0]
                                            + "-" + short(c["rows"][0][1])).lower()).strip("-")

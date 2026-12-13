@@ -444,6 +444,35 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   af_sky), and a blend kept most of af_heart's clarity. If the owner hears a problem, `tts.VOICE` and `tts.SPEED`
   change the countdown voice in one place.
 
+## Lessons from the Dec 13 run (Dec 22: the first videos in the new voice)
+
+- **The numbers** (`perf.py report`, Buffer pull of Dec 13 at 18:24Z, TikTok posts 3+ days old): rankings
+  median 2,144 views over 25 posts (watch 8.6 s); countdowns median 293 over 71 (watch 8.7 s), and 169 over the
+  60 of the last 14 days, best wa-countdown 2,444. YouTube countdowns median 36 (5 posts), Instagram 119.5 (12).
+  No skit has numbers yet (the first posts on Dec 15b), so `perf.py mix` kept 4 countdowns and 2 skits.
+  `lab.py score` dropped 20-part2 (467 views).
+- **Dec 22 is four line-ups never posted:** the old Southwest Conference (#1 UT Austin 115), Big East
+  football's first season, 1991 (#1 Rutgers 182), the original Mountain West (#1 UNLV 85) and a short of
+  Florida's public universities (#1 Florida State 50, 2 ahead of Florida). No school is in two of them, every
+  number matched `scripts/data/food-scene.json`, and all four QA sheets were clean (no repicks).
+- **"The last 8 schools of the old Southwest Conference."** Arkansas was a member until 1991, so "the 8
+  schools" was wrong for anyone who remembers it. The title is fixed in the group in lab.py.
+- **`lab.py script --force` re-planned against its own batch.** It read the day's own videos as "used 0
+  days ago", dropped every pin, scripted four other videos and left their entries in experiments.json. Fixed:
+  the planner leaves out the batch it is planning, and a re-script replaces that batch's experiment entries. A
+  forced re-script into a scratch folder (`--out`) now gives the same four videos.
+- **The new voice, measured:** the three countdowns run 37-40 s at -14.2 to -14.3 LUFS, about a second
+  shorter than the parked Dec 7 builds of the same Southwest Conference and Mountain West line-ups (38 and 39 s).
+  The skits are 18.7 s (Scout, "we have food at home", UGA) and 21.4 s (June's confession, Illinois), at -14.1
+  and -14.2 LUFS, and each took 1.5-2.5 minutes to build and render. The short has no voice (music only,
+  -12.9 LUFS).
+- **Dec 22b:** the seasonal Scout script (home for winter break) and the least-tried format, a confession,
+  at two schools in no Dec 22 list and no skit since Dec 15. `--times auto` put them at 1:48 pm and 7:51 pm
+  ET, about 90 minutes from the countdowns on each side.
+- **Buffer:** the queue was full. Topup added 3 posts (Dec 14's tamus and cougars, Dec 14b's golden-eagles
+  on TikTok and Instagram) and stopped at the 10-post limit; ma-countdown (Dec 14b) waits for the next
+  topup. YouTube's refusal now names a cap of 2 scheduled posts a day, not 3.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

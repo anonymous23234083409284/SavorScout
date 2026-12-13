@@ -190,9 +190,13 @@
    "video": "20-part2",
    "experiment": "metric_street",
    "what": "countdown: 20 famous American universities by busiest food street (#1 NYU 190, tease Harvard (4th))",
-   "status": "posted",
+   "status": "drop",
    "predicted": 3094,
-   "note": "Scripted by the lab as a part 2; reframed by hand as a standalone countdown on Nov 17 because both part 2s with numbers underperformed (UC 792, Pennsylvania 362). Predicted views were for the part 2."
+   "note": "Scripted by the lab as a part 2; reframed by hand as a standalone countdown on Nov 17 because both part 2s with numbers underperformed (UC 792, Pennsylvania 362). Predicted views were for the part 2.",
+   "views": 467,
+   "watch_s": 8.14,
+   "shares": 2,
+   "scored": "2026-12-13"
   },
   {
    "date": "2026-11-19",
@@ -657,6 +661,14 @@
    "what": "countdown: The 6 senior military colleges by w (#1 Virginia Tech 64, tease Texas A&M (2nd))",
    "status": "posted",
    "predicted": 1818
+  },
+  {
+   "date": "2026-12-22",
+   "video": "flsus-short",
+   "experiment": "short",
+   "what": "short: 10 of Florida's 12 public universities by w (#1 Florida State 50, tease Florida (2nd))",
+   "status": "posted",
+   "predicted": 4711
   }
  ]
 }

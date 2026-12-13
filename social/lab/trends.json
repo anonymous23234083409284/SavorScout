@@ -1,12 +1,12 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "pin": [
-  "group:senior-military|w|countdown",
-  "conf:wac-1962|w|countdown",
-  "conf:centennial|w|countdown",
-  "conf:nescac|w|countdown"
+  "conf:swc-old|w|countdown",
+  "conf:big-east-football-1991|w|countdown",
+  "conf:mw-1999|w|countdown",
+  "system:flsus|w|short"
  ],
  "boost": [],
- "note": "Dec 12 (catching up the missed Dec 11 run): Dec 21 is all new groups, since repeats did far worse. The six senior military colleges (Virginia Tech #1, a fresh #1; Texas A&M teased), the WAC's six 1962 founders (Arizona 84 just ahead of Arizona State 76), the Centennial Conference (10 of 11; Johns Hopkins #1) and all 11 NESCAC schools (Amherst #1). Dec 21b: the Big Sky's six 1963 founders (Gonzaga) and all 11 Liberty League schools (Union). No school is in two of the six. Waiting: Big East football 1991 (shares Virginia Tech, so Dec 22), ECAC Hockey (Yale #1, topped Dec 17), basketball's blue bloods (Indiana #1, a recent #1), the Heisman list (after tonight's winner).",
- "prev_note": "2026-12-12: Dec 20 is a Sunday, and Dec 20b now holds the two videos that missed their Buffer slots (land-grant and Huskies), so UConn, Nebraska, UC Berkeley, Northeastern and the land-grant list's bottom 12 are on screen that day. The Big East (UConn in its list), Ivy (Yale was #1 Dec 17), the football champions and Big Ten (Michigan, #1 Dec 16 and 17) and Philadelphia (Saint Joseph's is a Hawks school) wait. Three new team-name lists (Hawks, #1 Hunter 388; Devils and Demons, #1 DePaul 488; Dragons, Phoenix and Thunderbirds, #1 Drexel 135) and Houston (last Dec 5, the lab's best repeat that shares no school). Heisman schools wait for tonight's winner."
+ "note": "Dec 13 run: Dec 22 tries four groups never posted: the old Southwest Conference (#1 UT Austin 115), Big East football's 1991 line-up (#1 Rutgers 182; Virginia Tech's Dec 21 list is a day earlier), the original Mountain West (#1 UNLV 85) and, as the experiment, a short top-3 cut of Florida's public universities (#1 Florida State 50, 'it's not Florida'). No school is in two of them. The Huskies wait: their #1 would be Northeastern 133, the same #1 and number as Dec 19's Hockey East. Land-grant waits too (#1 UC Berkeley, which topped Dec 19).",
+ "prev_note": "Dec 12 (catching up the missed Dec 11 run): Dec 21 is all new groups, since repeats did far worse. The six senior military colleges (Virginia Tech #1, a fresh #1; Texas A&M teased), the WAC's six 1962 founders (Arizona 84 just ahead of Arizona State 76), the Centennial Conference (10 of 11; Johns Hopkins #1) and all 11 NESCAC schools (Amherst #1). Dec 21b: the Big Sky's six 1963 founders (Gonzaga) and all 11 Liberty League schools (Union). No school is in two of the six. Waiting: Big East football 1991 (shares Virginia Tech, so Dec 22), ECAC Hockey (Yale #1, topped Dec 17), basketball's blue bloods (Indiana #1, a recent #1), the Heisman list (after tonight's winner)."
 }

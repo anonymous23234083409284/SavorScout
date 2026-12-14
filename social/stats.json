@@ -1,5 +1,5 @@
 {
- "pulled": "2026-12-13T18:24+00:00",
+ "pulled": "2026-12-14T18:37+00:00",
  "posts": [
   {
    "service": "twitter",
@@ -4592,8 +4592,8 @@
    "sent": "2026-12-03T02:19:44.147Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7714896294787026189?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Michigan State is 2nd \ud83d\udc40 Which Michigan college has the most restaurants within a 10-minute",
-   "views": 10,
-   "avg_watch_s": 4.66,
+   "views": 11,
+   "avg_watch_s": 4.36,
    "shares": 0,
    "likes": 0,
    "comments": 0,
@@ -4601,13 +4601,13 @@
     "Reactions": 0,
     "Comments": 0,
     "Eng. Rate": 0,
-    "Video Views": 10,
+    "Video Views": 11,
     "Shares": 0,
-    "Reach": 7,
-    "Watch Time (min)": 0.77,
-    "Avg. Watch Time (sec)": 4.66
+    "Reach": 8,
+    "Watch Time (min)": 0.8,
+    "Avg. Watch Time (sec)": 4.36
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b0f85465cc14d2c86bab38e",
@@ -4616,22 +4616,22 @@
    "sent": "2026-12-03T17:19:46.324Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715128526688521503?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "UW is 2nd \ud83d\udc40 Which Washington state college has the most restaurants within a 10-minute wal",
-   "views": 2444,
-   "avg_watch_s": 11.8,
-   "shares": 46,
-   "likes": 125,
+   "views": 2678,
+   "avg_watch_s": 11.08,
+   "shares": 51,
+   "likes": 141,
    "comments": 1,
    "metrics": {
-    "Reactions": 125,
+    "Reactions": 141,
     "Comments": 1,
-    "Eng. Rate": 7.04,
-    "Video Views": 2444,
-    "Shares": 46,
-    "Reach": 2119,
-    "Watch Time (min)": 511.2,
-    "Avg. Watch Time (sec)": 11.8
+    "Eng. Rate": 7.21,
+    "Video Views": 2678,
+    "Shares": 51,
+    "Reach": 2333,
+    "Watch Time (min)": 514.62,
+    "Avg. Watch Time (sec)": 11.08
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b0f85474d8d8b8a73583a72",
@@ -4641,7 +4641,7 @@
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715174395848789262?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "FIU is 2nd \ud83d\udc40 Which Conference USA school has the most restaurants within a 10-minute walk?",
    "views": 316,
-   "avg_watch_s": 6.31,
+   "avg_watch_s": 5.94,
    "shares": 0,
    "likes": 17,
    "comments": 0,
@@ -4652,10 +4652,10 @@
     "Video Views": 316,
     "Shares": 0,
     "Reach": 294,
-    "Watch Time (min)": 35.13,
-    "Avg. Watch Time (sec)": 6.31
+    "Watch Time (min)": 33.05,
+    "Avg. Watch Time (sec)": 5.94
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b11dee5c42a27d9c336825c",
@@ -4664,22 +4664,22 @@
    "sent": "2026-12-03T21:47:42.860Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715197552051768589?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Temple is 2nd \ud83d\udc40 Which American Conference school has the most restaurants within a 10-minu",
-   "views": 163,
-   "avg_watch_s": 5.87,
+   "views": 164,
+   "avg_watch_s": 5.47,
    "shares": 0,
    "likes": 2,
    "comments": 1,
    "metrics": {
     "Reactions": 2,
     "Comments": 1,
-    "Eng. Rate": 1.84,
-    "Video Views": 163,
+    "Eng. Rate": 1.83,
+    "Video Views": 164,
     "Shares": 0,
-    "Reach": 148,
-    "Watch Time (min)": 17.02,
-    "Avg. Watch Time (sec)": 5.87
+    "Reach": 149,
+    "Watch Time (min)": 15.95,
+    "Avg. Watch Time (sec)": 5.47
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b0f8548a547c92df834c5ec",
@@ -4689,7 +4689,7 @@
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715220755910380814?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Tulane is 2nd \ud83d\udc40 Which Louisiana college has the most restaurants within a 10-minute walk? ",
    "views": 14,
-   "avg_watch_s": 8.48,
+   "avg_watch_s": 7.73,
    "shares": 0,
    "likes": 1,
    "comments": 0,
@@ -4699,11 +4699,11 @@
     "Eng. Rate": 7.14,
     "Video Views": 14,
     "Shares": 0,
-    "Reach": 13,
-    "Watch Time (min)": 2.12,
-    "Avg. Watch Time (sec)": 8.48
+    "Reach": 14,
+    "Watch Time (min)": 1.93,
+    "Avg. Watch Time (sec)": 7.73
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b11dee7b1cc518ea1827997",
@@ -4712,22 +4712,22 @@
    "sent": "2026-12-04T00:48:43.002Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715243977775074573?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Minnesota State is 2nd \ud83d\udc40 Which Minnesota college has the most restaurants within a 10-minu",
-   "views": 15,
-   "avg_watch_s": 12.59,
+   "views": 16,
+   "avg_watch_s": 11.53,
    "shares": 0,
    "likes": 1,
    "comments": 0,
    "metrics": {
     "Reactions": 1,
     "Comments": 0,
-    "Eng. Rate": 6.67,
-    "Video Views": 15,
+    "Eng. Rate": 6.25,
+    "Video Views": 16,
     "Shares": 0,
-    "Reach": 11,
-    "Watch Time (min)": 3.35,
-    "Avg. Watch Time (sec)": 12.59
+    "Reach": 13,
+    "Watch Time (min)": 3.27,
+    "Avg. Watch Time (sec)": 11.53
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b0f8548c64318af525eedb6",
@@ -4736,22 +4736,22 @@
    "sent": "2026-12-04T02:19:43.239Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715267378220764429?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Bowling Green is 2nd \ud83d\udc40 Which MAC school has the most restaurants within a 10-minute walk? ",
-   "views": 35,
-   "avg_watch_s": 9.79,
+   "views": 42,
+   "avg_watch_s": 9.19,
    "shares": 0,
    "likes": 2,
    "comments": 0,
    "metrics": {
     "Reactions": 2,
     "Comments": 0,
-    "Eng. Rate": 5.71,
-    "Video Views": 35,
+    "Eng. Rate": 4.76,
+    "Video Views": 42,
     "Shares": 0,
-    "Reach": 32,
-    "Watch Time (min)": 5.87,
-    "Avg. Watch Time (sec)": 9.79
+    "Reach": 39,
+    "Watch Time (min)": 6.58,
+    "Avg. Watch Time (sec)": 9.19
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b11df59e5d10bc955e4543c",
@@ -4760,22 +4760,22 @@
    "sent": "2026-12-04T17:21:44.984Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715500104114834701?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Stanford is 9th \ud83d\udc40 Which old Pac-12 school has the most restaurants within a 10-minute walk",
-   "views": 364,
-   "avg_watch_s": 7.53,
+   "views": 366,
+   "avg_watch_s": 7.29,
    "shares": 2,
    "likes": 18,
    "comments": 1,
    "metrics": {
     "Reactions": 18,
     "Comments": 1,
-    "Eng. Rate": 5.77,
-    "Video Views": 364,
+    "Eng. Rate": 5.74,
+    "Video Views": 366,
     "Shares": 2,
-    "Reach": 318,
-    "Watch Time (min)": 47.3,
-    "Avg. Watch Time (sec)": 7.53
+    "Reach": 320,
+    "Watch Time (min)": 46.07,
+    "Avg. Watch Time (sec)": 7.29
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b1305bb8375ebce2d6f6d68",
@@ -4784,8 +4784,8 @@
    "sent": "2026-12-04T18:52:43.525Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715523306115337485?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "John Jay is 2nd \ud83d\udc40 Which CUNY college has the most restaurants within a 10-minute walk? Sen",
-   "views": 12,
-   "avg_watch_s": 5.4,
+   "views": 15,
+   "avg_watch_s": 4.27,
    "shares": 0,
    "likes": 0,
    "comments": 0,
@@ -4793,13 +4793,13 @@
     "Reactions": 0,
     "Comments": 0,
     "Eng. Rate": 0,
-    "Video Views": 12,
+    "Video Views": 15,
     "Shares": 0,
-    "Reach": 11,
+    "Reach": 15,
     "Watch Time (min)": 1.07,
-    "Avg. Watch Time (sec)": 5.4
+    "Avg. Watch Time (sec)": 4.27
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b11df638cdd9fb636f8a9c2",
@@ -4808,8 +4808,8 @@
    "sent": "2026-12-04T20:22:43.812Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715546764383620366?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "WashU is dead last \ud83d\udc40 Which big Missouri university has the most restaurants within a 10-mi",
-   "views": 16,
-   "avg_watch_s": 5.1,
+   "views": 17,
+   "avg_watch_s": 5.28,
    "shares": 0,
    "likes": 0,
    "comments": 0,
@@ -4817,13 +4817,13 @@
     "Reactions": 0,
     "Comments": 0,
     "Eng. Rate": 0,
-    "Video Views": 16,
+    "Video Views": 17,
     "Shares": 0,
-    "Reach": 11,
-    "Watch Time (min)": 1.43,
-    "Avg. Watch Time (sec)": 5.1
+    "Reach": 13,
+    "Watch Time (min)": 1.58,
+    "Avg. Watch Time (sec)": 5.28
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b1305bee6d8f4e4b998dc43",
@@ -4833,7 +4833,7 @@
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715569957869767950?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "University of San Francisco is 2nd \ud83d\udc40 Which West Coast Conference school has the most resta",
    "views": 15,
-   "avg_watch_s": 6.01,
+   "avg_watch_s": 5.31,
    "shares": 0,
    "likes": 1,
    "comments": 0,
@@ -4844,10 +4844,10 @@
     "Video Views": 15,
     "Shares": 0,
     "Reach": 14,
-    "Watch Time (min)": 1.6,
-    "Avg. Watch Time (sec)": 6.01
+    "Watch Time (min)": 1.42,
+    "Avg. Watch Time (sec)": 5.31
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b11df688cdd9fb636f8b1b0",
@@ -4857,7 +4857,7 @@
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715593339260685582?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Utah is 4th \ud83d\udc40 Which big Utah university has the most restaurants within a 10-minute walk? ",
    "views": 11,
-   "avg_watch_s": 7.45,
+   "avg_watch_s": 7.27,
    "shares": 0,
    "likes": 0,
    "comments": 0,
@@ -4868,34 +4868,10 @@
     "Video Views": 11,
     "Shares": 0,
     "Reach": 10,
-    "Watch Time (min)": 1.35,
-    "Avg. Watch Time (sec)": 7.45
+    "Watch Time (min)": 1.33,
+    "Avg. Watch Time (sec)": 7.27
    },
-   "asked": "2026-12-09T18:24+00:00"
-  },
-  {
-   "id": "6b199d6b7abee60ab785b032",
-   "service": "tiktok",
-   "what": "ut-countdown",
-   "sent": "2026-12-04T23:23:43.067Z",
-   "link": "https://www.tiktok.com/@wfoodfinds/video/7715593339260685582?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
-   "text": "Utah is 4th \ud83d\udc40 Which big Utah university has the most restaurants within a 10-minute walk? ",
-   "views": 11,
-   "avg_watch_s": 7.45,
-   "shares": 0,
-   "likes": 0,
-   "comments": 0,
-   "metrics": {
-    "Reactions": 0,
-    "Comments": 0,
-    "Eng. Rate": 0,
-    "Video Views": 11,
-    "Shares": 0,
-    "Reach": 10,
-    "Watch Time (min)": 1.35,
-    "Avg. Watch Time (sec)": 7.45
-   },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b11df6be5d10bc955e46dfc",
@@ -4904,22 +4880,22 @@
    "sent": "2026-12-05T02:23:42.466Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715639471525465358?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "UChicago is 8th \ud83d\udc40 Which big Illinois university has the most restaurants within a 10-minut",
-   "views": 592,
+   "views": 601,
    "avg_watch_s": 9.8,
-   "shares": 0,
-   "likes": 15,
+   "shares": 1,
+   "likes": 16,
    "comments": 2,
    "metrics": {
-    "Reactions": 15,
+    "Reactions": 16,
     "Comments": 2,
-    "Eng. Rate": 2.87,
-    "Video Views": 592,
-    "Shares": 0,
-    "Reach": 512,
-    "Watch Time (min)": 102.05,
+    "Eng. Rate": 3.16,
+    "Video Views": 601,
+    "Shares": 1,
+    "Reach": 534,
+    "Watch Time (min)": 102.7,
     "Avg. Watch Time (sec)": 9.8
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b14576a1c202fc1dc101e23",
@@ -4952,22 +4928,22 @@
    "sent": "2026-12-05T21:49:42.386Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715939961823841550?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "SUNY Cortland is 2nd \ud83d\udc40 Which SUNY campus has the most restaurants within a 10-minute walk?",
-   "views": 794,
-   "avg_watch_s": 11.68,
-   "shares": 10,
-   "likes": 41,
+   "views": 1135,
+   "avg_watch_s": 11.7,
+   "shares": 12,
+   "likes": 54,
    "comments": 1,
    "metrics": {
-    "Reactions": 41,
+    "Reactions": 54,
     "Comments": 1,
-    "Eng. Rate": 6.55,
-    "Video Views": 794,
-    "Shares": 10,
-    "Reach": 553,
-    "Watch Time (min)": 164.25,
-    "Avg. Watch Time (sec)": 11.68
+    "Eng. Rate": 5.9,
+    "Video Views": 1135,
+    "Shares": 12,
+    "Reach": 927,
+    "Watch Time (min)": 211.33,
+    "Avg. Watch Time (sec)": 11.7
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b14576c917a597feb4741f1",
@@ -5000,22 +4976,22 @@
    "sent": "2026-12-06T00:50:42.563Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7715986673712024846?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Johns Hopkins is 2nd \ud83d\udc40 Which Maryland college has the most restaurants within a 10-minute ",
-   "views": 639,
-   "avg_watch_s": 10.35,
-   "shares": 1,
-   "likes": 18,
+   "views": 716,
+   "avg_watch_s": 10.56,
+   "shares": 2,
+   "likes": 22,
    "comments": 0,
    "metrics": {
-    "Reactions": 18,
+    "Reactions": 22,
     "Comments": 0,
-    "Eng. Rate": 2.97,
-    "Video Views": 639,
-    "Shares": 1,
-    "Reach": 552,
-    "Watch Time (min)": 116.6,
-    "Avg. Watch Time (sec)": 10.35
+    "Eng. Rate": 3.35,
+    "Video Views": 716,
+    "Shares": 2,
+    "Reach": 621,
+    "Watch Time (min)": 130.9,
+    "Avg. Watch Time (sec)": 10.56
    },
-   "asked": "2026-12-09T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b14576e1c202fc1dc1021f5",
@@ -5024,22 +5000,22 @@
    "sent": "2026-12-06T02:22:42.433Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7716010579357371661?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Penn is 3rd \ud83d\udc40 Which college in Philadelphia has the most restaurants within a 10-minute wa",
-   "views": 2098,
-   "avg_watch_s": 12.76,
-   "shares": 27,
-   "likes": 93,
-   "comments": 3,
+   "views": 3353,
+   "avg_watch_s": 12.95,
+   "shares": 37,
+   "likes": 156,
+   "comments": 6,
    "metrics": {
-    "Reactions": 93,
-    "Comments": 3,
-    "Eng. Rate": 5.86,
-    "Video Views": 2098,
-    "Shares": 27,
-    "Reach": 1492,
-    "Watch Time (min)": 467.7,
-    "Avg. Watch Time (sec)": 12.76
+    "Reactions": 156,
+    "Comments": 6,
+    "Eng. Rate": 5.93,
+    "Video Views": 3353,
+    "Shares": 37,
+    "Reach": 2765,
+    "Watch Time (min)": 719.6,
+    "Avg. Watch Time (sec)": 12.95
    },
-   "asked": "2026-12-10T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b1458c06f7991d6c5cf9df5",
@@ -5723,8 +5699,8 @@
    "sent": "2026-12-08T18:49:42.835Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7717007043764210975?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Webster is 2nd \ud83d\udc40 Which college in Saint Louis has the most restaurants within a 10-minute ",
-   "views": 11,
-   "avg_watch_s": 10.75,
+   "views": 17,
+   "avg_watch_s": 8.67,
    "shares": 0,
    "likes": 0,
    "comments": 0,
@@ -5732,13 +5708,13 @@
     "Reactions": 0,
     "Comments": 0,
     "Eng. Rate": 0,
-    "Video Views": 11,
+    "Video Views": 17,
     "Shares": 0,
-    "Reach": 9,
-    "Watch Time (min)": 2.32,
-    "Avg. Watch Time (sec)": 10.75
+    "Reach": 15,
+    "Watch Time (min)": 2.73,
+    "Avg. Watch Time (sec)": 8.67
    },
-   "asked": "2026-12-10T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b16faa5d77e45e9d1b18c92",
@@ -5747,22 +5723,22 @@
    "sent": "2026-12-08T20:20:44.325Z",
    "link": "https://www.tiktok.com/@wfoodfinds/video/7717030277469490446?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "text": "Northern Illinois is tied for 2nd \ud83d\udc40 Which Horizon League school has the most restaurants w",
-   "views": 19,
-   "avg_watch_s": 8.98,
+   "views": 20,
+   "avg_watch_s": 8.64,
    "shares": 1,
    "likes": 1,
    "comments": 0,
    "metrics": {
     "Reactions": 1,
     "Comments": 0,
-    "Eng. Rate": 10.53,
-    "Video Views": 19,
+    "Eng. Rate": 10,
+    "Video Views": 20,
     "Shares": 1,
-    "Reach": 15,
-    "Watch Time (min)": 3.43,
-    "Avg. Watch Time (sec)": 8.98
+    "Reach": 20,
+    "Watch Time (min)": 3.45,
+    "Avg. Watch Time (sec)": 8.64
    },
-   "asked": "2026-12-10T18:24+00:00"
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b16fb40b7b5a4d8d64e7cb0",
@@ -5907,6 +5883,30 @@
     "Avg. Watch Time (sec)": 5.05
    },
    "asked": "2026-12-10T18:24+00:00"
+  },
+  {
+   "id": "6b199d6b7abee60ab785b032",
+   "service": "tiktok",
+   "what": "ut-countdown",
+   "sent": "2026-12-09T21:50:42.598Z",
+   "link": "https://www.tiktok.com/@wfoodfinds/video/7717424873341013262?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "text": "UTEP is 2nd \ud83d\udc40 Which UT System university has the most restaurants within a 10-minute walk?",
+   "views": 160,
+   "avg_watch_s": 5.99,
+   "shares": 1,
+   "likes": 6,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 6,
+    "Comments": 0,
+    "Eng. Rate": 4.38,
+    "Video Views": 160,
+    "Shares": 1,
+    "Reach": 151,
+    "Watch Time (min)": 16.77,
+    "Avg. Watch Time (sec)": 5.99
+   },
+   "asked": "2026-12-14T18:37+00:00"
   },
   {
    "id": "6b184c8db79bec2d728718fd",
@@ -6339,6 +6339,150 @@
     "Avg. Watch Time (sec)": 0
    },
    "asked": "2026-12-13T18:24+00:00"
+  },
+  {
+   "id": "6b1d9292669944ad5fecc4ac",
+   "service": "tiktok",
+   "what": "panthers-countdown",
+   "sent": "2026-12-13T17:20:47.873Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7718839606921137421",
+   "text": "Pitt is 2nd \ud83d\udc40 Which Panthers school has the most restaurants within a 10-minute walk? Send",
+   "views": 125,
+   "avg_watch_s": 4.53,
+   "shares": 0,
+   "likes": 2,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 2,
+    "Comments": 0,
+    "Eng. Rate": 1.6,
+    "Video Views": 125,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 9.73,
+    "Avg. Watch Time (sec)": 4.53
+   },
+   "asked": "2026-12-14T18:37+00:00"
+  },
+  {
+   "id": "6b1d9294466ad54a078419cc",
+   "service": "tiktok",
+   "what": "rams-countdown",
+   "sent": "2026-12-13T20:18:43.626Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7718885210833571085",
+   "text": "Fordham is tied for 2nd \ud83d\udc40 Which Rams school has the most restaurants within a 10-minute wa",
+   "views": 1,
+   "avg_watch_s": 19.52,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 1,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0.32,
+    "Avg. Watch Time (sec)": 19.52
+   },
+   "asked": "2026-12-14T18:37+00:00"
+  },
+  {
+   "id": "6b1d9301bc9ba00e327ff922",
+   "service": "tiktok",
+   "what": "trojans-countdown",
+   "sent": "2026-12-13T21:49:42.551Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7718908608720735501",
+   "text": "UA Little Rock is 2nd \ud83d\udc40 Which Trojans school has the most restaurants within a 10-minute w",
+   "views": 4,
+   "avg_watch_s": 6.81,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 4,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0.57,
+    "Avg. Watch Time (sec)": 6.81
+   },
+   "asked": "2026-12-14T18:37+00:00"
+  },
+  {
+   "id": "6b1d9296f30f22d706e020a1",
+   "service": "tiktok",
+   "what": "spartans-countdown",
+   "sent": "2026-12-13T23:22:42.813Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7718932602630982925",
+   "text": "Michigan State is 3rd \ud83d\udc40 Which Spartans school has the most restaurants within a 10-minute ",
+   "views": 0,
+   "avg_watch_s": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0,
+    "Avg. Watch Time (sec)": 0
+   },
+   "asked": "2026-12-14T18:37+00:00"
+  },
+  {
+   "id": "6b1dddeacc218f1d9772f68d",
+   "service": "tiktok",
+   "what": "maac-countdown",
+   "sent": "2026-12-14T00:51:43.097Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7718955794418519310",
+   "text": "Merrimack College is 2nd \ud83d\udc40 Which MAAC school has the most restaurants within a 10-minute w",
+   "views": 0,
+   "avg_watch_s": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0,
+    "Avg. Watch Time (sec)": 0
+   },
+   "asked": "2026-12-14T18:37+00:00"
+  },
+  {
+   "id": "6b1d9298669944ad5fecc4b3",
+   "service": "tiktok",
+   "what": "aggies-countdown",
+   "sent": "2026-12-14T02:21:42.755Z",
+   "link": "https://tiktok.com/@wfoodfinds/video/7718979000491707662",
+   "text": "Texas A&M is 2nd \ud83d\udc40 Which Aggies school has the most restaurants within a 10-minute walk? S",
+   "views": 0,
+   "avg_watch_s": 0,
+   "shares": 0,
+   "likes": 0,
+   "comments": 0,
+   "metrics": {
+    "Reactions": 0,
+    "Comments": 0,
+    "Eng. Rate": 0,
+    "Video Views": 0,
+    "Shares": 0,
+    "Reach": 0,
+    "Watch Time (min)": 0,
+    "Avg. Watch Time (sec)": 0
+   },
+   "asked": "2026-12-14T18:37+00:00"
   }
  ],
  "unsent": {

@@ -473,6 +473,48 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   on TikTok and Instagram) and stopped at the 10-post limit; ma-countdown (Dec 14b) waits for the next
   topup. YouTube's refusal now names a cap of 2 scheduled posts a day, not 3.
 
+## Lessons from the Dec 14 run (Dec 23: state lists come back)
+
+- **The numbers** (Buffer pull of Dec 14 at 18:37Z, TikTok posts 3+ days old): rankings median 2,144 over 25
+  posts (watch 8.6 s); countdowns median 293 over 77 (watch 8.6 s), and 187.5 over the 66 of the last 14 days,
+  best philadelphia-pa-countdown 3,353. YouTube countdowns median 36 (5 posts), Instagram 119.5 (12). The lab's
+  last 7 days: 27 videos, median 160, none at 1,000+. No skit in the Dec 13 formats is 3 days old yet (Dec 15b
+  is the first), so `perf.py mix` kept 4 countdowns and 2 skits. `lab.py score` dropped 20-countdown (343) and
+  chicago-il-countdown (1) and kept houston-tx-countdown (582) for a retry.
+- **State and city lists are what still works.** Since Nov 28 the best were Philadelphia 3,353, Washington
+  5,000+ 2,678, Indiana 1,591, Colorado 5,000+ 1,382, SUNY 1,135 and Florida 5,000+ 1,094; the conference lists
+  were mostly 366 or less. Dec 23 is three state lists never posted in the 5,000+ form, each with a #1 that
+  hasn't topped a list since Dec 9: Georgia (Georgia State 194), Ohio (Cincinnati 101, Ohio State 86) and
+  Kentucky (Kentucky 69). The fourth is a second short top-3 cut: the Big East's 1979 founders (Georgetown 52,
+  Syracuse 47, St. John's 43; Providence is not in our data). No school is in two lists, every number matched
+  `scripts/data/food-scene.json`, and all four QA sheets were clean (no repicks).
+- **Repeats keep doing worse, so 14 days is a floor, not a licence:** Pennsylvania 5,914 then 754, the famous
+  21 11,337 then 467 then 343, Kentucky 351 then 24, New York City 463 then 399. Kentucky 5,000+ is the nearest
+  thing to a repeat on Dec 23 (the same #1 as Dec 6's Kentucky list, which got 24). If it does as badly, count a
+  5,000+ list whose #1 matches the state's 10,000+ list as a repeat. Still waiting: the Huskies and land-grant
+  lists (their #1s topped Dec 19), New York 10,000+ (#1 Touro, the same as Dec 7's New York City list),
+  Massachusetts 5,000+ (Dec 14b ran Massachusetts) and the Heisman list (winner not confirmed).
+- **"Hint: it's not Ohio State University."** In a state's own list, `tease_name` gave the full name to any
+  school whose short name *contains* the state, so the hint said "Ohio State University" while its card said
+  "Ohio State". Fixed in lab.py: only a short name that *is* the state ("Kentucky", "Kansas") gets the full
+  name, the same test `card_name` uses. Fixed by hand in the Dec 23 hint and caption.
+- **The lab's picks are a guide, not the answer.** Its top predictions were all shorts of famous groups whose #1
+  is NYU or UC Berkeley (repeats, or a #1 from Dec 16 and 19), and every candidate it scored, pinned or not, won
+  0% of its draws. R² is still 0.43, so read its predictions against the per-list results above.
+- **Build, measured:** the countdowns run 42-45 s at -14.0 to -14.1 LUFS and took about 3.5 minutes each to
+  render. The short is 25.9 s (music only, -13.6 LUFS; Dec 22's was 24.3 s), not the lab's "15-20 seconds":
+  its opening question and its end card each stay up 5+ seconds. If shorts do well, try trimming both. The
+  skits are 19.1 s (Scout, "always listening", Penn, 125) and 17.2 s (Theo's week of rice, no campus), at -14.1
+  and -14.3 LUFS, about 70-80 seconds each to build and render.
+- **Dec 23b:** a mascot script and a series script, both never made: Scout "always listening" at Penn (in no
+  Dec 23 list, no skit since Dec 15) and "he meal prepped" (no campus). `--times auto` put them at 1:52 pm and
+  7:50 pm ET, about 90 minutes from the countdowns on each side.
+- **Buffer:** topup added 6 videos (Dec 14b's ma-countdown, all four Dec 15 countdowns and Dec 15b's
+  scout-notification-nyu) and stopped at the 10-post limit; hotline-cereal-ohio-state (Dec 15b) waits for the
+  next topup. YouTube refused 4 for its cap of 2 a day (ma, uw, dfw and scout-notification-nyu), which is not a
+  full queue. `verify` read back 16 posts with 0 problems. The topup message still said YouTube "takes 3 a
+  day"; it now says 2.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

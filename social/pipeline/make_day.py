@@ -413,7 +413,7 @@ def topup(sounds_dir, dry_run=False, margin_min=10):
             print(f"Buffer's queue is full; {b} and later batches wait for the next topup.")
             break
         if REFUSALS:
-            print(f"{b}: Buffer refused {len(REFUSALS)} post(s), not for a full queue (YouTube takes 3 a day); "
+            print(f"{b}: Buffer refused {len(REFUSALS)} post(s), not for a full queue (YouTube takes 2 a day); "
                   f"going on to the next batch.")
     print(f"topup: {added} post(s) added")
     return added

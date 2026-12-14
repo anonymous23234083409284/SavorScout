@@ -1,0 +1,85 @@
+{
+ "id": "scout-listening-penn",
+ "format": "mascot",
+ "bank": "scout-listening",
+ "cast": [
+  "june",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when you say \"there's nothing to eat around here\" and something hears you\n\n#penn #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "There's nothing to eat around here.",
+   "face": "deadpan",
+   "pose": "idle",
+   "title": "Scout is always listening",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "squint",
+   "dur": 1.2
+  },
+  {
+   "who": "scout",
+   "say": "Excuse me?",
+   "act": "[shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "two": true,
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "Where did you come from?",
+   "face": "shock",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "I'm always here. Every campus. Listening for that sentence.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "june",
+   "say": "I meant nothing good.",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "You've tried two.",
+   "act": "[deadpan]",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "june",
+   "say": "Savor Scout dot net. Okay. Three.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-113",
+ "set": "wide",
+ "campus": "university-of-pennsylvania"
+}

@@ -1,0 +1,77 @@
+{
+ "id": "monday-rice",
+ "format": "series",
+ "bank": "monday-rice",
+ "cast": [
+  "theo",
+  "june"
+ ],
+ "music": "cozy",
+ "caption": "when your friend \"meal prepped\" for the week\n\n#collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "theo",
+   "say": "I meal prepped. For the whole week.",
+   "face": "happy",
+   "pose": "idle",
+   "title": "he meal prepped",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "Okay. What is it?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Monday: rice. Tuesday: rice. Wednesday: also rice.",
+   "cap": "Monday: rice. Tuesday: rice. Wednesday: *also* rice.",
+   "face": "smug",
+   "pose": "present"
+  },
+  {
+   "who": "june",
+   "say": "And Thursday?",
+   "face": "deadpan",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "Thursday I get creative. Rice, but sad.",
+   "cap": "Thursday I get creative. Rice, but *sad.*",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "june",
+   "say": "Is there a sauce?",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "You can put things on it?",
+   "cap": "You can put things *on* it?",
+   "face": "shock",
+   "pose": "idle",
+   "hold": 0.6
+  },
+  {
+   "who": "june",
+   "say": "Savor Scout dot net. He needs help. And a sauce.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-110",
+ "set": "quad"
+}

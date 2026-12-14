@@ -355,16 +355,24 @@
    "video": "20-countdown",
    "experiment": "g_famous",
    "what": "countdown: 20 famous American universities by w (#1 NYU 1462, tease Harvard (7th))",
-   "status": "posted",
-   "predicted": 7081
+   "status": "drop",
+   "predicted": 7081,
+   "views": 343,
+   "watch_s": 10.21,
+   "shares": 0,
+   "scored": "2026-12-14"
   },
   {
    "date": "2026-12-05",
    "video": "houston-tx-countdown",
    "experiment": "g_city",
    "what": "countdown: Houston colleges with 5,000+ students by w (#1 UH-Downtown 114, tease Houston (2nd))",
-   "status": "posted",
-   "predicted": 866
+   "status": "retry",
+   "predicted": 866,
+   "views": 582,
+   "watch_s": 8.95,
+   "shares": 4,
+   "scored": "2026-12-14"
   },
   {
    "date": "2026-12-05",
@@ -443,8 +451,12 @@
    "video": "chicago-il-countdown",
    "experiment": "g_city",
    "what": "countdown: Chicago colleges with 5,000+ students by w (#1 DePaul 488, tease UChicago (7th))",
-   "status": "posted",
-   "predicted": 642
+   "status": "drop",
+   "predicted": 642,
+   "views": 1,
+   "watch_s": 1.76,
+   "shares": 0,
+   "scored": "2026-12-14"
   },
   {
    "date": "2026-12-11",
@@ -669,6 +681,14 @@
    "what": "short: 10 of Florida's 12 public universities by w (#1 Florida State 50, tease Florida (2nd))",
    "status": "posted",
    "predicted": 4711
+  },
+  {
+   "date": "2026-12-23",
+   "video": "big-east-1979-short",
+   "experiment": "short",
+   "what": "short: 6 of the 7 schools that founded the Big East by w (#1 Georgetown 52)",
+   "status": "posted",
+   "predicted": 783
   }
  ]
 }

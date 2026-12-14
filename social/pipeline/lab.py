@@ -1705,7 +1705,9 @@ def tease_name(slug, g):
     # A state named in the hook's question counts as the place.
     place = (g or {}).get("place") or next((st for st in STATES.values()
                                             if re.search(rf"\b{re.escape(st)}\b", (g or {}).get("which", ""))), None)
-    if place and place.lower() in n.lower():
+    # Dec 14: only a short name that IS the place ("Kentucky", "Kansas"). "Ohio State" in an Ohio list hinted
+    # "it's not Ohio State University" while its own card said "Ohio State".
+    if place and place.lower() == n.lower():
         if slug in ACRONYMS:
             return ACRONYMS[slug]
         full = re.sub(r"\s*-\s*(Main Campus|Campus Immersion)$", "", camp(slug).get("n", n))

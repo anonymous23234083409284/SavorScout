@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-23",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-listening-penn",
+   "script": "show/episodes/2026-12-23-scout-listening-penn.json",
+   "format": "mascot",
+   "seconds": 19.1,
+   "voice": "local"
+  },
+  {
+   "id": "monday-rice",
+   "script": "show/episodes/2026-12-23-monday-rice.json",
+   "format": "series",
+   "seconds": 17.1,
+   "voice": "local"
+  }
+ ]
+}

@@ -83,3 +83,27 @@ branch that Overture files as restaurants (`BAD_NAME` and `NOT_PLACES`; the Dick
 the Bulk Mail Center Heliport in its description). Venue data was rebuilt with it, and the three such rows in the
 September campus files (Arkansas Elementary School twice, near two Aurora campuses, and the Gettysburg Borough Police
 Department) were removed by hand with their counts lowered.
+
+Dec 13, 2026 wave (two new kinds, minor league hockey arenas where AHL and ECHL teams play and botanical gardens,
+plus more of the earlier kinds in the states with the fewest pages: `venues.ALL7`): `python3 extract_venues7.py`,
+then `python3 extract_venues7b.py`, a looser second pass for names the first one missed by punctuation or wording
+(the C. M. Russell Museum, the Modell Performing Arts Center at the Lyric), then `python3 match.py wave7` (writes
+`matched-wave7.json`), then hand points in `finalize.py`'s `FIX` for 88 venues whose best match was a lone record in
+another town or another building of the same name (the Franklin Park Zoo matched the Stone Zoo's street in Stoneham,
+Van Andel Arena matched DeVos Place's, Marshfield Medical Center its Beaver Dam clinic), each checked with
+`python3 verify7.py` (a record of the venue itself within 0.2 km of the point: 88 of 88), then `finalize.py` and
+`fetch-nearby-places.py --only near-places`. Of 509 candidates (after taking out the ones that already had a page),
+411 passed every check and 200 went up across 34 states and DC (MD 12, MT 11, UT 10; WV, NM and LA 9 each; none in
+CA, FL or TX): 25 hospitals, 23 each of museums, concert venues and malls, 20 botanical gardens, 19 airports, 13
+college stadiums, 11 zoos, 10 hockey arenas and 33 others, 1,825 pages in all, and every state now has at least 19.
+New hubs: `/near/minor-league-hockey-arenas` and `/near/botanical-gardens`. Picked the six venues the new hubs name,
+then the states with the fewest venue pages, round-robin, each time the kind with the fewest picks, at most 25 of a
+kind. Dropped: 40 with no Overture record of the venue itself to check a point against (`venues.NOT7`; several
+hospitals have only a department, an emergency room or a pharmacy on file, and the Alaska State Museum matched only
+in Sitka), 56 within 0.3 miles of another page or of one another (`NEAR7`; the Idaho Central Arena beside the Boise
+Centre, the Brooklyn Botanic Garden beside the Brooklyn Museum, the Natural History Museum of Utah beside Red Butte
+Garden), and 2 with fewer than 10 places to eat around them (`FEW7`; the Ark Encounter and Alyeska). The other 211
+that passed wait in `held.py`, most in states that already have many pages (23 in MI, 11 in PA, 10 in WA). Short
+names for 32 long ones went into `SHORT` so titles fit (Bergan Mercy, Fort McHenry, the Truman Library). Some akas
+in `venues.py` that named a neighbor rather than the venue (the Carter Center for the Carter Library, the National
+Portrait Gallery for the American Art Museum) were taken out, since a page lists its akas as "Other names".

@@ -1,10 +1,75 @@
-"""Venues from venues.ALL5 and venues.ALL6 that were matched and checked (a point on the venue's own Overture record,
-at least 10 places to eat around it, no other venue page within 0.3 miles) but held back for a later day, since at
-most 200 new venue pages go up a day. To ship some, take their names out of HELD, re-run finalize.py and
+"""Venues from venues.ALL5, venues.ALL6 and venues.ALL7 that were matched and checked (a point on the venue's own
+Overture record, at least 10 places to eat around it, no other venue page within 0.3 miles) but held back for a later
+day, since at most 200 new venue pages go up a day. To ship some, take their names out of HELD, re-run finalize.py and
 fetch-nearby-places.py, and re-check the 0.3-mile rule against the pages that went up since.
 
 Dec 9: 200 of the 371 went up (the states with the fewest venue pages first, round-robin, at most 25 of a kind).
 Dec 12: the last 171 of ALL5 went up (28 states; the most of one kind was 27 hospitals). Of the 203 ALL6 venues that
 passed every check, 200 went up; three from the states that already had the most venue pages wait for a later day.
+Dec 13: of the 411 ALL7 venues that passed every check, 200 went up (the six the new hubs name, then the states with
+the fewest venue pages, round-robin, at most 25 of a kind); 211 wait here, most in the states with the most pages.
 """
-HELD = {"VyStar Ballpark", "Hammond Stadium", "NBT Bank Stadium"}
+HELD = {"VyStar Ballpark", "Hammond Stadium", "NBT Bank Stadium",
+        # Dec 13 wave (venues.ALL7)
+        "Acrisure Arena", "Adirondack Bank Center", "Adventist Health Castle", "Air Zoo Aerospace & Science Center",
+        "Airlie Gardens", "Alderwood Mall", "Allstate Arena", "American Family Insurance Amphitheater",
+        "American Visionary Art Museum", "Arnold Arboretum", "Asante Rogue Regional Medical Center",
+        "Ascension St. John Medical Center", "Ascension Via Christi St. Francis", "Aspirus Wausau Hospital",
+        "Atlanta Botanical Garden", "B&O Railroad Museum", "BMO Center", "Baltimore Museum of Art",
+        "Baptist Health Lexington", "Baptist Medical Center South", "Bellevue Botanical Garden", "Bellin Hospital",
+        "Bellingham International Airport", "Birch Run Premium Outlets", "Bishop International Airport", "Blue Arena",
+        "Bojangles Coliseum", "Bon Secours Wellness Arena", "Bridgeport Hospital", "Bronson Methodist Hospital",
+        "Brookgreen Gardens", "Brooks Stadium", "Buffalo Zoo", "Cable Dahmer Arena",
+        "Capital Region International Airport", "Castleton Square", "Catholic Medical Center",
+        "Cheekwood Estate & Gardens", "Cheshire Medical Center", "Cheyenne Mountain Zoo", "Chicago Botanic Garden",
+        "Coastal Grand Mall", "Columbiana Centre", "Cool Insuring Arena",
+        "Corewell Health William Beaumont University Hospital", "Credit Union of Texas Event Center",
+        "Cuyahoga Valley National Park", "DATCU Stadium", "DCH Regional Medical Center",
+        "Dallas Arboretum and Botanical Garden", "Danbury Hospital", "Daniel Stowe Botanical Garden",
+        "Deaconess Midtown Hospital", "Denver Botanic Gardens", "Descanso Gardens", "Desert Botanical Garden",
+        "Dow Gardens", "Dutch Wonderland", "EAA Aviation Museum", "East Alabama Medical Center", "Elmwood Park Zoo",
+        "Enmarket Arena", "Exeter Hospital", "Fairchild Tropical Botanic Garden", "Figge Art Museum",
+        "First Horizon Coliseum", "Fort Worth Botanic Garden", "Fox Cities Performing Arts Center",
+        "Franklin Park Conservatory and Botanical Gardens", "Franklin Park Zoo", "Frederick Health Hospital",
+        "Frederik Meijer Gardens & Sculpture Park", "Garfield Park Conservatory",
+        "George Bush Presidential Library and Museum", "George Washington University Hospital", "Glass Bowl",
+        "Greater Tacoma Convention Center", "Greenville Zoo", "Grossinger Motors Arena", "Grounds For Sculpture",
+        "Guthrie Theater", "H-E-B Center at Cedar Park", "Harrisburg Transportation Center", "Harry P. Leu Gardens",
+        "Harry S. Truman Presidential Library and Museum", "Heinz Hall", "Hershey Gardens", "Hertz Arena",
+        "Hill Auditorium", "Hillcrest Medical Center", "Hilton Head Island Airport", "Houston Botanic Garden",
+        "Huntsville Botanical Garden", "Hurley Medical Center", "Huskie Stadium",
+        "INTEGRIS Health Baptist Medical Center", "IU Health Ball Memorial Hospital", "InfoCision Stadium",
+        "Jimmy Carter Presidential Library and Museum", "Johns Hopkins Bayview Medical Center",
+        "Kalahari Resorts Sandusky", "Kalamazoo/Battle Creek International Airport", "Kelly/Shorts Stadium",
+        "LDS Hospital", "LMH Health", "Lake Winnepesaukah", "Lawlor Events Center", "LeMay - America's Car Museum",
+        "Lee's Family Forum", "Liacouras Center", "Lovelace Medical Center",
+        "M Health Fairview University of Minnesota Medical Center", "MGM Grand Detroit", "Mackinac Island",
+        "Mahalia Jackson Theater", "Manito Park", "Marie Selby Botanical Gardens", "Marshfield Medical Center",
+        "Mary Greeley Medical Center", "McKay-Dee Hospital", "Memphis Botanic Garden",
+        "Mercy Hospital Northwest Arkansas", "Mercy Hospital Oklahoma City", "Michigan Central Station",
+        "Mohegan Arena at Casey Plaza", "Morris Arboretum & Gardens", "Morris Performing Arts Center",
+        "MotorCity Casino Hotel", "Munson Medical Center", "Museum of Ancient Life", "Museum of Glass",
+        "Myrtle Beach Convention Center", "Naples Botanical Garden", "New Orleans Museum of Art",
+        "Norfolk Botanical Garden", "Norfolk Scope", "North Charleston Coliseum", "Norwalk Hospital", "Ober Mountain",
+        "Ochsner Lafayette General Medical Center", "Ochsner Rush Medical Center", "Old National Centre",
+        "Owensboro Health Regional Hospital", "PPL Center", "Palm Beach Zoo", "Park Nicollet Methodist Hospital",
+        "PeaceHealth Sacred Heart Medical Center at RiverBend", "Phipps Conservatory and Botanical Gardens",
+        "Pikeville Medical Center", "Potter Park Zoo", "Queens Botanical Garden", "Raising Cane's River Center",
+        "Ridgedale Center", "Riverside Theater", "Ruth Eckerd Hall", "SSM Health St. Mary's Hospital - Madison",
+        "Sacramento Zoo", "Saint Francis Hospital and Medical Center", "Salem Hospital",
+        "Salina Regional Health Center", "San Antonio Botanical Garden", "San Diego Botanic Garden",
+        "San Juan Regional Medical Center", "Santander Arena", "Sarah P. Duke Gardens",
+        "Seattle Paine Field International Airport", "Seneca Park Zoo", "Sibley Memorial Hospital",
+        "Sinai Hospital of Baltimore", "Soaring Eagle Casino & Resort", "St. Bernards Medical Center",
+        "St. Charles Bend", "St. Cloud Hospital", "St. Dominic Hospital", "St. Elizabeth Edgewood",
+        "St. George Regional Hospital", "Stamford Hospital", "Station Park", "Stuart C. Siegel Center",
+        "Tahoe Blue Event Center", "Tech CU Arena", "The Fashion Mall at Keystone",
+        "The Living Desert Zoo and Gardens", "The Medical Center at Bowling Green", "The Morton Arboretum",
+        "Tohono Chul", "Toledo Museum of Art", "Touro Infirmary", "Toyota Arena", "Tri-Cities Airport",
+        "Tsongas Center", "Tucson Botanical Gardens", "UC Botanical Garden at Berkeley",
+        "USA Health University Hospital", "University Medical Center New Orleans", "Upstate Medical University Arena",
+        "Utah Valley Hospital", "Valley River Center", "VyStar Veterans Memorial Arena",
+        "WVU Medicine Berkeley Medical Center", "Waldo Stadium", "Walter Reed National Military Medical Center",
+        "Wentworth-Douglass Hospital", "Westfield Montgomery", "Westfield Southcenter",
+        "Wharton Center for Performing Arts", "Wilcox Medical Center", "Willis-Knighton Medical Center",
+        "Wings Event Center", "Woodland Mall", "Zoo Knoxville"}

@@ -130,6 +130,95 @@ FIX = {
  "Banner Wyoming Medical Center": (42.84860, -106.30834),  # 1233 E 2nd St, Casper (not the east campus)
  "St. Vincent Regional Hospital": (45.79333, -108.51883),  # 1233 N 30th St, Billings
  "Sandia Peak Tramway": (35.19072, -106.47946),            # 30 Tramway Rd NE, the lower terminal
+ # Dec 13 wave: each the Overture record of the venue itself (match.py took another building or town, or had none)
+ "Allstate Arena": (42.00549, -87.88818),  # 6920 Mannheim Rd, Rosemont
+ "Huntington Center": (41.65108, -83.53670),  # 500 Jefferson Ave, Toledo (not the Columbus office tower)
+ "Lee's Family Forum": (36.01913, -115.08127),  # 200 S Green Valley Pkwy, Henderson
+ "Van Andel Arena": (42.96235, -85.67159),  # 130 Fulton St W, Grand Rapids (not DeVos Place's address)
+ "Fort Worth Botanic Garden": (32.74024, -97.36388),  # 3220 Botanic Garden Blvd
+ "Franklin Park Conservatory and Botanical Gardens": (39.96583, -82.95294),  # 1777 E Broad St, Columbus
+ "Morris Arboretum & Gardens": (40.08814, -75.22200),  # 100 E Northwestern Ave, Philadelphia
+ "Frederik Meijer Gardens & Sculpture Park": (42.98048, -85.58511),  # 1000 E Beltline Ave NE, Grand Rapids
+ "Naples Botanical Garden": (26.10631, -81.77213),  # 4820 Bayshore Dr
+ "Coastal Maine Botanical Gardens": (43.87475, -69.64790),  # 132 Botanical Gardens Dr, Boothbay
+ "Cheyenne Botanic Gardens": (41.15563, -104.83054),  # 710 S Lions Park Dr (not the High Plains Arboretum)
+ "Tucson Botanical Gardens": (32.24855, -110.90884),  # 2150 N Alvernon Way
+ "San Diego Botanic Garden": (33.05415, -117.27912),  # 300 Quail Gardens Dr, Encinitas
+ "UC Botanical Garden at Berkeley": (37.87516, -122.23874),  # 200 Centennial Dr
+ "Alaska Botanical Garden": (61.17777, -149.76155),  # 4601 Campbell Airstrip Rd
+ "Marie Selby Botanical Gardens": (27.32667, -82.54003),  # 1534 Mound St, downtown Sarasota
+ "Harry P. Leu Gardens": (28.56777, -81.35726),  # 1920 N Forest Ave
+ "Foster Botanical Garden": (21.31682, -157.85905),  # 50 N Vineyard Blvd
+ "Nebraska Methodist Hospital": (41.25920, -96.04152),  # 8303 Dodge St (not Methodist Women's in Elkhorn)
+ "Owensboro Health Regional Hospital": (37.77885, -87.06331),  # 1201 Pleasant Valley Rd
+ "The Medical Center at Bowling Green": (36.99602, -86.42983),  # 250 Park St
+ "Mercy Hospital Oklahoma City": (35.60732, -97.60066),  # 4300 W Memorial Rd (not Ada)
+ "Wilcox Medical Center": (21.98574, -159.36562),  # 3-3420 Kuhio Hwy, Lihue
+ "St. Mary's Medical Center": (38.43054, -82.40073),  # 2900 1st Ave campus, Huntington
+ "Roger Williams Medical Center": (41.83483, -71.43534),  # 825 Chalkstone Ave
+ "CHI St. Alexius Health Bismarck": (46.80763, -100.77759),  # 900 E Broadway Ave
+ "Danbury Hospital": (41.40536, -73.44533),  # 24 Hospital Ave
+ "Marshfield Medical Center": (44.67799, -90.17896),  # 611 N Saint Joseph Ave, Marshfield (not Beaver Dam)
+ "M Health Fairview University of Minnesota Medical Center": (44.97099, -93.23028),  # 500 Harvard St SE, East Bank
+ "Munson Medical Center": (44.76114, -85.64230),  # 1105 Sixth St, Traverse City
+ "Avera St. Mary's Hospital": (44.36046, -100.34177),  # 801 E Sioux Ave, Pierre
+ "SSM Health St. Mary's Hospital - Madison": (43.05948, -89.40153),  # 700 S Park St
+ "St. Elizabeth Edgewood": (39.01348, -84.56274),  # 1 Medical Village Dr
+ "St. Charles Bend": (44.06794, -121.26952),  # 2500 NE Neff Rd
+ "St. Cloud Hospital": (45.57535, -94.16922),  # 1406 6th Ave N
+ "Frederick Health Hospital": (39.42250, -77.41473),  # W 7th St campus (not the Thomas Johnson Dr offices)
+ "Cheshire Medical Center": (42.94874, -72.29125),  # 580 Court St, Keene
+ "Beebe Medical Center": (38.77171, -75.14317),  # 424 Savannah Rd, Lewes
+ "Pikeville Medical Center": (37.47076, -82.52215),  # 911 Bypass Rd
+ "Minot International Airport": (48.25563, -101.28819),
+ "Grand Forks International Airport": (47.94993, -97.17444),  # 2787 Airport Dr
+ "Bellingham International Airport": (48.79558, -122.53307),  # 4255 Mitchell Way
+ "Redmond Municipal Airport": (44.25423, -121.14926),  # the airfield, Redmond (not Roberts Field in Stayton)
+ "Kalamazoo/Battle Creek International Airport": (42.24094, -85.55995),  # 5235 Portage Rd
+ "Portsmouth International Airport at Pease": (43.08292, -70.81638),  # 42 Airline Ave, the terminal
+ "Museum of Idaho": (43.49051, -112.03821),  # 200 N Eastern Ave, Idaho Falls
+ "Natural History Museum of Utah": (40.76393, -111.82276),  # 301 Wakara Way
+ "The Durham Museum": (41.25146, -95.92898),  # 801 S 10th St
+ "Museum of Glass": (47.24554, -122.43392),  # 1801 Dock St
+ "Harry S. Truman Presidential Library and Museum": (39.10344, -94.42104),  # 500 W US Hwy 24, Independence
+ "Jimmy Carter Presidential Library and Museum": (33.76634, -84.35619),  # 441 John Lewis Freedom Pkwy
+ "Museum of Ancient Life": (40.42503, -111.88576),  # 2929 N Thanksgiving Way, Lehi
+ "Smithsonian American Art Museum": (38.89772, -77.02390),  # 8th and F St NW
+ "Newfields": (39.82557, -86.18250),  # 4000 Michigan Rd (not the IMA's house in Columbus)
+ "C.M. Russell Museum": (47.51018, -111.28596),  # 400 13th St N
+ "Utah First Credit Union Amphitheatre": (40.65769, -112.03546),  # 5150 Upper Ridge Rd, West Valley City
+ "Ordway Center for the Performing Arts": (44.94451, -93.09787),  # 345 Washington St, Saint Paul
+ "The Kentucky Center for the Performing Arts": (38.25708, -85.75880),  # 501 W Main St
+ "Masonic Temple": (42.34165, -83.06026),  # 500 Temple St, Detroit
+ "Kravis Center for the Performing Arts": (26.70691, -80.06098),  # 701 Okeechobee Blvd
+ "The Lyric Baltimore": (39.30590, -76.61776),  # 140 W Mount Royal Ave
+ "Shubert Theatre": (41.30637, -72.92883),  # 247 College St
+ "Alfond Stadium": (44.90512, -68.67188),  # Orono (not Colby's in Waterville)
+ "Yulman Stadium": (29.94459, -90.11672),  # 2900 Ben Weiner Dr
+ "DATCU Stadium": (33.20411, -97.15925),  # 1251 Bonnie Brae St
+ "Cajundome": (30.21486, -92.03526),  # 444 Cajundome Blvd
+ "Potter Park Zoo": (42.71786, -84.52769),  # 1301 S Pennsylvania Ave
+ "The Living Desert Zoo and Gardens": (33.69827, -116.37469),  # 47900 Portola Ave, Palm Desert
+ "Sacramento Zoo": (38.53927, -121.50402),  # 3930 W Land Park Dr
+ "Palm Beach Zoo": (26.66680, -80.06926),  # 1301 Summit Blvd
+ "Elmwood Park Zoo": (40.13278, -75.33860),  # 1661 Harding Blvd, Norristown
+ "Seneca Park Zoo": (43.20486, -77.62387),  # 2222 St Paul St, Rochester
+ "Franklin Park Zoo": (42.30519, -71.08987),  # 1 Franklin Park Rd, Boston (not Stone Zoo)
+ "Fort Wayne Children's Zoo": (41.10579, -85.15326),  # 3411 Sherman Blvd
+ "Greenville Zoo": (34.84748, -82.38575),  # 150 Cleveland Park Dr
+ "Frontier Mall": (41.16212, -104.80509),  # 1400 Dell Range Blvd
+ "Hollywood Casino Bangor": (44.78833, -68.77710),  # 500 Main St
+ "Fells Point": (39.28205, -76.59281),
+ "Creek Street": (55.34162, -131.64127),  # 13 Creek St
+ "Temple Square": (40.77044, -111.89283),
+ "Park City Main Street": (40.64465, -111.49624),  # the historic district, 528 Main St
+ "Dutch Wonderland": (40.02755, -76.21834),  # 2249 Lincoln Hwy E
+ "Kalahari Resorts Sandusky": (41.38268, -82.64330),  # 7000 Kalahari Dr
+ "Indiana Dunes National Park": (41.63381, -87.05435),  # 1215 N State Road 49, the visitor center
+ "Cuyahoga Valley National Park": (41.26289, -81.55866),  # 1548 Boston Mills Rd W, by the Boston Mill visitor center
+ "Harrisburg Transportation Center": (40.26200, -76.87833),  # 4th and Chestnut St
+ "Maryland State Fairgrounds": (39.44910, -76.63227),  # 2200 York Rd, Timonium
+ "Tanana Valley State Fairgrounds": (64.86385, -147.75885),  # 1800 College Rd
 }
 sys.path.insert(0, HERE)
 from venues import ALL, ALL3   # ALL leaves out the venues held for a later day (held.py)
@@ -166,6 +255,20 @@ SLUG = {
  "Main Street Station": "main-street-station-richmond", "Wilmington Station": "wilmington-station-delaware",
  "Delaware Park": "delaware-park-racetrack", "Mayfair Mall": "mayfair-mall-wauwatosa",
  "Hampton Beach": "hampton-beach",
+ # Dec 13 wave: names other towns' venues share
+ "State Theatre": "state-theatre-portland", "Masonic Temple": "masonic-temple-detroit", "Warner Theatre": "warner-theatre-dc",
+ "Lincoln Theatre": "lincoln-theatre-dc", "Shubert Theatre": "shubert-theatre-new-haven", "Saenger Theatre": "saenger-theatre-new-orleans",
+ "Hippodrome Theatre": "hippodrome-theatre-baltimore", "Embassy Theatre": "embassy-theatre-fort-wayne",
+ "Riverside Theater": "riverside-theater-milwaukee", "Palace Theater": "palace-theater-waterbury",
+ "The Music Hall": "the-music-hall-portsmouth", "The Grand Opera House": "grand-opera-house-wilmington",
+ "Huntington Center": "huntington-center-toledo", "The Monument": "the-monument-rapid-city", "Blue Arena": "blue-arena-loveland",
+ "BMO Center": "bmo-center-rockford", "Toyota Arena": "toyota-arena-ontario", "Cross Insurance Arena": "cross-insurance-arena-portland",
+ "Cross Insurance Center": "cross-insurance-center-bangor", "Salem Hospital": "salem-hospital-oregon",
+ "Trinity Health": "trinity-health-minot", "Community Medical Center": "community-medical-center-missoula",
+ "York Hospital": "york-hospital-maine", "St. Mary's Medical Center": "st-marys-medical-center-huntington",
+ "Union Market": "union-market-dc", "Southgate Mall": "southgate-mall-missoula", "Bayshore": "bayshore-glendale",
+ "Station Park": "station-park-farmington", "The Wharf": "the-wharf-orange-beach", "Woodland Mall": "woodland-mall-grand-rapids",
+ "Stewart Stadium": "stewart-stadium-ogden",
 }
 # How people search the long names: tried in titles before the full name when the full name will not fit.
 SHORT = {
@@ -278,6 +381,36 @@ SHORT = {
  "Waldameer Park & Water World": ["Waldameer"], "OWA Parks & Resort": ["OWA"],
  "Funtown Splashtown USA": ["Funtown Splashtown"], "Dana J. Dykhouse Stadium": ["Dykhouse Stadium"],
  "Washington-Grizzly Stadium": ["Washington-Grizzly"],
+ # Dec 13 wave: names too long for a title, or with a shorter name people use
+ "CHI Health Creighton University Medical Center - Bergan Mercy": ["CHI Health Bergan Mercy", "Bergan Mercy"],
+ "M Health Fairview University of Minnesota Medical Center": ["University of Minnesota Medical Center"],
+ "PeaceHealth Sacred Heart Medical Center at RiverBend": ["Sacred Heart at RiverBend"],
+ "Corewell Health William Beaumont University Hospital": ["Beaumont Hospital Royal Oak"],
+ "Fort McHenry National Monument and Historic Shrine": ["Fort McHenry"],
+ "Franklin Park Conservatory and Botanical Gardens": ["Franklin Park Conservatory"],
+ "Mississippi Coast Coliseum and Convention Center": ["Mississippi Coast Coliseum"],
+ "Harry S. Truman Presidential Library and Museum": ["Truman Library"],
+ "Walter Reed National Military Medical Center": ["Walter Reed"],
+ "National Museum of Nuclear Science & History": ["Nuclear Museum"],
+ "International UFO Museum and Research Center": ["International UFO Museum"],
+ "Jimmy Carter Presidential Library and Museum": ["Jimmy Carter Presidential Library", "Carter Library"],
+ "George Bush Presidential Library and Museum": ["George H.W. Bush Library"],
+ "The Bushnell Center for the Performing Arts": ["The Bushnell"],
+ "Phipps Conservatory and Botanical Gardens": ["Phipps Conservatory"],
+ "Frederik Meijer Gardens & Sculpture Park": ["Meijer Gardens"],
+ "SSM Health St. Mary's Hospital - Madison": ["St. Mary's Hospital Madison"],
+ "Ochsner Lafayette General Medical Center": ["Lafayette General"],
+ "Blithewold Mansion, Gardens & Arboretum": ["Blithewold"],
+ "Dallas Arboretum and Botanical Garden": ["Dallas Arboretum"],
+ "George Washington University Hospital": ["GW Hospital"],
+ "University Medical Center New Orleans": ["UMC New Orleans"],
+ "Johns Hopkins Bayview Medical Center": ["Hopkins Bayview"],
+ "Hult Center for the Performing Arts": ["Hult Center"], "Wharton Center for Performing Arts": ["Wharton Center"],
+ "Keith-Albee Performing Arts Center": ["Keith-Albee"], "Fox Cities Performing Arts Center": ["Fox Cities PAC"],
+ "Fairchild Tropical Botanic Garden": ["Fairchild Garden"], "Air Zoo Aerospace & Science Center": ["Air Zoo"],
+ "The Living Desert Zoo and Gardens": ["The Living Desert"],
+ "Greater Des Moines Botanical Garden": ["Des Moines Botanical Garden"],
+ "Hard Rock Hotel & Casino Sioux City": ["Hard Rock Sioux City"],
 }
 
 # How people search each airport, for titles (the code is added where the name lacks it).
@@ -296,7 +429,16 @@ AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Air
  'AMA': 'Amarillo Airport', 'LBB': 'Lubbock Airport', 'CRP': 'Corpus Christi Airport', 'SGF': 'Springfield-Branson Airport',
  'DAY': 'Dayton Airport', 'MDT': 'Harrisburg Airport', 'ISP': 'Islip MacArthur Airport', 'GJT': 'Grand Junction Airport',
  'MRY': 'Monterey Airport', 'MLI': 'Quad Cities Airport', 'ATW': 'Appleton Airport', 'TVC': 'Traverse City Airport',
- 'ROA': 'Roanoke Airport', 'AGS': 'Augusta Airport'}
+ 'ROA': 'Roanoke Airport', 'AGS': 'Augusta Airport',
+ # Dec 13 wave
+ 'CYS': 'Cheyenne Airport', 'CPR': 'Casper Airport', 'GTF': 'Great Falls Airport', 'HLN': 'Helena Airport',
+ 'FCA': 'Glacier Park Airport', 'MGW': 'Morgantown Airport', 'HTS': 'Huntington Tri-State Airport', 'MOT': 'Minot Airport',
+ 'GFK': 'Grand Forks Airport', 'RAP': 'Rapid City Airport', 'IDA': 'Idaho Falls Airport', 'PVU': 'Provo Airport',
+ 'SGU': 'St. George Airport', 'HVN': 'Tweed New Haven Airport', 'PSM': 'Pease Airport', 'LFT': 'Lafayette Airport',
+ 'LCH': 'Lake Charles Airport', 'EVV': 'Evansville Airport', 'DLH': 'Duluth Airport', 'RDM': 'Redmond Airport',
+ 'FNT': 'Flint Airport', 'AZO': 'Kalamazoo Airport', 'LAN': 'Lansing Airport', 'PAE': 'Paine Field',
+ 'BLI': 'Bellingham Airport', 'PSC': 'Tri-Cities Airport', 'HXD': 'Hilton Head Airport', 'FSM': 'Fort Smith Airport',
+ 'SAF': 'Santa Fe Airport', 'KTN': 'Ketchikan Airport'}
 
 def slugify(name):
     import unicodedata

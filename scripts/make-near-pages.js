@@ -175,11 +175,19 @@ const KINDS = {
     hubTitle: "Restaurants Near Spring Training Ballparks",
     hubIntro: (n) => `${n} spring training ballparks in Arizona's Cactus League and Florida's Grapefruit League, from Salt River Fields and Sloan Park to JetBlue Park, each with the places to eat around it, closest first.`,
     hubDesc: (n) => `Places to eat near ${n} spring training ballparks in Arizona and Florida, from Salt River Fields to JetBlue Park and Clover Park, closest first, with addresses and distances.` },
+  hockeyarena: { hub: "minor-league-hockey-arenas", crumb: "Minor league hockey arenas", one: "arena", label: "Minor league hockey arena", schema: "StadiumOrArena",
+    hubTitle: "Restaurants Near Minor League Hockey Arenas",
+    hubIntro: (n) => `${n} arenas where AHL and ECHL hockey teams play, from the Giant Center in Hershey to Van Andel Arena in Grand Rapids, each with the places to eat around it, closest first: before puck drop or after the final horn.`,
+    hubDesc: (n) => `Places to eat near ${n} minor league hockey arenas, from the Giant Center to Van Andel Arena and the BOK Center, closest first, with addresses and distances.` },
+  garden: { hub: "botanical-gardens", crumb: "Botanical gardens", one: "garden", label: "Botanical garden", schema: "TouristAttraction",
+    hubTitle: "Restaurants Near Botanical Gardens",
+    hubIntro: (n) => `${n} US botanical gardens, arboretums and conservatories, from the New York Botanical Garden to Longwood Gardens and the Missouri Botanical Garden, each with the places to eat around it, closest first.`,
+    hubDesc: (n) => `Places to eat near ${n} US botanical gardens, from Longwood Gardens to the New York and Missouri botanical gardens, closest first, with addresses and distances.` },
 };
 /* Measured from the middle of a big site, so the first half mile is the site itself. */
 const WIDE = new Set(["themepark", "natpark", "racetrack"]);
-const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "soccer", "minorballpark", "springtraining", "arena", "collegearena", "racetrack", "concert", "casino", "ski",
-  "mall", "zoo", "aquarium", "museum", "natpark", "fairground", "convention", "airport", "cruiseport", "station", "hospital"];
+const ORDER = ["themepark", "attraction", "stadium", "college", "ballpark", "soccer", "minorballpark", "springtraining", "arena", "collegearena", "hockeyarena", "racetrack", "concert", "casino", "ski",
+  "mall", "zoo", "aquarium", "garden", "museum", "natpark", "fairground", "convention", "airport", "cruiseport", "station", "hospital"];
 
 /* Names these venues had until recently, which people still search by. Each
    was the venue's name before its current one. */
@@ -338,6 +346,7 @@ const LEDE = {
   racetrack: { why: ", for before or after the races", inside: "The very closest listings can be inside the track itself." },
   ski: { why: ", for before or after a day on the mountain", inside: "The very closest listings can be at the resort's own lodges." },
   fairground: { why: ", for a fair day, a show or an expo", inside: "The very closest listings can be on the fairgrounds themselves." },
+  garden: { why: ", for before or after a walk through the gardens", inside: "The very closest listings can be inside the garden itself." },
 };
 
 /* "in Midtown Manhattan", "in the Upper East Side", "on the Las Vegas Strip". */

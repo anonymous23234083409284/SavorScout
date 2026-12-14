@@ -1,9 +1,10 @@
 # Link outreach: college pages, journalist requests and local newsletters
 
-> **PAUSED Dec 9 to Dec 13 (the owner, Dec 9):** "For the next four days, I want you to stop making emails and not
-> send anything whatsoever, and spend most of your time doing sitewide SEO checks and making more pages." Send no
-> email of any kind (new, follow-up or reply) until Dec 14. The 10:43 am, 12:11 pm and 3:37 pm email tasks are
-> switched off; a reminder switches them back on at 9:31 am ET on Dec 14.
+> **The Dec 9 to Dec 13 pause has ended.** The owner, Dec 9: "For the next four days, I want you to stop making
+> emails and not send anything whatsoever, and spend most of your time doing sitewide SEO checks and making more
+> pages." No email went out from Dec 9 afternoon through Dec 13. At 7:31 am ET on Dec 14 the reminder switched the
+> four email tasks back on (8:47 am newsletters, 10:43 am journalist requests, 12:11 pm and 3:37 pm college pages),
+> with the Dec 13 changes below; the 8:47 am newsletter run is the first to send.
 
 > **From Dec 14 (the owner, Dec 13):** "Keep the campus pitches going. Cut journalists to 6 a day, and only answer
 > open journalist requests posted online that fit SavorScout's niche. Stop cold journalist outreach." And: "Add

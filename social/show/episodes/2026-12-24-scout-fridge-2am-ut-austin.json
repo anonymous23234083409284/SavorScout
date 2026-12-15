@@ -1,0 +1,87 @@
+{
+ "id": "scout-fridge-2am-ut-austin",
+ "format": "mascot",
+ "bank": "scout-fridge-2am",
+ "cast": [
+  "milo",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when you open the fridge at 2 a.m. and you're not alone\n\n#utaustin #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "milo",
+   "say": "Two a.m. Just checking the fridge.",
+   "face": "sad",
+   "pose": "idle",
+   "title": "2 a.m. fridge check",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Hello, Milo.",
+   "act": "[whispering]",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "milo",
+   "say": "why are you in the fridge?",
+   "voice": "WHY are you in the fridge?",
+   "cap": "*WHY* are you in the fridge?",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "who": "scout",
+   "say": "Why are you? I checked. There's a lemon.",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "milo",
+   "say": "The lemon is for later.",
+   "face": "plead",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "The lemon is a decoration.",
+   "act": "[deadpan]",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "milo",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.3
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of this fridge."
+  },
+  {
+   "who": "milo",
+   "say": "Savor Scout dot net. I'm still taking the lemon.",
+   "face": "neutral",
+   "pose": "shrug",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-125",
+ "set": "dorm",
+ "campus": "the-university-of-texas-at-austin"
+}

@@ -920,6 +920,37 @@ NEW_GROUPS = [
      ["bryn-mawr-college", "dickinson-college", "franklin-and-marshall-college", "gettysburg-college",
       "haverford-college", "johns-hopkins-university", "mcdaniel-college", "muhlenberg-college",
       "swarthmore-college", "ursinus-college"]),
+    # Dec 15 (for Dec 24): almost every state list has run once, and repeats did worse (Pennsylvania 5,914 then
+    # 754, Kentucky 351 then 24), so new place lists in the shape that works. LA County's universities with
+    # 10,000+ students (our size class 4+; Azusa Pacific and Biola are 5,000+), upstate New York's (everything
+    # 10,000+ outside New York City and Long Island) and California's Central Valley colleges with 5,000+, from
+    # Chico to Bakersfield. Plus the power-conference schools known as "<Something> State" (LSU is Louisiana
+    # State; Virginia Tech, whose official name also says "State University", goes by Tech and is left out).
+    ("city:la", "city", "Which big LA-area university", "Big Los Angeles-area universities",
+     "{n} Los Angeles-area universities with 10,000+ students", "Send this to your friend at another LA school.",
+     "big LA-area university",
+     ["university-of-southern-california", "university-of-california-los-angeles",
+      "california-state-university-los-angeles", "loyola-marymount-university", "california-state-university-northridge",
+      "california-state-university-long-beach", "california-state-polytechnic-university-pomona",
+      "california-state-university-dominguez-hills", "pepperdine-university"]),
+    ("region:upstate-ny", "famous", "Which big upstate New York university", "Big upstate New York universities",
+     "{n} upstate New York universities with 10,000+ students", "Send this to your friend at another upstate school.",
+     "big upstate New York university",
+     ["cornell-university", "syracuse-university", "university-at-buffalo", "binghamton-university",
+      "university-of-rochester", "rochester-institute-of-technology", "suny-at-albany"]),
+    ("region:central-valley", "famous", "Which Central Valley college", "Central Valley colleges",
+     "{n} colleges in California's Central Valley with 5,000+ students",
+     "Send this to your friend at another Central Valley school.", "Central Valley college",
+     ["california-state-university-chico", "university-of-california-davis", "california-state-university-sacramento",
+      "california-state-university-stanislaus", "california-state-university-fresno", "university-of-the-pacific",
+      "california-state-university-bakersfield", "university-of-california-merced"]),
+    ("group:state-schools", "famous", "Which 'State' school", "Power-conference 'State' schools",
+     "The {n} 'State' schools in the Big Ten, SEC, ACC and Big 12", "Send this to your friend at a rival 'State' school.",
+     "'State' school",
+     ["pennsylvania-state-university-main-campus", "ohio-state-university-main-campus", "michigan-state-university",
+      "louisiana-state-university-and-agricultural-and-mechanical-college", "mississippi-state-university",
+      "florida-state-university", "north-carolina-state-university-at-raleigh", "iowa-state-university",
+      "kansas-state-university", "oklahoma-state-university-main-campus", "arizona-state-university-campus-immersion"]),
 ]
 
 def all_groups():

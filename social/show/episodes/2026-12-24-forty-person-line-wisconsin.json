@@ -1,0 +1,76 @@
+{
+ "id": "forty-person-line-wisconsin",
+ "format": "reveal",
+ "bank": "forty-person-line",
+ "cast": [
+  "june",
+  "theo"
+ ],
+ "music": "cozy",
+ "caption": "when everyone on campus is in line at the same one place\n\n#wisconsin #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "The line is forty people long.",
+   "face": "neutral",
+   "pose": "idle",
+   "title": "the line is 40 people long",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "theo",
+   "say": "It's the only place. We wait.",
+   "face": "sad",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Is it the only place?",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "theo",
+   "say": "Everyone's here. It must be.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "theo",
+   "react": true,
+   "face": "shock",
+   "dur": 1.2
+  },
+  {
+   "who": "theo",
+   "say": "Then why are we all here?",
+   "voice": "Then why are we all HERE?",
+   "cap": "Then why are we all *HERE*?",
+   "face": "plead",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "say": "Nobody looks. Savor Scout dot net.",
+   "act": "[deadpan]",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-113",
+ "set": "quad",
+ "campus": "university-of-wisconsin-madison"
+}

@@ -463,16 +463,24 @@
    "video": "tigers-countdown",
    "experiment": "g_famous",
    "what": "countdown: 14 schools whose teams are the Tigers by w (#1 Mizzou 98, tease Princeton (2nd))",
-   "status": "posted",
-   "predicted": 4841
+   "status": "drop",
+   "predicted": 4841,
+   "views": 4,
+   "watch_s": 6.18,
+   "shares": 0,
+   "scored": "2026-12-15"
   },
   {
    "date": "2026-12-11",
    "video": "bulldogs-countdown",
    "experiment": "g_famous",
    "what": "countdown: 13 schools whose teams are the Bulldogs by w (#1 Yale 223, tease UGA (2nd))",
-   "status": "posted",
-   "predicted": 3183
+   "status": "drop",
+   "predicted": 3183,
+   "views": 359,
+   "watch_s": 6.89,
+   "shares": 0,
+   "scored": "2026-12-15"
   },
   {
    "date": "2026-12-20",
@@ -689,6 +697,14 @@
    "what": "short: 6 of the 7 schools that founded the Big East by w (#1 Georgetown 52)",
    "status": "posted",
    "predicted": 783
+  },
+  {
+   "date": "2026-12-24",
+   "video": "central-valley-short",
+   "experiment": "short",
+   "what": "short: 8 colleges in California's Central Valley with 5,000+ students by w (#1 Chico State 88, tease UC Davis (2nd))",
+   "status": "posted",
+   "predicted": 1875
   }
  ]
 }

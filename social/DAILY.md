@@ -515,6 +515,48 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   full queue. `verify` read back 16 posts with 0 problems. The topup message still said YouTube "takes 3 a
   day"; it now says 2.
 
+## Lessons from the Dec 15 run (Dec 24: new place lists)
+
+- **The numbers** (Buffer pull of Dec 15 at 18:34Z, TikTok posts 3+ days old): rankings median 2,144 over 25
+  posts (best uc-walkable 22,067); countdowns median 307 over 81 (watch 8.6 s, best big-ten-countdown 11,986),
+  and 237 over the 70 of the last 14 days (best philadelphia-pa-countdown 3,353). YouTube countdowns median 36
+  (5 posts), Instagram 119.5 (12). The lab's last 7 days: 30 videos, median 187, none at 1,000+ (R² 0.41).
+  `lab.py score` dropped tigers-countdown (4) and bulldogs-countdown (359). No skit in the Dec 13 formats has
+  numbers yet (0 of the 6 needed), so `perf.py mix` kept 4 countdowns and 2 skits (a mascot and a reveal).
+- **Nearly every state has run, so Dec 24 is new place lists.** Between Nov 21 and Dec 23 almost every state
+  list ran once, and repeats did worse (Pennsylvania 5,914 then 754, Kentucky 351 then 24). Four lists in the
+  shape that works (a place, schools of a size), none posted before, added to `NEW_GROUPS`: LA-area
+  universities with 10,000+ students (USC 94, CSUN 79; USC last topped a list Dec 13), the 11 power-conference
+  "State" schools (Penn State 156; last #1 Dec 7), upstate New York 10,000+ (Cornell 69, in no list before) and
+  a Central Valley short (Chico State 88, never a #1). No school is in two lists, every number and street
+  matched `scripts/data/food-scene.json`, and all four QA sheets were clean (no repicks). Passed over: the Bay
+  Area (#1 UC Berkeley topped Dec 19), Jesuit (#1 Seattle U topped Dec 17; LMU is in the LA list), HBCUs (#1
+  Howard topped Dec 17), South Florida (FIU was in Dec 22's Florida short) and the Ivy League by street
+  (Cornell is in the upstate list). Still waiting: the Huskies, land-grant, New York 10,000+ and the Heisman
+  list (winner not confirmed).
+- **Read each hint against the days before.** The lab gave the State list "Hint: it's not Ohio State.", the
+  same hint as Dec 23's Ohio list, so it says Michigan State (3rd, 84) and the caption leads "Michigan State is
+  3rd". The LA hint repeats Dec 19's UCLA, five days apart; kept, since UCLA tied 4th at 14 is the surprise.
+  `pick_tease` doesn't know what ran before, so check the hints of the last three days by hand.
+- **Words a first-time viewer needs:** "Rochester" next to RIT reads as the city, so the card says "U of
+  Rochester" and the voice "University of Rochester". The voice says ties plainly ("Long Beach State and Cal
+  Poly Pomona, tied at 11"). "Pack a lunch." closed a dead-last line on every day from Dec 19 to 23, so the
+  upstate list says "Hope you like the dining hall." The quote marks in 'State' stay on screen and are left
+  out of the voice line.
+- **Build, measured:** LA 39.9 s, State 39.3 s, upstate 35.7 s (loop end, no end card) and the Central Valley
+  short 23.8 s (music only), at -13.7 to -14.3 LUFS; they took 154, 133, 97 and 80 s to render. RIT's subtitle
+  wraps to a third line ("Lomb Memorial / Dr"); readable, so left as is.
+- **Dec 24b:** two scripts never made: Scout's "2 a.m. fridge check" (mascot) at UT Austin (115) and "the line
+  is 40 people long" (reveal) at UW-Madison (86). Neither school is in a Dec 24 list or a skit in 14 days. The
+  seasonal scripts couldn't run: scout-year-in-food ran Dec 19 and scout-food-at-home Dec 22, and scout-new-pan
+  starts Dec 28. The skits are 19.3 s and 16.3 s at -14.2 and -14.5 LUFS, 93 s and 54 s to build and render.
+  `--times auto` put them at 1:51 pm and 4:51 pm ET, 90 minutes after the 12:21 and 3:21 pm countdowns.
+- **Buffer: YouTube now takes 1 post a day.** Its refusals on Dec 15 named "(1)", down from 2 on Dec 14 and 3
+  on Dec 4-5. Topup added 6 videos (Dec 15b's hotline-cereal-ohio-state, Dec 16's four countdowns and Dec 16b's
+  scout-not-mad-columbia) and stopped at the 10-post limit; the-read-order-history-yale (Dec 16b) waits for the
+  next topup. YouTube refused 5 of them (all but pac10-old-countdown), which is not a full queue. `verify` read
+  back 15 posts with 0 problems. The topup message now names the cap Buffer gives instead of a fixed number.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

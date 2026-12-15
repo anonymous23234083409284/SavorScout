@@ -375,8 +375,9 @@ def topup(sounds_dir, dry_run=False, margin_min=10):
         wdir, out, _ = paths(b)
         sched_path = os.path.join(wdir, "scheduled.json")
         sched = json.load(open(sched_path)) if os.path.exists(sched_path) else None
-        # Scheduled once a non-YouTube channel has it: YouTube takes only 3 posts a day (Dec 4-5), so a video it
-        # refused is not retried there, but one that only YouTube took is retried on TikTok and Instagram.
+        # Scheduled once a non-YouTube channel has it: YouTube caps scheduled posts a day (3 on Dec 4-5, 2 on Dec 14,
+        # 1 on Dec 15), so a video it refused is not retried there, but one that only YouTube took is retried on
+        # TikTok and Instagram.
         done = {x["what"] for x in (sched or []) if x["service"] != "youtube"}
         todo = [p for p in json.load(open(os.path.join(wdir, "posts.json")))["tiktok"] if p["video"] not in done]
         future = [p for p in todo if dt.datetime.fromisoformat(p["at"]) > now]
@@ -413,7 +414,10 @@ def topup(sounds_dir, dry_run=False, margin_min=10):
             print(f"Buffer's queue is full; {b} and later batches wait for the next topup.")
             break
         if REFUSALS:
-            print(f"{b}: Buffer refused {len(REFUSALS)} post(s), not for a full queue (YouTube takes 2 a day); "
+            # Dec 15: the cap went from 2 a day to 1, so name the number Buffer gives instead of a fixed one.
+            caps = {m.group(1) for r in REFUSALS for m in [re.search(r"allows in a day \((\d+)\)", r[2])] if m}
+            cap = f"YouTube takes {'/'.join(sorted(caps))} a day" if caps else "see FAILED above"
+            print(f"{b}: Buffer refused {len(REFUSALS)} post(s), not for a full queue ({cap}); "
                   f"going on to the next batch.")
     print(f"topup: {added} post(s) added")
     return added

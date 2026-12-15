@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-24",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-fridge-2am-ut-austin",
+   "script": "show/episodes/2026-12-24-scout-fridge-2am-ut-austin.json",
+   "format": "mascot",
+   "seconds": 19.3,
+   "voice": "local"
+  },
+  {
+   "id": "forty-person-line-wisconsin",
+   "script": "show/episodes/2026-12-24-forty-person-line-wisconsin.json",
+   "format": "reveal",
+   "seconds": 16.3,
+   "voice": "local"
+  }
+ ]
+}

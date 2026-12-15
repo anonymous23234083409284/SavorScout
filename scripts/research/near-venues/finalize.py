@@ -219,6 +219,36 @@ FIX = {
  "Harrisburg Transportation Center": (40.26200, -76.87833),  # 4th and Chestnut St
  "Maryland State Fairgrounds": (39.44910, -76.63227),  # 2200 York Rd, Timonium
  "Tanana Valley State Fairgrounds": (64.86385, -147.75885),  # 1800 College Rd
+ # Dec 14 wave (venues.ALL8): the best match was a lone record in another town or of another building (a campaign
+ # office named for the Maine State House in Topsham, a Bowling Green record for Mammoth Cave). Each point is the
+ # Overture record of the venue itself, checked with verify8.py.
+ "Maine State House": (44.30716, -69.78185),  # 210 State St, Augusta
+ "Landmark Medical Center": (42.00493, -71.49535),  # 115 Cass Ave, Woonsocket
+ "WVU Medicine United Hospital Center": (39.32832, -80.23978),  # 327 Medical Park Dr, Bridgeport
+ "TidalHealth Nanticoke": (38.64196, -75.60468),  # 801 Middleford Rd, Seaford
+ "Louisiana Downs": (32.54778, -93.62537),  # 8000 E Texas St, Bossier City
+ "Sam Houston Race Park": (29.92953, -95.53094),  # 7575 N Sam Houston Pkwy W
+ "Custer State Park": (43.74583, -103.41807),  # by the State Game Lodge and the visitor center on US 16A
+ "Camden Hills State Park": (44.23105, -69.04831),  # 280 Belfast Rd, the entrance
+ "Mammoth Cave National Park": (37.18707, -86.09950),  # 6140 Mammoth Cave Pkwy, the visitor center
+ "North Carolina Aquarium at Fort Fisher": (33.96265, -77.92612),  # 900 Loggerhead Rd
+ "North Carolina Aquarium at Pine Knoll Shores": (34.69962, -76.82899),  # 1 Roosevelt Blvd
+ # Dec 14: twelve published venues whose match was a weaker record of the same name away from the venue (a clinic,
+ # an office, another building), moved to the record of the venue itself (confidence 0.93 to 1.00, checked with
+ # verify8.py). The Spokane Convention Center had sat on the Spokane Arena, the Delaware Art Museum on an office by
+ # the Riverfront, Harvard Stadium on Harvard Avenue in Allston.
+ "Harvard Stadium": (42.36646, -71.12663),  # 79 N Harvard St
+ "E.A. Diddle Arena": (36.98625, -86.45763),  # 1605 Avenue of Champions
+ "Arizona State Fairgrounds": (33.46618, -112.09921),  # 1826 W McDowell Rd
+ "Sanford USD Medical Center": (43.53568, -96.74340),  # 1305 W 18th St
+ "CAMC General Hospital": (38.34741, -81.62650),  # 501 Morris St
+ "Renown Regional Medical Center": (39.52606, -119.79526),  # 1155 Mill St
+ "Augusta University Medical Center": (33.47104, -81.98738),  # 1120 15th St
+ "Spokane Convention Center": (47.66079, -117.41286),  # 334 W Spokane Falls Blvd
+ "Goodyear Ballpark": (33.42910, -112.39007),  # 1933 S Ballpark Way
+ "Delaware Art Museum": (39.76538, -75.56500),  # 2301 Kentmere Pkwy
+ "Hagley Museum and Library": (39.77367, -75.57877),  # 200 Hagley Creek Rd
+ "Garvan Woodland Gardens": (34.45186, -93.07155),
 }
 sys.path.insert(0, HERE)
 from venues import ALL, ALL3   # ALL leaves out the venues held for a later day (held.py)
@@ -411,6 +441,18 @@ SHORT = {
  "The Living Desert Zoo and Gardens": ["The Living Desert"],
  "Greater Des Moines Botanical Garden": ["Des Moines Botanical Garden"],
  "Hard Rock Hotel & Casino Sioux City": ["Hard Rock Sioux City"],
+ # Dec 14 wave
+ "Wyoming Territorial Prison State Historic Site": ["Wyoming Territorial Prison"],
+ "North Carolina Aquarium at Pine Knoll Shores": ["NC Aquarium at Pine Knoll Shores"],
+ "North Carolina Aquarium at Fort Fisher": ["NC Aquarium at Fort Fisher"],
+ "North Carolina Aquarium on Roanoke Island": ["NC Aquarium on Roanoke Island"],
+ "Hildene, The Lincoln Family Home": ["Hildene"], "Mountaineer Casino, Resort & Races": ["Mountaineer Casino"],
+ "Lucas Oil Indianapolis Raceway Park": ["Lucas Oil Raceway"], "Stuhr Museum of the Prairie Pioneer": ["Stuhr Museum"],
+ "American Family Insurance Amphitheater": ["AmFam Amphitheater"], "Soaring Eagle Casino & Resort": ["Soaring Eagle Casino"],
+ "Ascension Via Christi St. Francis": ["Via Christi St. Francis"], "My Old Kentucky Home State Park": ["My Old Kentucky Home"],
+ "Fort Abraham Lincoln State Park": ["Fort Abraham Lincoln"], "Mammoth Cave National Park": ["Mammoth Cave"],
+ "Cheekwood Estate & Gardens": ["Cheekwood"], "Gunstock Mountain Resort": ["Gunstock"],
+ "Nebraska Crossing Outlets": ["Nebraska Crossing"],
 }
 
 # How people search each airport, for titles (the code is added where the name lacks it).
@@ -438,7 +480,9 @@ AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Air
  'LCH': 'Lake Charles Airport', 'EVV': 'Evansville Airport', 'DLH': 'Duluth Airport', 'RDM': 'Redmond Airport',
  'FNT': 'Flint Airport', 'AZO': 'Kalamazoo Airport', 'LAN': 'Lansing Airport', 'PAE': 'Paine Field',
  'BLI': 'Bellingham Airport', 'PSC': 'Tri-Cities Airport', 'HXD': 'Hilton Head Airport', 'FSM': 'Fort Smith Airport',
- 'SAF': 'Santa Fe Airport', 'KTN': 'Ketchikan Airport'}
+ 'SAF': 'Santa Fe Airport', 'KTN': 'Ketchikan Airport',
+ # Dec 14 wave
+ 'JAC': 'Jackson Hole Airport'}
 
 def slugify(name):
     import unicodedata

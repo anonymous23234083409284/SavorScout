@@ -2454,7 +2454,238 @@ FEW7 = {"Ark Encounter", "Alyeska Resort"}
 ALL7 = [v for v in HOCKEY7 + GARDENS7 + HOSPITALS7 + AIRPORTS7 + MUSEUMS7 + CONCERT7 + COLLEGE7 + COLLEGEARENA7 + ZOOS7
         + MALLS7 + CASINOS7 + ATTRACTIONS7 + THEMEPARKS7 + CONVENTION7 + STATIONS7 + PARKS7 + SKI7 + FAIRGROUNDS7
         if v[1] not in NOT7 | NEAR7 | FEW7]
+# Dec 14, 2026: more of the earlier kinds, aimed at the states with the fewest venue pages (WY, DE, VT, RI, NE, SD,
+# AK, ND, ID, ME, WV, MT, NH, KY), none of which had a venue waiting in held.py, and at the kinds held.py had few or
+# none of (race tracks, fairgrounds, aquariums, parks, stations, landmarks).
+ATTRACTIONS8 = [
+    ("attraction", "Wyoming State Capitol", "Cheyenne", "WY", "", "Wyoming Capitol"),
+    ("attraction", "Wyoming Territorial Prison State Historic Site", "Laramie", "WY", "", "Wyoming Territorial Prison"),
+    ("attraction", "Dewey Beach", "Dewey Beach", "DE", "", ""),
+    ("attraction", "Bethany Beach Boardwalk", "Bethany Beach", "DE", "", "Bethany Beach"),
+    ("attraction", "Trapp Family Lodge", "Stowe", "VT", "", ""),
+    ("attraction", "Shelburne Farms", "Shelburne", "VT", "", ""),
+    ("attraction", "Newport Cliff Walk", "Newport", "RI", "", "Cliff Walk"),
+    ("attraction", "Narragansett Town Beach", "Narragansett", "RI", "", ""),
+    ("attraction", "Misquamicut State Beach", "Westerly", "RI", "", "Misquamicut Beach"),
+    ("attraction", "Great Platte River Road Archway", "Kearney", "NE", "", "The Archway"),
+    ("attraction", "Golden Spike Tower", "North Platte", "NE", "", "Golden Spike Tower and Visitor Center"),
+    ("attraction", "Boys Town", "Boys Town", "NE", "", "Father Flanagan's Boys' Home"),
+    ("attraction", "Reptile Gardens", "Rapid City", "SD", "", ""),
+    ("attraction", "South Dakota State Capitol", "Pierre", "SD", "", ""),
+    ("attraction", "Bear Country USA", "Rapid City", "SD", "", ""),
+    ("attraction", "Black Hills Central Railroad", "Hill City", "SD", "", "1880 Train"),
+    ("attraction", "Alaska State Capitol", "Juneau", "AK", "", ""),
+    ("attraction", "Riverboat Discovery", "Fairbanks", "AK", "", ""),
+    ("attraction", "Scandinavian Heritage Park", "Minot", "ND", "", ""),
+    ("attraction", "Idaho State Capitol", "Boise", "ID", "", "Idaho Capitol"),
+    ("attraction", "Perrine Bridge", "Twin Falls", "ID", "", "I.B. Perrine Bridge"),
+    ("attraction", "Sandpoint City Beach Park", "Sandpoint", "ID", "", "Sandpoint City Beach"),
+    ("attraction", "Maine State House", "Augusta", "ME", "", ""),
+    ("attraction", "Old Port", "Portland", "ME", "", ""),
+    ("attraction", "Grizzly & Wolf Discovery Center", "West Yellowstone", "MT", "", "Grizzly and Wolf Discovery Center"),
+    ("attraction", "Berkeley Pit", "Butte", "MT", "", ""),
+    ("attraction", "Cathedral of St. Helena", "Helena", "MT", "", ""),
+    ("attraction", "Oglebay Park", "Wheeling", "WV", "", "Oglebay|Oglebay Resort"),
+    ("attraction", "West Virginia State Capitol", "Charleston", "WV", "", ""),
+    ("attraction", "Tamarack Marketplace", "Beckley", "WV", "", "Tamarack"),
+    ("attraction", "Beckley Exhibition Coal Mine", "Beckley", "WV", "", "Exhibition Coal Mine"),
+    ("attraction", "Weirs Beach", "Laconia", "NH", "", ""),
+    ("attraction", "Kentucky Horse Park", "Lexington", "KY", "", ""),
+    ("attraction", "Kentucky State Capitol", "Frankfort", "KY", "", ""),
+    ("attraction", "Heaven Hill Bourbon Experience", "Bardstown", "KY", "", "Heaven Hill Distillery"),
+    ("attraction", "MainStrasse Village", "Covington", "KY", "", ""),
+    ("attraction", "World's Largest Buffalo", "Jamestown", "ND", "", "National Buffalo Museum"),
+    ("attraction", "Funspot", "Laconia", "NH", "", ""),
+    ("attraction", "New Hampshire State House", "Concord", "NH", "", ""),
+    ("attraction", "Rhode Island State House", "Providence", "RI", "", ""),
+]
+HOSPITALS8 = [
+    ("hospital", "Campbell County Memorial Hospital", "Gillette", "WY", "", "Campbell County Health"),
+    ("hospital", "Memorial Hospital of Sweetwater County", "Rock Springs", "WY", "", ""),
+    ("hospital", "Landmark Medical Center", "Woonsocket", "RI", "", ""),
+    ("hospital", "Regional West Medical Center", "Scottsbluff", "NE", "", ""),
+    ("hospital", "Great Plains Health", "North Platte", "NE", "", "Great Plains Regional Medical Center"),
+    ("hospital", "CHI Health Lakeside", "Omaha", "NE", "", ""),
+    ("hospital", "CHI Health Good Samaritan", "Kearney", "NE", "", ""),
+    ("hospital", "Avera St. Luke's Hospital", "Aberdeen", "SD", "", ""),
+    ("hospital", "Alaska Regional Hospital", "Anchorage", "AK", "", ""),
+    ("hospital", "Central Peninsula Hospital", "Soldotna", "AK", "", ""),
+    ("hospital", "PeaceHealth Ketchikan Medical Center", "Ketchikan", "AK", "", ""),
+    ("hospital", "St. Joseph Regional Medical Center", "Lewiston", "ID", "", ""),
+    ("hospital", "Saint Alphonsus Medical Center - Nampa", "Nampa", "ID", "", "Saint Alphonsus Nampa"),
+    ("hospital", "St. Luke's Meridian Medical Center", "Meridian", "ID", "", ""),
+    ("hospital", "Northern Light Mercy Hospital", "Portland", "ME", "", ""),
+    ("hospital", "Mid Coast Hospital", "Brunswick", "ME", "", "MaineHealth Mid Coast Hospital"),
+    ("hospital", "St. James Healthcare", "Butte", "MT", "", ""),
+    ("hospital", "WVU Medicine Camden Clark Medical Center", "Parkersburg", "WV", "", "Camden Clark Medical Center"),
+    ("hospital", "WVU Medicine United Hospital Center", "Bridgeport", "WV", "", "United Hospital Center"),
+    ("hospital", "Raleigh General Hospital", "Beckley", "WV", "", ""),
+    ("hospital", "Baptist Health Louisville", "Louisville", "KY", "", ""),
+    ("hospital", "TidalHealth Nanticoke", "Seaford", "DE", "", "Nanticoke Memorial Hospital"),
+]
+RACETRACKS8 = [
+    ("racetrack", "Thunder Road Speedbowl", "Barre", "VT", "", "Thunder Road International SpeedBowl|Thunder Road"),
+    ("racetrack", "Oxford Plains Speedway", "Oxford", "ME", "", ""),
+    ("racetrack", "Beech Ridge Motor Speedway", "Scarborough", "ME", "", ""),
+    ("racetrack", "Mountaineer Casino, Resort & Races", "New Cumberland", "WV", "", "Mountaineer Casino Racetrack and Resort|Mountaineer Racetrack"),
+    ("racetrack", "Ellis Park", "Henderson", "KY", "", "Ellis Park Racing & Gaming"),
+    ("racetrack", "Kentucky Downs", "Franklin", "KY", "", ""),
+    ("racetrack", "The Red Mile", "Lexington", "KY", "", "Red Mile"),
+    ("racetrack", "Lime Rock Park", "Lakeville", "CT", "", ""),
+    ("racetrack", "Presque Isle Downs", "Erie", "PA", "", "Presque Isle Downs & Casino"),
+    ("racetrack", "Meadowlands Racetrack", "East Rutherford", "NJ", "", "The Meadowlands Racetrack"),
+    ("racetrack", "Hawthorne Race Course", "Stickney", "IL", "", ""),
+    ("racetrack", "Louisiana Downs", "Bossier City", "LA", "", ""),
+    ("racetrack", "Evangeline Downs", "Opelousas", "LA", "", ""),
+    ("racetrack", "Sam Houston Race Park", "Houston", "TX", "", ""),
+    ("racetrack", "Will Rogers Downs", "Claremore", "OK", "", ""),
+    ("racetrack", "Running Aces", "Forest Lake", "MN", "", "Running Aces Casino"),
+    ("racetrack", "Seekonk Speedway", "Seekonk", "MA", "", ""),
+    ("racetrack", "Rockingham Speedway", "Rockingham", "NC", "", ""),
+    ("racetrack", "WeatherTech Raceway Laguna Seca", "Salinas", "CA", "", "Laguna Seca"),
+    ("racetrack", "Lucas Oil Indianapolis Raceway Park", "Brownsburg", "IN", "", "Indianapolis Raceway Park"),
+]
+PARKS8 = [
+    ("natpark", "Hot Springs State Park", "Thermopolis", "WY", "", ""),
+    ("natpark", "Cape Henlopen State Park", "Lewes", "DE", "", ""),
+    ("natpark", "Quechee State Park", "Hartford", "VT", "", "Quechee Gorge"),
+    ("natpark", "Fort Adams State Park", "Newport", "RI", "", "Fort Adams"),
+    ("natpark", "Scotts Bluff National Monument", "Gering", "NE", "", ""),
+    ("natpark", "Custer State Park", "Custer", "SD", "", ""),
+    ("natpark", "Mendenhall Glacier Visitor Center", "Juneau", "AK", "", "Mendenhall Glacier"),
+    ("natpark", "Klondike Gold Rush National Historical Park", "Skagway", "AK", "", ""),
+    ("natpark", "Denali National Park and Preserve", "Denali Park", "AK", "", "Denali National Park"),
+    ("natpark", "Fort Abraham Lincoln State Park", "Mandan", "ND", "", ""),
+    ("natpark", "Camden Hills State Park", "Camden", "ME", "", ""),
+    ("natpark", "Giant Springs State Park", "Great Falls", "MT", "", "Giant Springs"),
+    ("natpark", "Glacier National Park", "West Glacier", "MT", "", ""),
+    ("natpark", "My Old Kentucky Home State Park", "Bardstown", "KY", "", "My Old Kentucky Home"),
+    ("natpark", "Mammoth Cave National Park", "Mammoth Cave", "KY", "", ""),
+    ("natpark", "Sitka National Historical Park", "Sitka", "AK", "", ""),
+]
+MUSEUMS8 = [
+    ("museum", "Delaware Children's Museum", "Wilmington", "DE", "", ""),
+    ("museum", "Hildene, The Lincoln Family Home", "Manchester", "VT", "", "Hildene"),
+    ("museum", "Fairbanks Museum & Planetarium", "St. Johnsbury", "VT", "", "Fairbanks Museum"),
+    ("museum", "International Tennis Hall of Fame", "Newport", "RI", "", "Tennis Hall of Fame"),
+    ("museum", "Slater Mill", "Pawtucket", "RI", "", "Slater Mill Historic Site"),
+    ("museum", "Stuhr Museum of the Prairie Pioneer", "Grand Island", "NE", "", "Stuhr Museum"),
+    ("museum", "The Mammoth Site", "Hot Springs", "SD", "", "Mammoth Site"),
+    ("museum", "Alaska Aviation Museum", "Anchorage", "AK", "", ""),
+    ("museum", "Colby College Museum of Art", "Waterville", "ME", "", "Colby Museum of Art"),
+    ("museum", "Bowdoin College Museum of Art", "Brunswick", "ME", "", ""),
+    ("museum", "World Museum of Mining", "Butte", "MT", "", ""),
+    ("museum", "Hood Museum of Art", "Hanover", "NH", "", ""),
+    ("museum", "National Quilt Museum", "Paducah", "KY", "", ""),
+    ("museum", "Creation Museum", "Petersburg", "KY", "", ""),
+    ("museum", "Air Mobility Command Museum", "Dover", "DE", "", ""),
+    ("museum", "Fargo Air Museum", "Fargo", "ND", "", ""),
+]
+FAIRGROUNDS8 = [
+    ("fairground", "CAM-PLEX", "Gillette", "WY", "", "CAM-PLEX Multi-Event Facilities"),
+    ("fairground", "Wyoming State Fairgrounds", "Douglas", "WY", "", "Wyoming State Fair"),
+    ("fairground", "Vermont State Fairgrounds", "Rutland", "VT", "", "Vermont State Fair"),
+    ("fairground", "Red River Valley Fairgrounds", "West Fargo", "ND", "", "Red River Valley Fair"),
+    ("fairground", "Eastern Idaho State Fairgrounds", "Blackfoot", "ID", "", "Eastern Idaho State Fair"),
+    ("fairground", "Skowhegan State Fairgrounds", "Skowhegan", "ME", "", "Skowhegan State Fair"),
+    ("fairground", "Bloomsburg Fairgrounds", "Bloomsburg", "PA", "", "Bloomsburg Fair"),
+    ("fairground", "York Expo Center", "York", "PA", "", "York State Fair"),
+    ("fairground", "Allentown Fairgrounds", "Allentown", "PA", "", "Great Allentown Fair"),
+    ("fairground", "Dutchess County Fairgrounds", "Rhinebeck", "NY", "", "Dutchess County Fair"),
+    ("fairground", "Cody Stampede Park", "Cody", "WY", "", "Stampede Park"),
+    ("fairground", "Sweetwater Events Complex", "Rock Springs", "WY", "", ""),
+]
+MALLS8 = [
+    ("mall", "Manchester Designer Outlets", "Manchester", "VT", "", ""),
+    ("mall", "Nebraska Crossing Outlets", "Gretna", "NE", "", "Nebraska Crossing"),
+    ("mall", "Oak View Mall", "Omaha", "NE", "", ""),
+    ("mall", "Gateway Mall", "Lincoln", "NE", "", ""),
+    ("mall", "Dakota Square Mall", "Minot", "ND", "", ""),
+    ("mall", "Columbia Mall", "Grand Forks", "ND", "", ""),
+    ("mall", "Magic Valley Mall", "Twin Falls", "ID", "", ""),
+    ("mall", "Gallatin Valley Mall", "Bozeman", "MT", "", ""),
+    ("mall", "Grand Central Mall", "Vienna", "WV", "", ""),
+    ("mall", "Meadowbrook Mall", "Bridgeport", "WV", "", ""),
+    ("mall", "Settlers Green", "North Conway", "NH", "", "Settlers Green Outlets"),
+    ("mall", "Florence Mall", "Florence", "KY", "", ""),
+]
+AQUARIUMS8 = [
+    ("aquarium", "North Carolina Aquarium at Fort Fisher", "Kure Beach", "NC", "", "NC Aquarium at Fort Fisher"),
+    ("aquarium", "North Carolina Aquarium at Pine Knoll Shores", "Pine Knoll Shores", "NC", "", "NC Aquarium at Pine Knoll Shores"),
+    ("aquarium", "North Carolina Aquarium on Roanoke Island", "Manteo", "NC", "", "NC Aquarium on Roanoke Island"),
+    ("aquarium", "SEA LIFE Michigan Aquarium", "Auburn Hills", "MI", "", "Sea Life Michigan"),
+    ("aquarium", "Cabrillo Marine Aquarium", "San Pedro", "CA", "", ""),
+    ("aquarium", "Butterfly House & Marine Cove", "Sioux Falls", "SD", "", "Butterfly House & Aquarium"),
+]
+SKI8 = [
+    ("ski", "Snow King Mountain", "Jackson", "WY", "", "Snow King Mountain Resort|Snow King Resort"),
+    ("ski", "Mount Snow", "West Dover", "VT", "", "Mount Snow Resort"),
+    ("ski", "Gunstock Mountain Resort", "Gilford", "NH", "", "Gunstock"),
+    ("ski", "Attitash Mountain Resort", "Bartlett", "NH", "", "Attitash"),
+]
+STATIONS8 = [
+    ("station", "Alaska Railroad Anchorage Depot", "Anchorage", "AK", "", "Alaska Railroad Depot|Anchorage Depot"),
+    ("station", "Salt Lake Central Station", "Salt Lake City", "UT", "", ""),
+    ("station", "Worcester Union Station", "Worcester", "MA", "", ""),
+    ("station", "Springfield Union Station", "Springfield", "MA", "", ""),
+]
+CONCERT8 = [
+    ("concert", "Higher Ground", "South Burlington", "VT", "", ""),
+    ("concert", "Ogunquit Playhouse", "Ogunquit", "ME", "", ""),
+    ("concert", "BankNH Pavilion", "Gilford", "NH", "", "Bank of New Hampshire Pavilion"),
+]
+COLLEGEARENA8 = [
+    ("collegearena", "Patrick Gymnasium", "Burlington", "VT", "Vermont Catamounts", "Patrick Gym"),
+    ("collegearena", "Baxter Arena", "Omaha", "NE", "Omaha Mavericks", ""),
+    ("collegearena", "Carlson Center", "Fairbanks", "AK", "Alaska Nanooks", ""),
+]
+THEMEPARKS8 = [
+    ("themepark", "Roaring Springs Water Park", "Meridian", "ID", "", "Roaring Springs"),
+    ("themepark", "Story Land", "Glen", "NH", "", "Storyland"),
+    ("themepark", "Beech Bend Park", "Bowling Green", "KY", "", "Beech Bend Amusement Park"),
+]
+CASINOS8 = [
+    ("casino", "Bally's Dover Casino Resort", "Dover", "DE", "", "Bally's Dover|Dover Downs Hotel & Casino"),
+    ("casino", "The Lodge at Deadwood", "Deadwood", "SD", "", "Lodge at Deadwood"),
+]
+ZOOS8 = [
+    ("zoo", "Riverside Discovery Center", "Scottsbluff", "NE", "", ""),
+    ("zoo", "Bramble Park Zoo", "Watertown", "SD", "", ""),
+]
+MINORBALL8 = [
+    ("minorballpark", "Kendrick Family Ballpark", "Granville", "WV", "West Virginia Black Bears", "Monongalia County Ballpark|Mon County Ballpark"),
+    ("minorballpark", "Bowling Green Ballpark", "Bowling Green", "KY", "Bowling Green Hot Rods", ""),
+]
+AIRPORTS8 = [
+    ("airport", "Jackson Hole Airport", "Jackson", "WY", "JAC", ""),
+]
+COLLEGE8 = [
+    ("college", "Brown Stadium", "Providence", "RI", "Brown Bears", ""),
+]
+# No Overture record of the venue itself to check a point against: none at all for four; for the rest only records
+# that sit away from it (the Mendenhall Glacier records lie a mile and more from the visitor center, the Perrine Bridge
+# ones are realtors and a visitor center miles south, the Anchorage one is the railroad's airport depot), a former site
+# (Northern Light Mercy's State Street campus) or an emergency room (Saint Alphonsus Nampa).
+NOT8 = {"Cathedral of St. Helena", "Cody Stampede Park", "Cabrillo Marine Aquarium", "Springfield Union Station",
+        "Mendenhall Glacier Visitor Center", "Perrine Bridge", "Gallatin Valley Mall", "Alaska Railroad Anchorage Depot",
+        "Northern Light Mercy Hospital", "Saint Alphonsus Medical Center - Nampa"}
+# Within 0.3 miles of a page already up: the Wyoming State Capitol by Cheyenne Regional Medical Center, the Rhode Island
+# State House by Providence Place, the Meadowlands Racetrack by American Dream, Bally's Dover inside Dover Motor
+# Speedway, SEA LIFE Michigan inside Great Lakes Crossing Outlets, the Fargo Air Museum by the Fargodome.
+NEAR8 = {"Wyoming State Capitol", "Rhode Island State House", "Meadowlands Racetrack", "Delaware Children's Museum",
+         "Fargo Air Museum", "SEA LIFE Michigan Aquarium", "Worcester Union Station", "Bally's Dover Casino Resort"}
+# Fewer than 10 places to eat around them: Glacier was left out on Dec 3 for the few around the Apgar Visitor
+# Center; Attitash and the Kentucky Horse Park have 5 each, and Bear Country USA, Reptile Gardens, Custer State Park
+# and Denali have none within the widest radius the pages use. The North Carolina Aquarium at Fort Fisher has 10
+# listings but one is the same place twice, so 9 places.
+FEW8 = {"Glacier National Park", "Attitash Mountain Resort", "Kentucky Horse Park", "Bear Country USA",
+        "Reptile Gardens", "Custer State Park", "Denali National Park and Preserve",
+        "North Carolina Aquarium at Fort Fisher"}
+ALL8 = [v for v in ATTRACTIONS8 + HOSPITALS8 + RACETRACKS8 + PARKS8 + MUSEUMS8 + FAIRGROUNDS8
+        + MALLS8 + AQUARIUMS8 + SKI8 + STATIONS8 + CONCERT8 + COLLEGEARENA8
+        + THEMEPARKS8 + CASINOS8 + ZOOS8 + MINORBALL8 + AIRPORTS8 + COLLEGE8
+        if v[1] not in NOT8 | NEAR8 | FEW8]
 # Dec 8 wave venues that passed every check but wait for a later day's pages (at most 200 new pages a day).
 from held import HELD
 ALL = (NFL + MLB + ARENAS + AIRPORTS + HOSPITALS + CONVENTION + PARKS + ALL3 + ALL4 + [v for v in ALL5 if v[1] not in HELD]
-       + [v for v in ALL6 if v[1] not in HELD] + [v for v in ALL7 if v[1] not in HELD])
+       + [v for v in ALL6 if v[1] not in HELD] + [v for v in ALL7 if v[1] not in HELD] + [v for v in ALL8 if v[1] not in HELD])

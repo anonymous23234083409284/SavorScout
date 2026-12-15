@@ -107,3 +107,26 @@ that passed wait in `held.py`, most in states that already have many pages (23 i
 names for 32 long ones went into `SHORT` so titles fit (Bergan Mercy, Fort McHenry, the Truman Library). Some akas
 in `venues.py` that named a neighbor rather than the venue (the Carter Center for the Carter Library, the National
 Portrait Gallery for the American Art Museum) were taken out, since a page lists its akas as "Other names".
+
+Dec 14, 2026 wave (more of the earlier kinds, aimed at the states with the fewest venue pages: `venues.ALL8`):
+`python3 extract_venues8.py`, then `python3 match.py wave8` (writes `matched-wave8.json`), then hand points in
+`finalize.py`'s `FIX` for 11 venues whose best match was the wrong building or town (the Maine State House matched a
+campaign office in Topsham, Mammoth Cave a Bowling Green record, United Hospital Center records in Lewisburg), each
+checked with `python3 verify8.py` (a record of the venue itself within 0.2 km of the point: 23 of 23, with the twelve
+below), then `finalize.py` and `fetch-nearby-places.py --only near-places`. Of 169 candidates (after taking out 14
+that already had a page or had been dropped before), 143 passed every check. Dropped: 10 with no Overture record of
+the venue itself to check a point against (`venues.NOT8`; Mendenhall Glacier's records sit a mile or more off, the
+Perrine Bridge has only realtors on file), 8 within 0.3 miles of a page already up (`NEAR8`; the Rhode Island State
+House beside Providence Place, Bally's Dover inside Dover Motor Speedway), and 8 with fewer than 10 places to eat
+around them (`FEW8`; Glacier, Attitash, the Kentucky Horse Park, Bear Country USA, Reptile Gardens, Custer State Park,
+Denali, and the North Carolina Aquarium at Fort Fisher, whose 10 listings hold one place twice: count distinct places,
+not listings, when a venue is near the line). 200 went up across 40 states and DC, 117 from this wave and 83 held
+from Dec 13 (VT 11; NE and KY 10 each; WY, AK, MI, SC and WA 9 each): 25 landmarks, 25 hospitals, 23 museums, 21
+malls, 13 race tracks, 13 botanical gardens, 12 parks, 11 concert venues and 57 others, 2,025 pages in all, and every
+state now has at least 24. Picked the states with the fewest venue pages first, round-robin, each time the kind with
+the fewest picks, at most 25 of a kind; the other 26 wait in `held.py`. Short names for 16 long ones went into
+`SHORT` so titles fit (Hildene, Mammoth Cave, Wyoming Territorial Prison). The same run moved twelve live pages to
+the record of the venue itself, found by comparing each published point with the strongest same-name record in its
+town (Harvard Stadium, E.A. Diddle Arena, the Arizona State Fairgrounds, Sanford USD Medical Center, CAMC General
+Hospital, Renown Regional Medical Center, Augusta University Medical Center, the Spokane Convention Center, Goodyear
+Ballpark, the Delaware Art Museum, Hagley and Garvan Woodland Gardens): same URLs, new nearby lists.

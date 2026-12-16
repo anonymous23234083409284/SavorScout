@@ -130,3 +130,27 @@ the record of the venue itself, found by comparing each published point with the
 town (Harvard Stadium, E.A. Diddle Arena, the Arizona State Fairgrounds, Sanford USD Medical Center, CAMC General
 Hospital, Renown Regional Medical Center, Augusta University Medical Center, the Spokane Convention Center, Goodyear
 Ballpark, the Delaware Art Museum, Hagley and Garvan Woodland Gardens): same URLs, new nearby lists.
+
+Dec 15, 2026 wave (more of the earlier kinds, aimed first at the 30 states with the fewest venue pages:
+`venues.ALL9`): `python3 extract_venues9.py`, plus `extract_venues9b.py`, a looser name pass for venues whose record
+goes by another name (the MAX in Meridian, the Chester Fritz, the Ameristar casinos, Kalahari, Queens' MarketPlace),
+then `python3 match.py wave9` (writes `matched-wave9.json`), then hand points in `finalize.py`'s `FIX` for 43 venues
+whose best match was something else or whose record came from the second pass, each checked with
+`python3 verify9.py` (a record of the venue itself within 0.2 km of the point: 43 of 43; three Overture spellings that
+are no name people use, such as Tupelo's arena under its old sponsor, sit in `verify9.py`'s `RECORD_NAMES` so they
+stay off the page's "Other names"). Two venues took their current names (Mill Falls at the Lake, the Mercedes-Benz
+Amphitheater in Tuscaloosa). Of 284 candidates (after taking out the ones that already had a page, were held or had
+been dropped before), 229 passed every check. Dropped: 15 with no Overture record of the venue itself to check a
+point against (`venues.NOT9`; Toomer's Corner has only Toomer's Drugs, Stamford Town Center's record sits 1.1 km
+from the mall), 25 within 0.3 miles of a page already up or of a held venue (`NEAR9`; Bob Carpenter Center beside
+Delaware Stadium, Merrill Auditorium beside the Old Port), and 15 with fewer than 10 places to eat around them
+(`FEW9`; Yellowstone's Old Faithful, Devils Tower, Multnomah Falls, Carlsbad Caverns, Maui Ocean Center, and Crater
+of Diamonds, whose 11 listings hold one address under two names). 200 went up across 42 states and DC, 154 from this
+wave and 46 held from earlier days (MS 11, KS 10, IA and NJ 9 each): 25 landmarks, 25 museums, 25 hospitals, 23
+concert venues, 22 malls, 22 casinos, 10 theme parks and 48 others, 2,225 pages in all, and every state now has at
+least 27. Picked the states with the fewest venue pages first, round-robin, each time the kind with the fewest
+picks, at most 25 of a kind; the other 75 wait in `held.py` with 111 from earlier days. Short names for 33 long ones
+went into `SHORT` (NJPAC, the MAX, Sam Noble Museum) and town-suffixed slugs for 31 names other towns share
+(`legion-field-birmingham`, `drake-stadium-des-moines`). The same run made `fetch-nearby-places.py` drop bread
+makers' thrift stores ("Franz Bakery Outlet", 78 names in the data, all checked) and three snack and chocolate plants
+filed as bakeries; 20 pages already up, and a few of the new ones, lost such listings.

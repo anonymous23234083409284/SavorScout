@@ -249,6 +249,53 @@ FIX = {
  "Delaware Art Museum": (39.76538, -75.56500),  # 2301 Kentmere Pkwy
  "Hagley Museum and Library": (39.77367, -75.57877),  # 200 Hagley Creek Rd
  "Garvan Woodland Gardens": (34.45186, -93.07155),
+ # Dec 15 wave (venues.ALL9): match.py's cluster sat on something else (a store, an office, a street record, a
+ # parking lot), or the venue's own record came from the looser second extract (extract_venues9b.py), so these
+ # are the venue's own Overture record, checked with verify9.py. The two renamed venues (Mill Falls at the Lake,
+ # Mercedes-Benz Amphitheater) keep the point of the record that names them.
+ "Amana Colonies": (41.79998, -91.86810),  # Amana Colonies Visitors Center
+ "Five Points South": (33.50214, -86.79511),  # Five Points South historical marker
+ "Conway Scenic Railroad": (44.05205, -71.12835),  # 38 Norcross Cir
+ "Garden District": (29.93309, -90.08154),  # New Orleans Garden District
+ "New Jersey Performing Arts Center": (40.73979, -74.16737),  # 1 Center St
+ "Santa Ana Star Casino": (35.32867, -106.56450),  # 54 Jemez Canyon Dam Rd
+ "Q Casino": (42.51715, -90.64436),
+ "Harrah's Resort Atlantic City": (39.38458, -74.42754),
+ "Argosy Casino Riverside": (39.16099, -94.62056),
+ "Casino Pier": (39.94279, -74.07069),
+ "Schweitzer Mountain Resort": (48.36703, -116.62363),  # Selkirk Lodge
+ "Silver Mountain Resort": (47.54031, -116.13296),  # ticketing
+ "Virginia Beach Boardwalk": (36.85151, -75.97559),  # 2301 Atlantic Ave
+ "Mercy Hospital St. Louis": (38.64547, -90.44648),  # 615 New Ballas Rd
+ "Musical Instrument Museum": (33.66776, -111.97805),  # 4725 E Mayo Blvd
+ "Oregon Shakespeare Festival": (42.19595, -122.71434),  # 15 S Pioneer St
+ "Ellen Theatre": (45.67949, -111.03790),  # 17 W Main St
+ "Merrill Auditorium": (43.65958, -70.25707),  # 20 Myrtle St
+ "Legion Field": (33.51138, -86.84267),  # 400 Graymont Ave W
+ "Bay Beach Amusement Park": (44.53143, -87.97982),  # 1313 Bay Beach Rd
+ "Sunken Gardens": (40.80223, -96.68336),  # 2600 D St
+ "Alaska State Fairgrounds": (61.57988, -149.12889),  # 2075 Glenn Hwy
+ "Hawaii Volcanoes National Park": (19.42532, -155.26025),  # Kilauea Visitor Center
+ "Carlsbad Caverns National Park": (32.17538, -104.44422),  # visitor center
+ "Wooster Square": (41.30286, -72.91699),  # Wooster Square Historic District
+ "Mississippi Arts + Entertainment Experience": (32.36289, -88.69866),
+ "Chester Fritz Auditorium": (47.92161, -97.07835),
+ "The Muny": (38.64081, -90.28063),
+ "Ameristar Casino Council Bluffs": (41.24233, -95.90987),
+ "Ameristar Casino St. Charles": (38.76686, -90.48398),
+ "Ameristar Casino Vicksburg": (32.31524, -90.90053),
+ "The Pavilion at Ole Miss": (34.36303, -89.53582),
+ "Wet'n'Wild Hawaii": (21.33417, -158.09044),
+ "Dena'ina Civic and Convention Center": (61.21542, -149.89459),
+ "Kalahari Resorts Wisconsin Dells": (43.57538, -89.77623),
+ "Tanger Outlets Southaven": (34.93625, -89.99162),
+ "Ascension St. Vincent's Birmingham": (33.50717, -86.78912),
+ "Children's Mercy Kansas City": (39.08387, -94.57717),  # Adele Hall Campus
+ "Saint Luke's Hospital of Kansas City": (39.04609, -94.58994),
+ "Queens' MarketPlace": (19.91352, -155.87991),
+ "Mill Falls at the Lake": (43.65400, -71.49625),
+ "Mercedes-Benz Amphitheater": (33.21204, -87.57441),  # 2710 Jack Warner Pkwy
+ "Cadence Bank Arena": (34.25992, -88.70037),  # 375 E Main St, the record under its old sponsor
 }
 sys.path.insert(0, HERE)
 from venues import ALL, ALL3   # ALL leaves out the venues held for a later day (held.py)
@@ -299,6 +346,25 @@ SLUG = {
  "Union Market": "union-market-dc", "Southgate Mall": "southgate-mall-missoula", "Bayshore": "bayshore-glendale",
  "Station Park": "station-park-farmington", "The Wharf": "the-wharf-orange-beach", "Woodland Mall": "woodland-mall-grand-rapids",
  "Stewart Stadium": "stewart-stadium-ogden",
+ # Dec 15 wave: names other towns' venues share
+ "Dinosaur Park": "dinosaur-park-rapid-city", "Flying Horse Carousel": "flying-horse-carousel-watch-hill",
+ "Massachusetts Street": "massachusetts-street-lawrence", "Campus Corner": "campus-corner-norman",
+ "Ocean Beach Park": "ocean-beach-park-new-london", "Palmer Square": "palmer-square-princeton",
+ "Historic 25th Street": "historic-25th-street-ogden", "Garden District": "garden-district-new-orleans",
+ "London Bridge": "london-bridge-lake-havasu", "Memorial Medical Center": "memorial-medical-center-las-cruces",
+ "Grandview Medical Center": "grandview-medical-center-birmingham",
+ "Mercy Medical Center": "mercy-medical-center-baltimore", "City Museum": "city-museum-st-louis",
+ "Orpheum Theater": "orpheum-theater-omaha", "Town Center Plaza": "town-center-plaza-leawood",
+ "Cottonwood Mall": "cottonwood-mall-albuquerque", "University Place": "university-place-orem",
+ "Drake Stadium": "drake-stadium-des-moines", "Legion Field": "legion-field-birmingham",
+ "Veterans Memorial Stadium": "veterans-memorial-stadium-cedar-rapids",
+ "Toyota Field": "toyota-field-madison-alabama", "Spirit Mountain": "spirit-mountain-duluth",
+ "Expo Square": "expo-square-tulsa", "Elizabeth Park": "elizabeth-park-hartford",
+ "Wilderness Resort": "wilderness-resort-wisconsin-dells",
+ "Washington Street Mall": "washington-street-mall-cape-may",
+ "Mount Moriah Cemetery": "mount-moriah-cemetery-deadwood", "Museum of Discovery": "museum-of-discovery-little-rock",
+ "Titanic Museum Attraction": "titanic-museum-branson", "Sight & Sound Theatres": "sight-and-sound-branson",
+ "Newport Centre": "newport-centre-jersey-city",
 }
 # How people search the long names: tried in titles before the full name when the full name will not fit.
 SHORT = {
@@ -453,6 +519,32 @@ SHORT = {
  "Fort Abraham Lincoln State Park": ["Fort Abraham Lincoln"], "Mammoth Cave National Park": ["Mammoth Cave"],
  "Cheekwood Estate & Gardens": ["Cheekwood"], "Gunstock Mountain Resort": ["Gunstock"],
  "Nebraska Crossing Outlets": ["Nebraska Crossing"],
+ # Dec 15 wave
+ "Gaylord National Resort & Convention Center": ["Gaylord National"],
+ "SSM Health Saint Louis University Hospital": ["SLU Hospital"],
+ "Mississippi Arts + Entertainment Experience": ["The MAX in Meridian", "The MAX"],
+ "B.B. King Museum and Delta Interpretive Center": ["B.B. King Museum"],
+ "Sam Noble Oklahoma Museum of Natural History": ["Sam Noble Museum"],
+ "New Jersey Performing Arts Center": ["NJPAC"],
+ "Brown v. Board of Education National Historical Park": ["Brown v. Board National Historical Park"],
+ "Devils Tower National Monument": ["Devils Tower"], "Hawaii Volcanoes National Park": ["Hawaii Volcanoes"],
+ "Carlsbad Caverns National Park": ["Carlsbad Caverns"], "Crater of Diamonds State Park": ["Crater of Diamonds"],
+ "Hammonasset Beach State Park": ["Hammonasset Beach"],
+ "Jersey Shore University Medical Center": ["Jersey Shore Medical Center"],
+ "Saint Luke's Hospital of Kansas City": ["Saint Luke's Hospital"],
+ "Ascension St. Vincent's Birmingham": ["St. Vincent's Birmingham"],
+ "Providence Portland Medical Center": ["Providence Portland"],
+ "MedStar Union Memorial Hospital": ["Union Memorial Hospital"],
+ "Gundersen Lutheran Medical Center": ["Gundersen Lutheran"],
+ "Kalahari Resorts Wisconsin Dells": ["Kalahari Wisconsin Dells"], "Jungle Jim's Adventure World": ["Jungle Jim's"],
+ "Count Basie Center for the Arts": ["Count Basie Center"],
+ "Mark Twain Boyhood Home & Museum": ["Mark Twain Boyhood Home"],
+ "United States National Arboretum": ["National Arboretum"], "Schweitzer Mountain Resort": ["Schweitzer"],
+ "Silver Mountain Resort": ["Silver Mountain"], "Granite Peak Ski Area": ["Granite Peak"],
+ "Thomas Jefferson Memorial": ["Jefferson Memorial"], "Washington National Cathedral": ["National Cathedral"],
+ "Mystic River Bascule Bridge": ["Mystic Drawbridge"], "Newport Historic Bayfront": ["Newport Bayfront"],
+ "Vulcan Park and Museum": ["Vulcan Park"], "Titanic Museum Attraction": ["Titanic Museum"],
+ "Harrah's Resort Atlantic City": ["Harrah's Atlantic City"],
 }
 
 # How people search each airport, for titles (the code is added where the name lacks it).
@@ -482,7 +574,9 @@ AIR_SEARCH = {'ATL': 'Atlanta Airport', 'DFW': 'DFW Airport', 'DEN': 'Denver Air
  'BLI': 'Bellingham Airport', 'PSC': 'Tri-Cities Airport', 'HXD': 'Hilton Head Airport', 'FSM': 'Fort Smith Airport',
  'SAF': 'Santa Fe Airport', 'KTN': 'Ketchikan Airport',
  # Dec 14 wave
- 'JAC': 'Jackson Hole Airport'}
+ 'JAC': 'Jackson Hole Airport',
+ # Dec 15 wave
+ 'ILG': 'Wilmington Airport', 'XNA': 'Northwest Arkansas Airport', 'SUN': 'Sun Valley Airport'}
 
 def slugify(name):
     import unicodedata

@@ -134,7 +134,10 @@ BAD_NAME = re.compile(
     # Schools, police and a heliport that Overture files as restaurants or cafes (Dec 12, 2026: every name in the
     # data with these words was checked by hand and none was somewhere the public eats; school-district kitchens
     # like "Toledo Public Schools Food Services" go too). "Tacos El Sheriff" and the like stay.
-    r"heliport|helipad|elementary school|early school|public schools|police department|sheriff's office|county sheriff)\b"
+    r"heliport|helipad|elementary school|early school|public schools|police department|sheriff's office|county sheriff|"
+    # Bread makers' thrift stores (Franz, Aunt Millie's, Nature's Own) filed as bakeries: shelves of packaged bread,
+    # not somewhere to eat (Dec 15, 2026: every such name on a venue page was checked by hand).
+    r"bakery outlets?)\b"
     r"|https?://|@|\d{6,}")
 CATERING_ONLY = re.compile(r"(?i)catering")
 FOODISH = re.compile(r"(?i)restaurant|cafe|café|grill|kitchen|diner|pizz|bbq|bar\b|deli|taco|bistro|eatery|"
@@ -163,6 +166,8 @@ NOT_PLACES = {n.lower() for n in [
     "Taco Fest", "Temecula Greek Festival", "The National Fried Chicken Festival", "West Coast Country Music Festival",
     # A post office and a bank branch filed as restaurants (Dec 12, 2026).
     "US Post Office", "Bank of America",
+    # Snack and chocolate plants filed as bakeries (Dec 15, 2026: Kansas City, Augusta, Hershey).
+    "Kellogs Snacks", "Kellogg's Snacks", "West Hershey Plant",
 ]}
 
 def fix_case(name):

@@ -316,7 +316,15 @@ if __name__ == "__main__":
         import re
         if re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", " ".join(a[1:])):   # substack.com/@name is fine
             sys.exit("no addresses in newsletters.jsonl: log the address with `log - <address> <subject>` (hash only)")
-        note = a[4] if len(a) > 4 and not a[4].startswith("--") else ""
+        # The note is the first word after the status that is not an option or an option's value, so it is kept
+        # whether it comes before or after --city/--kind/--link/--post (until Dec 16 a note after them was dropped).
+        rest, note = a[4:], ""
+        while rest:
+            if rest[0].startswith("--"):
+                rest = rest[2:]
+            else:
+                note = rest[0]
+                break
         row = {"date": dt.date.today().isoformat(), "url": a[1], "key": news_key(a[1]), "name": a[2], "status": a[3],
                "city": opt("--city") or "", "kind": opt("--kind") or "", "link": opt("--link") or "",
                "post": opt("--post") or "", "note": note}

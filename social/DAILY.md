@@ -412,6 +412,12 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   basketball blue bloods (Indiana #1, a recent #1) and the schools of recent Heisman winners (check the Dec 12
   winner first).
 
+## STOP: no skits (owner, Dec 16)
+
+"Don't post the skit ... don't do the skit, it's too much resource allocation." No skits of any kind are built or
+scheduled. All scheduled skit posts were deleted from Buffer on Dec 16, and the skit days (Dec 16b-25b) were moved to
+`social/batches/_parked/*-skits`. Instead, try the other short-video forms the owner asks for, as experiments.
+
 ## Lessons from Dec 13 (skits come back; the pipeline reads the numbers)
 
 - **What the numbers say** (`perf.py report`, Buffer pull of Dec 12, TikTok posts 3+ days old). By kind:

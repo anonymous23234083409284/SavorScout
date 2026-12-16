@@ -205,6 +205,9 @@ EXTRA_NAMES.update({"st-lawrence-university": "St. Lawrence", "virginia-military
     "american-university": "American University", "university-of-denver": "University of Denver",
     # Dec 9: "North Georgia" and "West Georgia" read as regions on screen.
     "university-of-north-georgia": "University of North Georgia", "university-of-west-georgia": "University of West Georgia",
+    # Dec 16 (New Orleans list): "Xavier" alone is the Cincinnati school, "Southern" alone reads as Baton Rouge.
+    "xavier-university-of-louisiana": "Xavier of Louisiana", "loyola-university-new-orleans": "Loyola New Orleans",
+    "southern-university-at-new-orleans": "Southern University at New Orleans",
 })
 
 def short(slug):
@@ -951,6 +954,31 @@ NEW_GROUPS = [
       "louisiana-state-university-and-agricultural-and-mechanical-college", "mississippi-state-university",
       "florida-state-university", "north-carolina-state-university-at-raleigh", "iowa-state-university",
       "kansas-state-university", "oklahoma-state-university-main-campus", "arizona-state-university-campus-immersion"]),
+    # Dec 16 run (for Dec 25): three more lists never posted, in the shapes that work (a city's universities; famous
+    # schools), and one for Christmas Day. The four-year schools inside Pittsburgh and New Orleans (La Roche, at a
+    # Pittsburgh mailing address in McCandless, is left out), the 14 private universities of the Big Ten, SEC, ACC and
+    # Big 12 (the other half of Dec 24's "State" schools; Notre Dame is an ACC member outside football), and the
+    # colleges in our data with "Santa" in their name (two-year colleges included, so the title says colleges).
+    ("city:pittsburgh", "city", "Which Pittsburgh university", "Pittsburgh universities",
+     "{n} universities in Pittsburgh", "Send this to your friend at another Pittsburgh school.", "Pittsburgh university",
+     ["point-park-university", "university-of-pittsburgh-pittsburgh-campus", "duquesne-university", "carlow-university",
+      "chatham-university", "carnegie-mellon-university"]),
+    ("city:new-orleans", "city", "Which New Orleans university", "New Orleans universities",
+     "{n} universities in New Orleans", "Send this to your friend at another New Orleans school.", "New Orleans university",
+     ["xavier-university-of-louisiana", "tulane-university-of-louisiana", "loyola-university-new-orleans",
+      "dillard-university", "university-of-new-orleans", "southern-university-at-new-orleans"]),
+    ("group:p4-private", "famous", "Which private Power Four school", "Private Power Four schools",
+     "The {n} private universities in the Big Ten, SEC, ACC and Big 12",
+     "Send this to your friend at a rival private school.", "private Power Four school",
+     ["northwestern-university", "vanderbilt-university", "university-of-southern-california", "southern-methodist-university",
+      "baylor-university", "syracuse-university", "texas-christian-university", "brigham-young-university",
+      "stanford-university", "university-of-miami", "duke-university", "boston-college", "university-of-notre-dame",
+      "wake-forest-university"]),
+    ("group:santa", "famous", "Which 'Santa' college", "'Santa' colleges",
+     "{n} colleges with 'Santa' in their name", "Send this to your friend at a 'Santa' school.", "'Santa' college",
+     ["santa-rosa-junior-college", "santa-monica-college", "santa-clara-university", "santa-ana-college",
+      "santa-barbara-city-college", "santa-fe-college", "university-of-california-santa-barbara",
+      "university-of-california-santa-cruz"]),
 ]
 
 def all_groups():
@@ -1696,6 +1724,9 @@ def street_label(street):
     w = (street or "").split()
     if len(w) == 2 and w[0] in COMPASS and w[1] in STREET_SAY:
         return f"{COMPASS[w[0]]} {w[1]}"
+    # Dec 16: "W End Ave" is West End Avenue (Vanderbilt); the voice dropped the "W" and said "End Avenue".
+    if len(w) >= 2 and w[0] in COMPASS and w[1] == "End":
+        return " ".join([COMPASS[w[0]]] + w[1:])
     return street
 
 

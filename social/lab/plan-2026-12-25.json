@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-25",
+ "videos_learned_from": 142,
+ "r2_views": 0.41,
+ "chosen": [
+  {
+   "id": "city:pittsburgh|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 6 universities in Pittsburgh by w (#1 Point Park 239, tease Pitt (2nd))",
+   "views_mid": 531,
+   "views_lo": 217,
+   "views_hi": 1293,
+   "win_rate": 0.003,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); - naming the upset in the hook ('Hint: it's not X')"
+  },
+  {
+   "id": "group:p4-private|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: The 14 private universities in the Big Ten, SEC, ACC and Big 12 by w (#1 Northwestern 162, tease Stanford (8th))",
+   "views_mid": 1368,
+   "views_lo": 465,
+   "views_hi": 4018,
+   "win_rate": 0.013,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a famous-schools grouping; teased Stanford 7d ago (-0.3)"
+  },
+  {
+   "id": "city:new-orleans|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 6 universities in New Orleans by w (#1 Xavier of Louisiana 38)",
+   "views_mid": 337,
+   "views_lo": 128,
+   "views_hi": 885,
+   "win_rate": 0.003,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); - a more famous school named in the tease (+1 tier)"
+  },
+  {
+   "id": "group:santa|w|countdown",
+   "format": "countdown",
+   "slot": "proven",
+   "new": [],
+   "what": "countdown: 8 colleges with 'Santa' in their name by w (#1 Santa Rosa Junior College 46, tease UC Santa Barbara (6th))",
+   "views_mid": 511,
+   "views_lo": 153,
+   "views_hi": 1705,
+   "win_rate": 0.003,
+   "why": "+ a countdown of named schools (vs. the first week's videos); - more famous schools on screen (+1 tier); + a famous-schools grouping"
+  }
+ ],
+ "top": [
+  {
+   "id": "famous:20|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 21 famous American universities by w (#1 NYU 1462, tease Harvard (7th))",
+   "views_mid": 9598,
+   "views_lo": 1670,
+   "views_hi": 55129,
+   "win_rate": 0.677,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:public-ivies|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 9 original Public Ivies by w (#1 UC Berkeley 277, tease UCLA (7th))",
+   "views_mid": 6280,
+   "views_lo": 1104,
+   "views_hi": 35689,
+   "win_rate": 0.063,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; teased UCLA 6d ago (-0.3); short used 2d ago (-0.2); teased UCLA 1d ago (-0.3); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "famous:20|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 21 famous American universities by street (#1 NYU 190, tease Harvard (4th))",
+   "views_mid": 6113,
+   "views_lo": 918,
+   "views_hi": 40669,
+   "win_rate": 0.447,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:public-ivies|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 9 original Public Ivies by street (#1 UC Berkeley 122, tease UCLA (8th))",
+   "views_mid": 5890,
+   "views_lo": 883,
+   "views_hi": 39263,
+   "win_rate": 0.017,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; teased UCLA 6d ago (-0.3); short used 2d ago (-0.2); teased UCLA 1d ago (-0.3); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:flagships|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by street (#1 UC Berkeley 122, tease Michigan (19th))",
+   "views_mid": 5858,
+   "views_lo": 877,
+   "views_hi": 39061,
+   "win_rate": 0.197,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; short used 2d ago (-0.2); short used 1d ago (-0.2); teased Michigan 1d ago (-0.3)"
+  },
+  {
+   "id": "group:land-grant|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 51 land-grant universities by w (#1 UC Berkeley 277, tease MIT (10th))",
+   "views_mid": 5089,
+   "views_lo": 918,
+   "views_hi": 28167,
+   "win_rate": 0.337,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:colonial|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 9 colonial colleges, chartered before 1776 by street (#1 Columbia 144, tease Harvard (2nd))",
+   "views_mid": 4886,
+   "views_lo": 741,
+   "views_hi": 32150,
+   "win_rate": 0.09,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; same grouping 8d ago (-0.25); short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:mbb-champs|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Every men's basketball champion since 2000 (13 schools) by street (#1 UNC Chapel Hill 105, tease Duke (9th))",
+   "views_mid": 4841,
+   "views_lo": 734,
+   "views_hi": 31861,
+   "win_rate": 0.0,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; same grouping 8d ago (-0.25); teased Duke 5d ago (-0.3); short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:p4-private|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 14 private universities in the Big Ten, SEC, ACC and Big 12 by w (#1 Northwestern 162, tease Stanford (8th))",
+   "views_mid": 4811,
+   "views_lo": 864,
+   "views_hi": 26772,
+   "win_rate": 0.09,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; teased Stanford 7d ago (-0.3); short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:flagships|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 50 state flagship universities by w (#1 UC Berkeley 277, tease Michigan (2nd))",
+   "views_mid": 4789,
+   "views_lo": 859,
+   "views_hi": 26665,
+   "win_rate": 0.057,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; short used 2d ago (-0.2); short used 1d ago (-0.2); teased Michigan 1d ago (-0.3)"
+  },
+  {
+   "id": "group:p4-private|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 14 private universities in the Big Ten, SEC, ACC and Big 12 by street (#1 Vanderbilt 75, tease Stanford (5th))",
+   "views_mid": 4444,
+   "views_lo": 671,
+   "views_hi": 29384,
+   "win_rate": 0.003,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; teased Stanford 7d ago (-0.3); short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "region:great-lakes|w|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: Great Lakes universities with 20,000+ students by w (#1 Michigan 224, tease Ohio State (4th))",
+   "views_mid": 3955,
+   "views_lo": 722,
+   "views_hi": 21632,
+   "win_rate": 0.0,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + more famous schools on screen (+1 tier); short used 2d ago (-0.2); teased Ohio State 2d ago (-0.3); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:land-grant|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 51 land-grant universities by street (#1 UC Berkeley 122, tease MIT (5th))",
+   "views_mid": 3901,
+   "views_lo": 590,
+   "views_hi": 25771,
+   "win_rate": 0.173,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + more famous schools on screen (+1 tier); + a 15-20 second top-3 cut; short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:cfp-2026|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: The 12 College Football Playoff schools by street (#1 UT Austin 84, tease Notre Dame (10th))",
+   "views_mid": 3752,
+   "views_lo": 569,
+   "views_hi": 24693,
+   "win_rate": 0.0,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + more famous schools on screen (+1 tier); same grouping 10d ago (-0.25); teased Notre Dame 6d ago (-0.3); short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  },
+  {
+   "id": "group:devils|street|short",
+   "format": "short",
+   "slot": null,
+   "new": [
+    "short"
+   ],
+   "what": "short: 7 schools with a devil or demon in the team name by street (#1 DePaul 139, tease Duke (3rd))",
+   "views_mid": 3661,
+   "views_lo": 553,
+   "views_hi": 24190,
+   "win_rate": 0.0,
+   "why": "+ a countdown of named schools (vs. the first week's videos); + a 15-20 second top-3 cut; + a famous-schools grouping; same grouping 5d ago (-0.25); teased Duke 5d ago (-0.3); short used 2d ago (-0.2); short used 1d ago (-0.2)"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-25",
+ "videos": [],
+ "show": [
+  {
+   "id": "scout-half-bar-michigan-state",
+   "script": "show/episodes/2026-12-25-scout-half-bar-michigan-state.json",
+   "format": "mascot",
+   "seconds": 20.6,
+   "voice": "local"
+  },
+  {
+   "id": "milo-coupon-iowa",
+   "script": "show/episodes/2026-12-25-milo-coupon-iowa.json",
+   "format": "rescue",
+   "seconds": 19.7,
+   "voice": "local"
+  }
+ ]
+}

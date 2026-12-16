@@ -1,0 +1,302 @@
+{
+ "tiktok": [
+  {
+   "video": "pittsburgh-countdown",
+   "at": "2026-12-25T12:22:00-05:00",
+   "text": "Pitt is 2nd 👀 Which Pittsburgh university has the most restaurants within a 10-minute walk? Send this to your friend at another Pittsburgh school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#pittsburgh #pointpark #pitt #collegelife #collegefood"
+  },
+  {
+   "video": "p4-private-countdown",
+   "at": "2026-12-25T15:20:00-05:00",
+   "text": "Stanford is tied for 8th 👀 Which private Power Four school has the most restaurants within a 10-minute walk? Send this to your friend at a rival private school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#northwestern #vanderbilt #usc #collegelife #collegefood"
+  },
+  {
+   "video": "new-orleans-countdown",
+   "at": "2026-12-25T18:20:00-05:00",
+   "text": "Tulane is 2nd 👀 Which New Orleans university has the most restaurants within a 10-minute walk? Send this to your friend at another New Orleans school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#neworleans #xula #tulane #collegelife #collegefood"
+  },
+  {
+   "video": "santa-countdown",
+   "at": "2026-12-25T21:17:00-05:00",
+   "text": "Merry Christmas 🎄 UC Santa Barbara is tied for 6th 👀 Which 'Santa' college has the most restaurants within a 10-minute walk? Send this to your friend at a 'Santa' school.\n\nEvery place to eat near your campus: savorscout.net (link in bio)\n\n#christmas #ucsb #srjc #collegelife #collegefood"
+  }
+ ],
+ "twitter": [
+  {
+   "id": "x-pittsburgh-countdown",
+   "at": "2026-12-25T16:41:00-05:00",
+   "card": "pittsburgh-countdown",
+   "thread": [
+    "Point Park has the most restaurants within a 10-minute walk of campus of any Pittsburgh university. Pitt is 104 behind.\n\n6 universities in Pittsburgh:",
+    "1. Point Park: 239\n2. Pitt: 135\n3. Duquesne: 113\n4. Carlow: 98\n5. Chatham: 28\n6. Carnegie Mellon: 26",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-p4-private-countdown",
+   "at": "2026-12-25T17:37:00-05:00",
+   "card": "p4-private-countdown",
+   "thread": [
+    "Northwestern has the most restaurants within a 10-minute walk of campus of any private Power Four school. Vanderbilt is 33 behind.\n\nThe 14 private universities in the Big Ten, SEC, ACC and Big 12:",
+    "1. Northwestern: 162\n2. Vanderbilt: 129\n3. USC: 94\n4. SMU: 62\n5. Baylor: 49\n6. Syracuse: 47\n7. TCU: 35\n8. BYU: 29\n8. Stanford: 29\n10. Miami: 16\n11. Duke: 9\n12. Boston College: 8\n13. Notre Dame: 6\n13. Wake Forest: 6",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-new-orleans-countdown",
+   "at": "2026-12-25T18:39:00-05:00",
+   "card": "new-orleans-countdown",
+   "thread": [
+    "Xavier of Louisiana has the most restaurants within a 10-minute walk of campus of any New Orleans university. Tulane is 5 behind.\n\n6 universities in New Orleans:",
+    "1. Xavier of Louisiana: 38\n2. Tulane: 33\n3. Loyola New Orleans: 20\n4. Dillard: 13\n5. University of New Orleans: 10\n6. Southern University at New Orleans: 2",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "x-santa-countdown",
+   "at": "2026-12-25T19:40:00-05:00",
+   "card": "santa-countdown",
+   "thread": [
+    "Santa Rosa Junior College has the most restaurants within a 10-minute walk of campus of any 'Santa' college. Santa Monica College is 9 behind.\n\n8 colleges with 'Santa' in their name:",
+    "1. Santa Rosa Junior College: 46\n2. Santa Monica College: 37\n3. Santa Clara: 34\n4. Santa Ana College: 25\n5. Santa Barbara City College: 17\n6. Santa Fe College: 2\n6. UC Santa Barbara: 2\n8. UC Santa Cruz: 1",
+    "Places to eat within half a mile of each campus's center, using Overture Maps listings.\n\nLook up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "threads": [
+  {
+   "id": "t-pittsburgh-countdown",
+   "at": "2026-12-25T17:12:00-05:00",
+   "card": "pittsburgh-countdown",
+   "topic": "Pittsburgh",
+   "thread": [
+    "Point Park has the most restaurants within a 10-minute walk of campus of any Pittsburgh university. Pitt is 104 behind. 6 universities in Pittsburgh:\n\nPoint Park 239, Pitt 135, Duquesne 113, Carlow 98, Chatham 28, Carnegie Mellon 26.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-p4-private-countdown",
+   "at": "2026-12-25T18:10:00-05:00",
+   "card": "p4-private-countdown",
+   "topic": "Private Power Four",
+   "thread": [
+    "Northwestern has the most restaurants within a 10-minute walk of campus of any private Power Four school. Vanderbilt is 33 behind. The 14 private universities in the Big Ten, SEC, ACC and Big 12:\n\nNorthwestern 162, Vanderbilt 129, USC 94, SMU 62, Baylor 49, Syracuse 47, TCU 35, BYU 29, Stanford 29, Miami 16, Duke 9, Boston College 8, Notre Dame 6, Wake Forest 6.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-new-orleans-countdown",
+   "at": "2026-12-25T19:13:00-05:00",
+   "card": "new-orleans-countdown",
+   "topic": "New Orleans",
+   "thread": [
+    "Xavier of Louisiana has the most restaurants within a 10-minute walk of campus of any New Orleans university. Tulane is 5 behind. 6 universities in New Orleans:\n\nXavier of Louisiana 38, Tulane 33, Loyola New Orleans 20, Dillard 13, University of New Orleans 10, Southern University at New Orleans 2.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  },
+  {
+   "id": "t-santa-countdown",
+   "at": "2026-12-25T20:11:00-05:00",
+   "card": "santa-countdown",
+   "topic": "'Santa' colleges",
+   "thread": [
+    "Santa Rosa Junior College has the most restaurants within a 10-minute walk of campus of any 'Santa' college. Santa Monica College is 9 behind. 8 colleges with 'Santa' in their name:\n\nSanta Rosa Junior College 46, Santa Monica College 37, Santa Clara 34, Santa Ana College 25, Santa Barbara City College 17, Santa Fe College 2, UC Santa Barbara 2, UC Santa Cruz 1.\n\nDid your campus land where you expected?",
+    "Look up any campus, with the closest places first: https://www.savorscout.net/rankings/"
+   ]
+  }
+ ],
+ "cards": {
+  "pittsburgh-countdown": {
+   "type": "ranking",
+   "title": "Pittsburgh universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "6 universities in Pittsburgh. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Point Park",
+     239
+    ],
+    [
+     "2",
+     "Pitt",
+     135
+    ],
+    [
+     "3",
+     "Duquesne",
+     113
+    ],
+    [
+     "4",
+     "Carlow",
+     98
+    ],
+    [
+     "5",
+     "Chatham",
+     28
+    ],
+    [
+     "6",
+     "Carnegie Mellon",
+     26
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "p4-private-countdown": {
+   "type": "ranking",
+   "title": "Private Power Four schools ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "The 14 private universities in the Big Ten, SEC, ACC and Big 12. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Northwestern",
+     162
+    ],
+    [
+     "2",
+     "Vanderbilt",
+     129
+    ],
+    [
+     "3",
+     "USC",
+     94
+    ],
+    [
+     "4",
+     "SMU",
+     62
+    ],
+    [
+     "5",
+     "Baylor",
+     49
+    ],
+    [
+     "6",
+     "Syracuse",
+     47
+    ],
+    [
+     "7",
+     "TCU",
+     35
+    ],
+    [
+     "8",
+     "BYU",
+     29
+    ],
+    [
+     "8",
+     "Stanford",
+     29
+    ],
+    [
+     "10",
+     "Miami",
+     16
+    ],
+    [
+     "11",
+     "Duke",
+     9
+    ],
+    [
+     "12",
+     "Boston College",
+     8
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "new-orleans-countdown": {
+   "type": "ranking",
+   "title": "New Orleans universities ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "6 universities in New Orleans. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Xavier of Louisiana",
+     38
+    ],
+    [
+     "2",
+     "Tulane",
+     33
+    ],
+    [
+     "3",
+     "Loyola New Orleans",
+     20
+    ],
+    [
+     "4",
+     "Dillard",
+     13
+    ],
+    [
+     "5",
+     "University of New Orleans",
+     10
+    ],
+    [
+     "6",
+     "Southern University at New Orleans",
+     2
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  },
+  "santa-countdown": {
+   "type": "ranking",
+   "title": "'Santa' colleges ranked by *restaurants within a 10-minute walk*",
+   "subtitle": "8 colleges with 'Santa' in their name. Places to eat within half a mile.",
+   "rows": [
+    [
+     "1",
+     "Santa Rosa Junior College",
+     46
+    ],
+    [
+     "2",
+     "Santa Monica College",
+     37
+    ],
+    [
+     "3",
+     "Santa Clara",
+     34
+    ],
+    [
+     "4",
+     "Santa Ana College",
+     25
+    ],
+    [
+     "5",
+     "Santa Barbara City College",
+     17
+    ],
+    [
+     "6",
+     "Santa Fe College",
+     2
+    ],
+    [
+     "6",
+     "UC Santa Barbara",
+     2
+    ],
+    [
+     "8",
+     "UC Santa Cruz",
+     1
+    ]
+   ],
+   "source": "Data: Overture Maps"
+  }
+ }
+}

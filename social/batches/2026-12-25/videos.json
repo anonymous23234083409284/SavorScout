@@ -1,0 +1,483 @@
+{
+ "date": "2026-12-25",
+ "videos": [
+  {
+   "id": "pittsburgh-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "point-park-university",
+     "text": "Which Pittsburgh university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Pitt.",
+     "say": "Which Pittsburgh university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "6 universities in Pittsburgh",
+     "rows": [
+      [
+       "6",
+       "Carnegie Mellon",
+       "26"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Carnegie Mellon, with 26."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Chatham",
+     "count": 28,
+     "sub": "Busiest food street: Forbes Ave",
+     "map": "chatham-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Chatham. 28. Busiest food street: Forbes Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Carlow",
+     "count": 98,
+     "sub": "Busiest food street: Forbes Ave",
+     "map": "carlow-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Carlow. 98. Busiest food street: Forbes Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Duquesne",
+     "count": 113,
+     "sub": "Busiest food street: E Carson St",
+     "map": "duquesne-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Duquesne. 113. Busiest food street: Carson Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Pitt",
+     "count": 135,
+     "sub": "Busiest food street: Forbes Ave",
+     "map": "university-of-pittsburgh-pittsburgh-campus",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Pitt. 135. Busiest food street: Forbes Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Point Park",
+     "count": 239,
+     "sub": "Busiest food street: Liberty Ave",
+     "map": "point-park-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Point Park. 239."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at another Pittsburgh school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "city:pittsburgh",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "city:pittsburgh|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "p4-private-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "northwestern-university",
+     "text": "Which private Power Four school has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not Stanford.",
+     "say": "Which private Power Four school has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 11,
+     "style": "list",
+     "title": "The 14 private universities in the Big Ten, SEC, ACC and Big 12",
+     "rows": [
+      [
+       "13",
+       "Wake Forest",
+       "6"
+      ],
+      [
+       "13",
+       "Notre Dame",
+       "6"
+      ],
+      [
+       "12",
+       "Boston College",
+       "8"
+      ],
+      [
+       "11",
+       "Duke",
+       "9"
+      ],
+      [
+       "10",
+       "Miami",
+       "16"
+      ],
+      [
+       "8",
+       "Stanford",
+       "29"
+      ],
+      [
+       "8",
+       "BYU",
+       "29"
+      ],
+      [
+       "7",
+       "TCU",
+       "35"
+      ],
+      [
+       "6",
+       "Syracuse",
+       "47"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Tied for dead last: Wake Forest and Notre Dame, with just 6 each. Boston College, 8. And Stanford? Only tied for eighth."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Baylor",
+     "count": 49,
+     "sub": "Busiest food street: Franklin Ave",
+     "map": "baylor-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Baylor. 49. Busiest food street: Franklin Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "SMU",
+     "count": 62,
+     "sub": "Busiest food street: Mockingbird Ln",
+     "map": "southern-methodist-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: SMU. 62. Busiest food street: Mockingbird Lane."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "USC",
+     "count": 94,
+     "sub": "Busiest food street: Figueroa St",
+     "map": "university-of-southern-california",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: USC. 94. Busiest food street: Figueroa Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Vanderbilt",
+     "count": 129,
+     "sub": "Busiest food street: West End Ave",
+     "map": "vanderbilt-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Vanderbilt. 129. Busiest food street: West End Avenue."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Northwestern",
+     "count": 162,
+     "sub": "Busiest food street: Davis St",
+     "map": "northwestern-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Northwestern. 162."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at a rival private school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:p4-private",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:p4-private|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "new-orleans-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "xavier-university-of-louisiana",
+     "text": "Which New Orleans university has the most *restaurants within a 10-minute walk?*",
+     "sub": "Guess before it shows.",
+     "say": "Which New Orleans university has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 4,
+     "style": "list",
+     "title": "6 universities in New Orleans",
+     "rows": [
+      [
+       "6",
+       "Southern University at New Orleans",
+       "2"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: Southern University at New Orleans, with just 2."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "University of New Orleans",
+     "count": 10,
+     "sub": "Busiest food street: Franklin Ave",
+     "map": "university-of-new-orleans",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: University of New Orleans. 10. Busiest food street: Franklin Avenue."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Dillard",
+     "count": 13,
+     "sub": "Busiest food street: Gentilly Blvd",
+     "map": "dillard-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Dillard. 13. Busiest food street: Gentilly Boulevard."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Loyola New Orleans",
+     "count": 20,
+     "sub": "Busiest food street: Freret St",
+     "map": "loyola-university-new-orleans",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Loyola New Orleans. 20. Busiest food street: Freret Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Tulane",
+     "count": 33,
+     "sub": "Busiest food street: Freret St",
+     "map": "tulane-university-of-louisiana",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Tulane. 33. Busiest food street: Freret Street."
+    },
+    {
+     "beats": 10,
+     "style": "rank",
+     "num": "1",
+     "text": "Xavier of Louisiana",
+     "count": 38,
+     "sub": "Busiest food street: Carrollton Ave",
+     "map": "xavier-university-of-louisiana",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Xavier of Louisiana. 38."
+    }
+   ],
+   "lab": {
+    "key": "city:new-orleans",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "city:new-orleans|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": true,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  },
+  {
+   "id": "santa-countdown",
+   "mood": "upbeat",
+   "source": "https://www.savorscout.net/rankings/",
+   "scenes": [
+    {
+     "beats": 4,
+     "style": "hook",
+     "map": "santa-rosa-junior-college",
+     "text": "Which 'Santa' college has the most *restaurants within a 10-minute walk?*",
+     "sub": "Hint: it's not UC Santa Barbara.",
+     "say": "Which Santa college has the most restaurants within a 10-minute walk?"
+    },
+    {
+     "beats": 5,
+     "style": "list",
+     "title": "8 colleges with 'Santa' in their name",
+     "rows": [
+      [
+       "8",
+       "UC Santa Cruz",
+       "1"
+      ],
+      [
+       "6",
+       "UC Santa Barbara",
+       "2"
+      ],
+      [
+       "6",
+       "Santa Fe College",
+       "2"
+      ]
+     ],
+     "q": [
+      "university campus autumn",
+      "college students walking campus",
+      "students on campus lawn"
+     ],
+     "say": "Dead last: UC Santa Cruz, with just 1. Bring cookies. UC Santa Barbara and Santa Fe College, tied at 2."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "5",
+     "text": "Santa Barbara City College",
+     "count": 17,
+     "sub": "Busiest food street: State St",
+     "map": "santa-barbara-city-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 5: Santa Barbara City College. 17. Busiest food street: State Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "4",
+     "text": "Santa Ana College",
+     "count": 25,
+     "sub": "Busiest food street: W 17th St",
+     "map": "santa-ana-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 4: Santa Ana College. 25. Busiest food street: 17th Street."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "3",
+     "text": "Santa Clara",
+     "count": 34,
+     "sub": "Busiest food street: The Alameda",
+     "map": "santa-clara-university",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 3: Santa Clara. 34. Busiest food street: The Alameda."
+    },
+    {
+     "beats": 7,
+     "style": "rank",
+     "num": "2",
+     "text": "Santa Monica College",
+     "count": 37,
+     "sub": "Busiest food street: Pico Blvd",
+     "map": "santa-monica-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "Number 2: Santa Monica College. 37. Busiest food street: Pico Boulevard."
+    },
+    {
+     "beats": 8,
+     "style": "rank",
+     "num": "1",
+     "text": "Santa Rosa Junior College",
+     "count": 46,
+     "sub": "Busiest food street: Mendocino Ave",
+     "map": "santa-rosa-junior-college",
+     "label": "places to eat within a 10-minute walk",
+     "say": "And number one: Santa Rosa Junior College. 46."
+    },
+    {
+     "beats": 6,
+     "style": "end",
+     "text": "Did we rank your school right? *Comment below.*",
+     "sub": "Send this to your friend at a 'Santa' school.",
+     "reuse": 1,
+     "say": "Did we rank your school right? Tell us in the comments. Find your campus on Savor Scout dot net."
+    }
+   ],
+   "lab": {
+    "key": "group:santa",
+    "metric": "w",
+    "format": "countdown",
+    "candidate": "group:santa|w|countdown",
+    "style": {
+     "punch": false,
+     "loop_end": false,
+     "hook_beats": 4,
+     "shot_target_s": 4.96,
+     "voice": true
+    }
+   }
+  }
+ ]
+}

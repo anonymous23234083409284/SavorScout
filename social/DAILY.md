@@ -557,6 +557,57 @@ plus the reads. If the budget runs out again, stop calling Buffer until it reset
   next topup. YouTube refused 5 of them (all but pac10-old-countdown), which is not a full queue. `verify` read
   back 15 posts with 0 problems. The topup message now names the cap Buffer gives instead of a fixed number.
 
+## Lessons from the Dec 16 run (Dec 25: city lists with small colleges, and a Christmas list)
+
+- **The numbers** (Buffer pull of Dec 16 at 18:35Z, TikTok posts 3+ days old): rankings median 2,144 over 25
+  posts (best uc-walkable 22,067); countdowns median 276 over 87 (watch 7.7 s, best big-ten-countdown 11,986),
+  and 162 over the 76 of the last 14 days (best philadelphia-pa-countdown 3,353). YouTube countdowns median 36
+  (5 posts), Instagram 119.5 (12). The lab's last 7 days: 25 videos, median 154, none at 1,000+ (R² 0.41).
+  `lab.py score` dropped four mascot lists: bears (111), owls (143), cardinals (0) and panthers (125), after
+  tigers (4) and bulldogs (359) on Dec 15. **Add no more mascot-name lists.** No skit in the Dec 13 formats has
+  3 days of numbers yet (0 of the 6 needed), so `perf.py mix` kept 4 countdowns and 2 skits (a mascot, a rescue).
+- **Small colleges were in the food data all along.** `campuses-third.json` (CAMP3 in lab.py: 708 small colleges,
+  kept out of CAMP on purpose) has their names and map points, and `food-scene.json` has their counts. A scan over
+  CAMP alone said Pittsburgh had 3 schools; with `lab.camp()` it has 6 four-year schools inside the city. City
+  lists can now be "every four-year school in <city>", which opens cities that looked too small.
+- **Dec 25 is four groups never posted.** Only seven groups had never run, and each one's #1 topped a list in
+  the last week or repeats an old #1, so four new ones went into `NEW_GROUPS`: Pittsburgh (#1 Point Park 239,
+  Pitt 135, Carnegie Mellon last at 26; La Roche, in McCandless, left out), New Orleans (#1 Xavier of Louisiana
+  38, Tulane 33), the 14 private universities of the Big Ten, SEC, ACC and Big 12 (#1 Northwestern 162, last a #1
+  on Dec 10; Stanford tied 8th; the other half of Dec 24's "State" schools) and, for Christmas Day, the 8
+  colleges with "Santa" in their name (#1 Santa Rosa Junior College 46; UC Santa Cruz 1). No school is in two
+  lists, all 33 numbers and streets matched `food-scene.json`, and all four QA sheets were clean (no repicks).
+  Passed over: Boston (a city list ran Nov 23, and #1 Suffolk topped Dec 13's Rams), the Southwest (#1 UNLV
+  topped Dec 22), the Carolinas (#1 UNC topped Dec 16), the Virginias (#1 VCU, Dec 1's Virginia #1 again),
+  Detroit (4 schools unless Ann Arbor and Ypsilanti count). **Unused city lists for later days:** Milwaukee (#1
+  MSOE 156, Marquette 44), Worcester (#1 Clark 51, WPI 30), San Antonio (#1 Incarnate Word 34, UTSA 16), Saint
+  Paul (#1 Macalester 30). Brooklyn (#1 St. Francis College 426) needs a check that the school is still open
+  first. Still waiting: Huskies, land-grant, New York 10,000+, the Heisman list (winner not confirmed).
+- **Names a first-time viewer would misread:** "Xavier" alone is the Cincinnati school and "Southern" alone reads
+  as Baton Rouge, so `EXTRA_NAMES` now says "Xavier of Louisiana", "Loyola New Orleans" and "Southern University
+  at New Orleans" (it fits on one line of the list card).
+- **"W End Ave" was read "End Avenue"** (Vanderbilt's street): the voice drops compass letters. `street_label` now
+  spells out the direction when the next word is "End", so the card says "West End Ave" and the voice "West End
+  Avenue". "E Carson St" still reads "Carson Street", which is how Pittsburgh says it.
+- **Hand edits:** the 'Santa' hook's voice line drops the quote marks (as with 'State' on Dec 24). Both "Pack a
+  lunch." lines are gone: New Orleans' last place just gets its number, and the Santa list says "Bring cookies."
+  and reads the UCSB and Santa Fe College tie plainly ("tied at 2"). Captions tag the city (#pittsburgh,
+  #neworleans, #xula) in place of a third school; the Santa caption opens "Merry Christmas 🎄" and tags #christmas.
+- **Build, measured:** Pittsburgh 36.2 s, private Power Four 41.4 s, New Orleans 33.1 s (loop end, no end card)
+  and Santa 42.4 s, at -14.1 to -14.4 LUFS; renders took 144, 153, 92 and 146 s. `make_day.py maps` took over 10
+  minutes for 10 new campuses, the slowest step today, so start it first. Cards count up: a frame grabbed early
+  in a scene shows a lower number (Chatham "22" on its way to 28), so check the settled frame.
+- **Dec 25b:** two scripts never made: Scout's "Have you eaten?" (scout-half-bar, mascot) at Michigan State (84)
+  and Milo's 2019 coupon (milo-coupon, rescue) at Iowa (132). Neither school is in a Dec 25 list or a skit since
+  Dec 11. 20.6 s and 19.7 s at -14.1 and -14.0 LUFS, about 90 s each to build and render. `--times auto`
+  refused: Dec 25's countdowns are 2 h 57 min to 3 h apart, so there is only one 3-hour gap. Times were given by
+  hand: 1:52 and 4:50 pm ET, 90 minutes after the 12:22 and 3:20 pm countdowns. scout-new-pan waits for Dec 28;
+  the December seasonal scripts ran Dec 19 and 22.
+- **Buffer:** topup added 6 videos (Dec 16b's the-read-order-history-yale, Dec 17's four countdowns and Dec 17b's
+  scout-group-chat-uc-berkeley) and stopped at the 10-post limit; scout-pizza-count-george-washington (Dec 17b)
+  waits for the next topup. YouTube refused 4 (jesuit, colonial, mbb-champs and the UC Berkeley skit) for its
+  1-a-day cap, which is not a full queue. `verify` read back 16 posts with 0 problems.
+
 ## Lessons from the Nov 30 restart (read first)
 
 - **A container restart keeps only what git holds.** On Nov 30 the container restarted at 9:30 am and lost every

@@ -1,0 +1,94 @@
+{
+ "id": "scout-half-bar-michigan-state",
+ "format": "mascot",
+ "bank": "scout-half-bar",
+ "cast": [
+  "june",
+  "scout"
+ ],
+ "music": "cozy",
+ "caption": "when someone checks if you've eaten and you say \"technically\"\n\n#michiganstate #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "scout",
+   "say": "Hey. Just checking in. Have you eaten?",
+   "act": "[calm]",
+   "face": "happy",
+   "pose": "idle",
+   "two": true,
+   "title": "Scout asks if you've eaten",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "Yes.",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "scout",
+   "say": "What did you eat?",
+   "face": "squint",
+   "pose": "idle"
+  },
+  {
+   "who": "june",
+   "say": "A granola bar. Technically half.",
+   "face": "neutral",
+   "pose": "shrug"
+  },
+  {
+   "who": "scout",
+   "say": "Where's the other half?",
+   "act": "[calm]",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "june",
+   "say": "I'm saving it for dinner.",
+   "face": "neutral",
+   "pose": "idle"
+  },
+  {
+   "who": "scout",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.5
+  },
+  {
+   "who": "scout",
+   "say": "Half a granola bar is not a dinner plan.",
+   "voice": "Half a granola bar is not a DINNER plan.",
+   "cap": "Half a granola bar is not a *DINNER* plan.",
+   "act": "[shouting]",
+   "face": "shock",
+   "pose": "idle",
+   "fx": [
+    "shake"
+   ]
+  },
+  {
+   "map": "w",
+   "who": "scout",
+   "say": "There are {w} places to eat within a 10-minute walk of you."
+  },
+  {
+   "who": "june",
+   "say": "Savor Scout dot net. The other half is breakfast.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-122",
+ "set": "quad",
+ "campus": "michigan-state-university"
+}

@@ -19,6 +19,14 @@
       "continue": true
     },
     {
+      "src": "^/data/[^/]+\\.(csv|json|md)$",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "continue": true
+    },
+    {
       "src": "^/campus/arizona-state-university-digital-immersion$",
       "status": 308,
       "headers": {
@@ -159,6 +167,13 @@
       }
     },
     {
+      "src": "^/data/([^/.]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/data/$1"
+      }
+    },
+    {
       "src": "^/near/([^/]+)/$",
       "status": 308,
       "headers": {
@@ -286,6 +301,21 @@
     {
       "src": "^/rankings/([^/]+)$",
       "dest": "/rankings/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/data$",
+      "dest": "/data/index.html",
+      "check": true
+    },
+    {
+      "src": "^/data/$",
+      "dest": "/data/index.html",
+      "check": true
+    },
+    {
+      "src": "^/data/([^/.]+)$",
+      "dest": "/data/$1.html",
       "check": true
     },
     {

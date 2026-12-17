@@ -558,7 +558,7 @@ def scene(lat, lng, radius, walk):
                     for k, n in streets.most_common(4) if n >= 3]
     # A wider count for campuses on the edge of town, where a mile holds only a
     # handful: three miles is a short drive or bus ride, and says more.
-    wide = len(near(lat, lng, 3.0)) if radius < 3 else len(ps)
+    wide = len(ps) if radius == 3 else len(near(lat, lng, 3.0))  # always the 3-mile count, also when the radius is 4
     return {
         "st": food_streets, "n3": wide, "as": sum(1 for d, p in ps if p["tax"] in ASIAN),
         # Counts for the core cuisine guides, so a page links to one only where
@@ -931,3 +931,42 @@ for v in VENUES:
 print("venue pages", len(venue_pages), "of", len(VENUES), file=sys.stderr)
 write("near-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
                       "pages": venue_pages})
+
+
+# ---------------------------------------------------------------------------
+# The open dataset (scripts/data/dataset.json -> /data/ downloads). One row per
+# campus and per venue, every count from the same listings and the same near()
+# as the pages, so a row agrees with its page. The same fixed distances for
+# every row (a quarter mile, half a mile, one mile, three miles, straight line
+# from the point the page measures from), so rows can be compared and ranked.
+# Write it alone with: --only dataset
+# ---------------------------------------------------------------------------
+def dataset_row(lat, lng):
+    ps = near(lat, lng, 3.0)
+    r1 = [p for d, p in ps if d <= 1.0]
+    labs = Counter(p["lab"] for p in r1 if p["lab"])
+    streets = Counter()
+    for p in r1:
+        st = street_of(p["st"])
+        if st:
+            streets[st] += 1
+    return {
+        "q": sum(1 for d, p in ps if d <= 0.25), "h": sum(1 for d, p in ps if d <= 0.5),
+        "m": len(r1), "t": len(ps),
+        "near": round(min((d for d, p in ps), default=-1), 2),
+        "chain": round(100 * sum(1 for p in r1 if p["chain"]) / len(r1)) if r1 else None,
+        "ff": sum(1 for p in r1 if p["cat"] == "fast_food_restaurant"),
+        "cafe": sum(1 for p in r1 if p["cat"] == "cafe"),
+        "kinds": len(labs),
+        "top": [[l, n] for l, n in labs.most_common(3)],
+        "street": [[s, n] for s, n in streets.most_common(1) if n >= 3],
+    }
+
+if want("dataset"):
+    ds_rows = {"campus": {}, "venue": {}}
+    for c in campuses:
+        ds_rows["campus"][c["s"]] = dataset_row(c["lat"], c["lng"])
+    for v in VENUES:
+        ds_rows["venue"][v["s"]] = dataset_row(v["lat"], v["lng"])
+    write("dataset", {"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": ds_rows})
+    print("dataset rows", len(ds_rows["campus"]), "campuses", len(ds_rows["venue"]), "venues", file=sys.stderr)

@@ -312,6 +312,7 @@ const KICKERS = [
   [/^\/eat\/[a-z]{2}$/, "Cities by state"],
   [/^\/eat\/$/, "Where to eat"],
   [/^\/eat\//, "City guide"],
+  [/^\/data\//, "Open data"],
   [/^\/rankings\/$/, "College food rankings"],
   [/^\/rankings\//, "College food ranking"],
   [/^\/food\/$/, "Food guides"],

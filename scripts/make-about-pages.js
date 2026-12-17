@@ -100,9 +100,8 @@ const body = `      ${crumbHtml(trail)}
         street number, and its map pin is close to the ZIP code it gives.
       </p>
       <p>
-        Each list names the month of the release it comes from. City pages, food guides and most campus
-        pages use the September 2026 release; venue pages, campus-and-food pages and the campuses added in
-        December 2026 use November 2026. The data carries no prices, ratings or opening hours, and a place
+        Each list names the month of the release it comes from. Since December 17, 2026 every page uses the
+        November 2026 release, and so does our <a href="/data/">open dataset</a>. The data carries no prices, ratings or opening hours, and a place
         that closed after its release can still be listed, so check before you go.
       </p>
 

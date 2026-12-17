@@ -18,7 +18,7 @@
 const fs = require("fs");
 const path = require("path");
 const {
-  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle,
+  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, dataMonth,
 } = require("./lib/page");
 
 const WHO = "make-ranking-pages";
@@ -143,7 +143,7 @@ function rankingPage({ g, rows }) {
       <h2>How we counted</h2>
       <p>For each campus we counted the places to eat within half a mile, in a straight line from the campus. Half a mile is about a 10-minute walk.</p>
       <ul>
-        <li><strong>Places to eat</strong> — restaurants, fast-food places, cafés and casual eateries in the <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open places data (release 2026-09-23.1). Chains count the same as independents. Listings marked closed, and low-confidence listings, are left out.</li>
+        <li><strong>Places to eat</strong> — restaurants, fast-food places, cafés and casual eateries in the <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open places data (${esc(SCENE.source.replace(/^.*places /, ""))}). Chains count the same as independents. Listings marked closed, and low-confidence listings, are left out.</li>
         <li><strong>The campus</strong> — the location the U.S. Department of Education lists for each school, moved to the main campus where that point is an office away from it.</li>
         <li><strong>Busiest food street</strong> — the street with the most of those places within a mile of campus${rows.some((r) => r.r !== 1) ? ", or within the wider distance shown for a campus with few places close by" : ""}.</li>
       </ul>
@@ -151,7 +151,9 @@ function rankingPage({ g, rows }) {
 
       <h2>Share or cite this ranking</h2>
       <p>You're welcome to share this ranking or use it in a story. Please credit Savor Scout and link to this page.</p>
-      <p class="note">Savor Scout, &ldquo;${esc(h1)}&rdquo; ${esc(url.replace("https://www.", ""))}. Counts from Overture Maps open data, September 2026.</p>
+      <p class="note">Savor Scout, &ldquo;${esc(h1)}&rdquo; ${esc(url.replace("https://www.", ""))}. Counts from Overture Maps open data, ${dataMonth(SCENE.source)}.</p>
+
+      <p>Every campus in the U.S., ranked the same way, is in our <a href="/data/">open dataset</a>, free to download and reuse with credit.</p>
 
       <h2>More college food rankings</h2>
       <ul>

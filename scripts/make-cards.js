@@ -35,14 +35,19 @@ function csv(text) {
 const rows = csv(fs.readFileSync(path.join(BUILD, "data", "campuses.csv"), "utf8"));
 const head = rows.shift();
 const col = (n) => head.indexOf(n);
-const iRank = col("rank"), iHalf = col("places_half_mile"), iUrl = col("savorscout_url");
+const iRank = col("rank"), iHalf = col("places_half_mile"), iUrl = col("savorscout_url"), iSt = col("state");
 const N = rows.length;
 const halfs = rows.map((r) => +r[iHalf]);
 const RANK = {};
+const byState = {};
+for (const r of rows) (byState[r[iSt]] = byState[r[iSt]] || []).push(+r[iHalf]);
+const STATE_OF = {};
 for (const r of rows) {
   const slug = r[iUrl].split("/campus/")[1];
   const h = +r[iHalf];
   RANK[slug] = { rank: +r[iRank], below: Math.floor((100 * halfs.filter((x) => x < h).length) / N) };
+  const sh = byState[r[iSt]];
+  STATE_OF[slug] = { st: r[iSt], stateRank: 1 + sh.filter((x) => x > h).length, stateN: sh.length };
 }
 
 /* The closest spot for each craving, by label first, then by name. */
@@ -67,6 +72,11 @@ function cravings(p) {
   return got.sort((a, b) => a[3] - b[3]).slice(0, 4).map(([a, b, c]) => [a, b, c]);
 }
 
+const FACTS = require("./lib/card-facts").build(
+  JSON.parse(fs.readFileSync(path.join(__dirname, "data", "campus-facts.json"), "utf8")).pages);
+const DS = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "dataset.json"), "utf8")).pages.campus;
+const STATES = require("./data/states");
+const stateName = (ab) => { for (const [k, v] of Object.entries(STATES)) { if (k.toUpperCase() === ab) return v.name || v; if (v && (v.ab === ab || v.abbr === ab || v.code === ab)) return v.name; } return ab; };
 const outDir = path.join(BUILD, "card", "d");
 fs.mkdirSync(outDir, { recursive: true });
 let n = 0;
@@ -79,6 +89,8 @@ for (const c of CAMPUSES) {
     n: e.n, a: c.short || c.a || e.n, city: e.s, h: e.w, N, ...RANK[c.s],
     u: e.u, cr: cravings(e.p || []), pts: ART[c.s] || [],
   };
+  const so = STATE_OF[c.s];
+  d.facts = FACTS(c.s, { ...so, stateName: stateName(so.st), street: DS[c.s] && DS[c.s].street[0] });
   fs.writeFileSync(path.join(outDir, `${c.s}.json`), JSON.stringify(d));
   cards.push([c.s, d]);
   n++;
@@ -105,7 +117,7 @@ let bytes = 0;
 for (const [slug, d] of cards) {
   const c = createCanvas(1200, 630);
   draw.wide(c, d);
-  const buf = c.toBuffer("image/jpeg", 82);
+  const buf = c.toBuffer("image/jpeg", 78);
   bytes += buf.length;
   fs.writeFileSync(path.join(ogDir, `${slug}.jpg`), buf);
 }

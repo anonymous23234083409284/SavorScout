@@ -1011,3 +1011,28 @@ if want("campus-art"):
             flat += [round((p["lng"] - c["lng"]) * 69.17 * cosl * 100), round((p["lat"] - c["lat"]) * 69.0 * 100)]
         art[c["s"]] = flat
     write("campus-art", {"source": f"Overture Maps Foundation, places release {RELEASE}", "r": ART_R, "unit": 0.01, "pages": art})
+
+
+# Campus facts for the share cards (make-cards.js): within a mile of each
+# campus, how many places of each food type, how many are independents, and
+# the closest place. make-cards compares campuses against each other to find
+# what is unusual about each one.
+if want("campus-facts"):
+    facts = {}
+    for c in campuses:
+        found = near(c["lat"], c["lng"], 1.0)
+        seen, kinds, indep, total, close = set(), Counter(), 0, 0, None
+        for d, pl in sorted(found, key=lambda x: x[0]):
+            key = (norm(pl["n"]), norm(pl["st"]))
+            if key in seen:
+                continue
+            seen.add(key)
+            total += 1
+            if pl["lab"]:
+                kinds[pl["lab"]] += 1
+            if not pl["chain"]:
+                indep += 1
+                if close is None:
+                    close = [STORE_NO.sub("", pl["n"]).strip() or pl["n"], round(d, 2)]
+        facts[c["s"]] = {"n": total, "ind": indep, "k": dict(kinds), "close": close}
+    write("campus-facts", {"source": f"Overture Maps Foundation, places release {RELEASE}", "r": 1.0, "pages": facts})

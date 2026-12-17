@@ -244,6 +244,14 @@ const STYLE = `
   .ss-share__emb{margin-top:12px;font-size:14px;color:var(--soft)}
   .ss-share__emb summary{cursor:pointer;width:max-content;max-width:100%}
   .ss-share__emb textarea{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:12.5px 'IBM Plex Mono',ui-monospace,monospace;resize:vertical}
+  .ss-share__nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+  .ss-share__nav[hidden]{display:none}
+  .ss-share__dots{display:flex;gap:8px}
+  .ss-share__dots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.28);cursor:pointer;transition:width .2s,background .2s}
+  .ss-share__dots button[aria-current=true]{width:26px;background:var(--hot)}
+  .ss-share__arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+  .ss-share__arrow:hover{border-color:var(--link)}
+  .ss-share__card{cursor:grab;touch-action:pan-y}
   .ss-fab{position:fixed;right:16px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;
     background:var(--hot);color:#1a0a00;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 30px -8px rgba(255,46,136,.7);
     transform:translateY(120px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
@@ -445,16 +453,17 @@ function shareHtml(url, title) {
   const slug = cm && cm[1];
   const snippet = slug ? esc(`<iframe src="${ORIGIN}/embed/card/${slug}" title="Campus food card" loading="lazy" style="width:100%;max-width:600px;aspect-ratio:1200/630;border:0;border-radius:14px"></iframe>\n<p style="margin:6px 0 0;font-size:13px">Card by <a href="${url}">SavorScout</a></p>`) : "";
   const card = slug ? `
-        <div class="ss-share__card" data-card="${slug}"><canvas width="1200" height="630" aria-label="Campus food card preview"></canvas></div>` : "";
+        <div class="ss-share__card" data-card="${slug}"><canvas width="1200" height="630" aria-label="Campus food fact card"></canvas></div>
+        <div class="ss-share__nav" hidden></div>` : "";
   const extra = slug ? `
           <button type="button" class="ss-share__save" data-act="save">Save image</button>` : "";
   const emb = slug ? `
         <details class="ss-share__emb"><summary>Put this card on your site</summary>
           <textarea readonly rows="4" onclick="this.select()">${snippet}</textarea></details>` : "";
   const head = slug
-    ? `<div><p class="ss-share__h">Your campus food card</p>
-          <p class="ss-share__s">Post it to your story or send it to the group chat. The link comes with it.</p></div>
-          <button type="button" class="ss-share__go" data-act="card">${SHARE_ICON}<span>Share the card</span></button>`
+    ? `<div><p class="ss-share__h">Food facts about this campus</p>
+          <p class="ss-share__s">Things almost no other campus can say. Swipe through, pick one, post it to your story.</p></div>
+          <button type="button" class="ss-share__go" data-act="card">${SHARE_ICON}<span>Share this fact</span></button>`
     : `<div><p class="ss-share__h">Figuring out where to eat with friends?</p>
           <p class="ss-share__s">Send them this page so everyone sees the same list.</p></div>
           <button type="button" class="ss-share__go" data-act="share">${SHARE_ICON}<span>Share with friends</span></button>`;

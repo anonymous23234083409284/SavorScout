@@ -217,11 +217,32 @@ const STYLE = `
   .ss-static .card .meta{display:block;font-size:13.5px;color:var(--mid);margin-top:2px}
   .ss-static .cols{columns:2;column-gap:26px}
   .ss-static .cols li{break-inside:avoid}
-  .ss-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 18px}
-  .ss-share__l{font-size:13.5px;color:var(--soft);margin-right:2px}
-  .ss-static .ss-share a,.ss-share button{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none}
-  .ss-static .ss-share a:hover,.ss-share button:hover{color:var(--ink);border-color:var(--link)}
-  .ss-share .ss-share__main{border-color:var(--line-warm);color:var(--ink)}
+  .ss-share{position:relative;margin:6px 0 22px;padding:18px 18px 16px;border-radius:20px;background:
+    radial-gradient(120% 140% at 0% 0%,rgba(255,200,87,.16),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(255,46,136,.16),transparent 55%),var(--card);
+    box-shadow:0 0 0 1px rgba(255,158,31,.35),0 10px 40px -12px rgba(255,95,31,.45);isolation:isolate}
+  .ss-share::before{content:"";position:absolute;inset:-1px;border-radius:21px;padding:1.5px;background:var(--hot);z-index:-1;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.9}
+  .ss-share__top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+  .ss-share__h{margin:0;font-size:18px;font-weight:700;color:var(--ink);line-height:1.25}
+  .ss-share__s{margin:3px 0 0;font-size:14px;color:var(--soft)}
+  .ss-share__go{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:0;border-radius:999px;background:var(--hot);color:#1a0a00;
+    font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 22px -6px rgba(255,95,31,.8);animation:ssPulse 2.6s ease-in-out 1.2s 3}
+  .ss-share__go:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .ss-share__go svg{width:18px;height:18px}
+  @keyframes ssPulse{0%,100%{box-shadow:0 6px 22px -6px rgba(255,95,31,.8)}50%{box-shadow:0 0 0 8px rgba(255,95,31,.18),0 6px 26px -4px rgba(255,46,136,.9)}}
+  .ss-share__row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .ss-static .ss-share__row a,.ss-share__row button{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;padding:0;transition:transform .15s,background .15s,border-color .15s}
+  .ss-static .ss-share__row a:hover,.ss-share__row button:hover{transform:translateY(-2px);background:rgba(255,158,31,.14);border-color:var(--link)}
+  .ss-share__row svg{width:19px;height:19px}
+  .ss-share__ok{font-size:13.5px;color:var(--saffron);align-self:center;opacity:0;transition:opacity .2s}
+  .ss-share__ok.on{opacity:1}
+  .ss-fab{position:fixed;right:16px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;
+    background:var(--hot);color:#1a0a00;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 30px -8px rgba(255,46,136,.7);
+    transform:translateY(120px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+  .ss-fab.on{transform:none;opacity:1}
+  .ss-fab svg{width:18px;height:18px}
+  @media (prefers-reduced-motion:reduce){.ss-share__go{animation:none}.ss-fab{transition:none}}
   .ss-endnav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
   .ss-static .ss-endnav a{padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--soft);font-size:14px}
   .ss-static .ss-endnav a:hover{color:var(--ink);border-color:rgba(253,248,242,.2)}
@@ -395,23 +416,35 @@ ${near ? `          <input type="hidden" name="near" value="${esc(near)}">\n` : 
       </form>`;
 }
 
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 function shareHtml(url, title) {
   const u = encodeURIComponent(url), t = encodeURIComponent(title);
   return `
-      <div class="ss-share" data-url="${esc(url)}" data-title="${esc(title)}">
-        <span class="ss-share__l">Share this page</span>
-        <button type="button" class="ss-share__main" data-act="share">Share</button>
-        <button type="button" data-act="copy">Copy link</button>
-        <a href="sms:?&body=${t}%20${u}">Text</a>
-        <a href="mailto:?subject=${t}&body=${u}">Email</a>
-        <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.reddit.com/submit?url=${u}&title=${t}" target="_blank" rel="noopener">Reddit</a>
+      <div class="ss-share" id="share" data-url="${esc(url)}" data-title="${esc(title)}">
+        <div class="ss-share__top">
+          <div><p class="ss-share__h">Figuring out where to eat with friends?</p>
+          <p class="ss-share__s">Send them this page so everyone sees the same list.</p></div>
+          <button type="button" class="ss-share__go" data-act="share">${SHARE_ICON}<span>Share with friends</span></button>
+        </div>
+        <div class="ss-share__row">
+          <a href="sms:?&body=${t}%20${u}" aria-label="Text message" title="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></a>
+          <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"/></svg></a>
+          <a href="mailto:?subject=${t}&body=${u}" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h-2a2 2 0 0 0-2 2v11"/><path d="M8 13h6"/></svg></a>
+          <a href="https://www.reddit.com/submit?url=${u}&title=${t}" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="9.5" cy="13" r=".8" fill="currentColor"/><circle cx="14.5" cy="13" r=".8" fill="currentColor"/><path d="M9.5 15.5c1.4 1 3.6 1 5 0"/><path d="M12 6l1-3 4 1"/></svg></a>
+          <button type="button" data-act="copy" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          <span class="ss-share__ok" role="status"></span>
+        </div>
       </div>
-      <script>(function(){var b=document.currentScript.previousElementSibling,u=b.dataset.url,t=b.dataset.title,m=b.querySelector('[data-act=share]'),c=b.querySelector('[data-act=copy]');
-if(!navigator.share)m.remove();else m.onclick=function(){navigator.share({title:t,url:u}).catch(function(){})};
-c.onclick=function(){var d=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy link'},1800)};
-if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}})();</script>`;
+      <button type="button" class="ss-fab" aria-label="Share this page">${SHARE_ICON}<span>Share</span></button>
+      <script>(function(){var f=document.currentScript.previousElementSibling,b=f.previousElementSibling,u=b.dataset.url,t=b.dataset.title,ok=b.querySelector('.ss-share__ok');
+function note(m){ok.textContent=m;ok.classList.add('on');setTimeout(function(){ok.classList.remove('on')},2000)}
+function copy(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){note('Link copied')},function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}
+function share(){if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else copy()}
+if(!navigator.share)b.querySelector('.ss-share__go span').textContent='Copy link to share';
+b.querySelector('[data-act=share]').onclick=share;b.querySelector('[data-act=copy]').onclick=copy;
+f.onclick=function(){if(navigator.share)share();else{b.scrollIntoView({behavior:'smooth',block:'center'});copy()}};
+if('IntersectionObserver'in window){var seen=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v)seen=true;f.classList.toggle('on',!v&&seen&&e[0].boundingClientRect.top<0)}).observe(b)}})();</script>`;
 }
 
 function layout(body, { url, desc, title }) {

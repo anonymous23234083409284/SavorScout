@@ -217,6 +217,11 @@ const STYLE = `
   .ss-static .card .meta{display:block;font-size:13.5px;color:var(--mid);margin-top:2px}
   .ss-static .cols{columns:2;column-gap:26px}
   .ss-static .cols li{break-inside:avoid}
+  .ss-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 18px}
+  .ss-share__l{font-size:13.5px;color:var(--soft);margin-right:2px}
+  .ss-static .ss-share a,.ss-share button{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none}
+  .ss-static .ss-share a:hover,.ss-share button:hover{color:var(--ink);border-color:var(--link)}
+  .ss-share .ss-share__main{border-color:var(--line-warm);color:var(--ink)}
   .ss-endnav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
   .ss-static .ss-endnav a{padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--soft);font-size:14px}
   .ss-static .ss-endnav a:hover{color:var(--ink);border-color:rgba(253,248,242,.2)}
@@ -390,7 +395,26 @@ ${near ? `          <input type="hidden" name="near" value="${esc(near)}">\n` : 
       </form>`;
 }
 
-function layout(body, { url, desc }) {
+function shareHtml(url, title) {
+  const u = encodeURIComponent(url), t = encodeURIComponent(title);
+  return `
+      <div class="ss-share" data-url="${esc(url)}" data-title="${esc(title)}">
+        <span class="ss-share__l">Share this page</span>
+        <button type="button" class="ss-share__main" data-act="share">Share</button>
+        <button type="button" data-act="copy">Copy link</button>
+        <a href="sms:?&body=${t}%20${u}">Text</a>
+        <a href="mailto:?subject=${t}&body=${u}">Email</a>
+        <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.reddit.com/submit?url=${u}&title=${t}" target="_blank" rel="noopener">Reddit</a>
+      </div>
+      <script>(function(){var b=document.currentScript.previousElementSibling,u=b.dataset.url,t=b.dataset.title,m=b.querySelector('[data-act=share]'),c=b.querySelector('[data-act=copy]');
+if(!navigator.share)m.remove();else m.onclick=function(){navigator.share({title:t,url:u}).catch(function(){})};
+c.onclick=function(){var d=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy link'},1800)};
+if(navigator.clipboard)navigator.clipboard.writeText(u).then(d,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}})();</script>`;
+}
+
+function layout(body, { url, desc, title }) {
   const pathname = url.replace(ORIGIN, "") || "/";
   const at = body.search(/<h2[\s>]/);
   let pre = at >= 0 ? body.slice(0, at) : body;
@@ -466,9 +490,10 @@ function layout(body, { url, desc }) {
   const links = [...tail.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
   const endnav = links.length ? `\n      <nav class="ss-endnav" aria-label="More">\n        ${links.join("\n        ")}\n      </nav>` : "";
 
+  const share = url ? shareHtml(url, title || "") : "";
   const main = laterForm && sections.length
-    ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
-    : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;
+    ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
+    : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;
   const side = tocHtml("ss-toc--side");
   const aside = side ? `
   <aside class="ss-aside">${side}
@@ -520,7 +545,7 @@ function render(shell, { title, desc, url, body, ld, who }) {
     console.error(`${who}: could not find <div id="root"></div> in index.html`);
     process.exit(1);
   }
-  const { main, aside, pathname } = layout(body, { url, desc });
+  const { main, aside, pathname } = layout(body, { url, desc, title });
   html = html
     .replace(/<noscript>[\s\S]*?<\/noscript>/i, "")
     .replace(/<script defer="defer" src="\/static\/js\/main\.[^"]+\.js"><\/script>/, "")

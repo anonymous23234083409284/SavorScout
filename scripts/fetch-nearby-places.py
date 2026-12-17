@@ -994,3 +994,20 @@ if want("city-places"):
         city_dir[c["s"]] = {"r": 1.0, "n": len(found), "rows": rows}
     write("city-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
                           "pages": city_dir})
+
+
+# Campus art for the share cards (make-cards.js): every place within 1.5
+# miles of each campus, as flat [x, y, x, y, ...] offsets east and north in
+# hundredths of a mile. Drawn as glowing dots, the places trace the streets
+# around a campus, which no other school shares. Capped at the 1,500 closest.
+ART_R, ART_MAX = 1.5, 1500
+if want("campus-art"):
+    art = {}
+    for c in campuses:
+        cosl = math.cos(math.radians(c["lat"]))
+        pts = sorted(near(c["lat"], c["lng"], ART_R), key=lambda x: x[0])[:ART_MAX]
+        flat = []
+        for d, p in pts:
+            flat += [round((p["lng"] - c["lng"]) * 69.17 * cosl * 100), round((p["lat"] - c["lat"]) * 69.0 * 100)]
+        art[c["s"]] = flat
+    write("campus-art", {"source": f"Overture Maps Foundation, places release {RELEASE}", "r": ART_R, "unit": 0.01, "pages": art})

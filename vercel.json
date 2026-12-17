@@ -27,7 +27,7 @@
       "continue": true
     },
     {
-      "src": "^/embed/(d/.+|index)\\.json$",
+      "src": "^/(embed/(d/.+|index)|card/d/[a-z0-9-]+)\\.json$",
       "headers": {
         "Access-Control-Allow-Origin": "*",
         "Cache-Control": "public, max-age=3600, s-maxage=86400"
@@ -341,6 +341,16 @@
     {
       "src": "^/embed/$",
       "dest": "/embed/index.html",
+      "check": true
+    },
+    {
+      "src": "^/embed/card/[a-z0-9-]+$",
+      "dest": "/card/frame.html",
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Content-Security-Policy": "frame-ancestors *",
+        "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800"
+      },
       "check": true
     },
     {

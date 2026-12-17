@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus food card · SavorScout</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>html,body{margin:0;background:transparent}a{display:block;line-height:0}canvas{width:100%;height:auto;border-radius:14px;display:block;background:#0d0816}
+p{font:14px system-ui,sans-serif;color:#888;padding:20px;margin:0}</style></head>
+<body><a id="l" target="_blank" rel="noopener"><canvas id="c" width="1200" height="630" aria-label="Campus food card"></canvas></a>
+<script src="/card/card.js"></script>
+<script>(function(){var slug=location.pathname.replace(/\/$/,"").split("/").pop();
+SSCard.load(slug).then(function(d){document.getElementById("l").href="https://www.savorscout.net"+d.u+"?utm_source=card&utm_medium=embed";
+document.getElementById("c").setAttribute("aria-label",d.n+": "+d.h+" places to eat within a 10-minute walk");
+SSCard.fontReady().then(function(){SSCard.drawWide(document.getElementById("c"),d)});SSCard.drawWide(document.getElementById("c"),d);})
+.catch(function(){document.body.innerHTML="<p>Card not found.</p>"});})();</script></body></html>

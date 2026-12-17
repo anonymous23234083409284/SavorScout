@@ -237,6 +237,13 @@ const STYLE = `
   .ss-share__row svg{width:19px;height:19px}
   .ss-share__ok{font-size:13.5px;color:var(--saffron);align-self:center;opacity:0;transition:opacity .2s}
   .ss-share__ok.on{opacity:1}
+  .ss-share__card{margin:14px 0 0;border-radius:14px;overflow:hidden;line-height:0;background:#0d0816;aspect-ratio:1200/630;opacity:.001;transition:opacity .4s}
+  .ss-share__card.on{opacity:1}
+  .ss-share__card canvas{width:100%;height:auto;display:block}
+  .ss-static .ss-share__row .ss-share__save{width:auto;height:42px;padding:0 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:600}
+  .ss-share__emb{margin-top:12px;font-size:14px;color:var(--soft)}
+  .ss-share__emb summary{cursor:pointer;width:max-content;max-width:100%}
+  .ss-share__emb textarea{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:12.5px 'IBM Plex Mono',ui-monospace,monospace;resize:vertical}
   .ss-fab{position:fixed;right:16px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;
     background:var(--hot);color:#1a0a00;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 30px -8px rgba(255,46,136,.7);
     transform:translateY(120px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
@@ -419,13 +426,28 @@ ${near ? `          <input type="hidden" name="near" value="${esc(near)}">\n` : 
 const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 function shareHtml(url, title) {
   const u = encodeURIComponent(url), t = encodeURIComponent(title);
+  const cm = url.match(/\/campus\/([a-z0-9-]+)$/);
+  const slug = cm && cm[1];
+  const snippet = slug ? esc(`<iframe src="${ORIGIN}/embed/card/${slug}" title="Campus food card" loading="lazy" style="width:100%;max-width:600px;aspect-ratio:1200/630;border:0;border-radius:14px"></iframe>\n<p style="margin:6px 0 0;font-size:13px">Card by <a href="${url}">SavorScout</a></p>`) : "";
+  const card = slug ? `
+        <div class="ss-share__card" data-card="${slug}"><canvas width="1200" height="630" aria-label="Campus food card preview"></canvas></div>` : "";
+  const extra = slug ? `
+          <button type="button" class="ss-share__save" data-act="save">Save image</button>` : "";
+  const emb = slug ? `
+        <details class="ss-share__emb"><summary>Put this card on your site</summary>
+          <textarea readonly rows="4" onclick="this.select()">${snippet}</textarea></details>` : "";
+  const head = slug
+    ? `<div><p class="ss-share__h">Your campus food card</p>
+          <p class="ss-share__s">Post it to your story or send it to the group chat. The link comes with it.</p></div>
+          <button type="button" class="ss-share__go" data-act="card">${SHARE_ICON}<span>Share the card</span></button>`
+    : `<div><p class="ss-share__h">Figuring out where to eat with friends?</p>
+          <p class="ss-share__s">Send them this page so everyone sees the same list.</p></div>
+          <button type="button" class="ss-share__go" data-act="share">${SHARE_ICON}<span>Share with friends</span></button>`;
   return `
       <div class="ss-share" id="share" data-url="${esc(url)}" data-title="${esc(title)}">
         <div class="ss-share__top">
-          <div><p class="ss-share__h">Figuring out where to eat with friends?</p>
-          <p class="ss-share__s">Send them this page so everyone sees the same list.</p></div>
-          <button type="button" class="ss-share__go" data-act="share">${SHARE_ICON}<span>Share with friends</span></button>
-        </div>
+          ${head}
+        </div>${card}
         <div class="ss-share__row">
           <a href="sms:?&body=${t}%20${u}" aria-label="Text message" title="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></a>
           <a href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2z"/></svg></a>
@@ -433,18 +455,19 @@ function shareHtml(url, title) {
           <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h-2a2 2 0 0 0-2 2v11"/><path d="M8 13h6"/></svg></a>
           <a href="https://www.reddit.com/submit?url=${u}&title=${t}" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><circle cx="9.5" cy="13" r=".8" fill="currentColor"/><circle cx="14.5" cy="13" r=".8" fill="currentColor"/><path d="M9.5 15.5c1.4 1 3.6 1 5 0"/><path d="M12 6l1-3 4 1"/></svg></a>
           <button type="button" data-act="copy" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+${extra}
           <span class="ss-share__ok" role="status"></span>
-        </div>
+        </div>${emb}
       </div>
       <button type="button" class="ss-fab" aria-label="Share this page">${SHARE_ICON}<span>Share</span></button>
       <script>(function(){var f=document.currentScript.previousElementSibling,b=f.previousElementSibling,u=b.dataset.url,t=b.dataset.title,ok=b.querySelector('.ss-share__ok');
 function note(m){ok.textContent=m;ok.classList.add('on');setTimeout(function(){ok.classList.remove('on')},2000)}
 function copy(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){note('Link copied')},function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}
 function share(){if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else copy()}
-if(!navigator.share)b.querySelector('.ss-share__go span').textContent='Copy link to share';
-b.querySelector('[data-act=share]').onclick=share;b.querySelector('[data-act=copy]').onclick=copy;
-f.onclick=function(){if(navigator.share)share();else{b.scrollIntoView({behavior:'smooth',block:'center'});copy()}};
-if('IntersectionObserver'in window){var seen=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v)seen=true;f.classList.toggle('on',!v&&seen&&e[0].boundingClientRect.top<0)}).observe(b)}})();</script>`;
+if(!navigator.share&&b.querySelector('[data-act=share]'))b.querySelector('.ss-share__go span').textContent='Copy link to share';
+var sb=b.querySelector('[data-act=share]');if(sb)sb.onclick=share;b.querySelector('[data-act=copy]').onclick=copy;
+f.onclick=function(){var cb=b.querySelector('[data-act=card]');if(cb){b.scrollIntoView({behavior:'smooth',block:'center'});return}if(navigator.share)share();else{b.scrollIntoView({behavior:'smooth',block:'center'});copy()}};
+if('IntersectionObserver'in window){var seen=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v)seen=true;f.classList.toggle('on',!v&&seen&&e[0].boundingClientRect.top<0)}).observe(b)}})();</script>${slug ? '\n      <script src="/card/card.js" defer></script>' : ""}`;
 }
 
 function layout(body, { url, desc, title }) {

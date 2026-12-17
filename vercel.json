@@ -27,6 +27,14 @@
       "continue": true
     },
     {
+      "src": "^/embed/(d/.+|index)\\.json$",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400"
+      },
+      "continue": true
+    },
+    {
       "src": "^/campus/arizona-state-university-digital-immersion$",
       "status": 308,
       "headers": {
@@ -174,6 +182,13 @@
       }
     },
     {
+      "src": "^/embed/((?:campus|near|eat)/[a-z0-9-]+)/$",
+      "status": 308,
+      "headers": {
+        "Location": "/embed/$1"
+      }
+    },
+    {
       "src": "^/near/([^/]+)/$",
       "status": 308,
       "headers": {
@@ -316,6 +331,26 @@
     {
       "src": "^/data/([^/.]+)$",
       "dest": "/data/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/embed$",
+      "dest": "/embed/index.html",
+      "check": true
+    },
+    {
+      "src": "^/embed/$",
+      "dest": "/embed/index.html",
+      "check": true
+    },
+    {
+      "src": "^/embed/(campus|near|eat)/[a-z0-9-]+$",
+      "dest": "/embed/frame.html",
+      "headers": {
+        "X-Robots-Tag": "noindex",
+        "Content-Security-Policy": "frame-ancestors *",
+        "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800"
+      },
       "check": true
     },
     {

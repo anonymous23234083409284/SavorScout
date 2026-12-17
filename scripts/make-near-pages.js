@@ -445,7 +445,7 @@ ${directoryHtml(dir, {
   who, from: air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park" : v.k === "natpark" ? `${who}'s map point` : noun(v),
   appLink, ctaText: `Ask Savor Scout near ${who}`,
   bands: air ? AIR_BANDS : WIDE.has(v.k) ? parkBands(K.one) : walkBands(noun(v)), max: DATA.max,
-  route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split, month: MONTH,
+  route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split, month: MONTH, embed: `near/${v.s}`,
 })}
 ${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
 ${cravingsHtml(sc, `near ${who}`)}

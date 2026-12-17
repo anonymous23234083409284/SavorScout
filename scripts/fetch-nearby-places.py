@@ -32,7 +32,7 @@ scripts/data/near-places.json (the stadium, arena, airport and hospital pages
 listed in data/near-points.json).
 """
 import json, math, os, re, sys, time
-from collections import Counter
+from collections import Counter, defaultdict
 
 RELEASE = os.environ.get("OVERTURE_RELEASE", "2026-11-18.0")
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -970,3 +970,27 @@ if want("dataset"):
         ds_rows["venue"][v["s"]] = dataset_row(v["lat"], v["lng"])
     write("dataset", {"source": f"Overture Maps Foundation, places release {RELEASE}", "pages": ds_rows})
     print("dataset rows", len(ds_rows["campus"]), "campuses", len(ds_rows["venue"]), "venues", file=sys.stderr)
+
+
+
+# City directory for the embeddable map (/embed): the 50 places closest to
+# each city's center point, within a mile, in the campus directory's row
+# format. Campuses and venues already have theirs (campus-places, near-places).
+if want("city-places"):
+    city_dir = {}
+    for c in cities:
+        found = near(c["lat"], c["lng"], 1.0)
+        seen, rows = set(), []
+        for d, p in sorted(found, key=lambda x: (round(x[0], 3), x[1]["n"])):
+            key = (norm(p["n"]), norm(p["st"]))
+            if key in seen:
+                continue
+            seen.add(key)
+            name = STORE_NO.sub("", p["n"]).strip() or p["n"]
+            rows.append([name, p["lab"] or "", p["st"], p["loc"], p["reg"], p["zip"], p["lat"], p["lng"],
+                         round(d, 2), p["g"] or "", 1 if p["chain"] or name != p["n"] else 0])
+            if len(rows) >= DIRECTORY_MAX:
+                break
+        city_dir[c["s"]] = {"r": 1.0, "n": len(found), "rows": rows}
+    write("city-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
+                          "pages": city_dir})

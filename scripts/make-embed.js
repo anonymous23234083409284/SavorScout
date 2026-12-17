@@ -1,0 +1,244 @@
+/* /embed/ — the SavorScout map that anyone can put on their own site.
+ *
+ * WHY IT EXISTS
+ * A student paper, a campus club, a hotel near a stadium or a conference page
+ * all want "where to eat nearby" on their own page. The map gives them that
+ * in one paste, and the snippet carries a plain "Map by SavorScout" line
+ * outside the frame, linking to the place's page. A site owner may delete the
+ * line; it is a credit, not a condition.
+ *
+ * WHAT IT WRITES
+ *   build/embed/frame.html             the map itself (scripts/embed/frame.html); every
+ *                                      /embed/<kind>/<slug> URL serves it (vercel.json)
+ *   build/embed/d/<kind>/<slug>.json   one small file per campus, venue and city
+ *   build/embed/index.json             the list the builder page searches
+ *   build/embed/index.html             the builder: pick a place, preview, copy the code
+ *
+ * Everything is static: a map costs one HTML file and one JSON file from the
+ * CDN, no API calls and nothing from anyone else's server, so it stays fast
+ * and free however many sites use it.
+ */
+const fs = require("fs");
+const path = require("path");
+const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie } = require("./lib/page");
+const { CAMPUSES } = require("./lib/campuses");
+
+const WHO = "make-embed";
+const DATA = path.join(__dirname, "data");
+const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
+const SCENE = read("food-scene.json").pages;
+const DS = read("dataset.json").pages;
+const CAMPUS_DIR = read("campus-places.json").pages;
+const NEAR = read("near-places.json").pages;
+const CITY_DIR = read("city-places.json").pages;
+const VENUES = read("near-points.json");
+const CITIES = read("us-cities.json");
+
+const KIND = {};
+for (const m of fs.readFileSync(path.join(__dirname, "make-near-pages.js"), "utf8")
+  .matchAll(/^ {2}(\w+): \{ hub: "([^"]+)", crumb: "[^"]*", one: "[^"]*", label: "([^"]+)"/gm)) {
+  KIND[m[1]] = m[3];
+}
+
+const shell = shellOrDie(WHO);
+const OUT = path.join(BUILD, "embed");
+for (const k of ["campus", "near", "eat"]) fs.mkdirSync(path.join(OUT, "d", k), { recursive: true });
+fs.copyFileSync(path.join(__dirname, "embed", "frame.html"), path.join(OUT, "frame.html"));
+
+const rowsOf = (dir) => (dir ? dir.rows.map((r) => [r[0], r[1], r[2], r[6], r[7], r[8]]) : []);
+const index = [];
+/* Index row: [kind, slug, name, where, weight, other names]. Weight puts the
+   place most people mean first: "texas a&m" is College Station. */
+function put(kind, slug, rec, label, weight, aka) {
+  fs.writeFileSync(path.join(OUT, "d", kind, `${slug}.json`), JSON.stringify(rec));
+  index.push([kind, slug, rec.n, label, weight, aka || ""]);
+}
+
+for (const c of CAMPUSES) {
+  const dir = CAMPUS_DIR[c.s];
+  const d = DS.campus[c.s];
+  if (!d) continue;
+  put("campus", c.s, {
+    n: c.n, s: `${c.c}, ${c.r}`, u: `/campus/${c.s}`, lat: c.lat, lng: c.lng,
+    w: d.h, r: dir ? dir.r : 1, c: dir ? dir.n : d.m, near: d.near, p: rowsOf(dir),
+  }, `${c.c}, ${c.r}`, c.sz || 1, [c.a, ...(c.al || [])].filter(Boolean).join(" "));
+}
+for (const v of VENUES) {
+  const pg = NEAR[v.s];
+  const d = DS.venue[v.s];
+  if (!pg || !d) continue;
+  put("near", v.s, {
+    n: v.n, s: `${KIND[v.k] || "Venue"} · ${v.c}, ${v.r}`, u: `/near/${v.s}`, lat: v.lat, lng: v.lng,
+    w: d.h, r: pg.dir.r, c: pg.dir.n, near: d.near, p: rowsOf(pg.dir),
+  }, `${KIND[v.k] || "Venue"} · ${v.c}, ${v.r}`, 3, [...(v.short || []), v.code, v.teams].filter(Boolean).join(" "));
+}
+for (const c of CITIES) {
+  const dir = CITY_DIR[c.s];
+  const sc = SCENE[`eat/${c.s}`];
+  if (!dir || !sc) continue;
+  put("eat", c.s, {
+    n: `Downtown ${c.c}`, s: `City center · ${c.c}, ${c.r}`, u: `/eat/${c.s}`, lat: c.lat, lng: c.lng,
+    w: sc.w, r: dir.r, c: dir.n, near: dir.rows.length ? dir.rows[0][8] : -1, p: rowsOf(dir),
+  }, `City center · ${c.c}, ${c.r}`, c.p > 1e6 ? 6 : c.p > 3e5 ? 4 : 2, c.c);
+}
+fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
+
+/* ---------- the builder page ---------- */
+
+const url = `${ORIGIN}/embed/`;
+const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
+const trail = [HOME, { name: "Embed a map", url }];
+const title = "Free Embeddable Map of Places to Eat Near Any Campus or Venue";
+const desc = `Put a free map of places to eat on your website: any of ${index.length.toLocaleString("en-US")} US campuses, stadiums, airports, hospitals and city centers. One paste, light or dark, fits any page.`;
+const SAMPLE = "campus/university-of-michigan-ann-arbor";
+
+const body = `      ${crumbHtml(trail)}
+      <h1>Put a map of places to eat on your site</h1>
+      <p class="lede">A free map of the restaurants, cafés and quick bites around any of ${index.length.toLocaleString("en-US")} US campuses, stadiums, arenas, airports, hospitals and city centers. Paste one snippet into your page, newsletter or blog. It fits any width, follows light and dark mode, and needs no sign-up.</p>
+
+      <div class="emb">
+        <label class="emb__lab" for="emb-q">Which place?</label>
+        <div class="emb__find">
+          <input id="emb-q" class="ss-find__q" type="search" autocomplete="off" placeholder="A college, stadium, airport, hospital or city" aria-controls="emb-res" aria-expanded="false">
+          <ul id="emb-res" class="emb__res" role="listbox" hidden></ul>
+        </div>
+        <div class="emb__opts">
+          <label>Theme <select id="emb-theme"><option value="">Match the reader</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
+          <label>Height <select id="emb-h"><option value="440">Short</option><option value="560" selected>Medium</option><option value="680">Tall</option></select></label>
+        </div>
+        <div class="emb__prev"><iframe id="emb-frame" src="/embed/${SAMPLE}" title="Map preview" loading="lazy" style="width:100%;height:560px;border:0;border-radius:16px"></iframe></div>
+        <label class="emb__lab" for="emb-code">Copy this into your page</label>
+        <textarea id="emb-code" class="emb__code" rows="5" readonly spellcheck="false"></textarea>
+        <p class="emb__row"><button id="emb-copy" class="ss-btn emb__copy" type="button">Copy code</button><span id="emb-ok" class="emb__ok" role="status"></span></p>
+      </div>
+      <style>
+        .emb{margin:4px 0 26px;padding:18px;border-radius:22px;border:1px solid var(--line-warm);
+          background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02))}
+        .emb__lab{display:block;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+        .emb__find{position:relative;margin:0 0 12px}
+        .emb__find .ss-find__q{width:100%}
+        .emb__res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;max-height:320px;overflow:auto;
+          border-radius:16px;border:1px solid var(--line);background:#14101d;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+        .emb__res li{margin:0;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.3;color:var(--ink)}
+        .emb__res li small{display:block;color:var(--mid);font-size:12.5px}
+        .emb__res li[aria-selected=true],.emb__res li:hover{background:rgba(255,158,31,.12)}
+        .emb__opts{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px;font-size:14px;color:var(--soft)}
+        .emb__opts select{margin-left:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#14101d;color:var(--ink);font:inherit}
+        .emb__prev{margin:0 0 16px}
+        .emb__code{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,5,11,.7);color:#ffd9a8;
+          font:12.5px/1.5 'IBM Plex Mono',ui-monospace,monospace;resize:vertical}
+        .ss-static .emb__row{display:flex;align-items:center;gap:12px;margin:10px 0 0}
+        .emb__copy{padding:11px 22px;font-size:15px}
+        .emb__ok{font-size:14px;color:var(--soft)}
+      </style>
+      <script>
+      (function () {
+        var ORIGIN = ${JSON.stringify(ORIGIN)};
+        var q = document.getElementById("emb-q"), res = document.getElementById("emb-res"), frame = document.getElementById("emb-frame");
+        var code = document.getElementById("emb-code"), th = document.getElementById("emb-theme"), hh = document.getElementById("emb-h");
+        var idx = null, cur = { key: ${JSON.stringify(SAMPLE)}, name: "University of Michigan-Ann Arbor", page: "/campus/university-of-michigan-ann-arbor" }, sel = -1, shown = [];
+        var PAGE = { campus: "/campus/", near: "/near/", eat: "/eat/" };
+        var from = new URLSearchParams(location.search).get("p");
+        function load() { if (idx) return Promise.resolve(idx); return fetch("/embed/index.json").then(function (r) { return r.json(); }).then(function (j) { idx = j; return j; }); }
+        function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+        function pick(r) {
+          cur = { key: r[0] + "/" + r[1], name: r[2], page: PAGE[r[0]] + r[1] };
+          q.value = r[2]; close(); update();
+        }
+        function close() { res.hidden = true; q.setAttribute("aria-expanded", "false"); sel = -1; }
+        function search() {
+          var t = norm(q.value); if (t.length < 2) return close();
+          load().then(function (ix) {
+            var words = t.split(" ");
+            shown = ix.filter(function (r) { var h = norm(r[2] + " " + r[3] + " " + r[5]); return words.every(function (w) { return h.indexOf(w) >= 0; }); })
+              .sort(function (a, b) { return (norm(a[2]).indexOf(t) === 0 ? 0 : 1) - (norm(b[2]).indexOf(t) === 0 ? 0 : 1) || b[4] - a[4] || a[2].length - b[2].length; }).slice(0, 12);
+            res.innerHTML = "";
+            shown.forEach(function (r, i) {
+              var li = document.createElement("li"); li.setAttribute("role", "option"); li.id = "emb-o" + i;
+              li.textContent = r[2]; var s = document.createElement("small"); s.textContent = r[3]; li.appendChild(s);
+              li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(r); });
+              res.appendChild(li);
+            });
+            if (!shown.length) { var li = document.createElement("li"); li.textContent = "No match. Try a shorter name."; res.appendChild(li); }
+            res.hidden = false; q.setAttribute("aria-expanded", "true");
+          });
+        }
+        q.addEventListener("input", search);
+        q.addEventListener("focus", load);
+        q.addEventListener("blur", function () { setTimeout(close, 120); });
+        q.addEventListener("keydown", function (e) {
+          if (res.hidden || !shown.length) return;
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault(); sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length;
+            [].forEach.call(res.children, function (li, i) { li.setAttribute("aria-selected", i === sel ? "true" : "false"); });
+            q.setAttribute("aria-activedescendant", "emb-o" + sel);
+          } else if (e.key === "Enter") { e.preventDefault(); pick(shown[Math.max(sel, 0)]); }
+          else if (e.key === "Escape") close();
+        });
+        function esc(s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+        function update() {
+          var src = ORIGIN + "/embed/" + cur.key + (th.value ? "?theme=" + th.value : "");
+          frame.src = src.replace(ORIGIN, "");
+          frame.style.height = hh.value + "px";
+          code.value = '<iframe src="' + src + '" title="Places to eat near ' + esc(cur.name) + '" width="100%" height="' + hh.value +
+            '" style="border:0;border-radius:16px;max-width:900px" loading="lazy"></iframe>\\n' +
+            '<p style="margin:6px 0 0;font-size:13px">Map by <a href="' + ORIGIN + cur.page + '">SavorScout</a></p>';
+        }
+        th.addEventListener("change", update); hh.addEventListener("change", update);
+        document.getElementById("emb-copy").addEventListener("click", function () {
+          var ok = document.getElementById("emb-ok");
+          (navigator.clipboard ? navigator.clipboard.writeText(code.value) : Promise.reject()).then(function () { ok.textContent = "Copied. Paste it into your page."; },
+            function () { code.select(); ok.textContent = "Press Ctrl+C (or Cmd+C) to copy."; });
+        });
+        if (from && /^(campus|near|eat)\\/[a-z0-9-]+$/.test(from)) {
+          load().then(function (ix) { var r = ix.find(function (x) { return x[0] + "/" + x[1] === from; }); if (r) pick(r); });
+        }
+        update();
+      })();
+      </script>
+
+      <h2>Where it works</h2>
+      <p>Anywhere that accepts an embed or HTML: WordPress (Custom HTML block), Squarespace (Code block), Wix (Embed code), Webflow (Embed), Ghost (HTML card), Notion (paste the map link, then choose Embed), Google Sites (Embed, By URL) and plain HTML. On a site that only takes a link, the map link opens on its own.</p>
+      <ul>
+        <li><strong>Student papers and campus groups</strong>: where to eat near campus, for orientation guides and visit-day pages.</li>
+        <li><strong>Hotels, venues and event pages</strong>: food within walking distance of a stadium, a convention center or a hospital.</li>
+        <li><strong>Newsletters and local blogs</strong>: a city-center map beside your own picks.</li>
+      </ul>
+
+      <h2>What's on the map</h2>
+      <p>The 50 closest places to eat, with the walk to each, grouped into coffee and sweets, quick bites, world food, and American and grill spots, which readers can filter. Tap a place to open it in Google Maps. The rings mark a 5-, 10- and 20-minute walk. The places come from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> open data, the same counts as our <a href="/data/">open dataset</a>, and the map updates when we refresh the data.</p>
+      <p>The map loads only from savorscout.net: no ads, no cookies, no tracking scripts, nothing from other companies. The code includes a short credit line under the map, linking to the place's page on SavorScout. It's appreciated, not required.</p>
+
+      <h2>Questions</h2>
+      <div class="faq">
+        <h3>Is it free?</h3>
+        <p>Yes, for any site, personal or commercial. There's no key and no limit.</p>
+        <h3>My place isn't listed. Can I add it?</h3>
+        <p>The map covers every US college campus on SavorScout, ${VENUES.length.toLocaleString("en-US")} venues and the 1,000 largest cities. Tell us what you'd like added through the <a href="/about/">about page</a>.</p>
+        <h3>Can I change the colors?</h3>
+        <p>Add <code>&amp;accent=</code> and a hex color to the map link (for example <code>?accent=00539b</code> for your school blue), <code>?theme=light</code> or <code>?theme=dark</code> to fix the theme, or <code>?bg=transparent</code> to let your page show through.</p>
+      </div>
+      <hr>
+      <p><a href="/data/">Open data</a> &middot; <a href="/campus/">Restaurants near every campus</a> &middot; <a href="/near/">Stadiums, airports &amp; more</a></p>
+`;
+
+const ld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "SavorScout embeddable food map",
+      url,
+      description: desc,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@type": "Organization", name: "SavorScout", url: `${ORIGIN}/` },
+    },
+    breadcrumb(trail),
+  ],
+});
+fs.writeFileSync(path.join(OUT, "index.html"), render(shell, { title, desc, url, body, ld, who: WHO }));
+emit("embed", [{ loc: url, pri: "0.7", freq: "monthly" }]);
+console.log(`${WHO}: ${index.length} maps (${index.filter((r) => r[0] === "campus").length} campuses, ${index.filter((r) => r[0] === "near").length} venues, ${index.filter((r) => r[0] === "eat").length} cities)`);

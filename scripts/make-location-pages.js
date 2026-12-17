@@ -41,7 +41,9 @@ const {
 const WHO = "make-location-pages";
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
 const STATES = require("./data/states");
-const { spotsFor, spotsHtml, spotsLd } = require("./lib/nearby");
+const { spotsFor, spotsHtml, spotsLd, embedHtml } = require("./lib/nearby");
+/* Cities with a map on /embed/ (city-places.json, from fetch-nearby-places.py). */
+const EMBEDDABLE = new Set(Object.keys(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "data", "city-places.json"), "utf8")).pages));
 const { GROUP_ENABLED } = require("./lib/features");
 const { sceneFor, sceneHtml, cityCampusesHtml, ranksHtml, faq, withFaq, cravingsHtml, openNowHtml, leaders, inline,
   listSentence } = require("./lib/scene");
@@ -344,7 +346,7 @@ function page(shell, city) {
     from: `central ${name}`,
     appLink: app,
     ctaText: `Ask Savor Scout in ${name}`,
-  });
+  }) + (nearby && nearby.length && EMBEDDABLE.has(slug) ? embedHtml(`eat/${slug}`) : "");
   const list = spotsLd(nearby, `Places to eat in ${place}`);
   const qa = faq({ name, near: `in ${name}`, sc, spots: nearby, extra: askedQa(pagePath, { near: `in ${name}`, sc }) });
 

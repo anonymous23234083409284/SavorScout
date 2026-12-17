@@ -425,7 +425,7 @@ function page(c) {
       <p><a class="cta" href="${appLink}">Find somewhere to eat near ${esc(shortName)} &rarr;</a></p>
 ${dir ? directoryHtml(dir, {
   who: shortName, from: c.at || "the campus",
-  appLink, ctaText: `Ask Savor Scout near ${shortName}`,
+  appLink, ctaText: `Ask Savor Scout near ${shortName}`, embed: `campus/${c.s}`,
 }) : spotsHtml(spots, {
   heading: `A few places to eat near ${shortName}`,
   from: "campus",

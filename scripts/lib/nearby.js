@@ -138,7 +138,7 @@ const milesWord = (r) => (r === 1 ? "a mile" : `${r} miles`);
    heading says the list is the closest ones. */
 /* `heading` and `intro` replace the defaults for a list that is not simply
    the closest places (an airport's, which keeps only a few from the terminals). */
-function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = DIR.max, route = "a walk", heading: head, intro,
+function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = DIR.max, route = "a walk", heading: head, intro, embed,
   month = (dir && dir.month) || dataMonth(DIR.source) }) {
   if (!dir) return "";
   const { rows, n, r } = dir;
@@ -167,7 +167,15 @@ ${shown.map((g) => `      <h3>${esc(g.title)} <span class="band">· ${esc(g.sub)
         Listings from <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data
         (${month}), open places with a street address only. Hours and openings change, so check before
         you go. Want one picked for what you're craving instead? <a href="${appLink}">${esc(ctaText)}</a>.
-      </p>`;
+      </p>${embed ? embedHtml(embed) : ""}`;
 }
 
-module.exports = { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, mapsLink };
+/* The "put this on your site" line under a place list: a free map of the same
+   places for a club, a paper or a hotel page (see make-embed.js). */
+function embedHtml(key) {
+  return `
+      <p class="embed-cta"><a href="/embed/?p=${key}">Embed this map</a> <span>Free for your site, one paste</span></p>`;
+}
+
+module.exports = {
+  embedHtml, spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, mapsLink };

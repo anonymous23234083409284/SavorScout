@@ -250,7 +250,7 @@ American Community Survey 5-year), which are public domain.
 
 - Places: every place in the Overture Maps places release ${RELEASE} whose
   basic category is restaurant, casual eatery, fast-food restaurant or café,
-  with an Overture confidence of 0.5 or more (0.85 when its operating status
+  with an Overture confidence of 0.7 or more (0.85 when its operating status
   is unknown), and not marked closed. Grocery stores, bars and caterers are
   not in those categories. Places whose map pin sits far from their own
   address's ZIP code are dropped as misplaced.
@@ -390,6 +390,7 @@ ${top.map((r) => rankRow(r, maxH)).join("\n")}
         <li class="card"><a href="/data/README.md">README.md</a><span class="meta">Every column explained, method, license</span></li>
         <li class="card"><a href="/data/datapackage.json">datapackage.json</a><span class="meta">Frictionless Data descriptor with column types</span></li>
       </ul>
+      <p>Want a map instead of a spreadsheet? <a href="/embed/">Embed a free map</a> of the places to eat around any campus or venue on your own site.</p>
       <p>Each campus row carries its IPEDS <code>unitid</code>, so it joins directly to federal college data (enrollment, cost, graduation rates). Each row also links to the SavorScout page that lists the places themselves.</p>
 
       <h2>License and how to credit</h2>
@@ -401,7 +402,7 @@ ${top.map((r) => rankRow(r, maxH)).join("\n")}
 
       <h2>How it was counted</h2>
       <ul>
-        <li><strong>Places</strong> are the restaurants, casual eateries, fast-food places and cafés in the Overture Maps places release ${esc(RELEASE)} (${esc(MONTH)}), with Overture's confidence score of 0.5 or more and not marked closed. Grocery stores, bars and caterers are not counted.</li>
+        <li><strong>Places</strong> are the restaurants, casual eateries, fast-food places and cafés in the Overture Maps places release ${esc(RELEASE)} (${esc(MONTH)}), with Overture's confidence score of 0.7 or more and not marked closed. Grocery stores, bars and caterers are not counted.</li>
         <li><strong>Chains</strong> are places with a brand in the data, or whose name appears 15 or more times across the US.</li>
         <li><strong>Distances</strong> are straight lines from the campus point. Half a mile is about a 10-minute walk; a real walk is longer where streets don't run straight.</li>
         <li><strong>Campus points</strong> are the federal IPEDS coordinates, corrected by hand where that point sits off the main campus. Online-only schools and district offices are left out.</li>

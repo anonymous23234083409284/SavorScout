@@ -148,6 +148,11 @@ const STYLE = `
   .ss-static .cta{display:inline-flex;align-items:center;gap:8px;margin:6px 0;padding:13px 24px;border-radius:999px;border:0;
     background:var(--hot);color:var(--void);font-weight:700;box-shadow:0 6px 24px rgba(255,95,31,.3)}
   .ss-static .cta:hover{filter:brightness(1.06)}
+  .ss-static .embed-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--soft);margin:4px 0 16px}
+  .ss-static .embed-cta a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-warm);
+    background:rgba(255,158,31,.08);color:#ffd9a8;font-weight:600}
+  .ss-static .embed-cta a::before{content:"</>";font:600 12px 'IBM Plex Mono',ui-monospace,monospace;color:var(--saffron)}
+  .ss-static .embed-cta a:hover{background:rgba(255,158,31,.16);border-color:var(--link)}
   .ss-static .note{font-size:14.5px;line-height:1.55;color:var(--soft);background:rgba(255,255,255,.03);border:1px solid var(--line);
     border-radius:12px;padding:12px 16px;margin:16px 0}
   .ss-static .qa{font-size:18px;line-height:1.55;color:var(--ink);background:rgba(255,158,31,.07);

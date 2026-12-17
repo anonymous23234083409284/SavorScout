@@ -323,6 +323,21 @@ function headSwaps({ title, desc, url }) {
     [/(<meta name="twitter:title" content=")[^"]*(")/i, `$1${esc(title)}$2`],
     [/(<meta name="twitter:description" content=")[^"]*(")/i, `$1${esc(desc)}$2`],
     [/(<link rel="canonical" href=")[^"]*(")/i, `$1${url}$2`],
+    ...cardImage(url, title),
+  ];
+}
+
+/* A campus page's link preview is that campus's food card (make-cards.js
+   draws it into build/card/og/<slug>.jpg and stops the build if one is missing). */
+function cardImage(url, title) {
+  const m = String(url).match(/\/campus\/([a-z0-9-]{3,})$/);
+  if (!m) return [];
+  const img = `${ORIGIN}/card/og/${m[1]}.jpg`;
+  return [
+    [/(<meta property="og:image" content=")[^"]*(")/i, `$1${img}$2`],
+    [/(<meta property="og:image:secure_url" content=")[^"]*(")/i, `$1${img}$2`],
+    [/(<meta name="twitter:image" content=")[^"]*(")/i, `$1${img}$2`],
+    [/(<meta property="og:image:alt" content=")[^"]*(")/i, `$1${esc(`Campus food card: ${title}`)}$2`],
   ];
 }
 
@@ -426,7 +441,7 @@ ${near ? `          <input type="hidden" name="near" value="${esc(near)}">\n` : 
 const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 function shareHtml(url, title) {
   const u = encodeURIComponent(url), t = encodeURIComponent(title);
-  const cm = url.match(/\/campus\/([a-z0-9-]+)$/);
+  const cm = url.match(/\/campus\/([a-z0-9-]{3,})$/);
   const slug = cm && cm[1];
   const snippet = slug ? esc(`<iframe src="${ORIGIN}/embed/card/${slug}" title="Campus food card" loading="lazy" style="width:100%;max-width:600px;aspect-ratio:1200/630;border:0;border-radius:14px"></iframe>\n<p style="margin:6px 0 0;font-size:13px">Card by <a href="${url}">SavorScout</a></p>`) : "";
   const card = slug ? `

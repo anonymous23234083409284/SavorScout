@@ -70,6 +70,7 @@ function cravings(p) {
 const outDir = path.join(BUILD, "card", "d");
 fs.mkdirSync(outDir, { recursive: true });
 let n = 0;
+const cards = [];
 for (const c of CAMPUSES) {
   const f = path.join(BUILD, "embed", "d", "campus", `${c.s}.json`);
   if (!fs.existsSync(f) || !RANK[c.s]) continue;
@@ -79,8 +80,36 @@ for (const c of CAMPUSES) {
     u: e.u, cr: cravings(e.p || []), pts: ART[c.s] || [],
   };
   fs.writeFileSync(path.join(outDir, `${c.s}.json`), JSON.stringify(d));
+  cards.push([c.s, d]);
   n++;
 }
-for (const f of ["card.js", "frame.html"]) fs.copyFileSync(path.join(__dirname, "card", f), path.join(BUILD, "card", f));
+const CARD = path.join(__dirname, "card");
+fs.writeFileSync(path.join(BUILD, "card", "card.js"),
+  fs.readFileSync(path.join(CARD, "draw.js"), "utf8") + "\n" + fs.readFileSync(path.join(CARD, "card.js"), "utf8"));
+fs.copyFileSync(path.join(CARD, "frame.html"), path.join(BUILD, "card", "frame.html"));
 if (n < 1700) { console.error(`${WHO}: only ${n} campus cards, expected about 1,735`); process.exit(1); }
 console.log(`${WHO}: ${n} campus cards`);
+
+/* Link previews: each campus card as a 1200x630 JPEG, so a campus link pasted
+   in a chat unfolds into that campus's card. */
+const { createCanvas, GlobalFonts } = require("@napi-rs/canvas");
+const FONTS = path.dirname(require.resolve("@fontsource/space-grotesk/package.json"));
+for (const w of [400, 500, 600, 700]) {
+  GlobalFonts.register(fs.readFileSync(path.join(FONTS, "files", `space-grotesk-latin-${w}-normal.woff2`)), "Space Grotesk");
+}
+const draw = require("./card/draw");
+const ogDir = path.join(BUILD, "card", "og");
+fs.mkdirSync(ogDir, { recursive: true });
+const t0 = Date.now();
+let bytes = 0;
+for (const [slug, d] of cards) {
+  const c = createCanvas(1200, 630);
+  draw.wide(c, d);
+  const buf = c.toBuffer("image/jpeg", 82);
+  bytes += buf.length;
+  fs.writeFileSync(path.join(ogDir, `${slug}.jpg`), buf);
+}
+const html = fs.readdirSync(path.join(BUILD, "campus")).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)).filter((s) => s.length > 2 && s !== "index");
+const missing = html.filter((s) => !fs.existsSync(path.join(ogDir, `${s}.jpg`)));
+if (missing.length) { console.error(`${WHO}: campus pages with no card image: ${missing.slice(0, 5).join(", ")}`); process.exit(1); }
+console.log(`${WHO}: ${cards.length} link-preview images, ${(bytes / 1e6).toFixed(0)} MB, ${((Date.now() - t0) / 1000).toFixed(0)}s`);

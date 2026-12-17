@@ -99,14 +99,15 @@ const body = `      ${crumbHtml(trail)}
       <div class="emb">
         <label class="emb__lab" for="emb-q">Which place?</label>
         <div class="emb__find">
-          <input id="emb-q" class="ss-find__q" type="search" autocomplete="off" placeholder="A college, stadium, airport, hospital or city" aria-controls="emb-res" aria-expanded="false">
+          <input id="emb-q" class="ss-find__q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="A college, stadium, airport, hospital or city" aria-controls="emb-res" aria-expanded="false">
           <ul id="emb-res" class="emb__res" role="listbox" hidden></ul>
         </div>
         <div class="emb__opts">
-          <label>Theme <select id="emb-theme"><option value="">Match the reader</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
-          <label>Height <select id="emb-h"><option value="440">Short</option><option value="560" selected>Medium</option><option value="680">Tall</option></select></label>
+          <div class="seg" id="emb-theme" role="radiogroup" aria-label="Theme"><span class="seg__l">Theme</span><button type="button" role="radio" data-v="" aria-checked="true">Auto</button><button type="button" role="radio" data-v="dark" aria-checked="false">Dark</button><button type="button" role="radio" data-v="light" aria-checked="false">Light</button></div>
+          <div class="seg" id="emb-h" role="radiogroup" aria-label="Height"><span class="seg__l">Height</span><button type="button" role="radio" data-v="440" aria-checked="false">Short</button><button type="button" role="radio" data-v="560" aria-checked="true">Medium</button><button type="button" role="radio" data-v="680" aria-checked="false">Tall</button></div>
+          <div class="seg" id="emb-w" role="radiogroup" aria-label="Preview width"><span class="seg__l">Preview</span><button type="button" role="radio" data-v="390" aria-checked="false">Phone</button><button type="button" role="radio" data-v="640" aria-checked="false">Column</button><button type="button" role="radio" data-v="" aria-checked="true">Full</button></div>
         </div>
-        <div class="emb__prev"><iframe id="emb-frame" src="/embed/${SAMPLE}" title="Map preview" loading="lazy" style="width:100%;height:560px;border:0;border-radius:16px"></iframe></div>
+        <div class="emb__prev" id="emb-prev"><iframe id="emb-frame" src="/embed/${SAMPLE}" title="Map preview" loading="lazy" style="width:100%;height:560px;border:0;border-radius:16px"></iframe></div>
         <label class="emb__lab" for="emb-code">Copy this into your page</label>
         <textarea id="emb-code" class="emb__code" rows="5" readonly spellcheck="false"></textarea>
         <p class="emb__row"><button id="emb-copy" class="ss-btn emb__copy" type="button">Copy code</button><span id="emb-ok" class="emb__ok" role="status"></span></p>
@@ -117,14 +118,24 @@ const body = `      ${crumbHtml(trail)}
         .emb__lab{display:block;margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
         .emb__find{position:relative;margin:0 0 12px}
         .emb__find .ss-find__q{width:100%}
-        .emb__res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;max-height:320px;overflow:auto;
+        .emb__res{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:5;list-style:none;margin:0;padding:6px;overflow:hidden;
           border-radius:16px;border:1px solid var(--line);background:#14101d;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-        .emb__res li{margin:0;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.3;color:var(--ink)}
-        .emb__res li small{display:block;color:var(--mid);font-size:12.5px}
+        .emb__res li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;margin:0;padding:10px 12px;border-radius:12px;cursor:pointer;
+          font-size:15px;line-height:1.3;color:var(--ink)}
+        .emb__res li .k{grid-row:span 2;align-self:center;min-width:64px;text-align:center;padding:3px 9px;border-radius:999px;font:600 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;
+          color:#ffd9a8;background:rgba(255,158,31,.12);border:1px solid rgba(255,158,31,.25)}
+        .emb__res li .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .emb__res li small{display:block;color:var(--mid);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .emb__res li.none{display:block;color:var(--soft);cursor:default}
         .emb__res li[aria-selected=true],.emb__res li:hover{background:rgba(255,158,31,.12)}
-        .emb__opts{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px;font-size:14px;color:var(--soft)}
-        .emb__opts select{margin-left:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#14101d;color:var(--ink);font:inherit}
-        .emb__prev{margin:0 0 16px}
+        .emb__opts{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 16px}
+        .seg{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(7,5,11,.55)}
+        .seg__l{padding:0 8px 0 10px;font:500 12.5px 'IBM Plex Mono',ui-monospace,monospace;color:var(--mid)}
+        .seg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:500 14px inherit;font-family:inherit;cursor:pointer}
+        .seg button:hover{color:var(--ink)}
+        .seg button[aria-checked=true]{background:var(--hot);color:var(--void);font-weight:700;box-shadow:0 4px 16px rgba(255,95,31,.3)}
+        .seg button:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+        .emb__prev{margin:0 auto 16px;max-width:100%;transition:width .3s ease}
         .emb__code{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,5,11,.7);color:#ffd9a8;
           font:12.5px/1.5 'IBM Plex Mono',ui-monospace,monospace;resize:vertical}
         .ss-static .emb__row{display:flex;align-items:center;gap:12px;margin:10px 0 0}
@@ -135,7 +146,21 @@ const body = `      ${crumbHtml(trail)}
       (function () {
         var ORIGIN = ${JSON.stringify(ORIGIN)};
         var q = document.getElementById("emb-q"), res = document.getElementById("emb-res"), frame = document.getElementById("emb-frame");
-        var code = document.getElementById("emb-code"), th = document.getElementById("emb-theme"), hh = document.getElementById("emb-h");
+        /* Segmented controls: one pressed button per group, its data-v the value. */
+        function seg(id) {
+          var g = document.getElementById(id), o = { value: "" };
+          var bs = [].slice.call(g.querySelectorAll("button"));
+          bs.forEach(function (b) {
+            if (b.getAttribute("aria-checked") === "true") o.value = b.dataset.v;
+            b.addEventListener("click", function () {
+              bs.forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+              o.value = b.dataset.v; update();
+            });
+          });
+          return o;
+        }
+        var code = document.getElementById("emb-code"), th = seg("emb-theme"), hh = seg("emb-h"), pw = seg("emb-w");
+        var prev = document.getElementById("emb-prev"), KIND = { campus: "Campus", near: "Venue", eat: "City" };
         var idx = null, cur = { key: ${JSON.stringify(SAMPLE)}, name: "University of Michigan-Ann Arbor", page: "/campus/university-of-michigan-ann-arbor" }, sel = -1, shown = [];
         var PAGE = { campus: "/campus/", near: "/near/", eat: "/eat/" };
         var from = new URLSearchParams(location.search).get("p");
@@ -151,15 +176,18 @@ const body = `      ${crumbHtml(trail)}
           load().then(function (ix) {
             var words = t.split(" ");
             shown = ix.filter(function (r) { var h = norm(r[2] + " " + r[3] + " " + r[5]); return words.every(function (w) { return h.indexOf(w) >= 0; }); })
-              .sort(function (a, b) { return (norm(a[2]).indexOf(t) === 0 ? 0 : 1) - (norm(b[2]).indexOf(t) === 0 ? 0 : 1) || b[4] - a[4] || a[2].length - b[2].length; }).slice(0, 12);
+              .sort(function (a, b) { return (norm(a[2]).indexOf(t) === 0 ? 0 : 1) - (norm(b[2]).indexOf(t) === 0 ? 0 : 1) || b[4] - a[4] || a[2].length - b[2].length; }).slice(0, 7);
             res.innerHTML = "";
             shown.forEach(function (r, i) {
               var li = document.createElement("li"); li.setAttribute("role", "option"); li.id = "emb-o" + i;
-              li.textContent = r[2]; var s = document.createElement("small"); s.textContent = r[3]; li.appendChild(s);
+              var k = document.createElement("span"); k.className = "k"; k.textContent = KIND[r[0]];
+              var n = document.createElement("span"); n.className = "n"; n.textContent = r[2];
+              var s = document.createElement("small"); s.textContent = r[3];
+              li.appendChild(k); li.appendChild(n); li.appendChild(s);
               li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(r); });
               res.appendChild(li);
             });
-            if (!shown.length) { var li = document.createElement("li"); li.textContent = "No match. Try a shorter name."; res.appendChild(li); }
+            if (!shown.length) { var li = document.createElement("li"); li.className = "none"; li.textContent = "No match. Try a shorter name."; res.appendChild(li); }
             res.hidden = false; q.setAttribute("aria-expanded", "true");
           });
         }
@@ -180,11 +208,11 @@ const body = `      ${crumbHtml(trail)}
           var src = ORIGIN + "/embed/" + cur.key + (th.value ? "?theme=" + th.value : "");
           frame.src = src.replace(ORIGIN, "");
           frame.style.height = hh.value + "px";
+          prev.style.width = pw.value ? pw.value + "px" : "100%";
           code.value = '<iframe src="' + src + '" title="Places to eat near ' + esc(cur.name) + '" width="100%" height="' + hh.value +
             '" style="border:0;border-radius:16px;max-width:900px" loading="lazy"></iframe>\\n' +
             '<p style="margin:6px 0 0;font-size:13px">Map by <a href="' + ORIGIN + cur.page + '">SavorScout</a></p>';
         }
-        th.addEventListener("change", update); hh.addEventListener("change", update);
         document.getElementById("emb-copy").addEventListener("click", function () {
           var ok = document.getElementById("emb-ok");
           (navigator.clipboard ? navigator.clipboard.writeText(code.value) : Promise.reject()).then(function () { ok.textContent = "Copied. Paste it into your page."; },

@@ -63,23 +63,27 @@ h1{margin:0;font-size:17px;line-height:1.2;font-weight:700;color:var(--ink);lett
 .map{position:relative;border-bottom:1px solid var(--line);overflow:hidden;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) calc(var(--glow)*14%),transparent),transparent),var(--bg2)}
 .map svg{display:block;width:100%;height:100%}
-@container app (max-width:599px){ .map{height:min(46vh,260px)} }
+@container app (max-width:599px){ .map{height:min(40vh,240px)} }
 .map .tip{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);max-width:calc(100% - 24px);padding:6px 11px;border-radius:999px;
   background:var(--bg);border:1px solid var(--line);color:var(--ink);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .15s}
 .map .tip.on{opacity:1}
 
 .side{min-height:0;display:flex;flex-direction:column}
-.chips{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);flex:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
   background:var(--panel);font-size:12.5px;color:var(--soft);cursor:pointer;white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--c, var(--accent)) 60%,transparent);
   background:color-mix(in srgb,var(--c, var(--accent)) 14%,transparent)}
 .chip:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-.list{list-style:none;margin:0;padding:4px 0;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin}
+.list{list-style:none;margin:0;padding:4px 0 18px;overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain;
+  scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.list::-webkit-scrollbar{display:none}
+.list.end{-webkit-mask-image:none}
+.chip b{font-weight:600;color:var(--mid);font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true] b{color:inherit;opacity:.75}
 .row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 14px;text-decoration:none;
   border-left:2px solid transparent}
 .row:hover,.row.on{background:var(--panel);border-left-color:var(--c)}
@@ -143,16 +147,16 @@ h1{margin:0;font-size:17px;line-height:1.2;font-weight:700;color:var(--ink);lett
   if (!demo && !/^(campus|near|eat)\/[a-z0-9-]+$/.test(key)) return fail("This map link is missing its place.");
 
   var GROUPS = [
-    { id: "cafe", name: "Coffee & sweets", c: "var(--c1)",
+    { id: "cafe", name: "Cafés & sweets", short: "Cafés", c: "var(--c1)",
       re: /coffee|\bcaf[eé]\b|bakery|dessert|ice cream|donut|bagel|chocolate|frozen yogurt|shaved ice|cupcake|gelato|pretzel|\btea\b|bubble tea|juice|smoothie|açaí|acai|pie shop|crepe|pancake|waffle/i },
-    { id: "quick", name: "Quick bites", c: "var(--c2)",
+    { id: "quick", name: "Quick bites", short: "Quick bites", c: "var(--c2)",
       re: /pizza|burger|sandwich|deli|chicken|wings|hot dog|taco|cheesesteak|fast|poke|salad|soup|falafel|kebab|fish & chips|food truck|hawaiian/i },
-    { id: "world", name: "World food", c: "var(--c3)",
+    { id: "world", name: "World food", short: "World", c: "var(--c3)",
       re: /mexican|tex-mex|chinese|japanese|sushi|ramen|thai|indian|korean|vietnamese|asian|mediterranean|greek|middle eastern|lebanese|turkish|persian|caribbean|jamaican|cuban|latin|peruvian|salvadoran|brazilian|colombian|dominican|puerto rican|venezuelan|honduran|ethiopian|african|nigerian|filipino|taiwanese|dim sum|dumpling|nepal|pakistan|afghan|halal|french|italian|spanish|tapas|german|polish|european|portuguese|argentin|ecuador|guatemal|nicaragu|moroccan|syrian|burmese|cambodian|indonesian|malaysian|mongolian|haitian|kosher|irish|british|belgian/i },
-    { id: "sit", name: "American & grills", c: "var(--c4)",
+    { id: "sit", name: "American & grills", short: "American", c: "var(--c4)",
       re: /american|bar & grill|grill|barbecue|bbq|steak|seafood|diner|breakfast|brunch|southern|soul|cajun|comfort|gastropub|bistro|buffet|cafeteria|vegetarian|vegan|health|gluten/i },
   ];
-  var OTHER = { id: "other", name: "Other", c: "var(--c5)" };
+  var OTHER = { id: "other", name: "Other", short: "Other", c: "var(--c5)" };
   function groupOf(label) {
     for (var i = 0; i < GROUPS.length; i++) if (label && GROUPS[i].re.test(label)) return GROUPS[i];
     return OTHER;
@@ -271,8 +275,8 @@ h1{margin:0;font-size:17px;line-height:1.2;font-weight:700;color:var(--ink);lett
     var chips = el("div", { class: "chips", role: "toolbar", "aria-label": "Filter by kind of food" });
     var all = [{ id: "all", name: "All", c: "" }].concat(GROUPS, [OTHER]).filter(function (g) { return g.id === "all" || counts[g.id]; });
     all.forEach(function (g) {
-      var b = el("button", { class: "chip", type: "button", "aria-pressed": g.id === "all" ? "true" : "false", style: g.c ? "--c:" + g.c : "" },
-        [g.c ? el("i", {}) : null, document.createTextNode(g.name + " " + (g.id === "all" ? places.length : counts[g.id]))]);
+      var b = el("button", { class: "chip", type: "button", title: g.name, "aria-pressed": g.id === "all" ? "true" : "false", style: g.c ? "--c:" + g.c : "" },
+        [g.c ? el("i", {}) : null, document.createTextNode((g.short || g.name) + " "), el("b", { text: String(g.id === "all" ? places.length : counts[g.id]) })]);
       b.addEventListener("click", function () {
         active = g.id;
         chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
@@ -312,12 +316,15 @@ h1{margin:0;font-size:17px;line-height:1.2;font-weight:700;color:var(--ink);lett
     ]);
 
     var side = el("div", { class: "side" }, [places.length ? chips : null, list]);
+    function edge() { list.classList.toggle("end", list.scrollTop + list.clientHeight >= list.scrollHeight - 4); }
+    list.addEventListener("scroll", edge, { passive: true });
     var app = document.getElementById("app");
     app.innerHTML = "";
     app.appendChild(hd);
     app.appendChild(el("div", { class: "bd" }, [map, side]));
     app.appendChild(ft);
 
+    requestAnimationFrame(edge);
     var cur = -1;
     function focus(i, scroll) {
       if (cur >= 0 && dots[cur]) { dots[cur].c.setAttribute("r", 2.6); rows[cur].a.classList.remove("on"); }
@@ -339,6 +346,7 @@ h1{margin:0;font-size:17px;line-height:1.2;font-weight:700;color:var(--ink);lett
         dots[p.i].g.style.display = on ? "" : "none";
       });
       list.scrollTop = 0;
+      edge();
     }
 
     /* Tell a host page that wants to size the frame how tall it would like to be. */

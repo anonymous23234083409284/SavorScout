@@ -96,7 +96,7 @@ function build(F) {
     for (const x of out.sort((a, b) => b.score - a.score)) {
       if (x.l && seen.has(x.l)) continue;
       if (x.l) seen.add(x.l);
-      picked.push({ t: x.t, hi: x.hi });
+      picked.push(x.l ? { t: x.t, hi: x.hi, l: x.l } : { t: x.t, hi: x.hi });
       if (picked.length === 4) break;
     }
     return picked;

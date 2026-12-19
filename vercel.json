@@ -196,6 +196,20 @@
       }
     },
     {
+      "src": "^/scouts/$",
+      "status": 308,
+      "headers": {
+        "Location": "/scouts"
+      }
+    },
+    {
+      "src": "^/scouts/([A-Za-z0-9_]{3,24})/$",
+      "status": 308,
+      "headers": {
+        "Location": "/scouts/$1"
+      }
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -316,6 +330,19 @@
     {
       "src": "^/rankings/([^/]+)$",
       "dest": "/rankings/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/scouts$",
+      "dest": "/scouts/index.html",
+      "check": true
+    },
+    {
+      "src": "^/scouts/([A-Za-z0-9_]{3,24})$",
+      "dest": "/scouts/profile.html",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      },
       "check": true
     },
     {

@@ -72,8 +72,31 @@ function cravings(p) {
   return got.sort((a, b) => a[3] - b[3]).slice(0, 4).map(([a, b, c]) => [a, b, c]);
 }
 
-const FACTS = require("./lib/card-facts").build(
-  JSON.parse(fs.readFileSync(path.join(__dirname, "data", "campus-facts.json"), "utf8")).pages);
+const CF = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "campus-facts.json"), "utf8")).pages;
+const FACTS = require("./lib/card-facts").build(CF);
+
+/* Scout Facts: one numbered food trivia per slide. A slide about a food type
+   gets trivia about that food; otherwise it is drawn from the foods this
+   campus actually has within a mile, plus the facts that fit anywhere. The
+   pick is fixed per campus (hashed from its slug) and never repeats on one card. */
+const TRIVIA = require("./data/food-trivia");
+const BY_TAG = {};
+for (const [num, tags, text] of TRIVIA) for (const tg of tags) (BY_TAG[tg] = BY_TAG[tg] || []).push([num, text]);
+function hash(str) { let h = 2166136261; for (let k = 0; k < str.length; k++) { h ^= str.charCodeAt(k); h = Math.imul(h, 16777619); } return h >>> 0; }
+function triviaFor(slug, facts) {
+  const kinds = Object.keys((CF[slug] || {}).k || {});
+  const near = new Map();
+  for (const tg of [...kinds, "*"]) for (const t of BY_TAG[tg] || []) near.set(t[0], t);
+  const used = new Set(), out = [];
+  for (let k = 0; k < Math.max(1, facts.length); k++) {
+    const l = facts[k] && facts[k].l;
+    let pool = (BY_TAG[l] || []).filter((t) => !used.has(t[0]));
+    if (!pool.length) pool = [...near.values()].filter((t) => !used.has(t[0]));
+    const pick = pool[hash(`${slug}:${k}`) % pool.length];
+    used.add(pick[0]); out.push(pick);
+  }
+  return out;
+}
 const DS = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "dataset.json"), "utf8")).pages.campus;
 const STATES = require("./data/states");
 const stateName = (ab) => { for (const [k, v] of Object.entries(STATES)) { if (k.toUpperCase() === ab) return v.name || v; if (v && (v.ab === ab || v.abbr === ab || v.code === ab)) return v.name; } return ab; };
@@ -90,7 +113,9 @@ for (const c of CAMPUSES) {
     u: e.u, cr: cravings(e.p || []), pts: ART[c.s] || [],
   };
   const so = STATE_OF[c.s];
-  d.facts = FACTS(c.s, { ...so, stateName: stateName(so.st), street: DS[c.s] && DS[c.s].street[0] });
+  const facts = FACTS(c.s, { ...so, stateName: stateName(so.st), street: DS[c.s] && DS[c.s].street[0] });
+  d.tv = triviaFor(c.s, facts);
+  d.facts = facts.map(({ t, hi }) => ({ t, hi }));
   fs.writeFileSync(path.join(outDir, `${c.s}.json`), JSON.stringify(d));
   cards.push([c.s, d]);
   n++;

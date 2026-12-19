@@ -1,0 +1,60 @@
+# Once a week, reads the website of every place to eat within a mile of a
+# campus (scripts/data/deal-sources.json, about 63,000 sites) for student
+# discounts, buy-one-get-one and freebie offers and weekly specials, and
+# stores them for the Scouts deals feed. scripts/deals/crawl.py explains how
+# it stays light and polite: robots.txt first, at most three pages a site,
+# and "only if changed" requests, so unchanged pages aren't downloaded again.
+#
+# Needs one repository secret (Settings > Secrets and variables > Actions):
+#   SUPABASE_SERVICE_ROLE_KEY   Supabase > Project Settings > API Keys, the secret key
+# and backend/migrations/004_scouts.sql run once in the Supabase SQL editor.
+# Without the secret the run stops with a warning instead of failing.
+#
+# Scheduled workflows only run from the default branch, so this starts once it
+# is merged to main. Start one by hand from the Actions tab; a small "limit"
+# makes a quick test. GitHub pauses schedules after 60 days with no commits to
+# the repository; re-enable it from the Actions tab if that happens.
+name: Weekly deals check
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"   # Mondays 07:17 UTC (2:17 am in New York)
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Only check this many sites (blank for all)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deals-weekly
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install aiohttp
+        run: pip install aiohttp==3.13.5
+
+      - name: Check every site
+        env:
+          SUPABASE_URL: https://qbhvxvidajwxqqnghpmr.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::Add the SUPABASE_SERVICE_ROLE_KEY repository secret to turn on the weekly deals check."
+            exit 0
+          fi
+          python scripts/deals/crawl.py

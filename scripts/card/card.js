@@ -15,8 +15,8 @@ function fontReady() {
     .then(go).then(function () { return document.fonts.ready; });
 }
 function drawWide(canvas, d, i) { rr(canvas.getContext("2d")); wide(canvas, d, i); }
-function storyBlob(d, i) {
-  var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; rr(c.getContext("2d")); story(c, d, i);
+function storyBlob(d, i, o) {
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; rr(c.getContext("2d")); story(c, d, i, o);
   return new Promise(function (res) { c.toBlob(res, "image/png"); });
 }
 function fileName(slug) { return slug.slice(0, 60) + "-food-card.png"; }
@@ -24,18 +24,27 @@ function save(blob, slug) {
   var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName(slug);
   document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
-window.SSCard = { load: load, drawWide: drawWide, storyBlob: storyBlob, fontReady: fontReady };
+function drawStory(canvas, d, i, o) { rr(canvas.getContext("2d")); story(canvas, d, i, o); }
+window.SSCard = { load: load, drawWide: drawWide, drawStory: drawStory, storyBlob: storyBlob, fontReady: fontReady, save: save };
 
 /* Campus page: the share card, with one slide per food fact. */
 var box = document.querySelector("[data-card]");
 if (!box) return;
 var slug = box.getAttribute("data-card"), share = box.closest(".ss-share"), url = share.dataset.url;
-var cv = box.querySelector("canvas"), ok = share.querySelector(".ss-share__ok"), nav = share.querySelector(".ss-share__nav");
+var cv = box.querySelector("canvas"), ok = share.querySelector(".ss-share__ok"), nav = share.querySelector(".ss-share__nav"), tvEl = share.querySelector(".ss-share__tv");
 var idx = 0, D = null, blobs = {};
 function note(m){ if(!ok) return; ok.textContent=m; ok.classList.add("on"); setTimeout(function(){ok.classList.remove("on")},2400); }
 function show(i) {
   var n = Math.max(1, (D.facts || []).length); idx = (i + n) % n; drawWide(cv, D, idx);
-  cv.setAttribute("aria-label", "Food fact " + (idx + 1) + " of " + n + ": " + ((D.facts[idx] || {}).t || ""));
+  var tv = (D.tv || [])[idx];
+  cv.setAttribute("aria-label", "Food fact " + (idx + 1) + " of " + n + ": " + ((D.facts[idx] || {}).t || "") + (tv ? " Scout Fact #" + tv[0] + ": " + tv[1] : ""));
+  /* The Scout Fact again as text under the card, where the card is too small to read it (phones). */
+  if (tvEl && tv) {
+    var cap = document.createElement("span"), txt = document.createElement("span"), b = document.createElement("b");
+    cap.className = "ss-cap"; cap.setAttribute("aria-hidden", "true"); cap.textContent = "#" + tv[0];
+    b.textContent = "SCOUT FACT #" + tv[0]; txt.appendChild(b); txt.appendChild(document.createTextNode(tv[1]));
+    tvEl.replaceChildren(cap, txt); tvEl.hidden = false;
+  }
   if (nav) nav.querySelectorAll("[data-i]").forEach(function (b) { b.setAttribute("aria-current", +b.dataset.i === idx ? "true" : "false"); });
 }
 function blob(){ var k = idx; return blobs[k] || (blobs[k] = storyBlob(D, k)); }

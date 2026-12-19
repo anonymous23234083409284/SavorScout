@@ -208,6 +208,7 @@ def clean(r):
         "conf": r["conf"], "st": a["freeform"].strip(), "loc": (a.get("locality") or "").strip(),
         "reg": re.sub(r"^[A-Z]{2}-", "", (a.get("region") or "").strip()), "zip": (a.get("postcode") or "")[:5],
         "web": bool(r["web"]),
+        "url": next((w.strip() for w in (r["web"] or []) if w and w.strip()), None),
     }
 
 places = [p for p in map(clean, t) if p]
@@ -1036,3 +1037,56 @@ if want("campus-facts"):
                     close = [STORE_NO.sub("", pl["n"]).strip() or pl["n"], round(d, 2)]
         facts[c["s"]] = {"n": total, "ind": indep, "k": dict(kinds), "close": close}
     write("campus-facts", {"source": f"Overture Maps Foundation, places release {RELEASE}", "r": 1.0, "pages": facts})
+
+# Restaurant websites within a mile of each campus, for the weekly deals check
+# (scripts/deals/crawl.py). One entry per website, so a local chain with three
+# spots near campus is fetched once. Left out: sites shared by spots near more
+# than 15 campuses (national chains run national promos, not local ones), and
+# social, ordering, delivery and review pages, which are not the place's own site.
+if want("deal-sources"):
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    NOT_OWN_SITE = re.compile(r"(^|\.)(facebook|fb|instagram|twitter|x|tiktok|youtube|yelp|google|goo\.gl|g\.page|maps\.app|"
+                              r"doordash|ubereats|grubhub|postmates|seamless|slicelife|toasttab|clover|chownow|menufy|"
+                              r"beyondmenu|allmenus|menupages|zmenu|tripadvisor|opentable|resy|yellowpages|foursquare|"
+                              r"linktr|bit|tinyurl|order\.online|orderonline|square\.online|business\.site|"
+                              r"wikipedia|apple|bing|mapquest|nextdoor|groupon|"
+                              r"aidaform|jotform|typeform|wufoo|formstack|cognitoforms|surveymonkey|forms\.gle)\.", re.I)
+    TRACKING = re.compile(r"(?i)^(utm_\w+|fbclid|gclid|gbraid|wbraid|msclkid|yclid|y_source|mc_cid|mc_eid|_hs\w+)$")
+    PRIVATE = re.compile(r"(?i)token|key|auth|session|sid|sig|secret|passw|jwt|code|access|login")
+
+    def public_url(u):
+        """The address without ad tracking; a link carrying a token or key becomes the site's front page."""
+        p = urlsplit(u)
+        q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if not TRACKING.match(k)]
+        if any(PRIVATE.search(k) or v.startswith("eyJ") or len(v) > 40 for k, v in q):
+            return urlunsplit((p.scheme.lower(), p.netloc.lower(), "/", "", ""))
+        return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path or "/", urlencode(q), ""))
+
+    sites = {}
+    for c in campuses:
+        for d, pl in near(c["lat"], c["lng"], 1.0):
+            u = pl.get("url")
+            if not u:
+                continue
+            if not re.match(r"(?i)^https?://", u):
+                u = "http://" + u
+            try:
+                u = public_url(u)
+                host = (urlsplit(u).hostname or "").lower()
+            except ValueError:
+                continue
+            host = re.sub(r"^www\d?\.", "", host)
+            if not re.match(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$", host) \
+                    or NOT_OWN_SITE.search(host + "."):
+                continue
+            site = sites.setdefault(host, {"url": u, "names": Counter(), "campuses": set()})
+            site["names"][pl["n"]] += 1
+            site["campuses"].add(c["s"])
+    slugs = sorted({c for v in sites.values() for c in v["campuses"]})
+    at = {c: i for i, c in enumerate(slugs)}
+    rows = sorted([host, v["url"], v["names"].most_common(1)[0][0], sorted(at[c] for c in v["campuses"])]
+                  for host, v in sites.items() if len(v["campuses"]) <= 15)
+    print("deal sources", len(rows), "of", len(sites), "sites", file=sys.stderr)
+    # sites: [domain, url, name, [indexes into campuses]]
+    write("deal-sources", {"source": f"Overture Maps Foundation, places release {RELEASE}", "r": 1.0,
+                           "campuses": slugs, "sites": rows})

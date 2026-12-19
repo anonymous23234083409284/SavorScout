@@ -1,0 +1,37 @@
+# Once a day, checks the pages scouts submit as linking to SavorScout (one
+# verified link from a campus paper, newsletter or club site makes a Campus
+# Food Lead). New pages get up to five daily tries; verified ones are read
+# again every 30 days, so a link that comes down stops counting.
+# scripts/scouts/backlinks.py, Python standard library only.
+#
+# Needs the SUPABASE_SERVICE_ROLE_KEY repository secret (see deals-weekly.yml);
+# without it the run stops with a warning instead of failing. Scheduled
+# workflows only run from the default branch, so this starts once it is
+# merged to main.
+name: Daily Scout link check
+
+on:
+  schedule:
+    - cron: "41 13 * * *"   # 13:41 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check submitted links
+        env:
+          SUPABASE_URL: https://qbhvxvidajwxqqnghpmr.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::Add the SUPABASE_SERVICE_ROLE_KEY repository secret to turn on the daily link check."
+            exit 0
+          fi
+          python3 scripts/scouts/backlinks.py

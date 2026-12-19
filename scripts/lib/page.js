@@ -252,6 +252,24 @@ const STYLE = `
   .ss-share__arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
   .ss-share__arrow:hover{border-color:var(--link)}
   .ss-share__card{cursor:grab;touch-action:pan-y}
+  .ss-share__tv{display:flex;gap:12px;align-items:center;margin:12px 0 0;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.04);
+    border:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--ink)}
+  .ss-share__tv[hidden]{display:none}
+  .ss-share__tv b{display:block;font-size:11px;letter-spacing:.16em;color:var(--saffron);font-weight:700}
+  .ss-cap{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#170914;font-weight:800;font-size:13.5px;
+    background:radial-gradient(circle at 35% 30%,#fff6 0,#fff0 45%),linear-gradient(135deg,#ffc857,#ff5f1f 55%,#ff2e88);
+    box-shadow:0 0 0 3px rgba(255,200,87,.25),0 6px 16px -6px rgba(0,0,0,.7)}
+  @media (min-width:700px){.ss-share__tv{display:none}}
+  .ss-share__as{margin:10px 0 0;font-size:13.5px;color:var(--soft)}
+  .ss-share__as b{color:var(--saffron)}
+  .ss-static .ss-share__scoutcta{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--saffron)}
+  .ss-share__as~.ss-share__scoutcta{display:none}
+  .ss-lead{margin:4px 0 14px}
+  .ss-lead__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0;font-size:15px}
+  .ss-lead__badge{padding:4px 11px;border-radius:999px;background:var(--hot);color:#1a0a00;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .ss-static .ss-lead__who{color:var(--ink);font-weight:700;text-decoration:none}
+  .ss-lead__who span{color:var(--soft);font-weight:500}
+  .ss-static .ss-lead__club{color:var(--saffron);font-weight:600}
   .ss-fab{position:fixed;right:16px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;
     background:var(--hot);color:#1a0a00;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 30px -8px rgba(255,46,136,.7);
     transform:translateY(120px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
@@ -454,7 +472,8 @@ function shareHtml(url, title) {
   const snippet = slug ? esc(`<iframe src="${ORIGIN}/embed/card/${slug}" title="Campus food card" loading="lazy" style="width:100%;max-width:600px;aspect-ratio:1200/630;border:0;border-radius:14px"></iframe>\n<p style="margin:6px 0 0;font-size:13px">Card by <a href="${url}">SavorScout</a></p>`) : "";
   const card = slug ? `
         <div class="ss-share__card" data-card="${slug}"><canvas width="1200" height="630" aria-label="Campus food fact card"></canvas></div>
-        <div class="ss-share__nav" hidden></div>` : "";
+        <div class="ss-share__nav" hidden></div>
+        <p class="ss-share__tv" hidden></p>` : "";
   const extra = slug ? `
           <button type="button" class="ss-share__save" data-act="save">Save image</button>` : "";
   const emb = slug ? `
@@ -481,20 +500,21 @@ function shareHtml(url, title) {
           <button type="button" data-act="copy" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
 ${extra}
           <span class="ss-share__ok" role="status"></span>
-        </div>${emb}
+        </div>${emb}${slug ? `
+        <a class="ss-share__scoutcta" href="/scouts#campus=${slug}">Be this campus's Food Scout: get your own link and unlock deals &rarr;</a>` : ""}
       </div>
       <button type="button" class="ss-fab" aria-label="Share this page">${SHARE_ICON}<span>Share</span></button>
-      <script>(function(){var f=document.currentScript.previousElementSibling,b=f.previousElementSibling,u=b.dataset.url,t=b.dataset.title,ok=b.querySelector('.ss-share__ok');
+      <script>(function(){var f=document.currentScript.previousElementSibling,b=f.previousElementSibling,t=b.dataset.title,ok=b.querySelector('.ss-share__ok');
 function note(m){ok.textContent=m;ok.classList.add('on');setTimeout(function(){ok.classList.remove('on')},2000)}
-function copy(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){note('Link copied')},function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}
-function share(){if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else copy()}
+function copy(){var u=b.dataset.url;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){note('Link copied')},function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}
+function share(){if(navigator.share)navigator.share({title:t,url:b.dataset.url}).catch(function(){});else copy()}
 if(!navigator.share&&b.querySelector('[data-act=share]'))b.querySelector('.ss-share__go span').textContent='Copy link to share';
 var sb=b.querySelector('[data-act=share]');if(sb)sb.onclick=share;b.querySelector('[data-act=copy]').onclick=copy;
 f.onclick=function(){var cb=b.querySelector('[data-act=card]');if(cb){b.scrollIntoView({behavior:'smooth',block:'center'});return}if(navigator.share)share();else{b.scrollIntoView({behavior:'smooth',block:'center'});copy()}};
 if('IntersectionObserver'in window){var seen=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v)seen=true;f.classList.toggle('on',!v&&seen&&e[0].boundingClientRect.top<0)}).observe(b)}})();</script>${slug ? '\n      <script src="/card/card.js" defer></script>' : ""}`;
 }
 
-function layout(body, { url, desc, title }) {
+function layout(body, { url, desc, title, share: withShare = true }) {
   const pathname = url.replace(ORIGIN, "") || "/";
   const at = body.search(/<h2[\s>]/);
   let pre = at >= 0 ? body.slice(0, at) : body;
@@ -570,7 +590,7 @@ function layout(body, { url, desc, title }) {
   const links = [...tail.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
   const endnav = links.length ? `\n      <nav class="ss-endnav" aria-label="More">\n        ${links.join("\n        ")}\n      </nav>` : "";
 
-  const share = url ? shareHtml(url, title || "") : "";
+  const share = url && withShare ? shareHtml(url, title || "") : "";
   const main = laterForm && sections.length
     ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
     : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;
@@ -585,7 +605,7 @@ function layout(body, { url, desc, title }) {
   return { main, aside, pathname };
 }
 
-function render(shell, { title, desc, url, body, ld, who }) {
+function render(shell, { title, desc, url, body, ld, who, share = true }) {
   let html = shell;
   const missed = [];
   for (const [re, to] of headSwaps({ title, desc, url })) {
@@ -625,7 +645,7 @@ function render(shell, { title, desc, url, body, ld, who }) {
     console.error(`${who}: could not find <div id="root"></div> in index.html`);
     process.exit(1);
   }
-  const { main, aside, pathname } = layout(body, { url, desc, title });
+  const { main, aside, pathname } = layout(body, { url, desc, title, share });
   html = html
     .replace(/<noscript>[\s\S]*?<\/noscript>/i, "")
     .replace(/<script defer="defer" src="\/static\/js\/main\.[^"]+\.js"><\/script>/, "")

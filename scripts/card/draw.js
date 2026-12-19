@@ -119,22 +119,97 @@ function glass(ctx, x, y, w, h, r) {
   ctx.fillStyle = "rgba(10,6,18,.55)"; ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 2; ctx.stroke();
 }
+/* Scout Fact: numbered food trivia under a bottle cap, the way some drinks
+   print a fact inside the cap. d.tv[i] = [number, text]. */
+function wrap(ctx, text, maxW) {
+  var lines = [], line = "";
+  text.split(" ").forEach(function (w) { var t = line ? line + " " + w : w; if (line && ctx.measureText(t).width > maxW) { lines.push(line); line = w; } else line = t; });
+  if (line) lines.push(line);
+  return lines;
+}
+function spaced(ctx, text, x, y, gap) {
+  for (var k = 0; k < text.length; k++) { ctx.fillText(text[k], x, y); x += ctx.measureText(text[k]).width + gap; }
+  return x;
+}
+function crown(ctx, cx, cy, r, p, num, rot) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot || 0);
+  var N = 21, step = Math.PI * 2 / N;
+  ctx.beginPath(); ctx.moveTo(r * 0.9, 0);
+  for (var k = 0; k < N; k++) {
+    var am = k * step + step / 2, a1 = (k + 1) * step;
+    ctx.quadraticCurveTo(Math.cos(am) * r * 1.12, Math.sin(am) * r * 1.12, Math.cos(a1) * r * 0.9, Math.sin(a1) * r * 0.9);
+  }
+  ctx.closePath();
+  ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = r * 0.45; ctx.shadowOffsetY = r * 0.12;
+  var g = ctx.createLinearGradient(-r, -r, r, r);
+  g.addColorStop(0, p[2]); g.addColorStop(0.55, p[3]); g.addColorStop(1, p[4]);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.shadowColor = "rgba(0,0,0,0)"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 0, 7);
+  ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fill();
+  ctx.lineWidth = Math.max(1.5, r * 0.04); ctx.strokeStyle = "rgba(23,9,20,.3)"; ctx.stroke();
+  var sh = ctx.createRadialGradient(-r * 0.4, -r * 0.5, 0, -r * 0.4, -r * 0.5, r * 1.1);
+  sh.addColorStop(0, "rgba(255,255,255,.5)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, r * 0.95, 0, 7); ctx.fill();
+  ctx.fillStyle = "#170914"; ctx.textAlign = "center";
+  ctx.font = "700 " + Math.round(r * 0.22) + "px " + F; ctx.fillText("FACT", 0, -r * 0.2);
+  var t = "#" + num, sz = r * 0.6;
+  ctx.font = "700 " + Math.round(sz) + "px " + F;
+  while (ctx.measureText(t).width > r * 1.2 && sz > 8) { sz -= 1; ctx.font = "700 " + Math.round(sz) + "px " + F; }
+  ctx.fillText(t, 0, r * 0.36);
+  ctx.textAlign = "left";
+  ctx.restore();
+}
+function scoutPanel(ctx, x, y, w, h, rad, p) {
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, rad);
+  ctx.fillStyle = "rgba(12,7,20,.72)"; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.75; ctx.lineWidth = 3; ctx.strokeStyle = grad(ctx, p, x, x + w); ctx.stroke(); ctx.restore();
+}
+function scoutLabel(ctx, x, y, size, p) {
+  ctx.font = "700 " + size + "px " + F; ctx.fillStyle = grad(ctx, p, x, x + size * 9);
+  spaced(ctx, "SCOUT FACT", x, y, size * 0.22);
+}
+function scoutStory(ctx, d, i, p) {
+  var tv = (d.tv || [])[i || 0]; if (!tv) return;
+  var x = 72, y = 172, w = 936, r = 74, tx = x + 34 + 2 * r + 30, tw = x + w - 34 - tx, size = 38, lines;
+  for (; size >= 30; size -= 2) { ctx.font = "600 " + size + "px " + F; lines = wrap(ctx, tv[1], tw); if (lines.length <= 4) break; }
+  var lh = Math.round(size * 1.24), body = 30 + 26 + 16 + lines.length * lh + 22, h = Math.max(2 * r + 64, body);
+  scoutPanel(ctx, x, y, w, h, 34, p);
+  crown(ctx, x + 34 + r, y + h / 2, r, p, tv[0], -0.14);
+  var top = y + (h - body) / 2;
+  scoutLabel(ctx, tx, top + 30 + 20, 24, p);
+  ctx.font = "600 " + size + "px " + F; ctx.fillStyle = "#fff";
+  lines.forEach(function (l, k) { ctx.fillText(l, tx, top + 30 + 26 + 16 + k * lh + size * 0.82); });
+}
+function scoutWide(ctx, d, i, p) {
+  var tv = (d.tv || [])[i || 0]; if (!tv) return;
+  var x = 766, y = 48, w = 398, r = 44, tx = x + 22, tw = w - 44, size = 22, lines;
+  for (; size >= 18; size -= 1) { ctx.font = "600 " + size + "px " + F; lines = wrap(ctx, tv[1], tw); if (lines.length <= 4) break; }
+  var lh = Math.round(size * 1.3), top = y + 62, h = top - y + lines.length * lh + 16;
+  scoutPanel(ctx, x, y, w, h, 22, p);
+  crown(ctx, x + 6, y + 8, r, p, tv[0], -0.2);
+  scoutLabel(ctx, x + 64, y + 36, 16, p);
+  ctx.font = "600 " + size + "px " + F; ctx.fillStyle = "#fff";
+  lines.forEach(function (l, k) { ctx.fillText(l, tx, top + k * lh + size * 0.82); });
+}
 function fact(d, i) {
   var f = (d.facts || [])[i || 0];
   return f || { t: fmt(d.h) + " places to eat within a 10-minute walk of campus.", hi: [fmt(d.h)] };
 }
 
-function story(c, d, i) {
+/* o (optional): { by: "handle", title: "FOOD SCOUT" } makes it a scout's own card. */
+function story(c, d, i, o) {
   var ctx = c.getContext("2d"), W = 1080, H = 1920, p = pal(d); rr(ctx);
-  backdrop(ctx, d, p, W, H, W * 0.5, 560, 520);
+  backdrop(ctx, d, p, W, H, W * 0.5, 650, 500);
   /* fade the map into the text area */
   var fade = ctx.createLinearGradient(0, 760, 0, 1180);
   fade.addColorStop(0, hex(p[1], 0)); fade.addColorStop(1, hex(p[1], 0.92));
   ctx.fillStyle = fade; ctx.fillRect(0, 760, W, H - 760);
   brand(ctx, 72, 118, 44, p);
-  var n = (d.facts || []).length, label = n > 1 ? "FOOD FACT " + ((i || 0) + 1) + "/" + n : "FOOD FACT";
+  var n = (d.facts || []).length, label = o && o.title ? o.title : n > 1 ? "FOOD FACT " + ((i || 0) + 1) + "/" + n : "FOOD FACT";
   ctx.font = "700 26px " + F; var lw = ctx.measureText(label).width + 26 * 1.6;
   pill(ctx, W - 72 - lw, 76, label, 26, p, true);
+  scoutStory(ctx, d, i, p);
   var y = 1010;
   ctx.textAlign = "left"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = "600 34px " + F;
   var nm = (d.a || d.n); if (ctx.measureText(nm).width > W - 144) nm = d.a || nm;
@@ -152,7 +227,7 @@ function story(c, d, i) {
     words.forEach(function (w) { var t = line ? line + " " + w : w; if (ctx.measureText(t).width > gw - 44) { ctx.fillText(line, gx + 26, ly); ly += 30; line = w; } else line = t; });
     ctx.fillText(line, gx + 26, ly);
   });
-  ctx.font = "600 30px " + F; var cta = "What's near your campus?  savorscout.net";
+  ctx.font = "600 30px " + F; var cta = o && o.by ? "Scouted by @" + o.by + "  \u00b7  savorscout.net" : "What's near your campus?  savorscout.net";
   var cw = ctx.measureText(cta).width + 60;
   ctx.beginPath(); ctx.roundRect((W - cw) / 2, 1808, cw, 64, 32); ctx.fillStyle = "rgba(255,255,255,.1)"; ctx.fill();
   ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(cta, W / 2, 1850); ctx.textAlign = "left";
@@ -160,7 +235,7 @@ function story(c, d, i) {
 
 function wide(c, d, i) {
   var ctx = c.getContext("2d"), W = 1200, H = 630, p = pal(d); rr(ctx);
-  backdrop(ctx, d, p, W, H, 960, 315, 330);
+  backdrop(ctx, d, p, W, H, 960, 372, 320);
   var fade = ctx.createLinearGradient(0, 0, 820, 0);
   fade.addColorStop(0, hex(p[0], 0.96)); fade.addColorStop(0.72, hex(p[0], 0.7)); fade.addColorStop(1, hex(p[0], 0));
   ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H);
@@ -182,6 +257,7 @@ function wide(c, d, i) {
     words.forEach(function (w) { var t = line ? line + " " + w : w; if (ctx.measureText(t).width > gw - 30) { ctx.fillText(line, gx + 18, ly); ly += 19; line = w; } else line = t; });
     ctx.fillText(line, gx + 18, ly);
   });
+  scoutWide(ctx, d, i, p);
   ctx.font = "600 18px " + F; ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.textAlign = "right";
   ctx.fillText("savorscout.net", W - 40, H - 34); ctx.textAlign = "left";
 }

@@ -13,7 +13,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, MANIFEST_DIR } = require("./lib/page");
+const { BUILD, ORIGIN, MANIFEST_DIR, isNoindexed } = require("./lib/page");
 
 const EXPECTED = ["cities", "types", "guides", "campus", "rankings", "about", "near"];
 
@@ -57,8 +57,15 @@ const lastmodFor = (loc) => (LASTMOD[loc] && LASTMOD[loc].d) || today;
    deserves to rank it needs a real page. */
 const urls = [{ loc: `${ORIGIN}/`, pri: "1.0", freq: "weekly" }];
 
+/* A page marked noindex (data/noindex.json) is not submitted: a sitemap asks
+   Google to index what it lists, and these pages now ask it not to. */
+const readRows = (name) => JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, `${name}.json`), "utf8"))
+  .filter((u) => !isNoindexed(u.loc));
+let held = 0;
 for (const name of found) {
-  const rows = JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, `${name}.json`), "utf8"));
+  const all = JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, `${name}.json`), "utf8")).length;
+  const rows = readRows(name);
+  held += all - rows.length;
   urls.push(...rows);
 }
 
@@ -84,7 +91,7 @@ const byFile = new Map([["pages", [urls[0]]]]);
 for (const name of found) {
   const file = GROUPS[name] || name;
   if (!byFile.has(file)) byFile.set(file, []);
-  byFile.get(file).push(...JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, `${name}.json`), "utf8")));
+  byFile.get(file).push(...readRows(name));
 }
 const urlset = (rows) => `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -107,4 +114,4 @@ fs.writeFileSync(path.join(BUILD, "sitemap.xml"), `<?xml version="1.0" encoding=
   index.map((i) => `  <sitemap>\n    <loc>${i.loc}</loc>\n    <lastmod>${i.lastmod}</lastmod>\n  </sitemap>`).join("\n") +
   `\n</sitemapindex>\n`);
 fs.rmSync(MANIFEST_DIR, { recursive: true, force: true });
-console.log(`make-sitemap: ${urls.length} urls in ${index.length} sitemaps (${[...byFile].map(([f, r]) => `${f} ${r.length}`).join(", ")}) under sitemap.xml`);
+console.log(`make-sitemap: ${urls.length} urls in ${index.length} sitemaps (${[...byFile].map(([f, r]) => `${f} ${r.length}`).join(", ")}) under sitemap.xml; ${held} noindexed pages left out`);

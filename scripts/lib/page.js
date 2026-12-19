@@ -29,6 +29,13 @@ const BUILD = path.join(__dirname, "..", "..", "build");
 const ORIGIN = "https://www.savorscout.net";
 const MANIFEST_DIR = path.join(BUILD, ".sitemap");
 
+/* Pages kept out of Google: the ones Search Console listed as not indexed on
+   Dec 19, 2026 (data/noindex.json says why). Each still builds and stays in
+   the site's links; render() gives it a noindex, follow robots tag and
+   make-sitemap.js leaves it out of the sitemaps. */
+const NOINDEX = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "noindex.json"), "utf8")).pages);
+const isNoindexed = (url) => NOINDEX.has(String(url).replace(ORIGIN, "").replace(/\/$/, "") || "/");
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -648,6 +655,7 @@ ${footer()}`);
      alone, should the app ever be mounted on one again. */
   return html
     .replace("</head>",
+      (isNoindexed(url) ? '<meta name="robots" content="noindex, follow">' : "") +
       `<meta name="ss-static-page" content="1">${STYLE}` +
       `<script type="application/ld+json">${withModified(ld, url)}</script></head>`);
 }
@@ -735,6 +743,6 @@ function dataMonth(source) {
 }
 
 module.exports = {
-  BUILD, ORIGIN, MANIFEST_DIR,
+  BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed,
   esc, slugify, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, dataMonth,
 };

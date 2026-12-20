@@ -20,7 +20,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie } = require("./lib/page");
+const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, isParked } = require("./lib/page");
 const { CAMPUSES } = require("./lib/campuses");
 
 const WHO = "make-embed";
@@ -50,6 +50,9 @@ const index = [];
 /* Index row: [kind, slug, name, where, weight, other names]. Weight puts the
    place most people mean first: "texas a&m" is College Station. */
 function put(kind, slug, rec, label, weight, aka) {
+  /* A parked place (data/parked.json) has no page for the credit to link to,
+     so it is not offered in the builder. */
+  if (isParked(`/${kind}/${slug}`)) return;
   fs.writeFileSync(path.join(OUT, "d", kind, `${slug}.json`), JSON.stringify(rec));
   index.push([kind, slug, rec.n, label, weight, aka || ""]);
 }

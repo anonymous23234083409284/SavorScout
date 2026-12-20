@@ -13,7 +13,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, MANIFEST_DIR, isNoindexed } = require("./lib/page");
+const { BUILD, ORIGIN, MANIFEST_DIR, isNoindexed, isParked } = require("./lib/page");
 
 const EXPECTED = ["cities", "types", "guides", "campus", "rankings", "about", "near"];
 
@@ -60,7 +60,7 @@ const urls = [{ loc: `${ORIGIN}/`, pri: "1.0", freq: "weekly" }];
 /* A page marked noindex (data/noindex.json) is not submitted: a sitemap asks
    Google to index what it lists, and these pages now ask it not to. */
 const readRows = (name) => JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, `${name}.json`), "utf8"))
-  .filter((u) => !isNoindexed(u.loc));
+  .filter((u) => !isNoindexed(u.loc) && !isParked(u.loc));   // parked pages are not on the site at all
 let held = 0;
 for (const name of found) {
   const all = JSON.parse(fs.readFileSync(path.join(MANIFEST_DIR, `${name}.json`), "utf8")).length;
@@ -114,4 +114,4 @@ fs.writeFileSync(path.join(BUILD, "sitemap.xml"), `<?xml version="1.0" encoding=
   index.map((i) => `  <sitemap>\n    <loc>${i.loc}</loc>\n    <lastmod>${i.lastmod}</lastmod>\n  </sitemap>`).join("\n") +
   `\n</sitemapindex>\n`);
 fs.rmSync(MANIFEST_DIR, { recursive: true, force: true });
-console.log(`make-sitemap: ${urls.length} urls in ${index.length} sitemaps (${[...byFile].map(([f, r]) => `${f} ${r.length}`).join(", ")}) under sitemap.xml; ${held} noindexed pages left out`);
+console.log(`make-sitemap: ${urls.length} urls in ${index.length} sitemaps (${[...byFile].map(([f, r]) => `${f} ${r.length}`).join(", ")}) under sitemap.xml; ${held} noindexed or parked pages left out`);

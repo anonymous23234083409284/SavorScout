@@ -36,6 +36,18 @@ const MANIFEST_DIR = path.join(BUILD, ".sitemap");
 const NOINDEX = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "noindex.json"), "utf8")).pages);
 const isNoindexed = (url) => NOINDEX.has(String(url).replace(ORIGIN, "").replace(/\/$/, "") || "/");
 
+/* Pages taken off the site but kept (data/parked.json says why and how to
+   bring one back). The generators may still build them; make-park.js runs
+   last, deletes them from the build and takes every link to them out of the
+   rest of the site. Code that lists pages should ask isParked() first, so a
+   list never offers a page that is not there. */
+const PARKED = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "parked.json"), "utf8")).pages);
+const pathOf = (href) => {
+  const p = String(href).replace(ORIGIN, "").split(/[?#]/)[0];
+  return p === "/" ? p : p.replace(/\/$/, "");
+};
+const isParked = (href) => PARKED.has(pathOf(href));
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -743,7 +755,12 @@ function fitTitle(variants) {
    in place of the URL in a result. */
 const crumbName = (n) => n.charAt(0).toUpperCase() + n.slice(1);
 
+/* A step whose page is parked is left out of the trail: every crumb but the
+   last must be a page that exists. */
+const liveTrail = (trail) => trail.filter((t, i) => i === trail.length - 1 || !isParked(t.url));
+
 function breadcrumb(trail) {
+  trail = liveTrail(trail);
   return {
     "@type": "BreadcrumbList",
     itemListElement: trail.map((t, i) => ({
@@ -756,6 +773,7 @@ function breadcrumb(trail) {
    back up its own hierarchy, which is both the crawl route to the hub pages and
    the thing a reader needs when they land three levels deep from a search. */
 function crumbHtml(trail) {
+  trail = liveTrail(trail);
   return `<p class="crumb">` + trail.map((t, i) =>
     i === trail.length - 1 ? esc(crumbName(t.name))
       : `<a href="${t.url.replace(ORIGIN, "") || "/"}">${esc(crumbName(t.name))}</a>`
@@ -787,6 +805,6 @@ function dataMonth(source) {
 }
 
 module.exports = {
-  BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed,
+  BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed, PARKED, isParked,
   esc, slugify, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, dataMonth,
 };

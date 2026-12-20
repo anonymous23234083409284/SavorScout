@@ -13,7 +13,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { esc, dataMonth } = require("./page");
+const { esc, dataMonth, isParked } = require("./page");
 const { CAMPUSES } = require("./campuses");
 
 const FILE = path.join(__dirname, "..", "data", "food-scene.json");
@@ -34,7 +34,8 @@ function miles(a, b) {
 /* "diet:vegan" -> /diet/vegan, "korean-food" -> /food/korean-food. */
 function guideHref(slug) {
   if (!slug) return null;
-  return slug.startsWith("diet:") ? `/diet/${slug.slice(5)}` : `/food/${slug}`;
+  const href = slug.startsWith("diet:") ? `/diet/${slug.slice(5)}` : `/food/${slug}`;
+  return isParked(href) ? null : href;   // a parked guide is not linked (data/parked.json)
 }
 
 function pill(label, slug, count) {
@@ -395,7 +396,7 @@ for (const [g, d] of Object.entries(DATA.guides)) {
 }
 
 function ranksHtml(type, slug, name) {
-  const list = (RANKS[type].get(slug) || []).sort((a, b) => a.rank - b.rank || b.n - a.n).slice(0, 8);
+  const list = (RANKS[type].get(slug) || []).filter((r) => guideHref(r.g)).sort((a, b) => a.rank - b.rank || b.n - a.n).slice(0, 8);
   if (!list.length) return "";
   const among = type === "city"
     ? `the ${fmt(CITIES.length)} US cities on Savor Scout`

@@ -28,7 +28,7 @@
 const fs = require("fs");
 const path = require("path");
 const {
-  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth,
+  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth, isParked,
 } = require("./lib/page");
 const { CAMPUSES } = require("./lib/campuses");
 
@@ -103,7 +103,7 @@ const campusRows = CAMPUSES.map((c) => {
     sz: c.sz, size: SIZE[c.sz] || "", control: c.pub ? "Public" : "Private", lc: c.lc, locale: LOCALE[c.lc] || "",
     q: d.q, h: d.h, m: d.m, t: d.t, near: d.near < 0 ? "" : d.near,
     chain: d.chain == null ? "" : d.chain, ff: d.ff, cafe: d.cafe, kinds: d.kinds, top: topText(d.top), street,
-    url: `${ORIGIN}/campus/${c.s}`,
+    url: isParked(`/campus/${c.s}`) ? "" : `${ORIGIN}/campus/${c.s}`,   // no link to a parked page
   };
 }).sort((a, b) => b.h - a.h || b.m - a.m || a.name.localeCompare(b.name));
 campusRows.forEach((r, i) => { r.rank = i && r.h === campusRows[i - 1].h ? campusRows[i - 1].rank : i + 1; });
@@ -116,7 +116,7 @@ const venueRows = VENUES.map((v) => {
     s: v.s, name: v.n, kind: KIND[v.k].label, teams: v.teams || "", city: v.c, state: v.r, lat: v.lat, lng: v.lng,
     q: d.q, h: d.h, m: d.m, t: d.t, near: d.near < 0 ? "" : d.near,
     chain: d.chain == null ? "" : d.chain, ff: d.ff, cafe: d.cafe, kinds: d.kinds, top: topText(d.top),
-    street: d.street && d.street[0] ? d.street[0][0] : "", url: `${ORIGIN}/near/${v.s}`,
+    street: d.street && d.street[0] ? d.street[0][0] : "", url: isParked(`/near/${v.s}`) ? "" : `${ORIGIN}/near/${v.s}`,
   };
 }).sort((a, b) => a.kind.localeCompare(b.kind) || b.h - a.h || a.name.localeCompare(b.name));
 
@@ -128,7 +128,7 @@ const cityRows = CITIES.filter((c) => SCENE.pages[`eat/${c.s}`]).map((c) => {
     h: sc.w, t: sc.n3, local: sc.loc == null ? "" : sc.loc,
     county: cb.county || "", fips: cb.fips || "", cpop: cb.cpop || "",
     fs: cb.fs ?? "", ls: cb.ls ?? "", sn: cb.sn ?? "", bar: cb.bar ?? "", total: cb.total ?? "",
-    per10k: cb.per10k ?? "", ratio: cb.ratio ?? "", url: `${ORIGIN}/eat/${c.s}`,
+    per10k: cb.per10k ?? "", ratio: cb.ratio ?? "", url: isParked(`/eat/${c.s}`) ? "" : `${ORIGIN}/eat/${c.s}`,
   };
 }).sort((a, b) => b.pop - a.pop);
 
@@ -320,7 +320,7 @@ const bigLow = [...big].sort((a, b) => a.h - b.h || a.name.localeCompare(b.name)
 const write = (rel, html) => fs.writeFileSync(path.join(BUILD, rel), html);
 const maxH = campusRows[0].h;
 const bar = (n, max) => `<span class="bar"><i style="width:${Math.max(0.5, (80 * n) / max).toFixed(1)}%"></i><b>${fmt(n)}</b></span>`;
-const rankRow = (r, max) => `        <tr><td class="rk">${r.rank}</td><td class="sch"><a href="/campus/${r.s}">${esc(r.name)}</a><small>${esc(r.city)}, ${esc(r.state)}</small></td><td class="ct">${bar(r.h, max)}</td></tr>`;
+const rankRow = (r, max) => `        <tr><td class="rk">${r.rank}</td><td class="sch">${r.url ? `<a href="/campus/${r.s}">${esc(r.name)}</a>` : esc(r.name)}<small>${esc(r.city)}, ${esc(r.state)}</small></td><td class="ct">${bar(r.h, max)}</td></tr>`;
 
 function dataPage() {
   const url = HUB.url;
@@ -490,7 +490,7 @@ ${campusRows.map((r) => rankRow(r, maxH)).join("\n")}
         name: title,
         itemListOrder: "https://schema.org/ItemListOrderDescending",
         numberOfItems: campusRows.length,
-        itemListElement: campusRows.slice(0, 100).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, url: r.url })),
+        itemListElement: campusRows.slice(0, 100).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, ...(r.url ? { url: r.url } : {}) })),
       },
       breadcrumb(trail),
     ],

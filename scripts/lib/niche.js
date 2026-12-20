@@ -12,7 +12,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { esc, fitTitle, dataMonth } = require("./page");
+const { esc, fitTitle, dataMonth, isParked } = require("./page");
 const { CAMPUSES } = require("./campuses");
 const { listSentence } = require("./scene");
 
@@ -24,7 +24,9 @@ const DISH = new Map([
   ...require("../data/dishes-formats"), ...require("../data/dishes-formats-2"),
 ].map((d) => [d.s, d]));
 
-const PAGES = DATA.pages.filter((p) => CAMPUS.has(p.campus) && DISH.has(p.food));
+/* A parked pair (data/parked.json) is not built and not linked; its data
+   stays in campus-cuisine.json, so taking it off the list brings it back. */
+const PAGES = DATA.pages.filter((p) => CAMPUS.has(p.campus) && DISH.has(p.food) && !isParked(`/campus/${p.campus}/${p.food}`));
 
 /* How each food is named in a title and in a sentence. */
 const LABEL = {

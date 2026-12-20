@@ -42,7 +42,7 @@ module.exports = [
       ["Moules frites", "Mussels steamed in white wine, shallots and butter. The broth is for the bread."],
       ["Coq au vin or boeuf bourguignon", "Long braises in red wine. Good when cold out and good evidence of patience in the kitchen."],
       ["French onion soup", "Deep, dark onions, real stock, a lid of bread and melted Gruyère. Easy to make badly, memorable done well."],
-      ["Crème brûlée or tarte tatin", "The brûlée top should crack cleanly; the tatin should be properly caramelised, nearly bitter at the edges."],
+      ["Crème brûlée or tarte tatin", "The brûlée top should crack cleanly; the tatin should be properly caramelized, nearly bitter at the edges."],
     ],
     signals:
       "A French search reads menus for the specific dishes — steak frites, mussels, duck confit, onion soup — rather than the word French, which a lot of places use for a vibe rather than a cuisine. Reviews that mention bread, sauces and frites by name push a place up; reviews that only mention the décor push it down.",
@@ -55,26 +55,26 @@ module.exports = [
     h1: "How to find good Sichuan food",
     title: "How to Find Good Sichuan Food Near You",
     desc:
-      "Mala, Sichuan peppercorn and real chilli oil: how to tell a genuine Sichuan restaurant from a generic Chinese menu, and what to order.",
+      "Mala, Sichuan peppercorn and real chili oil: how to tell a genuine Sichuan restaurant from a generic Chinese menu, and what to order.",
     lede:
-      "Sichuan cooking is not simply hot. Its signature is mala — the numbing tingle of Sichuan peppercorn layered with chilli heat — and a restaurant that only delivers the heat has missed the half that makes it Sichuan.",
+      "Sichuan cooking is not simply hot. Its signature is mala — the numbing tingle of Sichuan peppercorn layered with chili heat — and a restaurant that only delivers the heat has missed the half that makes it Sichuan.",
     qa: [
       "What does mala mean?",
-      "Mala means numbing and spicy. The numbing (ma) comes from Sichuan peppercorn, which produces a tingling, buzzing sensation on the lips and tongue; the spicy (la) comes from dried chillies. A good mala dish balances both, so the numbing tempers the heat rather than adding to it. It is the defining flavour of Sichuan cooking.",
+      "Mala means numbing and spicy. The numbing (ma) comes from Sichuan peppercorn, which produces a tingling, buzzing sensation on the lips and tongue; the spicy (la) comes from dried chiles. A good mala dish balances both, so the numbing tempers the heat rather than adding to it. It is the defining flavor of Sichuan cooking.",
     ],
     good: [
       ["Peppercorn you can feel", "Real Sichuan peppercorn makes your lips buzz within a bite or two. If nothing tingles, the kitchen is using too little or very old stock."],
-      ["Chilli oil with sediment", "Good house chilli oil is fragrant, dark red, with toasted chilli flakes, sesame and spices settled at the bottom. Thin red oil that only burns is a supermarket shortcut."],
-      ["Two menus", "Many Sichuan restaurants keep a Chinese-language or 'traditional' menu alongside an Americanised one. Ask for it, or look for the section with tripe, kidney and fish in chilli oil — that is where the kitchen is cooking for itself."],
+      ["Chili oil with sediment", "Good house chili oil is fragrant, dark red, with toasted chili flakes, sesame and spices settled at the bottom. Thin red oil that only burns is a supermarket shortcut."],
+      ["Two menus", "Many Sichuan restaurants keep a Chinese-language or 'traditional' menu alongside an Americanized one. Ask for it, or look for the section with tripe, kidney and fish in chili oil — that is where the kitchen is cooking for itself."],
       ["Wok hei on dry-fried dishes", "Dry-fried green beans and dry-fried chicken should be blistered and smoky, not oily and soft."],
-      ["Balance, not just heat", "Fish-fragrant sauce, garlic sauce and strange-flavour dishes are sweet, sour and savoury at once. A kitchen that can do these is a kitchen that understands the cuisine."],
+      ["Balance, not just heat", "Fish-fragrant sauce, garlic sauce and strange-flavor dishes are sweet, sour and savory at once. A kitchen that can do these is a kitchen that understands the cuisine."],
     ],
     order: [
-      ["Mapo tofu", "Soft tofu in a chilli-bean sauce with ground pork and peppercorn. The single best test of a Sichuan kitchen."],
-      ["Dan dan noodles", "Noodles with spiced pork, chilli oil and preserved vegetable. Mix thoroughly before eating."],
-      ["Water-boiled fish", "Fish slices poached in a broth under a layer of chilli and peppercorn. For a group, and spectacular."],
+      ["Mapo tofu", "Soft tofu in a chili-bean sauce with ground pork and peppercorn. The single best test of a Sichuan kitchen."],
+      ["Dan dan noodles", "Noodles with spiced pork, chili oil and preserved vegetable. Mix thoroughly before eating."],
+      ["Water-boiled fish", "Fish slices poached in a broth under a layer of chili and peppercorn. For a group, and spectacular."],
       ["Dry-fried green beans", "Blistered, with garlic and minced pork. The vegetable dish people come back for."],
-      ["Chongqing chicken", "Crisp chicken buried in dried chillies. You hunt for the chicken; the chillies are aromatic, not for eating."],
+      ["Chongqing chicken", "Crisp chicken buried in dried chiles. You hunt for the chicken; the chiles are aromatic, not for eating."],
     ],
     signals:
       "A Sichuan search reads reviews for mala, numbing and peppercorn — words that only appear when the dish was actually made the Sichuan way — and for named dishes like mapo tofu and water-boiled fish. A place that is Chinese in category but Sichuan in its reviews will surface ahead of one that is Sichuan in name only.",
@@ -92,7 +92,7 @@ module.exports = [
     lede:
       "Taiwanese food is snack food elevated into a cuisine — night-market dishes, small bowls, fried things and braises — and it is built for ordering several things rather than one big plate.",
     good: [
-      ["Beef noodle soup with a real broth", "Deep, beefy, often with a little star anise and chilli bean paste, and tendon if you want it. A thin broth with a few slices of beef is the weak version."],
+      ["Beef noodle soup with a real broth", "Deep, beefy, often with a little star anise and chili bean paste, and tendon if you want it. A thin broth with a few slices of beef is the weak version."],
       ["Lu rou fan done properly", "Braised pork rice: fatty pork belly slow-cooked in soy and spices, spooned over rice. It should be glossy and rich, never dry."],
       ["Fried chicken with five-spice", "Taiwanese popcorn chicken and large fried cutlets are seasoned with five-spice, white pepper and fried basil. Unseasoned chicken nuggets miss the point."],
       ["Fresh-made dough", "Scallion pancakes, dumplings and bao are better made in-house. Frozen and reheated is common and noticeable."],
@@ -119,11 +119,11 @@ module.exports = [
     desc:
       "Roast meats, live seafood, wonton noodles and dim sum: what separates a serious Cantonese restaurant from a generic Chinese menu.",
     lede:
-      "Cantonese cooking is the cuisine most Chinese-American food descends from, and the real thing is about the opposite of what that food became: clean flavours, precise cooking, and ingredients so fresh the restaurant often keeps them alive in a tank.",
+      "Cantonese cooking is the cuisine most Chinese-American food descends from, and the real thing is about the opposite of what that food became: clean flavors, precise cooking, and ingredients so fresh the restaurant often keeps them alive in a tank.",
     good: [
       ["A tank and a market-price board", "Live fish, crab and lobster priced by the pound. Steamed whole fish is the purest test of a Cantonese kitchen, and you cannot do it without fresh fish."],
       ["Roast meats hanging in the window", "Char siu, roast duck and crispy pork belly. The duck skin should be lacquered and the pork crackling should shatter."],
-      ["Restraint", "Cantonese seasoning is light — ginger, scallion, soy, a little sugar. If every dish is gloopy and sweet, you are at an Americanised restaurant with a Cantonese name."],
+      ["Restraint", "Cantonese seasoning is light — ginger, scallion, soy, a little sugar. If every dish is gloopy and sweet, you are at an Americanized restaurant with a Cantonese name."],
       ["Wok hei", "The smoky breath of a very hot wok. Chow fun and fried rice should have it."],
       ["Banquet tables", "Round tables with lazy Susans and set menus for ten. A place built for family celebrations is cooking for people who know the food."],
     ],
@@ -132,7 +132,7 @@ module.exports = [
       ["Roast meat combination", "Char siu, roast duck and roast pork over rice."],
       ["Beef chow fun", "Wide rice noodles, beef, bean sprouts, dark soy. Wok hei or nothing."],
       ["Wonton noodle soup", "Shrimp wontons and thin springy egg noodles in a clear broth."],
-      ["Salt and pepper squid or shrimp", "Light batter, garlic, chilli. Should be dry and crisp, not greasy."],
+      ["Salt and pepper squid or shrimp", "Light batter, garlic, chili. Should be dry and crisp, not greasy."],
     ],
     signals:
       "A Cantonese search reads for live seafood, roast duck, char siu, wonton noodles and dim sum, and for reviews describing whole fish or family-style banquets. Those terms separate restaurants cooking Cantonese from the very large number of Chinese takeout menus that merely descend from it.",
@@ -151,10 +151,10 @@ module.exports = [
       "A lot of Nepali restaurants in the US also serve a full Indian menu, because that is what most customers know to ask for. The Nepali section is shorter, cheaper and usually better, and it is where you should be ordering.",
     good: [
       ["Momo pleated by hand", "Nepali dumplings, steamed or fried, with a tomato-sesame achar on the side. Hand-pleated momo are the clearest sign of a kitchen that cares; frozen ones are thicker and uniform."],
-      ["Achar with real sourness", "The dipping sauces and pickles — tomato, timur pepper, radish — carry a lot of the flavour. Good achar is tangy and bright."],
+      ["Achar with real sourness", "The dipping sauces and pickles — tomato, timur pepper, radish — carry a lot of the flavor. Good achar is tangy and bright."],
       ["Dal bhat as a full set", "Lentils, rice, vegetable curry, greens and pickle. The everyday meal of Nepal, and a place that serves it properly is cooking for Nepali customers."],
       ["Timur pepper", "A Himalayan relative of Sichuan pepper with a citrus, numbing edge. If it shows up in the achar or the sekuwa, the kitchen is cooking its own food."],
-      ["A separate Nepali menu", "Look for a section labelled Nepali, Himalayan or Newari. That is the point of the visit."],
+      ["A separate Nepali menu", "Look for a section labeled Nepali, Himalayan or Newari. That is the point of the visit."],
     ],
     order: [
       ["Momo", "Steamed first, then try jhol momo — dumplings in a spiced soup."],
@@ -164,13 +164,13 @@ module.exports = [
       ["Chatamari or bara", "Newari rice crepe and lentil patty, if the menu has them."],
     ],
     signals:
-      "Nepali restaurants are usually filed as Indian, so the search reads menus and reviews for momo, dal bhat, thukpa and Himalayan, and favours places where reviewers talk about the Nepali dishes rather than the tikka masala.",
+      "Nepali restaurants are usually filed as Indian, so the search reads menus and reviews for momo, dal bhat, thukpa and Himalayan, and favors places where reviewers talk about the Nepali dishes rather than the tikka masala.",
     related: ["indian-food", "dumplings", "soup"],
     situations: ["cold-rainy-night", "on-a-budget", "vegetarians-and-meat-eaters"],
   },
   {
     s: "pakistani-food",
-    qa: ["What should you order at a Pakistani restaurant?", "Chicken or goat karahi, cooked to order with tomato, ginger and green chilli and sold by the half or full kilo for sharing. Nihari, beef shank stewed overnight, often a weekend dish, with naan to scoop it. Seekh kebab from the grill, haleem, a thick porridge of wheat, lentils and meat, and strong, milky chai to finish."],
+    qa: ["What should you order at a Pakistani restaurant?", "Chicken or goat karahi, cooked to order with tomato, ginger and green chili and sold by the half or full kilo for sharing. Nihari, beef shank stewed overnight, often a weekend dish, with naan to scoop it. Seekh kebab from the grill, haleem, a thick porridge of wheat, lentils and meat, and strong, milky chai to finish."],
     n: "Pakistani food",
     h1: "How to find good Pakistani food",
     title: "How to Find Good Pakistani Food Near You",
@@ -179,8 +179,8 @@ module.exports = [
     lede:
       "Pakistani food is meat-forward, rich and slow-cooked, and it rewards places that do a few things over many hours rather than a long menu cooked to order. It is also almost always halal, and frequently open late.",
     good: [
-      ["Nihari on the weekend", "Beef shank stewed overnight until it falls apart, finished with ginger, chilli and lemon. Many places only make it on weekends because it takes all night — that is a good sign."],
-      ["Karahi made to order", "Cooked in the wok-like karahi with tomato, ginger and green chilli. It should take fifteen or twenty minutes. If it arrives in five, it came out of a pot."],
+      ["Nihari on the weekend", "Beef shank stewed overnight until it falls apart, finished with ginger, chili and lemon. Many places only make it on weekends because it takes all night — that is a good sign."],
+      ["Karahi made to order", "Cooked in the wok-like karahi with tomato, ginger and green chili. It should take fifteen or twenty minutes. If it arrives in five, it came out of a pot."],
       ["A real tandoor", "Naan should come out blistered and puffed. Flat, pale naan means an oven, not a tandoor."],
       ["Biryani with distinct layers", "Long-grain rice that stays separate, with meat and masala layered through rather than stirred in."],
       ["Busy at midnight", "Pakistani restaurants serving taxi drivers and families late at night are usually the ones worth going to at any hour."],
@@ -189,17 +189,17 @@ module.exports = [
       ["Chicken or goat karahi", "Ordered by the half or full kilo, for sharing."],
       ["Nihari", "With naan to scoop it, and the garnishes added at the table."],
       ["Seekh kebab", "Minced meat kebabs from the grill, spiced and smoky."],
-      ["Haleem", "Wheat, lentils and meat cooked to a thick porridge. Deeply savoury."],
+      ["Haleem", "Wheat, lentils and meat cooked to a thick porridge. Deeply savory."],
       ["Chai", "Strong, milky, sweet. Finish with it."],
     ],
     signals:
-      "The search reads for karahi, nihari, haleem and seekh kebab, which appear on Pakistani menus and rarely on generic Indian ones, and for reviews that mention halal and late-night hours. Places described as desi or Pakistani by reviewers are favoured over places filed under Indian by default.",
+      "The search reads for karahi, nihari, haleem and seekh kebab, which appear on Pakistani menus and rarely on generic Indian ones, and for reviews that mention halal and late-night hours. Places described as desi or Pakistani by reviewers are favored over places filed under Indian by default.",
     related: ["indian-food", "halal-food", "afghan-food"],
     situations: ["late-night", "big-group", "after-a-shift"],
   },
   {
     s: "bangladeshi-food",
-    qa: ["What should you order at a Bangladeshi restaurant?", "A fish curry — hilsa, rui or pabda, whatever they have — because freshwater fish cooked in pungent mustard oil is the heart of the cuisine. Add a bhorta platter, several mashed vegetables or fish with plain rice; kacchi biryani, if it's on that day; garlicky dal; and mishti doi, sweet yoghurt, or roshogolla to finish."],
+    qa: ["What should you order at a Bangladeshi restaurant?", "A fish curry — hilsa, rui or pabda, whatever they have — because freshwater fish cooked in pungent mustard oil is the heart of the cuisine. Add a bhorta platter, several mashed vegetables or fish with plain rice; kacchi biryani, if it's on that day; garlicky dal; and mishti doi, sweet yogurt, or roshogolla to finish."],
     n: "Bangladeshi food",
     h1: "How to find good Bangladeshi food",
     title: "How to Find Good Bangladeshi Food Near You",
@@ -210,7 +210,7 @@ module.exports = [
     good: [
       ["Fish, especially hilsa", "Freshwater fish curries are the heart of the cuisine. Hilsa (ilish) in mustard sauce is the celebratory dish; a place with several fish curries is cooking Bangladeshi food in earnest."],
       ["Mustard oil you can taste", "Pungent and sharp. It is the defining fat of the cuisine and a kitchen that uses it is not toning anything down."],
-      ["Bhorta", "Mashed vegetables or fish with mustard oil, onion and chilli — aubergine, potato, dried fish. Small dishes, eaten with rice, and a sign of home cooking."],
+      ["Bhorta", "Mashed vegetables or fish with mustard oil, onion and chili — eggplant, potato, dried fish. Small dishes, eaten with rice, and a sign of home cooking."],
       ["A steam table that turns over", "Most Bangladeshi restaurants serve from trays. Busy at lunch with fresh trays coming out is the sign."],
       ["Kacchi biryani", "Raw marinated mutton cooked with the rice in a sealed pot. Many places only make it on certain days."],
     ],
@@ -219,7 +219,7 @@ module.exports = [
       ["Bhorta platter", "Several mashes with plain rice."],
       ["Kacchi biryani", "If it is on that day."],
       ["Dal", "Thin, comforting, tempered with garlic."],
-      ["Mishti doi or roshogolla", "Sweet yoghurt or syrupy cheese balls to finish."],
+      ["Mishti doi or roshogolla", "Sweet yogurt or syrupy cheese balls to finish."],
     ],
     signals:
       "The search reads for bhorta, hilsa, kacchi and Bangladeshi in menus and reviews, because most Bangladeshi restaurants are listed as Indian and the cuisine only becomes visible in the dish names.",
@@ -235,11 +235,11 @@ module.exports = [
     desc:
       "Hoppers, kottu, string hoppers and black curry: what to look for in a Sri Lankan restaurant and what to order first.",
     lede:
-      "Sri Lankan food is coconut, chilli, curry leaf and toasted spice, hotter and more sour than most South Indian cooking, and there are few enough restaurants that finding a good one is worth the drive.",
+      "Sri Lankan food is coconut, chili, curry leaf and toasted spice, hotter and more sour than most South Indian cooking, and there are few enough restaurants that finding a good one is worth the drive.",
     good: [
-      ["Hoppers made to order", "Bowl-shaped fermented rice-and-coconut pancakes, crisp at the edges and soft in the middle, often with an egg cooked into the centre. They have to be made fresh; a place that makes them on the weekend is worth planning around."],
+      ["Hoppers made to order", "Bowl-shaped fermented rice-and-coconut pancakes, crisp at the edges and soft in the middle, often with an egg cooked into the center. They have to be made fresh; a place that makes them on the weekend is worth planning around."],
       ["Black curry", "Curry powder roasted until very dark, giving a deep, smoky pork or chicken curry. It is distinctly Sri Lankan."],
-      ["Pol sambol", "Fresh grated coconut with chilli, lime and onion. Should taste bright and fresh, never dried-out."],
+      ["Pol sambol", "Fresh grated coconut with chili, lime and onion. Should taste bright and fresh, never dried-out."],
       ["Kottu with rhythm", "Chopped flatbread stir-fried on a griddle with vegetables, egg and curry — and you can hear it being made, the clatter of two blades on the steel."],
       ["Rice and curry as a set", "Rice with three to five small curries. A kitchen showing range across lentils, vegetables and meat in one plate is a serious one."],
     ],
@@ -257,7 +257,7 @@ module.exports = [
   },
   {
     s: "burmese-food",
-    qa: ["What is tea leaf salad?", "Burma's signature dish: fermented tea leaves mixed at the table with fried beans, peanuts, sesame, tomato, cabbage, garlic and chilli, so it is sour, crunchy and savoury at once. It's the essential order at a Burmese restaurant. Alongside it, try mohinga, the fish-and-lemongrass noodle soup that is the national breakfast, and ohn no khao swe."],
+    qa: ["What is tea leaf salad?", "Burma's signature dish: fermented tea leaves mixed at the table with fried beans, peanuts, sesame, tomato, cabbage, garlic and chili, so it is sour, crunchy and savory at once. It's the essential order at a Burmese restaurant. Alongside it, try mohinga, the fish-and-lemongrass noodle soup that is the national breakfast, and ohn no khao swe."],
     n: "Burmese food",
     h1: "How to find good Burmese food",
     title: "How to Find Good Burmese Food Near You",
@@ -269,7 +269,7 @@ module.exports = [
       ["Tea leaf salad mixed at the table", "Fermented tea leaves with fried beans, peanuts, sesame, tomato and cabbage. The best places bring the components separately and mix it in front of you. It should be crunchy, sour and slightly bitter."],
       ["Mohinga with depth", "The national breakfast: rice noodles in a fish and lemongrass broth thickened with chickpea flour, topped with crispy fritters. A thin broth means it has been simplified."],
       ["Crunch everywhere", "Fried garlic, fried split peas, crispy shallots. Burmese food is about textures, and a kitchen that fries its own toppings shows it."],
-      ["Sour and fermented flavours left in", "Fish sauce, shrimp paste and lime should be present. Burmese food made too mild for a general audience loses its identity."],
+      ["Sour and fermented flavors left in", "Fish sauce, shrimp paste and lime should be present. Burmese food made too mild for a general audience loses its identity."],
       ["Curries cooked in oil", "Burmese curries separate their oil on purpose — it means the paste has been cooked long enough."],
     ],
     order: [
@@ -286,7 +286,7 @@ module.exports = [
   },
   {
     s: "cambodian-food",
-    qa: ["What is fish amok?", "Cambodia's national dish: fish in a coconut custard flavoured with kroeung, a fresh yellow paste built on lemongrass, steamed in banana leaf until just set. Fresh kroeung is the sign of a serious Cambodian kitchen. Kuy teav noodle soup, peppery lok lak beef and bai sach chrouk, grilled pork with broken rice, are worth ordering too."],
+    qa: ["What is fish amok?", "Cambodia's national dish: fish in a coconut custard flavored with kroeung, a fresh yellow paste built on lemongrass, steamed in banana leaf until just set. Fresh kroeung is the sign of a serious Cambodian kitchen. Kuy teav noodle soup, peppery lok lak beef and bai sach chrouk, grilled pork with broken rice, are worth ordering too."],
     n: "Cambodian food",
     h1: "How to find good Cambodian food",
     title: "How to Find Good Cambodian Food Near You",
@@ -296,10 +296,10 @@ module.exports = [
       "Cambodian food is less sweet than Thai and less herbal than Vietnamese, with a backbone of kroeung — a pounded paste of lemongrass, galangal and turmeric — and fermented fish. Many Cambodian restaurants in the US also serve Thai or Chinese dishes, so look for the Khmer section.",
     good: [
       ["Kroeung made fresh", "The yellow lemongrass paste behind amok and many soups. Fresh kroeung is bright and fragrant; jarred paste is flat."],
-      ["Kuy teav with a clear broth", "Rice noodle soup with pork and often seafood. The broth is clean and sweet from bones and dried squid, and dressed at the table with lime, chilli and garlic oil."],
+      ["Kuy teav with a clear broth", "Rice noodle soup with pork and often seafood. The broth is clean and sweet from bones and dried squid, and dressed at the table with lime, chili and garlic oil."],
       ["Amok steamed in banana leaf", "Fish in coconut custard with kroeung, steamed until just set. Should be soft, not rubbery."],
       ["Prahok on the menu", "Fermented fish paste. It is pungent, and a menu with prahok dishes is cooking for Cambodian customers."],
-      ["A Khmer section", "Dishes labelled Khmer or Cambodian on a mixed menu are the reason to go."],
+      ["A Khmer section", "Dishes labeled Khmer or Cambodian on a mixed menu are the reason to go."],
     ],
     order: [
       ["Fish amok", "The national dish."],
@@ -344,7 +344,7 @@ module.exports = [
   },
   {
     s: "indonesian-food",
-    qa: ["What is beef rendang?", "Beef simmered for hours in coconut milk and spices until the liquid cooks away and the meat is coated in a dark, dry, intensely flavoured paste. Proper rendang is cooked dry rather than served as a saucy curry. Eat it with rice and sambal, and add nasi goreng, chicken satay over charcoal, gado-gado or soto ayam."],
+    qa: ["What is beef rendang?", "Beef simmered for hours in coconut milk and spices until the liquid cooks away and the meat is coated in a dark, dry, intensely flavored paste. Proper rendang is cooked dry rather than served as a saucy curry. Eat it with rice and sambal, and add nasi goreng, chicken satay over charcoal, gado-gado or soto ayam."],
     n: "Indonesian food",
     h1: "How to find good Indonesian food",
     title: "How to Find Good Indonesian Food Near You",
@@ -353,10 +353,10 @@ module.exports = [
     lede:
       "Indonesian food spans thousands of islands, but in the US it mostly means a handful of dishes from Java and Sumatra — rendang, satay, fried rice — and the difference between a good version and a tired one is enormous.",
     good: [
-      ["Rendang cooked dry", "Beef simmered in coconut milk and spices for hours until the liquid is gone and the meat is dark and caramelised. A soupy rendang is a curry pretending."],
-      ["Sambal made in-house", "Chilli paste in several varieties — sambal terasi with shrimp paste is the benchmark. Good sambal is fresh and complex, not just hot."],
+      ["Rendang cooked dry", "Beef simmered in coconut milk and spices for hours until the liquid is gone and the meat is dark and caramelized. A soupy rendang is a curry pretending."],
+      ["Sambal made in-house", "Chili paste in several varieties — sambal terasi with shrimp paste is the benchmark. Good sambal is fresh and complex, not just hot."],
       ["Satay over charcoal", "Small skewers with a peanut sauce that has texture and a little sweetness from kecap manis."],
-      ["Kecap manis used properly", "Sweet soy sauce is the characteristic flavour of nasi goreng and many grills. It should add depth, not make everything taste like dessert."],
+      ["Kecap manis used properly", "Sweet soy sauce is the characteristic flavor of nasi goreng and many grills. It should add depth, not make everything taste like dessert."],
       ["Weekend specials", "Many Indonesian restaurants are small and cook special dishes — nasi padang spreads, soto, martabak — on weekends. Worth checking for."],
     ],
     order: [
@@ -447,7 +447,7 @@ module.exports = [
       ["Plov from a big kazan", "Rice cooked with lamb, carrots, onions and cumin in one large pot. Good plov is glossy, each grain separate, with the carrots sweet and the meat falling apart. Many places make it in the morning and sell out."],
       ["Hand-pulled lagman", "Thick, chewy noodles pulled by hand, served in a broth or stir-fried with meat and peppers."],
       ["Samsa from a tandoor", "Flaky pastries of lamb and onion baked against the wall of a clay oven. Should be crisp and juicy."],
-      ["Non bread", "Round, stamped bread with a dense centre and crisp rim, served with everything."],
+      ["Non bread", "Round, stamped bread with a dense center and crisp rim, served with everything."],
       ["Shashlik over coals", "Skewers of lamb, beef or chicken, often including lamb fat between the meat. Charcoal makes the difference."],
     ],
     order: [
@@ -478,14 +478,14 @@ module.exports = [
     good: [
       ["Khachapuri baked to order", "Adjaruli khachapuri is a boat of bread filled with molten cheese, an egg and butter you stir in at the table. It should arrive bubbling."],
       ["Khinkali pleated tightly", "Large soup dumplings with many pleats and a knot on top. Thin dough, lots of broth inside."],
-      ["Walnut and herb sauces", "Pkhali (vegetable and walnut pâtés) and badrijani (aubergine rolls with walnut paste) show whether the kitchen uses fresh herbs and real spice."],
+      ["Walnut and herb sauces", "Pkhali (vegetable and walnut pâtés) and badrijani (eggplant rolls with walnut paste) show whether the kitchen uses fresh herbs and real spice."],
       ["Tkemali", "Sour plum sauce, served with grilled meat. Fresh and tart, not jam."],
       ["Georgian wine by the glass", "Amber wines fermented in clay qvevri. A place that pours a few is taking the culture seriously."],
     ],
     order: [
       ["Adjaruli khachapuri", "Stir the egg and butter in immediately."],
       ["Khinkali", "Order several per person."],
-      ["Pkhali and badrijani", "As starters for the table."],
+      ["Pkhali and badrijani", "As appetizers for the table."],
       ["Mtsvadi", "Grilled pork or lamb skewers with tkemali."],
       ["Chakapuli or chashushuli", "Herb lamb stew or spicy beef stew."],
     ],
@@ -503,7 +503,7 @@ module.exports = [
     desc:
       "Pelmeni, borscht, blini and herring under a fur coat: what makes a good Russian restaurant, and what to order the first time.",
     lede:
-      "Russian restaurants in the US range from cafeterias serving immigrant neighbourhoods to loud banquet halls built for weddings. The cafeterias usually have the better food; the banquet halls have the better night out.",
+      "Russian restaurants in the US range from cafeterias serving immigrant neighborhoods to loud banquet halls built for weddings. The cafeterias usually have the better food; the banquet halls have the better night out.",
     good: [
       ["Pelmeni made in-house", "Small meat dumplings, boiled and served with sour cream or butter. Handmade ones are tender with a thin wrapper; frozen ones are heavy."],
       ["Borscht with sourness", "Beet soup with meat stock, cabbage and a sour balance from vinegar or lemon, finished with sour cream and dill. A sweet borscht is a lazy one."],
@@ -554,7 +554,7 @@ module.exports = [
   },
   {
     s: "hungarian-food",
-    qa: ["What is real Hungarian goulash?", "Gulyás is a beef soup rather than a thick stew: beef with sweet Hungarian paprika, potatoes and caraway, eaten with bread. The thick, saucy dish many Americans call goulash is closer to pörkölt. Paprika should be the main flavour. Also order chicken paprikash with nokedli dumplings and sour cream, stuffed cabbage and lángos."],
+    qa: ["What is real Hungarian goulash?", "Gulyás is a beef soup rather than a thick stew: beef with sweet Hungarian paprika, potatoes and caraway, eaten with bread. The thick, saucy dish many Americans call goulash is closer to pörkölt. Paprika should be the main flavor. Also order chicken paprikash with nokedli dumplings and sour cream, stuffed cabbage and lángos."],
     n: "Hungarian food",
     h1: "How to find good Hungarian food",
     title: "How to Find Good Hungarian Food Near You",
@@ -563,7 +563,7 @@ module.exports = [
     lede:
       "Hungarian food is paprika cooking — not as a garnish but as the base of the dish — and the handful of Hungarian restaurants in the US tend to be old, family-run and worth finding.",
     good: [
-      ["Paprika you can taste", "Sweet Hungarian paprika should be the main flavour of a stew, deep red and fragrant. If the goulash tastes of tomato instead, it has been shortcut."],
+      ["Paprika you can taste", "Sweet Hungarian paprika should be the main flavor of a stew, deep red and fragrant. If the goulash tastes of tomato instead, it has been shortcut."],
       ["Goulash as a soup", "Real gulyás is a beef soup with paprika, potatoes and caraway, not the thick stew Americans know by the name."],
       ["Nokedli", "Small, soft egg dumplings served with paprikash. Made by hand, they are irregular and tender."],
       ["Lángos fried to order", "Fried dough with garlic, sour cream and cheese. Should be crisp outside and airy inside."],
@@ -573,11 +573,11 @@ module.exports = [
       ["Chicken paprikash", "With nokedli and sour cream."],
       ["Gulyás soup", "With bread."],
       ["Stuffed cabbage", "Töltött káposzta, with sauerkraut and sour cream."],
-      ["Lángos", "As a snack or starter."],
+      ["Lángos", "As a snack or appetizer."],
       ["Dobos torte or chimney cake", "For dessert."],
     ],
     signals:
-      "The search reads for paprikash, gulyás, lángos and Hungarian in menus and reviews, and favours places reviewers describe as family-run or old-world, which for this cuisine is usually the right signal.",
+      "The search reads for paprikash, gulyás, lángos and Hungarian in menus and reviews, and favors places reviewers describe as family-run or old-world, which for this cuisine is usually the right signal.",
     related: ["german-food", "polish-food", "soup"],
     situations: ["cold-rainy-night", "with-grandparents", "trying-something-new"],
   },
@@ -594,7 +594,7 @@ module.exports = [
     good: [
       ["Grilled fish done simply", "Whole sardines or sea bream grilled over charcoal with olive oil and salt. Simplicity is the test."],
       ["Bacalhau in several forms", "Salt cod is the national obsession, with hundreds of preparations. A menu with several bacalhau dishes is a serious Portuguese kitchen."],
-      ["Piri-piri with real heat", "Chicken grilled and basted with a hot, garlicky chilli sauce. It should be smoky and genuinely spicy."],
+      ["Piri-piri with real heat", "Chicken grilled and basted with a hot, garlicky chili sauce. It should be smoky and genuinely spicy."],
       ["Pastéis de nata with a scorched top", "Custard tarts with flaky, crisp pastry and a blistered, almost burnt top. Pale, soft ones are a different pastry."],
       ["Portuguese bread and wine", "Papo-secos rolls and a list with vinho verde and Douro reds."],
     ],
@@ -649,12 +649,12 @@ module.exports = [
     desc:
       "Tagine, couscous, pastilla and mint tea: what makes a good Moroccan restaurant and what to order the first time.",
     lede:
-      "Moroccan food is sweet and savoury at once — lamb with prunes, chicken with preserved lemon, pigeon pie dusted with sugar — and a good Moroccan restaurant takes its time, because the dishes do.",
+      "Moroccan food is sweet and savory at once — lamb with prunes, chicken with preserved lemon, pigeon pie dusted with sugar — and a good Moroccan restaurant takes its time, because the dishes do.",
     good: [
       ["Tagines that have been slow-cooked", "Meat should be tender enough to pull with bread, in a sauce reduced to richness. Tagine is a method, not just the clay pot it is served in."],
       ["Preserved lemon and olives", "Salty, sour, fragrant. Chicken with preserved lemon and olives is the classic test."],
       ["Couscous steamed, not boiled", "Light, fluffy grains, steamed several times over the stew. Friday couscous is a tradition; a place that marks it is serious."],
-      ["Pastilla", "Flaky pastry filled with spiced chicken or pigeon and almonds, dusted with cinnamon sugar. A labour-intensive dish few places make — when they do, order it."],
+      ["Pastilla", "Flaky pastry filled with spiced chicken or pigeon and almonds, dusted with cinnamon sugar. A labor-intensive dish few places make — when they do, order it."],
       ["Mint tea poured from height", "Green tea with fresh mint and sugar, poured from a raised pot to make foam."],
     ],
     order: [
@@ -700,7 +700,7 @@ module.exports = [
   },
   {
     s: "israeli-food",
-    qa: ["What is sabich?", "An Iraqi-Israeli pita sandwich of fried aubergine, hard-boiled egg, hummus, salad and amba, the pickled mango sauce, often with schug, a green chilli paste. A place that makes sabich, amba and schug is cooking Israeli food rather than generic Mediterranean. Warm hummus served as a main and a spread of salatim are other good signs."],
+    qa: ["What is sabich?", "An Iraqi-Israeli pita sandwich of fried eggplant, hard-boiled egg, hummus, salad and amba, the pickled mango sauce, often with schug, a green chili paste. A place that makes sabich, amba and schug is cooking Israeli food rather than generic Mediterranean. Warm hummus served as a main course and a spread of salatim are other good signs."],
     n: "Israeli food",
     h1: "How to find good Israeli food",
     title: "How to Find Good Israeli Food Near You",
@@ -709,11 +709,11 @@ module.exports = [
     lede:
       "Israeli food is a mix of Middle Eastern, North African and Eastern European Jewish cooking, served abundantly — the table usually fills with small salads before anything you ordered arrives.",
     good: [
-      ["Hummus as a main", "Warm, silky, generous, with whole chickpeas, tahini and good olive oil on top, eaten with pita. Grainy, cold hummus is the industrial version."],
-      ["Salatim", "A spread of small salads — pickles, cabbage, roasted aubergine, matbucha. Variety and freshness show the kitchen's range."],
+      ["Hummus as a main course", "Warm, silky, generous, with whole chickpeas, tahini and good olive oil on top, eaten with pita. Grainy, cold hummus is the industrial version."],
+      ["Salatim", "A spread of small salads — pickles, cabbage, roasted eggplant, matbucha. Variety and freshness show the kitchen's range."],
       ["Pita that is fluffy and warm", "Baked in-house or delivered fresh daily, with a proper pocket."],
-      ["Amba and schug", "Pickled mango sauce and green chilli paste. Their presence means the sandwiches are being made the Israeli way."],
-      ["Sabich", "Pita with fried aubergine, egg, hummus, salad and amba. A place that does it well usually does everything well."],
+      ["Amba and schug", "Pickled mango sauce and green chili paste. Their presence means the sandwiches are being made the Israeli way."],
+      ["Sabich", "Pita with fried eggplant, egg, hummus, salad and amba. A place that does it well usually does everything well."],
     ],
     order: [
       ["Hummus with toppings", "Mushrooms, meat or ful on top."],
@@ -758,7 +758,7 @@ module.exports = [
   },
   {
     s: "armenian-food",
-    qa: ["What should you order at an Armenian restaurant?", "A khorovats platter — pork, lamb or chicken grilled on long skewers over coals — with grilled vegetables and fresh lavash. Then several lahmajun, thin flatbreads with minced meat, tomato and herbs, rolled up to eat; small baked manti with garlic yoghurt; dolma; and basturma, cured spiced beef, with eggs at breakfast."],
+    qa: ["What should you order at an Armenian restaurant?", "A khorovats platter — pork, lamb or chicken grilled on long skewers over coals — with grilled vegetables and fresh lavash. Then several lahmajun, thin flatbreads with minced meat, tomato and herbs, rolled up to eat; small baked manti with garlic yogurt; dolma; and basturma, cured spiced beef, with eggs at breakfast."],
     n: "Armenian food",
     h1: "How to find good Armenian food",
     title: "How to Find Good Armenian Food Near You",
@@ -769,35 +769,35 @@ module.exports = [
     good: [
       ["Khorovats over coals", "Armenian barbecue — pork, lamb or chicken on long skewers, grilled over charcoal. Smoke is essential."],
       ["Lahmajun baked thin", "Flatbread topped with minced meat, tomato and herbs, rolled up with parsley and lemon. Crisp edges, not soggy."],
-      ["Small, handmade manti", "Armenian manti are tiny, baked until crisp, and served in broth or with yoghurt. Labour-intensive and a mark of care."],
+      ["Small, handmade manti", "Armenian manti are tiny, baked until crisp, and served in broth or with yogurt. Labor-intensive and a mark of care."],
       ["Basturma and sujuk", "Cured spiced beef and sausage. A deli counter with them means a kitchen connected to the community."],
       ["Lavash fresh", "Thin, soft flatbread made daily."],
     ],
     order: [
       ["Khorovats platter", "With grilled vegetables and lavash."],
       ["Lahmajun", "Several."],
-      ["Manti", "With garlic yoghurt."],
+      ["Manti", "With garlic yogurt."],
       ["Dolma", "Grape leaves stuffed with rice or meat."],
       ["Basturma", "With eggs at breakfast, or on its own."],
     ],
     signals:
-      "The search reads for khorovats, lahmajun, manti, basturma and Armenian, and favours grills and bakeries over generic Mediterranean listings.",
+      "The search reads for khorovats, lahmajun, manti, basturma and Armenian, and favors grills and bakeries over generic Mediterranean listings.",
     related: ["kebabs", "mediterranean-food", "georgian-food"],
     situations: ["big-group", "celebrating", "friends-visiting"],
   },
   {
     s: "iraqi-food",
-    qa: ["What is quzi?", "Quzi is an Iraqi celebration dish: lamb slow-cooked on a bed of spiced rice with nuts and raisins, the centrepiece of a feast. If it's on the menu, order it. Alongside it, look for samoon, the diamond-shaped bread baked in-house; Iraqi dolma, stuffed and cooked together in one pot; kubba; and masgouf, butterflied grilled carp."],
+    qa: ["What is quzi?", "Quzi is an Iraqi celebration dish: lamb slow-cooked on a bed of spiced rice with nuts and raisins, the centerpiece of a feast. If it's on the menu, order it. Alongside it, look for samoon, the diamond-shaped bread baked in-house; Iraqi dolma, stuffed and cooked together in one pot; kubba; and masgouf, butterflied grilled carp."],
     n: "Iraqi food",
     h1: "How to find good Iraqi food",
     title: "How to Find Good Iraqi Food Near You",
     desc:
       "Masgouf, dolma, quzi, kubba and samoon bread: what to look for in an Iraqi restaurant and what to order the first time.",
     lede:
-      "Iraqi food is generous, rice-heavy and slow-cooked, with flavours of dried lime, tomato and baharat. Iraqi restaurants in the US are most common around Detroit, San Diego, Nashville and Chicago, and they are worth seeking out.",
+      "Iraqi food is generous, rice-heavy and slow-cooked, with flavors of dried lime, tomato and baharat. Iraqi restaurants in the US are most common around Detroit, San Diego, Nashville and Chicago, and they are worth seeking out.",
     good: [
       ["Samoon baked in-house", "Diamond-shaped Iraqi bread, crisp outside and soft inside, often from a stone oven on site."],
-      ["Quzi", "Lamb slow-cooked on spiced rice with nuts and raisins. A centrepiece dish; a place that makes it is cooking for families."],
+      ["Quzi", "Lamb slow-cooked on spiced rice with nuts and raisins. A centerpiece dish; a place that makes it is cooking for families."],
       ["Iraqi dolma", "Vegetables and vine leaves stuffed and cooked together in a sour, tomatoey sauce. Different from Greek or Lebanese dolma."],
       ["Kubba", "Rice or bulgur shells with spiced meat, fried or simmered in soup. Kubba hamuth, in a sour turnip broth, is a sign of a home-style kitchen."],
       ["Dried lime", "Black dried lime gives Iraqi stews their sour, earthy depth."],
@@ -807,7 +807,7 @@ module.exports = [
       ["Dolma", "The Iraqi mixed version."],
       ["Tikka and kebab", "From the grill, with samoon."],
       ["Masgouf", "Butterflied grilled carp, if you find it."],
-      ["Tepsi baytinjan", "Baked aubergine and meatballs in tomato sauce."],
+      ["Tepsi baytinjan", "Baked eggplant and meatballs in tomato sauce."],
     ],
     signals:
       "The search reads for samoon, quzi, kubba, masgouf and Iraqi, which separates Iraqi kitchens from the Middle Eastern category they are usually filed in.",
@@ -828,7 +828,7 @@ module.exports = [
       ["Mandi with tender meat", "Lamb or chicken slow-roasted and served on fragrant rice. The meat should fall from the bone."],
       ["Saltah or fahsa bubbling in a stone pot", "Stews topped with a frothy fenugreek foam (hulba), served boiling. Eaten with bread torn by hand."],
       ["Fresh, huge flatbread", "Malawah and khubz baked in a tandoor, often big enough to share."],
-      ["Zhug", "Green chilli and herb sauce on every table."],
+      ["Zhug", "Green chili and herb sauce on every table."],
       ["Yemeni coffee and tea", "Spiced coffee with cardamom and ginger, and milk tea. The coffee houses are a cultural institution."],
     ],
     order: [
@@ -845,7 +845,7 @@ module.exports = [
   },
   {
     s: "somali-food",
-    qa: ["Why is a banana served with Somali food?", "A banana on the side of a rice plate is a Somali tradition: you eat it with the rice, mixing sweetness into the spiced basmati bariis. Seeing one served is a good sign about the kitchen. The classic plate is slow-cooked goat with bariis and basbaas, a fresh green chilli sauce, with sambusa to start."],
+    qa: ["Why is a banana served with Somali food?", "A banana on the side of a rice plate is a Somali tradition: you eat it with the rice, mixing sweetness into the spiced basmati bariis. Seeing one served is a good sign about the kitchen. The classic plate is slow-cooked goat with bariis and basbaas, a fresh green chili sauce, with sambusa to start."],
     n: "Somali food",
     h1: "How to find good Somali food",
     title: "How to Find Good Somali Food Near You",
@@ -858,7 +858,7 @@ module.exports = [
       ["Goat that falls apart", "Slow-cooked or roasted goat is the house speciality at many Somali restaurants."],
       ["A banana with the plate", "Served on the side and eaten with the rice. Its presence means the plate is being served the Somali way."],
       ["Suqaar", "Small pieces of meat sautéed with vegetables and spices. A quick, everyday dish that shows the kitchen's spicing."],
-      ["Basbaas", "Green chilli sauce. Should be fresh and sharp."],
+      ["Basbaas", "Green chili sauce. Should be fresh and sharp."],
     ],
     order: [
       ["Goat with bariis", "The classic plate."],
@@ -886,7 +886,7 @@ module.exports = [
       ["Griot crisp outside and tender inside", "Pork shoulder marinated in sour orange and epis, braised, then fried. It is the dish to judge a Haitian kitchen by."],
       ["Pikliz with real fire", "Pickled cabbage, carrots and Scotch bonnet in vinegar. It should be sharp and hot, and it goes on everything."],
       ["Epis", "The green seasoning base of parsley, garlic, peppers and herbs. Food that tastes of it is home cooking."],
-      ["Diri djon djon", "Rice cooked with black mushrooms until it turns dark grey and earthy. Special, and not every place makes it."],
+      ["Diri djon djon", "Rice cooked with black mushrooms until it turns dark gray and earthy. Special, and not every place makes it."],
       ["Bannann peze", "Twice-fried plantains, crisp and salty."],
     ],
     order: [
@@ -1001,14 +1001,14 @@ module.exports = [
     good: [
       ["A real parrilla", "A grill over wood or charcoal embers, not gas. Smoke and slow, even heat define Argentinian beef."],
       ["Cuts you do not see elsewhere", "Vacío (flank), entraña (skirt), mollejas (sweetbreads), chorizo and morcilla. A menu with them is a real asado menu."],
-      ["Chimichurri made fresh", "Parsley, oregano, garlic, vinegar, oil and chilli flakes. Bright and sharp, never blended into a paste."],
+      ["Chimichurri made fresh", "Parsley, oregano, garlic, vinegar, oil and chili flakes. Bright and sharp, never blended into a paste."],
       ["Empanadas baked, with repulgue", "The folded edge tells you the filling. Juicy beef empanadas (cortadas a cuchillo, knife-cut) are the best."],
       ["Malbec by the glass", "Not essential, but nearly always a sign the place knows its customers."],
     ],
     order: [
       ["Parrillada", "A mixed grill for two or more."],
       ["Entraña or vacío", "With chimichurri."],
-      ["Beef empanadas", "As a starter."],
+      ["Beef empanadas", "As an appetizer."],
       ["Milanesa napolitana", "Breaded cutlet with ham, tomato and cheese."],
       ["Alfajores or flan with dulce de leche", "For dessert."],
     ],
@@ -1031,7 +1031,7 @@ module.exports = [
       ["Coastal ceviche", "Ecuadorian ceviche is soupier than Peruvian, often made with cooked shrimp in a tangy tomato-citrus juice, served with popcorn or plantain chips."],
       ["Encebollado", "Tuna and yuca soup with pickled onions. The national hangover cure, usually best in the morning."],
       ["Hornado with crackling", "Whole roast pork, served with llapingachos (potato cakes) and mote (hominy)."],
-      ["Ají on the table", "Fresh chilli sauce with tree tomato or onion. Every good place makes its own."],
+      ["Ají on the table", "Fresh chili sauce with tree tomato or onion. Every good place makes its own."],
       ["Weekend specials", "Fanesca at Easter, guatita (tripe stew) and caldo de bola on weekends — signs of a kitchen serving the community."],
     ],
     order: [
@@ -1048,7 +1048,7 @@ module.exports = [
   },
   {
     s: "guatemalan-food",
-    qa: ["What is pepián?", "Pepián is Guatemala's national stew: chicken or beef in a thick sauce of toasted seeds, dried chillies and roasted tomato, served with rice and small, thick handmade tortillas. Also look for chuchitos, firm little tamales in corn husk; desayuno chapín, the breakfast of eggs, black beans, plantains, cream and cheese; and rellenitos for dessert."],
+    qa: ["What is pepián?", "Pepián is Guatemala's national stew: chicken or beef in a thick sauce of toasted seeds, dried chiles and roasted tomato, served with rice and small, thick handmade tortillas. Also look for chuchitos, firm little tamales in corn husk; desayuno chapín, the breakfast of eggs, black beans, plantains, cream and cheese; and rellenitos for dessert."],
     n: "Guatemalan food",
     h1: "How to find good Guatemalan food",
     title: "How to Find Good Guatemalan Food Near You",
@@ -1057,7 +1057,7 @@ module.exports = [
     lede:
       "Guatemalan food is Maya-rooted cooking — roasted-seed stews, tamales, black beans and thick tortillas — and the restaurants are often small bakeries and cafés that serve the community breakfast.",
     good: [
-      ["Pepián with roasted spices", "A national stew of chicken or beef in a sauce of toasted seeds, chillies and tomatoes. Should be smoky and complex."],
+      ["Pepián with roasted spices", "A national stew of chicken or beef in a sauce of toasted seeds, chiles and tomatoes. Should be smoky and complex."],
       ["Chuchitos and paches", "Guatemalan tamales: chuchitos are small and firm in corn husks; paches are made with potato. Both show home-style cooking."],
       ["Thick handmade tortillas", "Smaller and thicker than Mexican tortillas, made fresh."],
       ["Desayuno chapín", "Eggs, black beans, plantains, cream, cheese and tortillas. A good Guatemalan breakfast is a big one."],
@@ -1118,8 +1118,8 @@ module.exports = [
       ["More than one mole", "Mole negro, rojo, coloradito, amarillo, verde. A kitchen offering several, made in-house, is serious. See our mole guide for how to judge one."],
       ["Tlayudas crisp over charcoal", "Large, thin, toasted tortillas spread with asiento (pork lard), beans, quesillo and meat, folded and grilled."],
       ["Quesillo", "Oaxacan string cheese, pulled into strands. Its presence is a good sign."],
-      ["Chapulines", "Toasted grasshoppers with lime and chilli. If they are on the menu, the kitchen is cooking for Oaxacans."],
-      ["Tasajo and cecina", "Thin dried beef and chilli-rubbed pork from the grill."],
+      ["Chapulines", "Toasted grasshoppers with lime and chili. If they are on the menu, the kitchen is cooking for Oaxacans."],
+      ["Tasajo and cecina", "Thin dried beef and chili-rubbed pork from the grill."],
     ],
     order: [
       ["Mole negro", "With chicken."],
@@ -1180,17 +1180,17 @@ module.exports = [
       "Creole cooking grew in New Orleans from French, Spanish, African and Caribbean influences and tends to use tomatoes, butter and cream. Cajun cooking comes from the Acadian settlers of rural southwest Louisiana and is rustic, built on dark roux and pork fat, usually without tomatoes. Gumbo and jambalaya exist in both styles.",
     ],
     good: [
-      ["A dark roux", "Flour cooked in fat until it is the colour of chocolate. It gives gumbo and étouffée their depth and takes patience."],
+      ["A dark roux", "Flour cooked in fat until it is the color of chocolate. It gives gumbo and étouffée their depth and takes patience."],
       ["Andouille and boudin", "Smoked sausage and rice-and-pork sausage. A place that makes or sources real versions is connected to Louisiana."],
       ["Seafood in season", "Crawfish in spring, Gulf shrimp and oysters year round. A Louisiana kitchen cooks by the season."],
-      ["Heat with flavour", "Cajun food is well seasoned, not just hot. Cayenne should be a layer, not the whole dish."],
+      ["Heat with flavor", "Cajun food is well seasoned, not just hot. Cayenne should be a layer, not the whole dish."],
       ["Rice cooked right", "Separate grains under gumbo and étouffée. Mushy rice ruins a good stew."],
     ],
     order: [
       ["Gumbo", "Chicken and andouille, or seafood."],
       ["Crawfish étouffée", "Smothered crawfish over rice."],
       ["Jambalaya", "Red (Creole) or brown (Cajun)."],
-      ["Boudin", "As a snack or starter."],
+      ["Boudin", "As a snack or appetizer."],
       ["Red beans and rice", "Traditional on Mondays."],
     ],
     signals:
@@ -1213,7 +1213,7 @@ module.exports = [
       ["Greens cooked long", "Collards or mustard greens simmered with smoked meat until tender, with plenty of pot liquor. Bitter, tough greens mean a rushed pot."],
       ["Baked mac and cheese", "Firm enough to cut, with a browned top and several cheeses. Soupy macaroni is a different dish."],
       ["Fried chicken seasoned through", "Crisp skin and meat that is seasoned right to the bone."],
-      ["Cornbread", "Whether sweet or savoury, it should be fresh and moist, ideally from a skillet."],
+      ["Cornbread", "Whether sweet or savory, it should be fresh and moist, ideally from a skillet."],
       ["Sides that change daily", "A board of daily sides — black-eyed peas, candied yams, okra, cabbage — is a kitchen cooking every morning."],
     ],
     order: [
@@ -1224,7 +1224,7 @@ module.exports = [
       ["Peach cobbler or sweet potato pie", "For dessert."],
     ],
     signals:
-      "The search reads for greens, mac and cheese, smothered, oxtails and soul food, and favours places where reviewers praise the sides by name — the most reliable tell of a serious soul food kitchen.",
+      "The search reads for greens, mac and cheese, smothered, oxtails and soul food, and favors places where reviewers praise the sides by name — the most reliable tell of a serious soul food kitchen.",
     related: ["fried-chicken", "southern-food", "mac-and-cheese"],
     situations: ["sunday-night", "with-grandparents", "after-a-shift"],
   },
@@ -1273,7 +1273,7 @@ module.exports = [
     ],
     good: [
       ["Roasted green chile with smoke", "Hatch or other New Mexico chiles roasted until blistered. Bright, smoky, with real heat."],
-      ["Red chile from pods", "Dried red chile pods blended into a smooth sauce. Should taste earthy and slightly sweet, not like chilli powder."],
+      ["Red chile from pods", "Dried red chile pods blended into a smooth sauce. Should taste earthy and slightly sweet, not like chili powder."],
       ["Sopaipillas puffed and hot", "Fried bread pillows, served with honey. They should be hollow and light."],
       ["Stacked enchiladas", "Flat, layered blue corn tortillas with chile and cheese, often with a fried egg on top."],
       ["Posole and carne adovada", "Hominy stew and pork braised in red chile. Signs of a kitchen cooking the state's food."],
@@ -1297,7 +1297,7 @@ module.exports = [
     h1: "How to find a good American restaurant",
     title: "How to Find a Good American Restaurant Near You",
     desc:
-      "Burgers, steaks, roast chicken and seasonal plates: what separates a good American restaurant or neighbourhood grill from a forgettable one.",
+      "Burgers, steaks, roast chicken and seasonal plates: what separates a good American restaurant or neighborhood grill from a forgettable one.",
     lede:
       "'American' on a restaurant sign can mean a diner, a sports bar, a steakhouse, a farm-to-table bistro or a chain — so the useful question is not whether it is American but whether the kitchen is cooking or reheating.",
     good: [
@@ -1305,7 +1305,7 @@ module.exports = [
       ["A burger that tells you how it is cooked", "Ask for medium and see if you get medium. It is the simplest check of a grill cook."],
       ["House-made sides", "Real fries, slaw made that day, seasonal vegetables. Sides reveal effort."],
       ["Seasonal changes", "A menu that shifts with the season is a kitchen buying ingredients rather than pallets."],
-      ["Reliable at lunch", "A good neighbourhood American place is good on a Tuesday at noon, not only on a Saturday night."],
+      ["Reliable at lunch", "A good neighborhood American place is good on a Tuesday at noon, not only on a Saturday night."],
     ],
     order: [
       ["The burger", "The benchmark dish."],
@@ -1315,13 +1315,13 @@ module.exports = [
       ["Pie or a sundae", "American dessert, done properly."],
     ],
     signals:
-      "Because 'American' says so little, the search leans heavily on what reviewers describe — house-made, seasonal, from scratch — and on what you ask for, so a sentence like 'neighbourhood grill with a great burger' does more than the category ever could.",
+      "Because 'American' says so little, the search leans heavily on what reviewers describe — house-made, seasonal, from scratch — and on what you ask for, so a sentence like 'neighborhood grill with a great burger' does more than the category ever could.",
     related: ["burgers", "steak", "diner"],
     situations: ["with-picky-eaters", "meeting-the-parents", "work-team-lunch"],
   },
   {
     s: "tibetan-food",
-    qa: ["What should you order at a Tibetan restaurant?", "Steamed beef momo, hand-pleated dumplings, with the house sepen chilli sauce, then thenthuk, a hearty soup of flat hand-torn noodles with meat and vegetables. Shapale, crisp fried pockets of seasoned meat, and laphing, cold spicy mung bean noodles, are worth ordering too. Butter tea, salty and churned with butter, is worth trying once."],
+    qa: ["What should you order at a Tibetan restaurant?", "Steamed beef momo, hand-pleated dumplings, with the house sepen chili sauce, then thenthuk, a hearty soup of flat hand-torn noodles with meat and vegetables. Shapale, crisp fried pockets of seasoned meat, and laphing, cold spicy mung bean noodles, are worth ordering too. Butter tea, salty and churned with butter, is worth trying once."],
     n: "Tibetan food",
     h1: "How to find good Tibetan food",
     title: "How to Find Good Tibetan Food Near You",
@@ -1330,9 +1330,9 @@ module.exports = [
     lede:
       "Tibetan food is highland cooking — dumplings, hand-torn noodle soups, barley — warming, simple and inexpensive, and often served in small family restaurants alongside Nepali and Indian dishes.",
     good: [
-      ["Momo pleated by hand", "Beef, vegetable or cheese dumplings, steamed or fried. Tibetan momo tend to be larger and plainer than Nepali ones, with the flavour in the filling and the chilli sauce."],
+      ["Momo pleated by hand", "Beef, vegetable or cheese dumplings, steamed or fried. Tibetan momo tend to be larger and plainer than Nepali ones, with the flavor in the filling and the chili sauce."],
       ["Thenthuk with hand-pulled noodles", "Flat, hand-torn noodles in a hearty broth with meat and vegetables. Rustic and comforting."],
-      ["Sepen", "Tibetan chilli sauce. Every kitchen makes its own, and it can be fiery."],
+      ["Sepen", "Tibetan chili sauce. Every kitchen makes its own, and it can be fiery."],
       ["Shapale", "Fried bread pockets filled with seasoned meat. Crisp and juicy."],
       ["Butter tea, if offered", "Salty tea churned with butter. An acquired taste, and a sign of a traditional kitchen."],
     ],
@@ -1344,13 +1344,13 @@ module.exports = [
       ["Butter tea", "Once, for the experience."],
     ],
     signals:
-      "The search reads for momo, thenthuk, shapale and Tibetan or Himalayan, and favours small family restaurants where reviewers describe the food as home-style.",
+      "The search reads for momo, thenthuk, shapale and Tibetan or Himalayan, and favors small family restaurants where reviewers describe the food as home-style.",
     related: ["nepali-food", "dumplings", "momos"],
     situations: ["cold-rainy-night", "on-a-budget", "sick-with-a-cold"],
   },
   {
     s: "trinidadian-food",
-    qa: ["What are doubles?", "Trinidad's breakfast street food: two soft pieces of fried bara holding curried channa, or chickpeas, topped with cucumber, tamarind and pepper sauce. Order them with slight pepper at first, because Trini pepper sauce is very hot. A queue on a weekend morning marks a good doubles and roti shop; curry goat roti and pelau come next."],
+    qa: ["What are doubles?", "Trinidad's breakfast street food: two soft pieces of fried bara holding curried channa, or chickpeas, topped with cucumber, tamarind and pepper sauce. Order them with slight pepper at first, because Trini pepper sauce is very hot. A line on a weekend morning marks a good doubles and roti shop; curry goat roti and pelau come next."],
     n: "Trinidadian food",
     h1: "How to find good Trinidadian food",
     title: "How to Find Good Trinidadian Food Near You",
@@ -1361,15 +1361,15 @@ module.exports = [
     good: [
       ["Doubles made fresh", "Soft, fried bara with curried channa, cucumber, tamarind and pepper sauce. Wrapped in paper, eaten standing up, still warm."],
       ["Roti with a soft, layered skin", "Buss-up-shut (shredded paratha) or dhalpuri (with ground split peas). Both should be tender and flaky."],
-      ["Curry with green seasoning", "Trini curries start with a green seasoning of culantro, thyme and peppers. The flavour is distinct from Indian or Jamaican curry."],
+      ["Curry with green seasoning", "Trini curries start with a green seasoning of culantro, thyme and peppers. The flavor is distinct from Indian or Jamaican curry."],
       ["Pepper sauce with a warning", "Scotch bonnet-based and very hot. Always ask for slight, medium or hot."],
-      ["A line on weekend mornings", "Doubles and roti shops get busy early. A queue at 10am on Saturday is the review you want."],
+      ["A line on weekend mornings", "Doubles and roti shops get busy early. A line at 10am on Saturday is the review you want."],
     ],
     order: [
       ["Doubles", "With slight pepper, at first."],
       ["Curry goat roti", "Buss-up-shut or dhalpuri."],
       ["Bake and shark", "Fried bread with fried shark and condiments, if available."],
-      ["Pelau", "Rice cooked with chicken, pigeon peas and caramelised sugar."],
+      ["Pelau", "Rice cooked with chicken, pigeon peas and caramelized sugar."],
       ["Sorrel or mauby", "To drink."],
     ],
     signals:
@@ -1379,7 +1379,7 @@ module.exports = [
   },
   {
     s: "nigerian-food",
-    qa: ["What should you order at a Nigerian restaurant?", "Smoky party jollof rice with chicken and dodo, fried plantain; egusi, a ground melon seed soup with greens, palm oil and meat, with fresh pounded yam, eba or amala to scoop it by hand; suya, thin beef skewers rubbed with peanut-chilli yaji; and goat pepper soup, thin, fiery and aromatic. Finish with puff-puff."],
+    qa: ["What should you order at a Nigerian restaurant?", "Smoky party jollof rice with chicken and dodo, fried plantain; egusi, a ground melon seed soup with greens, palm oil and meat, with fresh pounded yam, eba or amala to scoop it by hand; suya, thin beef skewers rubbed with peanut-chili yaji; and goat pepper soup, thin, fiery and aromatic. Finish with puff-puff."],
     n: "Nigerian food",
     h1: "How to find good Nigerian food",
     title: "How to Find Good Nigerian Food Near You",
@@ -1389,7 +1389,7 @@ module.exports = [
       "Nigerian food is soup-and-swallow cooking — rich, spicy stews eaten with a ball of pounded yam or fufu — plus party jollof and charcoal-grilled suya. The restaurants are often small, generous and busy late.",
     good: [
       ["Smoky party jollof", "Rice cooked in a tomato and pepper base until it takes on smoke from the bottom of the pot. Should be deep red-orange, separate and spicy."],
-      ["Suya with yaji", "Thin beef skewers rubbed with a peanut-chilli spice mix and grilled. The spice crust is everything."],
+      ["Suya with yaji", "Thin beef skewers rubbed with a peanut-chili spice mix and grilled. The spice crust is everything."],
       ["Egusi with depth", "Ground melon seed soup with leafy greens, palm oil, meat and fish. Rich and layered."],
       ["Swallow made fresh", "Pounded yam, eba or amala. Smooth and stretchy, made to go with the soups."],
       ["Pepper soup", "A thin, fiery, aromatic broth with goat or fish. A sign of a kitchen cooking for Nigerians."],
@@ -1452,7 +1452,7 @@ module.exports = [
       ["A second menu, or specials on the wall", "A section in the cuisine's own language, or a handwritten list of specials, usually means the kitchen is cooking for people who grew up eating the food."],
       ["Rice and noodles treated seriously", "Fragrant jasmine rice, sushi rice that is seasoned and close to body temperature, noodles with spring rather than mush. The starch is where shortcuts show first."],
       ["Fresh herbs and real aromatics", "Thai basil, mint, cilantro, lemongrass, ginger and scallion should be visible and fresh. Dried or missing herbs means a kitchen working from a bag."],
-      ["Sauces that taste of something", "Black bean, fish sauce, gochujang, curry paste: good kitchens build flavour from these. Sweet, glossy sauce on everything is the clearest sign of a menu built to offend no one."],
+      ["Sauces that taste of something", "Black bean, fish sauce, gochujang, curry paste: good kitchens build flavor from these. Sweet, glossy sauce on everything is the clearest sign of a menu built to offend no one."],
     ],
     order: [
       ["Noodle soup: pho or ramen", "Vietnamese pho for a clear, aromatic broth with herbs on the side; Japanese ramen for a rich, fatty one. Both are best at shops that make little else."],

@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- First in the head: the encoding has to be declared in the first 1,024
+         bytes, and the consent script below runs past that on its own. -->
+    <meta charset="utf-8" />
+    <!-- Large image previews in Search and Discover; nothing else is limited. -->
+    <meta name="robots" content="max-image-preview:large" />
     <!-- Google tag (gtag.js), with Consent Mode v2.
 
          The <script src> below is deliberately STATIC. An earlier version built
@@ -87,8 +92,6 @@
       gtag('config', 'G-H8ZSJM5DC4');
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-YYT8CPXNXS"></script>
-
-    <meta charset="utf-8" />
 
     <!-- Fonts, requested from the head instead of an @import at the top of
          App.css. The @import could not start until the app's 100 kB stylesheet
@@ -240,50 +243,31 @@
           "Returns one restaurant recommendation instead of a ranked list",
           "Reads menus and reviews for the specific dish you asked for",
           "Accounts for dietary restrictions and allergies",
-          "Taste quiz that personalises future recommendations"
+          "Taste quiz that personalizes future recommendations"
         ]
       }
     </script>
 
-    <!-- FAQ schema, matching the questions answered in the body above.
+    <!-- No FAQPage markup (removed Dec 20, 2026). The questions it held are
+         answered only inside <noscript>, which nobody with JavaScript sees,
+         and Google's rule for FAQ markup is that every question and answer is
+         visible on the page. Marking up text a visitor cannot see is the kind
+         of structured-data mismatch that earns a manual action, and FAQ rich
+         results are shown only for government and health sites anyway. The
+         noscript copy stays: it is real content for crawlers that do not run
+         the bundle.
 
-         Worth being honest about what this does: since 2023 Google shows FAQ
-         rich results almost exclusively for government and health sites, so
-         this is unlikely to draw the expandable snippet it once would. It is
-         here because it still describes the page's subject matter in a form
-         crawlers parse without rendering, and because the questions are the
-         actual phrases people type. The visible copy above is doing the real
-         ranking work; this annotates it. -->
+         The organization behind the site, with its logo, for the name and
+         logo Google shows with results. /about/ describes the same entity. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do you decide where to eat?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Most tools hand you a ranked list of thirty restaurants, which moves the work rather than doing it. Savor Scout takes your craving and location and returns one restaurant, showing its match score, what it beat, and the evidence behind the pick."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Savor Scout free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Searching is free, no app download is required, and you can run one search without creating an account."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is Savor Scout different from Google Maps or Yelp?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Maps and Yelp are directories that rank everything and leave the deciding to you. Savor Scout makes the call. It reads menus and reviews for the specific dish you asked about rather than ranking places by overall star average, and it shows its reasoning. Its place data comes from the same public sources, so the difference is the selection, not the data."
-            }
-          }
-        ]
+        "@type": "Organization",
+        "@id": "https://www.savorscout.net/#organization",
+        "name": "Savor Scout",
+        "alternateName": "SavorScout",
+        "url": "https://www.savorscout.net/",
+        "logo": "https://www.savorscout.net/icon-512.png"
       }
     </script>
   </head>
@@ -395,12 +379,13 @@
         <a href="/what-to-eat/" style="color:#E8E3DC;margin:0 10px;text-decoration:none;white-space:nowrap;display:inline-block">What to eat when&hellip;</a>
         <a href="/diet/" style="color:#E8E3DC;margin:0 10px;text-decoration:none;white-space:nowrap;display:inline-block">Dietary guides</a>
         <a href="/type/" style="color:#E8E3DC;margin:0 10px;text-decoration:none;white-space:nowrap;display:inline-block">Food personalities</a>
+        <a href="/about/" style="color:#B9B1A6;margin:0 10px;text-decoration:none">About</a>
         <a href="/about/data" style="color:#B9B1A6;margin:0 10px;text-decoration:none">Where our data comes from</a>
       </nav>
       <a href="https://maidensail.com/startup/savor-scout" rel="nofollow noopener"
          style="display:inline-block;line-height:0;opacity:0.62;">
         <img src="https://maidensail.com/badge/savor-scout.svg?theme=dark"
-             alt="Featured on Maidensail" width="190" height="44"
+             alt="Featured on Maidensail" width="190" height="44" loading="lazy" decoding="async"
              style="display:block;height:44px;width:auto;max-width:100%;">
       </a>
     </footer>

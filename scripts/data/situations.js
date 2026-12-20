@@ -29,7 +29,7 @@ module.exports = [
       "A hangover does not make you hungry so much as it makes you suggestible. Anything anyone names out loud starts to sound correct, which is why the group chat produces eleven ideas and nobody moves for an hour.",
     why: [
       "The received wisdom is that you want grease. Sometimes you do. But the more reliable pattern is that you want three things at once — salt, liquid and something warm — and the reason a bacon sandwich has a reputation is that it delivers two of them while a bowl of pho delivers all three.",
-      "The other constraint nobody mentions is effort. Hungover you will not park in a structure, will not wait forty minutes, and will abandon the plan entirely if the first place has a queue down the block. The best hangover restaurant is not the best restaurant. It is the good-enough one that is close, open, and fast.",
+      "The other constraint nobody mentions is effort. Hungover you will not park in a structure, will not wait forty minutes, and will abandon the plan entirely if the first place has a line down the block. The best hangover restaurant is not the best restaurant. It is the good-enough one that is close, open, and fast.",
     ],
     look: {
       intro: "What separates a good hangover meal from a bad one:",
@@ -52,7 +52,7 @@ module.exports = [
 
   {
     s: "nothing-sounds-good",
-    qa: ["What should I eat when I can't decide?","Decide on a sensation before a cuisine. Ask one question — hot or cold, sharp or mild — and let the answer narrow it. Menus are organised by cuisine, which is useless when what you actually want is 'something warm but not heavy', and one answered question rules out most of what you've been scrolling past."],
+    qa: ["What should I eat when I can't decide?","Decide on a sensation before a cuisine. Ask one question — hot or cold, sharp or mild — and let the answer narrow it. Menus are organized by cuisine, which is useless when what you actually want is 'something warm but not heavy', and one answered question rules out most of what you've been scrolling past."],
     h1: "What to eat when nothing sounds good",
     title: "What to Eat When Nothing Sounds Good | Savor Scout",
     desc:
@@ -60,9 +60,9 @@ module.exports = [
     lede:
       "This is a different problem from not being hungry. You are hungry. You have opened three apps. Everything you see is either too heavy, too boring, or something you had recently, and the longer you look the worse it gets.",
     why: [
-      "What is usually happening is that you are trying to choose a restaurant when you have not yet chosen a sensation. Menus are organised by cuisine, which is useless information when your actual preference is something like “warm but not heavy” or “sour and cold”. You are scrolling a list sorted by the wrong axis.",
+      "What is usually happening is that you are trying to choose a restaurant when you have not yet chosen a sensation. Menus are organized by cuisine, which is useless information when your actual preference is something like “warm but not heavy” or “sour and cold”. You are scrolling a list sorted by the wrong axis.",
       "The second thing going on is decision fatigue. Every option you reject makes the next one harder to accept, because you have now built a standard out of the rejections. Twenty minutes in, you are no longer looking for food you want — you are looking for food that can survive the case you have been building against everything.",
-      "The way out is to stop choosing a restaurant and choose one property instead. Not a cuisine. A texture, a temperature, or a strength of flavour. Almost everyone can answer “do you want something sharp or something mild” even when they cannot answer “what do you want to eat”.",
+      "The way out is to stop choosing a restaurant and choose one property instead. Not a cuisine. A texture, a temperature, or a strength of flavor. Almost everyone can answer “do you want something sharp or something mild” even when they cannot answer “what do you want to eat”.",
     ],
     look: {
       intro: "Pick whichever of these you can answer, and let it decide:",
@@ -70,7 +70,7 @@ module.exports = [
         ["Temperature first", "Do you want something hot or something cold? If nothing hot appeals, that is real information and it rules out most of what you were scrolling."],
         ["Sharp, or soft", "Something acidic and bright — a ceviche, a papaya salad, a bowl of pickles and rice — or something mild and starchy. These fail in opposite directions, so knowing which one you are avoiding is worth more than any recommendation."],
         ["Something you eat with your hands", "Cutlery makes a meal feel like an obligation. It is a small thing and it works more often than it should."],
-        ["A single strong flavour", "When everything tastes like nothing, one loud thing — chilli, lemon, garlic, vinegar, fish sauce — beats a balanced plate you will not finish."],
+        ["A single strong flavor", "When everything tastes like nothing, one loud thing — chili, lemon, garlic, vinegar, fish sauce — beats a balanced plate you will not finish."],
         ["Small, not large", "The size of the portion is frequently what you are flinching from. A plate of snacks is a legitimate dinner and solves this more often than a main course does."],
       ],
     },
@@ -153,8 +153,8 @@ module.exports = [
     lede:
       "The usual solution is to give up and go somewhere with a menu so broad it is good at nothing. That works, in the sense that everyone eats, and it is also why the same group has been to the same three places for two years.",
     why: [
-      "It helps enormously to know which kind of picky you are dealing with, because they need opposite solutions. Texture-averse eaters can usually handle bold flavours as long as nothing is slimy, mushy, or unexpectedly cold. Flavour-averse eaters want mild, and will eat almost any texture. Novelty-averse eaters are fine with both and simply will not order something they cannot picture.",
-      "Once you know which one it is, the target changes. For a novelty-averse eater, a specialised restaurant with one recognisable dish is much better than a broad menu — a ramen shop has exactly one thing on it and that thing is noodles in soup, which is picturable. For a texture-averse eater, a grill is safer than a curry house, regardless of how broad either menu is.",
+      "It helps enormously to know which kind of picky you are dealing with, because they need opposite solutions. Texture-averse eaters can usually handle bold flavors as long as nothing is slimy, mushy, or unexpectedly cold. Flavor-averse eaters want mild, and will eat almost any texture. Novelty-averse eaters are fine with both and simply will not order something they cannot picture.",
+      "Once you know which one it is, the target changes. For a novelty-averse eater, a specialized restaurant with one recognizable dish is much better than a broad menu — a ramen shop has exactly one thing on it and that thing is noodles in soup, which is picturable. For a texture-averse eater, a grill is safer than a curry house, regardless of how broad either menu is.",
       "The move that almost always works, across all three: somewhere that cooks one protein well and lets you choose the surroundings. Grilled meat and rice, a taqueria, a rotisserie, a pizza place with plain on the menu. Plainness available on request beats plainness as the house style.",
     ],
     look: {
@@ -169,7 +169,7 @@ module.exports = [
     },
     query: "grilled meat and rice, simple menu, sauces on the side",
     avoid:
-      "Tasting menus, shared-plates-only restaurants, and anywhere the entire menu is one strong flavour profile. Also avoid making it a discussion at the table — deciding in advance is a kindness to the picky eater, who generally knows they are the constraint and does not enjoy it.",
+      "Tasting menus, shared-plates-only restaurants, and anywhere the entire menu is one strong flavor profile. Also avoid making it a discussion at the table — deciding in advance is a kindness to the picky eater, who generally knows they are the constraint and does not enjoy it.",
     group:
       "If the group is big enough that there is more than one picky eater, stop negotiating and use a room. Each person gets a veto, which lets someone remove the place they genuinely cannot eat at without having to explain themselves to five people.",
     dishes: ["pizza", "tacos", "fried-chicken", "sandwiches", "bbq"],
@@ -187,7 +187,7 @@ module.exports = [
       "Above about six people, choosing a restaurant stops being a question of taste and becomes a logistics problem. The constraint is no longer what everyone likes. It is what the room can physically do.",
     why: [
       "Most restaurants cannot seat ten people at short notice, and many that can will only do it by splitting you across two tables — which is the outcome that quietly ruins the evening, because you have effectively held two separate dinners and the group will feel it.",
-      "The second constraint is the bill. Ten people on separate cards is a genuine operational problem for a small kitchen, and a restaurant that refuses to split is within its rights but will produce twenty minutes of maths at the end of an otherwise good night. Places that add automatic gratuity for large parties are usually the ones set up to handle you, which makes the policy a positive signal rather than a warning.",
+      "The second constraint is the bill. Ten people on separate cards is a genuine operational problem for a small kitchen, and a restaurant that refuses to split is within its rights but will produce twenty minutes of math at the end of an otherwise good night. Places that add automatic gratuity for large parties are usually the ones set up to handle you, which makes the policy a positive signal rather than a warning.",
       "The third is noise, and it runs backwards from what you would guess. A quiet restaurant is a bad venue for a group of twelve — you will be the loudest thing in it, and you will spend the evening aware of that. A moderately loud room is more comfortable for everyone, including the other diners.",
     ],
     look: {
@@ -273,7 +273,7 @@ module.exports = [
 
   {
     s: "on-a-budget",
-    qa: ["Where can you eat out when you're broke?", "Kitchens with short menus, lunch specials or set menus, counter service, and cuisines built on rice, bread, noodles or beans. Long-established family-run places with no website are often the strongest value in a neighbourhood. Skip delivery apps entirely, since fees and inflated menu prices eat the budget, and watch for places charging separately for rice."],
+    qa: ["Where can you eat out when you're broke?", "Kitchens with short menus, lunch specials or set menus, counter service, and cuisines built on rice, bread, noodles or beans. Long-established family-run places with no website are often the strongest value in a neighborhood. Skip delivery apps entirely, since fees and inflated menu prices eat the budget, and watch for places charging separately for rice."],
     h1: "Where to eat when you're broke",
     title: "Cheap Places to Eat Near You — How to Eat Well on Very Little",
     desc:
@@ -281,7 +281,7 @@ module.exports = [
     lede:
       "Cheap food and bad food overlap much less than the price filters suggest. The thing you are actually looking for is a kitchen where the low price is a consequence of what it is, not a compromise it is making.",
     why: [
-      "The most useful distinction is between restaurants that are cheap because they are specialised and restaurants that are cheap because they are cutting corners. A taqueria selling four things has low prices because it buys four ingredients in volume and has no front-of-house to pay for. A sit-down restaurant with a sixty-item menu and low prices is achieving that a different way, and you can usually taste it.",
+      "The most useful distinction is between restaurants that are cheap because they are specialized and restaurants that are cheap because they are cutting corners. A taqueria selling four things has low prices because it buys four ingredients in volume and has no front-of-house to pay for. A sit-down restaurant with a sixty-item menu and low prices is achieving that a different way, and you can usually taste it.",
       "Price bands on review sites are close to useless here, because they average a whole menu. A place marked as mid-priced may have a lunch plate at nine dollars; a place marked cheap may only be cheap if you eat nothing but sides. What you want is the price of a specific filling dish, which is the kind of thing people mention in reviews and never in a listing.",
       "The other large lever is time of day. The same kitchen frequently charges substantially less at lunch for a nearly identical plate, and set lunch menus are the single most reliable way to eat at a good restaurant on a small budget.",
     ],
@@ -292,7 +292,7 @@ module.exports = [
         ["Lunch specials and set menus", "Frequently the same kitchen and often the same dish, at a third off. Worth reorganising the day around."],
         ["Counter service", "No table service means no tipping structure and lower prices for the same cooking."],
         ["Rice, bread, noodles and beans as the base", "Cuisines built on a cheap starch produce filling food at low cost without it reading as a budget decision."],
-        ["Family-run, long-established, no website", "Very often the best value in a given neighbourhood, and systematically underrated because they do no marketing."],
+        ["Family-run, long-established, no website", "Very often the best value in a given neighborhood, and systematically underrated because they do no marketing."],
       ],
     },
     query: "filling and cheap, counter service, nearby",
@@ -304,7 +304,7 @@ module.exports = [
 
   {
     s: "meeting-the-parents",
-    qa: ["Where should you eat when meeting the parents?", "Somewhere quiet enough for a four-way conversation, mid-priced so nobody thinks about money, with a recognisable menu — Italian, American, a good steakhouse or a neighbourhood bistro. Book early for a corner table and chairs that are comfortable for two hours. Send the menu link in advance so nobody arrives anxious about what they can eat."],
+    qa: ["Where should you eat when meeting the parents?", "Somewhere quiet enough for a four-way conversation, mid-priced so nobody thinks about money, with a recognizable menu — Italian, American, a good steakhouse or a neighborhood bistro. Book early for a corner table and chairs that are comfortable for two hours. Send the menu link in advance so nobody arrives anxious about what they can eat."],
     h1: "Where to eat when you're meeting the parents",
     title: "Meeting the Parents: A Restaurant That Won't Make It Worse",
     desc:
@@ -321,14 +321,14 @@ module.exports = [
       items: [
         ["Quiet enough for four-way conversation", "The single highest-leverage factor. Reviews mentioning that you can hear each other are worth searching for specifically."],
         ["Mid-priced, with range", "Somewhere nobody has to think about money, in either direction."],
-        ["A recognisable menu", "Italian, American, a good steakhouse, a well-run neighbourhood bistro. Not the place with the twelve-course tasting menu."],
+        ["A recognizable menu", "Italian, American, a good steakhouse, a well-run neighborhood bistro. Not the place with the twelve-course tasting menu."],
         ["Booked, not walked into", "Turning up to a wait is a bad opening. Reserve, and reserve early enough to get a corner table rather than a walkway."],
         ["Chairs you can sit in for two hours", "Backless stools are fine at thirty and hostile at sixty-five."],
       ],
     },
     query: "quiet, mid-priced, classic menu, takes reservations",
     avoid:
-      "Anywhere loud, anywhere with communal seating, anywhere requiring you to explain the food, and your own favourite spot if it is idiosyncratic. Also: do not let it be a surprise. Send the menu link in advance so nobody arrives anxious about what they will be able to order.",
+      "Anywhere loud, anywhere with communal seating, anywhere requiring you to explain the food, and your own favorite spot if it is idiosyncratic. Also: do not let it be a surprise. Send the menu link in advance so nobody arrives anxious about what they will be able to order.",
     dishes: ["italian-food", "steak", "seafood", "mediterranean-food"],
     related: ["first-date", "birthday-dinner", "business-dinner"],
   },
@@ -368,7 +368,7 @@ module.exports = [
 
   {
     s: "business-dinner",
-    qa: ["Where should you take a client to dinner?", "A genuinely quiet room with spaced tables, a reservation honoured on time, service that paces itself to the table and a menu of recognisable dishes at a clear range of prices. Arrange a way to settle the bill without a performance. Avoid communal tables, queues and loud rooms, and never choose somewhere you haven't been yourself."],
+    qa: ["Where should you take a client to dinner?", "A genuinely quiet room with spaced tables, a reservation honored on time, service that paces itself to the table and a menu of recognizable dishes at a clear range of prices. Arrange a way to settle the bill without a performance. Avoid communal tables, lines and loud rooms, and never choose somewhere you haven't been yourself."],
     h1: "Where to take a client to dinner",
     title: "Best Restaurants for a Business Dinner — What to Look For",
     desc:
@@ -384,15 +384,15 @@ module.exports = [
       intro: "The specifics:",
       items: [
         ["Genuinely quiet, with spaced tables", "Look for soft surfaces and distance between covers. Reviews complaining it is “a bit sedate” are describing exactly what you want."],
-        ["Reservations honoured on time", "A wait with a client is a bad opening you cannot recover from."],
+        ["Reservations honored on time", "A wait with a client is a bad opening you cannot recover from."],
         ["Service that paces to the table", "Courses held, drinks topped, nobody appearing mid-point."],
-        ["A menu that is easy to order from", "Recognisable dishes at a clear range of prices. Nothing that requires a decision about how adventurous to appear."],
+        ["A menu that is easy to order from", "Recognizable dishes at a clear range of prices. Nothing that requires a decision about how adventurous to appear."],
         ["A quiet way to handle the bill", "Somewhere you can settle without a performance at the table."],
       ],
     },
     query: "quiet, spaced tables, classic menu, takes reservations",
     avoid:
-      "Communal tables, small plates that require negotiation, anywhere with a queue, anywhere loud, and anywhere so expensive that the cost becomes a subject. Do not pick somewhere you have never been for a dinner that matters.",
+      "Communal tables, small plates that require negotiation, anywhere with a line, anywhere loud, and anywhere so expensive that the cost becomes a subject. Do not pick somewhere you have never been for a dinner that matters.",
     dishes: ["steak", "italian-food", "seafood", "japanese-food"],
     related: ["meeting-the-parents", "work-team-lunch", "job-interview-lunch"],
   },
@@ -414,8 +414,8 @@ module.exports = [
     look: {
       intro: "Practical rules:",
       items: [
-        ["Order something that needs one hand and a fork", "Grilled protein, a rice bowl, a simple pasta. Not ribs, not a burger stacked past mouth height, not soup as a main, not whole fish."],
-        ["Match their course count and rough price", "If they order a starter, order a starter. If they order the cheapest main, do not order the most expensive one."],
+        ["Order something that needs one hand and a fork", "Grilled protein, a rice bowl, a simple pasta. Not ribs, not a burger stacked past mouth height, not soup as a main course, not whole fish."],
+        ["Match their course count and rough price", "If they order an appetizer, order an appetizer. If they order the cheapest entrée, do not order the most expensive one."],
         ["Nothing that needs concentration", "No shell-cracking, no deboning, nothing assembled at the table."],
         ["Skip the alcohol, briefly", "“I'm fine with water, thanks” and move on."],
         ["Decide fast", "Look at the menu online beforehand. Deliberating for four minutes is a worse signal than any dish you could order."],
@@ -519,14 +519,14 @@ module.exports = [
     avoid:
       "Hushed tasting-menu restaurants, anywhere with a strict two-hour limit, and anywhere that cannot take a booking. Do not surprise the birthday person with a cuisine they have never mentioned wanting.",
     group:
-      "The birthday person should not be organising their own dinner, and the organiser should not be running a poll. A room with one veto each gets the whole group to a decision without the host having to arbitrate between five suggestions.",
+      "The birthday person should not be organizing their own dinner, and the organizer should not be running a poll. A room with one veto each gets the whole group to a decision without the host having to arbitrate between five suggestions.",
     dishes: ["korean-food", "italian-food", "bbq", "mexican-food", "steak"],
     related: ["celebrating", "big-group", "first-date"],
   },
 
   {
     s: "celebrating",
-    qa: ["Where should you go to celebrate something?", "Somewhere new to everyone at the table, in a room you'd happily sit in for three hours, with something to watch — an open kitchen, a counter or a grill at the table. Choose a neighbourhood where the evening can continue on foot, and tell the restaurant what you're celebrating when you book. Novelty does more than money."],
+    qa: ["Where should you go to celebrate something?", "Somewhere new to everyone at the table, in a room you'd happily sit in for three hours, with something to watch — an open kitchen, a counter or a grill at the table. Choose a neighborhood where the evening can continue on foot, and tell the restaurant what you're celebrating when you book. Novelty does more than money."],
     h1: "Where to eat when you're celebrating something",
     title: "Where to Eat to Celebrate — Promotions, Good News and Small Wins",
     desc:
@@ -536,7 +536,7 @@ module.exports = [
     why: [
       "Good news has a scale, and the restaurant should match it. A promotion is not an anniversary. Overshooting produces a stiff evening where everyone is aware of the bill; undershooting produces a meal that felt like any Tuesday. The useful question is not how much to spend but how long you want the evening to last.",
       "The most reliable way to make a meal feel like an event, at any budget, is novelty. Somewhere neither of you has been beats somewhere expensive you both know. A new cuisine, a counter where you watch it cooked, a place you have walked past for a year — these register as occasions in a way a familiar upgrade does not.",
-      "The other lever is sequence. Dinner that becomes a walk that becomes a drink somewhere else is structurally more memorable than one long sitting, and it costs less. Picking a restaurant in a neighbourhood you want to be in afterwards is doing more work than picking a better restaurant.",
+      "The other lever is sequence. Dinner that becomes a walk that becomes a drink somewhere else is structurally more memorable than one long sitting, and it costs less. Picking a restaurant in a neighborhood you want to be in afterwards is doing more work than picking a better restaurant.",
     ],
     look: {
       intro: "What to aim at:",
@@ -544,7 +544,7 @@ module.exports = [
         ["Somewhere new to everyone at the table", "Novelty does more for the occasion than money does."],
         ["A room you want to sit in for three hours", "Comfort and pace over refinement. A restaurant that hurries you cannot hold a celebration."],
         ["Something to watch", "An open kitchen, a counter, a grill at the table. Participation makes a meal memorable."],
-        ["A neighbourhood, not just an address", "Somewhere the evening can continue on foot."],
+        ["A neighborhood, not just an address", "Somewhere the evening can continue on foot."],
         ["Tell them what it is when you book", "Costs nothing, and most places do something small. The ones that do not were never going to."],
       ],
     },
@@ -588,7 +588,7 @@ module.exports = [
 
   {
     s: "stressed",
-    qa: ["What should you eat when you're stressed?", "Something from a short menu, or one you already know, at a place with a fast kitchen, no queue and no reservation. A low hum of background noise is easier than silence, and you want somewhere you can sit for a while. Skip anywhere new and the delivery app — twenty minutes of scrolling is its own stressor."],
+    qa: ["What should you eat when you're stressed?", "Something from a short menu, or one you already know, at a place with a fast kitchen, no line and no reservation. A low hum of background noise is easier than silence, and you want somewhere you can sit for a while. Skip anywhere new and the delivery app — twenty minutes of scrolling is its own stressor."],
     h1: "What to eat when you're stressed",
     title: "What to Eat When You're Stressed — And Where to Eat It",
     desc:
@@ -601,42 +601,42 @@ module.exports = [
       "There is a real case for eating somewhere you already know, which is the reverse of the advice on most of these pages. Novelty costs attention. If you have none spare, the familiar place where you know the menu, the noise level and where the bathroom is will be the better meal.",
     ],
     look: {
-      intro: "What to prioritise:",
+      intro: "What to prioritize:",
       items: [
         ["A short menu, or one you already know", "Fewer decisions is the entire objective."],
         ["Quick to arrive, unhurried afterwards", "Fast kitchen, relaxed floor. This combination is rarer than it sounds and worth seeking out."],
-        ["No wait, and no reservation needed", "Anything with a queue or a booking is a second task."],
+        ["No wait, and no reservation needed", "Anything with a line or a reservation is a second task."],
         ["Moderate noise", "Silence amplifies whatever you are chewing on mentally. A low hum is better."],
         ["Somewhere you can sit for a while", "Being moved on is the last thing you need."],
       ],
     },
     query: "short menu, no wait, quiet, nearby",
     avoid:
-      "Anywhere new, anywhere with a queue, anywhere you have to be on time for, and the delivery app — the twenty minutes of scrolling is its own stressor and you will end up ordering the same thing you always do anyway.",
+      "Anywhere new, anywhere with a line, anywhere you have to be on time for, and the delivery app — the twenty minutes of scrolling is its own stressor and you will end up ordering the same thing you always do anyway.",
     dishes: ["ramen", "sandwiches", "pho", "curry", "breakfast"],
     related: ["sad", "nothing-sounds-good", "eating-alone"],
   },
 
   {
     s: "sick-with-a-cold",
-    qa: ["What's the best spicy food for a cold?","Hot, sour broths tend to land best — tom yum, hot and sour soup, pho with plenty of chilli and lime. When you're congested, most of what you taste is salt, sour and heat, because smell is what goes, and chilli registers as sensation rather than aroma. This is about what tastes good when you feel rough, not a remedy."],
+    qa: ["What's the best spicy food for a cold?","Hot, sour broths tend to land best — tom yum, hot and sour soup, pho with plenty of chili and lime. When you're congested, most of what you taste is salt, sour and heat, because smell is what goes, and chili registers as sensation rather than aroma. This is about what tastes good when you feel rough, not a remedy."],
     h1: "What to eat when you have a cold",
     title: "What to Eat When You Have a Cold — Soup, Spice and What's Open",
     desc:
-      "What to order when you're stuffed up and nothing tastes like anything, why hot and sharp flavours cut through, and how to get it without leaving the house.",
+      "What to order when you're stuffed up and nothing tastes like anything, why hot and sharp flavors cut through, and how to get it without leaving the house.",
     lede:
       "The specific problem with eating while congested is that most of what you call taste is smell, and yours has gone. Food is not bland because the kitchen under-seasoned it. It is bland because you are only getting salt, sweet, sour, bitter and heat — and those are the five things worth building the order around.",
     why: [
-      "Which is genuinely useful information, because it tells you what to order. Chilli heat is not a taste at all — it is a pain response, and it works perfectly well when your nose does not. So does sour. So does salt. A bowl of tom yum, a hot and sour soup, a proper pho with plenty of lime and chilli, a bowl of congee with pickles: these all land when a subtly seasoned dish registers as warm nothing.",
+      "Which is genuinely useful information, because it tells you what to order. Chili heat is not a taste at all — it is a pain response, and it works perfectly well when your nose does not. So does sour. So does salt. A bowl of tom yum, a hot and sour soup, a proper pho with plenty of lime and chili, a bowl of congee with pickles: these all land when a subtly seasoned dish registers as warm nothing.",
       "The other half is steam and liquid, which is the reason every culture's sick-day food is a soup. Nobody needs to make a health claim about it for it to be true that a bowl of hot broth is pleasant to sit over when you feel terrible, and that a sandwich is not.",
       "The practical constraint is that you probably should not be in a restaurant. This is the one situation on this site where delivery or collection is the right answer, and it is worth choosing a restaurant on the basis that soup travels well — which it does, far better than anything fried.",
     ],
     look: {
       intro: "What to order:",
       items: [
-        ["Hot, sour and spicy", "Tom yum, hot and sour soup, pho with extra lime and chilli, sinigang, menudo. These work through channels that congestion does not block."],
+        ["Hot, sour and spicy", "Tom yum, hot and sour soup, pho with extra lime and chili, sinigang, menudo. These work through channels that congestion does not block."],
         ["Broth over solids", "Easy to eat with no appetite, and pleasant to hold."],
-        ["Ginger, garlic, lime, chilli, black pepper", "Strong, simple flavours that do not rely on aroma to register."],
+        ["Ginger, garlic, lime, chili, black pepper", "Strong, simple flavors that do not rely on aroma to register."],
         ["Congee, jook or any rice porridge", "Mild, warm, and requires nothing of you. The one exception to the go-bold rule, for when even chewing is unappealing."],
         ["Something that travels", "Soup in a sealed container survives a delivery ride. Anything crisp does not."],
       ],
@@ -650,13 +650,13 @@ module.exports = [
 
   {
     s: "after-a-workout",
-    qa: ["What should you eat after a workout?", "Grilled protein at the centre of the plate — chicken, beef, lamb, fish, tofu or eggs — with a real portion of rice, bread or potato, plus salt and something sharp like pickles, kimchi, lemon or salsa. Counter service gets it to you fast, and reviews that mention huge portions are the most reliable signal."],
+    qa: ["What should you eat after a workout?", "Grilled protein at the center of the plate — chicken, beef, lamb, fish, tofu or eggs — with a real portion of rice, bread or potato, plus salt and something sharp like pickles, kimchi, lemon or salsa. Counter service gets it to you fast, and reviews that mention huge portions are the most reliable signal."],
     h1: "What to eat after a workout",
     title: "What to Eat After the Gym — Real Food, Not a Shake",
     desc:
       "Where to eat after training when you want an actual meal: what to look for on a menu, and the restaurants that handle it well.",
     lede:
-      "The post-gym window gets talked about as a supplement problem. Treated as a restaurant problem it is simpler: you want a lot of protein, a real portion of carbohydrate, salt, and for it to arrive quickly, because you are hungrier than you expected and you are standing in a car park.",
+      "The post-gym window gets talked about as a supplement problem. Treated as a restaurant problem it is simpler: you want a lot of protein, a real portion of carbohydrate, salt, and for it to arrive quickly, because you are hungrier than you expected and you are standing in a parking lot.",
     why: [
       "That combination is more common than it sounds, and it maps onto whole categories of restaurant rather than onto special “healthy” menus. A Korean bibimbap, a Turkish grill plate, a burrito bowl, a Japanese teishoku set, a Greek souvlaki plate, a rotisserie chicken with rice — all of these are a large grilled protein, a substantial starch and something sharp on the side, which is exactly the brief.",
       "What you generally do not want is the salad-bar version, which is priced as a health product and leaves you hungry ninety minutes later. The useful filter is whether the portion of carbohydrate is a real one. A protein bowl with a spoonful of quinoa is a snack with a marketing budget.",
@@ -665,7 +665,7 @@ module.exports = [
     look: {
       intro: "What to look for:",
       items: [
-        ["Grilled protein as the centre of the plate", "Not a garnish on a salad. Chicken, beef, lamb, fish, tofu, eggs — cooked simply and in quantity."],
+        ["Grilled protein as the center of the plate", "Not a garnish on a salad. Chicken, beef, lamb, fish, tofu, eggs — cooked simply and in quantity."],
         ["A real portion of rice, bread or potato", "The thing most “fitness” menus skimp on and the thing that actually ends the hunger."],
         ["Salt, and something sharp", "Pickles, lemon, hot sauce, kimchi, salsa. You have lost salt and dull food will not satisfy."],
         ["Fast and counter-service", "Appetite after training does not wait well."],
@@ -681,7 +681,7 @@ module.exports = [
 
   {
     s: "finals-week",
-    qa: ["What should you eat during finals week?", "Filling food from specialised places within walking distance of where you study: rice plates, noodle soups, burritos, gyros, dosa or halal plates, ideally with something green in the dish. Check recent reviews rather than posted hours before a late run. Don't build the week around delivery, and don't save all your eating for one huge late dinner."],
+    qa: ["What should you eat during finals week?", "Filling food from specialized places within walking distance of where you study: rice plates, noodle soups, burritos, gyros, dosa or halal plates, ideally with something green in the dish. Check recent reviews rather than posted hours before a late run. Don't build the week around delivery, and don't save all your eating for one huge late dinner."],
     h1: "What to eat during finals week",
     title: "What to Eat During Finals Week — Cheap, Fast, and Open Late",
     desc:
@@ -694,11 +694,11 @@ module.exports = [
       "The second is to eat something with vegetables in it at least once a day, which is easier as a restaurant decision than as a discipline decision. A banh mi, a burrito, a bowl of pho, a gyro, a curry with a side of greens — all of these deliver it incidentally, without requiring you to want it.",
     ],
     look: {
-      intro: "What to optimise for:",
+      intro: "What to optimize for:",
       items: [
         ["Open late, genuinely", "Check recent reviews rather than posted hours. A 2am close that is actually a midnight close will cost you a trip."],
-        ["Under fifteen dollars, filling", "Rice plates, noodle soups, burritos, gyros, dosa, halal plates. Cheap because they are specialised, not because they are cutting corners."],
-        ["Walking distance from where you study", "A place that requires a drive will not happen at 1am and you will eat crisps instead."],
+        ["Under fifteen dollars, filling", "Rice plates, noodle soups, burritos, gyros, dosa, halal plates. Cheap because they are specialized, not because they are cutting corners."],
+        ["Walking distance from where you study", "A place that requires a drive will not happen at 1am and you will eat chips instead."],
         ["A short menu", "You have no decisions left. Somewhere with six things is a feature."],
         ["Something green in the dish by default", "Not a salad you have to order separately and will not."],
       ],
@@ -712,7 +712,7 @@ module.exports = [
 
   {
     s: "friends-visiting",
-    qa: ["Where should you take friends visiting from out of town?", "One regional dish done properly at a place locals go, plus one place you go anyway — that's the meal they'll remember. Choose a neighbourhood to walk around, not just a restaurant, mix a cheap lunch with a proper dinner, and ask what they can't get at home. Skip the rooftop with the view and the mediocre food."],
+    qa: ["Where should you take friends visiting from out of town?", "One regional dish done properly at a place locals go, plus one place you go anyway — that's the meal they'll remember. Choose a neighborhood to walk around, not just a restaurant, mix a cheap lunch with a proper dinner, and ask what they can't get at home. Skip the rooftop with the view and the mediocre food."],
     h1: "Where to take friends visiting from out of town",
     title: "Where to Take Out-of-Town Visitors to Eat",
     desc:
@@ -722,28 +722,28 @@ module.exports = [
     why: [
       "The better frame is that visitors are not asking to eat the best food in your city. They are asking to see what it is like to live there, and dinner is the most efficient way to show them. That means your ordinary Tuesday place is frequently the better choice than the destination restaurant, because it is the true answer to the question they are actually asking.",
       "The exception is regional specificity. If your city genuinely has a dish — a style of barbecue, a sandwich, a chowder, a taco, a hot chicken, a cheesesteak — then it is worth going somewhere that does it properly, because that is a thing they cannot get at home. The test is whether the dish is regional, not whether the restaurant is famous.",
-      "The other thing worth planning is variety across the visit. Three good dinners in the same register is less memorable than a cheap counter lunch, a neighbourhood dinner and one proper night out. Visitors remember the range, not the peak.",
+      "The other thing worth planning is variety across the visit. Three good dinners in the same register is less memorable than a cheap counter lunch, a neighborhood dinner and one proper night out. Visitors remember the range, not the peak.",
     ],
     look: {
       intro: "How to plan it:",
       items: [
         ["One genuinely regional dish, done properly", "Whatever your city is actually known for, at a place locals go rather than the one on the brochure."],
         ["One place you go anyway", "Your normal spot. This is the one they will remember, because it is the real answer."],
-        ["One neighbourhood, not one restaurant", "Somewhere you can walk around afterwards. Visitors want to see a place, not just eat in it."],
+        ["One neighborhood, not one restaurant", "Somewhere you can walk around afterwards. Visitors want to see a place, not just eat in it."],
         ["Vary the price", "A cheap lunch and a proper dinner beats three mid-priced meals."],
         ["Ask what they cannot get at home", "Frequently produces a better answer than anything you would have suggested."],
       ],
     },
     query: "local speciality, somewhere locals actually go",
     avoid:
-      "The rooftop place with the view and the mediocre food. Anywhere with a queue made mostly of visitors. And do not over-schedule — three planned meals across a weekend is plenty, and the unplanned one is usually the best.",
+      "The rooftop place with the view and the mediocre food. Anywhere with a line made mostly of visitors. And do not over-schedule — three planned meals across a weekend is plenty, and the unplanned one is usually the best.",
     dishes: ["bbq", "pizza", "tacos", "seafood", "sandwiches"],
     related: ["celebrating", "big-group", "road-trip"],
   },
 
   {
     s: "road-trip",
-    qa: ["How do you find good food on a road trip?", "Drive one to three miles off the ramp toward town rather than stopping on the retail strip by the exit. Main streets serve repeat local customers; frontage roads serve one-time traffic. Look for a regional dish and a car park full of local plates, and pick your stop forty minutes before you're hungry, not at the next exit."],
+    qa: ["How do you find good food on a road trip?", "Drive one to three miles off the ramp toward town rather than stopping on the retail strip by the exit. Main streets serve repeat local customers; frontage roads serve one-time traffic. Look for a regional dish and a parking lot full of local plates, and pick your stop forty minutes before you're hungry, not at the next exit."],
     h1: "Where to eat on a road trip",
     title: "Where to Eat on a Road Trip — Getting Off the Interstate",
     desc:
@@ -761,7 +761,7 @@ module.exports = [
         ["Look one to three miles off the ramp", "Toward the town, not the retail strip. This is nearly always where it is."],
         ["Main street, not frontage road", "Repeat local customers versus one-time through traffic. It shows in the cooking."],
         ["Somewhere with a regional dish", "A drive is the one time you are eating across regions. A local speciality is the point of stopping."],
-        ["Open at odd hours, busy with locals", "Full car park of local plates at 2:30pm is the strongest signal on the road."],
+        ["Open at odd hours, busy with locals", "A parking lot full of local plates at 2:30pm is the strongest signal on the road."],
         ["Decide forty minutes before you are hungry", "The only way to avoid defaulting to the next exit."],
       ],
     },
@@ -829,7 +829,7 @@ module.exports = [
     },
     query: "open on Sunday evening, busy, nearby",
     avoid:
-      "Assuming your favourite independent place is open. Arriving at 8:45 anywhere. And avoid anywhere quiet and dim tonight of all nights.",
+      "Assuming your favorite independent place is open. Arriving at 8:45 anywhere. And avoid anywhere quiet and dim tonight of all nights.",
     dishes: ["chinese-food", "indian-food", "greek-food", "brunch", "pizza"],
     related: ["with-a-toddler", "sad", "late-night"],
   },
@@ -867,7 +867,7 @@ module.exports = [
 
   {
     s: "hot-day",
-    qa: ["What should you eat when it's too hot to eat?", "Cold noodles first — soba, naengmyeon, bun cha, liangpi or cold sesame noodles. Then sharp, acidic dishes like ceviche, som tam, larb or gazpacho; raw fish such as sashimi, poke or crudo; and cold, salty yoghurt dishes like tzatziki or raita. Or go the other way: hot and spicy food indoors. Skip cream and deep-frying."],
+    qa: ["What should you eat when it's too hot to eat?", "Cold noodles first — soba, naengmyeon, bun cha, liangpi or cold sesame noodles. Then sharp, acidic dishes like ceviche, som tam, larb or gazpacho; raw fish such as sashimi, poke or crudo; and cold, salty yogurt dishes like tzatziki or raita. Or go the other way: hot and spicy food indoors. Skip cream and deep-frying."],
     h1: "What to eat when it's too hot to eat",
     title: "What to Eat When It's Too Hot — Cold Food Worth Leaving For",
     desc:
@@ -875,8 +875,8 @@ module.exports = [
     lede:
       "Appetite drops in heat, and the default response is a salad, which is why so many hot-weather meals are unsatisfying. The problem is not that salad is bad. It is that cold and light are being treated as the same thing when they are not.",
     why: [
-      "What actually works in heat is a combination of cold, sharp and salty. Acid is the key one — lime, vinegar, tamarind, yoghurt, pickles — because it cuts through a flattened appetite in a way that a plain cold plate does not. A som tam, a ceviche, a plate of cold noodles with vinegar, a gazpacho, a bowl of cold soba: all of these are refreshing in a way that a bowl of leaves is not.",
-      "It is also worth knowing that plenty of cultures in genuinely hot places eat hot, spicy food in the heat, and there is something to it: chilli makes you sweat, and sweating is how cooling works. A bowl of curry in July is less perverse than it sounds, provided the room has air conditioning.",
+      "What actually works in heat is a combination of cold, sharp and salty. Acid is the key one — lime, vinegar, tamarind, yogurt, pickles — because it cuts through a flattened appetite in a way that a plain cold plate does not. A som tam, a ceviche, a plate of cold noodles with vinegar, a gazpacho, a bowl of cold soba: all of these are refreshing in a way that a bowl of leaves is not.",
+      "It is also worth knowing that plenty of cultures in genuinely hot places eat hot, spicy food in the heat, and there is something to it: chili makes you sweat, and sweating is how cooling works. A bowl of curry in July is less perverse than it sounds, provided the room has air conditioning.",
       "The last piece is salt, which matters more in heat than at any other time and is the thing an undressed salad conspicuously lacks. That is most of why it leaves you unsatisfied.",
     ],
     look: {
@@ -885,7 +885,7 @@ module.exports = [
         ["Cold noodles", "Soba, naengmyeon, bun cha, liangpi, cold sesame noodles. The best category in this weather by a distance."],
         ["Sharp and acidic", "Ceviche, som tam, larb, gazpacho, anything with lime or vinegar doing the work."],
         ["Raw or barely cooked", "Sashimi, crudo, poke, tartare. Light without being thin."],
-        ["Yoghurt-based dishes", "Cold, salty and substantial. Raita, tzatziki, doogh, cacik."],
+        ["Yogurt-based dishes", "Cold, salty and substantial. Raita, tzatziki, doogh, cacik."],
         ["Or the opposite: hot and spicy, indoors", "A legitimate strategy, and how much of the hot world actually eats."],
       ],
     },
@@ -898,7 +898,7 @@ module.exports = [
 
   {
     s: "cold-rainy-night",
-    qa: ["What should you eat on a cold rainy night?", "Something cooked at the table, like hotpot, Korean barbecue or shabu-shabu, or something long-braised: stew, tagine, birria or curry. Choose a warm, busy room with steamed-up windows, close parking and no queue outside, because the walk and the wait matter more than usual tonight. Save raw bars and famous terraces for another evening."],
+    qa: ["What should you eat on a cold rainy night?", "Something cooked at the table, like hotpot, Korean barbecue or shabu-shabu, or something long-braised: stew, tagine, birria or curry. Choose a warm, busy room with steamed-up windows, close parking and no line outside, because the walk and the wait matter more than usual tonight. Save raw bars and famous terraces for another evening."],
     h1: "What to eat on a cold rainy night",
     title: "What to Eat on a Cold Rainy Night — Somewhere Worth the Walk",
     desc:
@@ -917,7 +917,7 @@ module.exports = [
         ["Long-braised anything", "Stew, tagine, birria, pot-au-feu, curry. The food that most rewards someone else having started it four hours ago."],
         ["A warm, enclosed room", "Low ceilings, soft light, busy. Steamed-up windows are the correct signal."],
         ["Close parking, short walk", "Worth more tonight than a better kitchen further away."],
-        ["No queue outside", "Standing in the rain for forty minutes will define the evening more than the food will."],
+        ["No line outside", "Standing in the rain for forty minutes will define the evening more than the food will."],
       ],
     },
     query: "hot pot or something braised, warm room, park close",

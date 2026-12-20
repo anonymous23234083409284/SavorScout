@@ -31,7 +31,7 @@ batch size and the minimum-listings gate are in data/niche-config.json) and
 scripts/data/near-places.json (the stadium, arena, airport and hospital pages
 listed in data/near-points.json).
 """
-import json, math, os, re, sys, time
+import html, json, math, os, re, sys, time
 from collections import Counter, defaultdict
 
 RELEASE = os.environ.get("OVERTURE_RELEASE", "2026-11-18.0")
@@ -131,6 +131,7 @@ BAD_NAME = re.compile(
     r"partners|group|ventures|solutions|hospitality|vending|janitorial|liquors?|wine & spirits|spirits|"
     r"candy|candies|smoke shop|vape|tobacco|cigars?|convenience|gas station|fuel|lottery|answers|realty|insurance|"
     r"repair|plumbing|hvac|salon|nails|dental|dentist|clinic|attorney|law firm|storage|cleaners|laundromat|"
+    r"incorporated|memorabilia|"
     # Schools, police and a heliport that Overture files as restaurants or cafes (Dec 12, 2026: every name in the
     # data with these words was checked by hand and none was somewhere the public eats; school-district kitchens
     # like "Toledo Public Schools Food Services" go too). "Tacos El Sheriff" and the like stay.
@@ -145,6 +146,16 @@ FOODISH = re.compile(r"(?i)restaurant|cafe|café|grill|kitchen|diner|pizz|bbq|ba
                      r"donut|coffee|tea\b|steak|seafood|fish|barbe|smokehouse|tavern|pub\b|brew|table|cuisine|"
                      r"house|cocina|thai|indian|chinese|mexican|italian|sandwich|subs?\b|bowl|grub|eats|food")
 HALL = re.compile(r"(?i)\b(hall|residence|dormitory|dorm)\b")
+# A doctor's, lawyer's or therapist's office filed as a restaurant: "Stanley
+# Rothman Md", "Spring Valley Obgyn Pc", "Karen Allsup, M.d., P.a", "Law
+# Offices Of Seth D. Zukoff, Pc" (Dec 20, 2026: every name on a page with one
+# of these endings was checked by hand). Only names with no food word go, so
+# "Pelicana Chicken, Rockville MD" (Maryland) and "Chang Thai Restaurant PA"
+# (Pennsylvania) stay; a bare "MD" or "PA" after a comma is a state.
+PROFESSIONAL = re.compile(
+    r"(?i)(\bm\.d\.|(?<!,)\s+md\b(?=\s*(,|$|\s+(pc|pa|phd|pllc|p\.[ac]\.?)\b))|"
+    r"\b(dds|d\.d\.s|dmd|d\.m\.d|dpm|phd|ph\.d|pllc|p\.l\.l\.c|esq|esquire|lpc|lcsw|obgyn|ob/gyn)\b|"
+    r"\bp\.[ac]\.?\s*$|\s+pc\s*$|\blaw offices?\b|\bcounseling\b|\barchitects?\b|\bphysical therapy\b|\bdentures\b)")
 DINING = re.compile(r"(?i)dining|food|kitchen|cafe|café|grill|market|eatery")
 # Yearly festivals, shows and one arena's management office that Overture
 # files as restaurants: not somewhere to eat on an ordinary day. Checked by
@@ -178,6 +189,22 @@ def fix_case(name):
     name = re.sub(r"\bIii\b", "III", name)
     return re.sub(r"\bIi\b", "II", name)
 
+# The website a listing gives, as its domain ("dennys.com"), leaving out the
+# pages many unrelated restaurants share: social, ordering and menu sites.
+PLATFORM = re.compile(r"(facebook|instagram|toasttab|square\.site|squareup|beyondmenu|chinesemenu|menufy|order\.online|"
+                      r"doordash|ubereats|grubhub|yelp|google|wixsite|business\.site|menupix|allmenus|clover|chownow|"
+                      r"popmenu|spoton|linktr|tripadvisor|seamless|slicelife|hungerrush|zmenu|olo\.com|weebly|wordpress|"
+                      r"godaddysites|eatstreet|foodbooking|gloria|restaurantji|bit\.ly|tiktok|twitter|x\.com|youtube|"
+                      r"ordering|order\.|online-?order|menu)", re.I)
+def site_domain(urls):
+    for u in urls or ():
+        h = re.sub(r"^https?://", "", (u or "").strip().lower()).split("/")[0].split("?")[0]
+        h = re.sub(r"^www\d?\.", "", h)
+        d = ".".join(h.split(".")[-2:])
+        if "." in d and not PLATFORM.search(d):
+            return d
+    return ""
+
 def clean(r):
     if r["status"] == "permanently_closed" or r["status"] == "temporarily_closed":
         return None
@@ -192,9 +219,19 @@ def clean(r):
         return None
     if HALL.search(name) and not DINING.search(name):
         return None
+    if PROFESSIONAL.search(name) and not FOODISH.search(name):
+        return None
+    name = html.unescape(name)   # "Bellevue Restaurant &amp; Pub"
     if name.isupper() and len(name) > 4:
         name = name.title()
     name = fix_case(name)
+    # "I'm donut ?", "Caribou Club , L Td", "T&Z Snack Shack .": a space before
+    # punctuation, and a full stop after a word. "Dickey's Barbecue Pit
+    # (Riverside, CA": a bracket the source never closed.
+    name = re.sub(r"\s+([,.!?:;])", r"\1", name)
+    name = re.sub(r"(?<=[A-Za-z]{4})\.$", "", re.sub(r"\s*\([^)]*$", "", name)).strip(" ,")
+    if len(name) < 2:
+        return None
     a = next((a for a in (r["addr"] or []) if a and a.get("freeform")), None)
     if not a or a.get("country") not in ("US", "PR"):
         return None
@@ -202,16 +239,54 @@ def clean(r):
         return None  # a home address: a home business or a bad record, not somewhere to eat
     if not re.match(r"^\d", a["freeform"].strip()):
         return None  # no street number: a mall, a campus building or a bad record, not a findable door
+    # "75 9th Avenue(at W 15th St": a cross-street note, cut off in the source. The door is the part before it.
+    street = re.sub(r"\s*\((?:at|near|between|corner)\b[^)]*\)?", "", html.unescape(a["freeform"]).strip(), flags=re.I)
+    street = re.sub(r"\s*\([^)]*$", "", street).strip(" ,")
+    # "64 W Mercury St 64 W Mercury St": the same street line given twice.
+    street = re.sub(r"^(.+?)\s+\1$", r"\1", street, flags=re.I)
+    # "1000 Palisades Center Dr W , Fc-09" and "1199 N Washington Blvd 301)".
+    street = re.sub(r"\s+([,.])", r"\1", street)
+    if street.count(")") > street.count("("):
+        street = street.replace(")", "")
     return {
         "n": name, "lat": round(r["y"], 5), "lng": round(r["x"], 5),
         "cat": r["cat"], "tax": r["tax"] or "", "brand": bool(r["brand"]),
-        "conf": r["conf"], "st": a["freeform"].strip(), "loc": (a.get("locality") or "").strip(),
+        "conf": r["conf"], "st": street, "loc": (a.get("locality") or "").strip(),
         "reg": re.sub(r"^[A-Z]{2}-", "", (a.get("region") or "").strip()), "zip": (a.get("postcode") or "")[:5],
-        "web": bool(r["web"]),
+        "web": bool(r["web"]), "bk": re.sub(r"[^a-z0-9]", "", (r["brand"] or "").lower()), "dom": site_domain(r["web"]),
     }
 
 places = [p for p in map(clean, t) if p]
 print("usable places", len(places), file=sys.stderr)
+
+# A listing named for nothing but its own town: "Tampa, FL - Fowler Ave" is a
+# Blaze Pizza, "Lakeland, FL" a Krystal and "Grand Prairie, TX" a Portillo's;
+# the brand is in the website each gives. Such a listing takes the name most
+# listings on that website use, when one name has at least half of them and
+# three or more listings. With no website to go by ("Granbury, TX", "Culver
+# City, CA 90230") it says nothing about what it is, and goes (Dec 20, 2026).
+TOWN_NAME = re.compile(r"^\s*([^,]+?)\s*,\s*[A-Z]{2}\b")
+def town_named(p):
+    m = TOWN_NAME.match(p["n"])
+    return bool(m) and bool(p["loc"]) and m.group(1).lower() == p["loc"].lower()
+names_on_site = defaultdict(Counter)
+for p in places:
+    if p["dom"] and not town_named(p):
+        names_on_site[p["dom"]][p["n"]] += 1
+kept, renamed, unnamed = [], [], 0
+for p in places:
+    if town_named(p):
+        on_site = names_on_site.get(p["dom"]) if p["dom"] else None
+        top = on_site.most_common(1)[0] if on_site else None
+        if not top or top[1] < 3 or top[1] / sum(on_site.values()) < 0.5:
+            unnamed += 1
+            continue
+        renamed.append((p["n"], top[0]))
+        p["n"] = top[0]
+    kept.append(p)
+places = kept
+print("listings named only for their town:", len(renamed), "given their brand's name,", unnamed, "dropped",
+      renamed[:8], file=sys.stderr)
 
 # Drop places whose map pin is far from where their own ZIP code is. The
 # centre of each ZIP is the median of every place in the data that claims it,
@@ -241,14 +316,241 @@ def town_agrees(p):
 places = [p for p in places if pinned_right(p) and town_agrees(p)]
 print("after ZIP check", len(places), file=sys.stderr)
 
+# Fallback points. A geocoder that cannot place an address drops it on the
+# middle of the town, so one exact point collects places from all over it:
+# New York's City Hall point held listings on 9th Ave, E 38th St and W 14th St,
+# each "0.1 miles" from the centre. A real building with several kitchens (a
+# food hall, a mall, an airport concourse) shares one street; a fallback point
+# collects several. Every place on a point holding 4 or more places on 3 or more
+# different streets goes (Dec 20, 2026).
+# The street line without its suite, unit or floor. "Hwy #64-264" is a road
+# number, not a unit: "948 North Hwy #64-264" and "948 N Hwy 64-264" are one
+# door in Manteo.
+def street_line(addr):
+    a = re.sub(r"\b(hwy|highway|route|rte|rt|us|sr|cr)\s*#\s*(?=\d)", r"\1 ", addr, flags=re.I)
+    return re.split(r",|\(|\s(?:(?:ste|suite|unit|bldg|building|fl|floor|rm|room)\b\.?|#)", a, flags=re.I)[0].lower()
+DIRS = {"n": "n", "s": "s", "e": "e", "w": "w", "ne": "ne", "nw": "nw", "se": "se", "sw": "sw",
+        "north": "n", "south": "s", "east": "e", "west": "w",
+        "northeast": "ne", "northwest": "nw", "southeast": "se", "southwest": "sw"}
+ROAD = {"route": "rt", "rte": "rt", "rt": "rt"}   # "251 Route 7 S" and "251 Rte 7 S"
+def street_key(addr):
+    a = re.sub(r"^\s*\d+[a-z]?(?:-\d+)?\s+", "", street_line(addr))
+    words = [ROAD.get(w, w) for w in re.sub(r"[^a-z0-9 ]", " ", a).split() if w not in DIRS and w not in (
+        "st", "street", "ave", "avenue", "av", "rd", "road", "blvd", "boulevard", "dr", "drive", "ln", "lane",
+        "hwy", "highway", "pkwy", "parkway", "pl", "place", "ct", "court", "way", "the")]
+    return " ".join(words)
+# The compass words in a street line, so "310 N Santa Fe Ave" and "310 S Santa
+# Fe Ave" (two doors in Salina, half a mile apart) never count as one address.
+def directions(addr):
+    a = re.sub(r"^\s*\d+[a-z]?(?:-\d+)?\s+", "", street_line(addr))
+    return {DIRS[w] for w in re.sub(r"[^a-z0-9 ]", " ", a).split() if w in DIRS}
+at_point = defaultdict(list)
+for p in places:
+    at_point[(p["lat"], p["lng"])].append(p)
+fallback = {k for k, ps in at_point.items() if len(ps) >= 4 and len({street_key(q["st"]) for q in ps}) >= 3}
+places = [p for p in places if (p["lat"], p["lng"]) not in fallback]
+print("after dropping", len(fallback), "fallback points", len(places), file=sys.stderr)
+
+# The same fallback for a single record: a place pinned on a city's centre
+# point whose own ZIP code is far from there. "The Nugget Spot, 230 E 14th St"
+# sat on New York's centre point, 0.0 miles from City Hall, though E 14th St is
+# a mile and a half north; a Denver van at 1490 Eudora St sat on Civic Center.
+# Far means more than three times the distance within which four in five of
+# that ZIP's places sit (at least 1.25 miles), so a place at the edge of a big
+# ZIP is not mistaken for one. Only pins within 100 metres of a centre point
+# are tested: that is where a geocoder that gave up puts them (Dec 20, 2026).
+def _mi(a, b):
+    return math.hypot((a[0] - b[0]) * 69.0, (a[1] - b[1]) * 69.17 * math.cos(math.radians(a[0])))
+zip_reach = {}
+for z, ps in by_zip.items():
+    if len(ps) >= 8 and z in centre:
+        ds = sorted(_mi(centre[z], (q["lat"], q["lng"])) for q in ps)
+        zip_reach[z] = max(3 * ds[int(len(ds) * 0.8)], 1.25)
+city_points = {}
+for c in load("us-cities.json"):
+    city_points.setdefault((int(c["lat"] * 10), int(c["lng"] * 10)), []).append((c["lat"], c["lng"]))
+def on_centre_point(p):
+    for cl in city_points.get((int(p["lat"] * 10), int(p["lng"] * 10)), ()):
+        if _mi(cl, (p["lat"], p["lng"])) <= 0.06:
+            return True
+    return False
+dropped = [p for p in places if p["zip"] in zip_reach and on_centre_point(p)
+           and _mi(centre[p["zip"]], (p["lat"], p["lng"])) > zip_reach[p["zip"]]]
+gone = {id(p) for p in dropped}
+places = [p for p in places if id(p) not in gone]
+print("after dropping", len(dropped), "places pinned on a city centre far from their ZIP", len(places),
+      [(p["n"], p["st"]) for p in dropped[:12]], file=sys.stderr)
+
+# One restaurant listed twice. Two sources often describe the same door. Two
+# listings within about 100 metres are one place when their names are the same
+# letters (an aside in brackets aside: "F.A.R.M. (Feed All Regardless of Means)
+# Cafe" and "F.a.r.m. Cafe" at 617 W King St in Boone), or one name is the
+# start of the other (six letters or more), or they give the same house number
+# and street and share most of their words. The listing kept is the one the
+# data is surest of. Farther apart, see the address pass below.
+NAME_STOP = {"the", "and", "of", "restaurant", "cafe", "café", "grill", "bar", "kitchen", "co", "company", "llc", "inc"}
+def name_words(n):
+    return {w for w in re.sub(r"[^a-z0-9 ]", " ", n.lower()).split() if w not in NAME_STOP and len(w) > 1}
+def house(addr):
+    m = re.match(r"^\s*(\d+)", addr)
+    return m.group(1) if m else ""
+# A name without an aside in brackets: "F.A.R.M. (Feed All Regardless of
+# Means) Cafe" and "F.a.r.m. Cafe" are both "farmcafe".
+def bare(n):
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\([^)]*\)", " ", n.lower()))
+def names_match(a, b):
+    na, nb = bare(a["n"]), bare(b["n"])
+    if not na or not nb:
+        return False
+    return na == nb or (min(len(na), len(nb)) >= 6 and (na.startswith(nb) or nb.startswith(na)))
+# The same street address: one ZIP, one house number, and one street, where
+# "College Street Trivette Hall" counts as "College St" with a building added.
+def same_address(a, b):
+    h = house(a["st"])
+    if not h or h != house(b["st"]) or not a["zip"] or a["zip"] != b["zip"]:
+        return False
+    da, db = directions(a["st"]), directions(b["st"])
+    if da and db and da != db:
+        return False
+    ka, kb = street_key(a["st"]), street_key(b["st"])
+    return bool(ka and kb) and (ka == kb or ka.startswith(kb + " ") or kb.startswith(ka + " "))
+def same_place(a, b):
+    if abs(a["lat"] - b["lat"]) > 0.0015 or abs(a["lng"] - b["lng"]) > 0.002:
+        return False
+    if miles(a["lat"], a["lng"], b["lat"], b["lng"]) > 0.065:
+        return False
+    if names_match(a, b):
+        return True
+    if house(a["st"]) and house(a["st"]) == house(b["st"]) and street_key(a["st"]) == street_key(b["st"]):
+        wa, wb = name_words(a["n"]), name_words(b["n"])
+        if wa and wb and len(wa & wb) / len(wa | wb) >= 0.5:
+            return True
+    return False
+def miles(a_lat, a_lng, b_lat, b_lng):
+    r = 3958.8
+    p1, p2 = math.radians(a_lat), math.radians(b_lat)
+    dp, dl = p2 - p1, math.radians(b_lng - a_lng)
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+fine = defaultdict(list)
+kept, merged = [], 0
+for p in sorted(places, key=lambda q: (-q["conf"], -len(q["tax"] or ""), q["n"])):
+    cell = (int(p["lat"] * 1000), int(p["lng"] * 1000))
+    twin = None
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            for q in fine.get((cell[0] + i, cell[1] + j), ()):
+                if same_place(p, q):
+                    twin = q
+                    break
+            if twin: break
+        if twin: break
+    if twin:
+        merged += 1
+        if not twin["tax"] and p["tax"]:
+            twin["tax"] = p["tax"]   # keep the more specific type ("Mexican" over a bare "restaurant")
+        twin["brand"] = twin["brand"] or p["brand"]
+        twin["bk"], twin["dom"] = twin["bk"] or p["bk"], twin["dom"] or p["dom"]
+        continue
+    fine[cell].append(p)
+    kept.append(p)
+places = kept
+print("after merging", merged, "duplicate listings", len(places), file=sys.stderr)
+
+# Names that start with the same two words, at the same street address, are
+# one place too: "Sawadee (Utah) Thai Cuisine" and "Sawadee (Utah) Thai
+# Restaurant" at 754 E South Temple, "Granny Ogle's Ham and Beans" and "Ham n'
+# Beans" at Dollywood. Two words, so "Alabama Biscuit" and "Alabama Bagel" in
+# one food hall stay two.
+def lead_words(n):
+    ws = [w for w in re.sub(r"[^a-z0-9 ]", " ", n.lower()).split() if w not in NAME_STOP and len(w) > 1]
+    return ws[:2] if len(ws) >= 2 else None
+def same_name_here(a, b):
+    if names_match(a, b):
+        return True
+    la, lb = lead_words(a["n"]), lead_words(b["n"])
+    return bool(la) and la == lb
+
+# The same name at the same street address is one place even when its two pins
+# are farther apart than 100 metres: Boone's "Black Cat Burritos" and "Black
+# Cat Burrito" both give 127 S Depot St but sit 0.37 miles apart, and the two
+# McAlister's at 221 College St, 0.25 miles. Two geocoders can disagree by
+# more: Salina's Sonic at 310 S Santa Fe Ave has pins 0.7 miles apart, and
+# the Mountainside Cafe at 251 Route 7 S ("Rte 7 S") two and a half. Up to
+# half a mile when the two street lines differ in a compass word one of them
+# leaves out, and up to three when they agree on it; the pin kept is the one
+# the data is surest of (Dec 20, 2026).
+#
+# Not in a big building, though: an airport, a mall or a food hall holds ten or
+# more listings at one street address, and there two counters of one name
+# far apart are two counters (Ethel M Chocolates has shops in more than one
+# Las Vegas concourse, all at 5757 Wayne Newton Blvd).
+tenants = Counter((p["zip"], house(p["st"]), street_key(p["st"])) for p in places)
+by_address, kept, merged = defaultdict(list), [], 0
+for p in places:   # still surest first
+    key = (p["zip"], house(p["st"]))
+    twin = None
+    if key[0] and key[1] and tenants[(p["zip"], house(p["st"]), street_key(p["st"]))] < 10:
+        for q in by_address[key]:
+            if tenants[(q["zip"], house(q["st"]), street_key(q["st"]))] >= 10:
+                continue
+            if same_address(p, q) and same_name_here(p, q):
+                d = miles(p["lat"], p["lng"], q["lat"], q["lng"])
+                if d <= 0.5 or (d <= 3 and directions(p["st"]) == directions(q["st"])):
+                    twin = q
+                    break
+    if twin:
+        merged += 1
+        if not twin["tax"] and p["tax"]:
+            twin["tax"] = p["tax"]
+        twin["brand"] = twin["brand"] or p["brand"]
+        twin["bk"], twin["dom"] = twin["bk"] or p["bk"], twin["dom"] or p["dom"]
+        continue
+    by_address[key].append(p)
+    kept.append(p)
+places = kept
+print("after merging", merged, "listings at the same address", len(places), file=sys.stderr)
+
 # A chain is a name that turns up 15 or more times across the country. The
 # data's own brand field misses most of them (Denny's, KFC, Round Table), so
-# counting names is the more honest test.
+# counting names is the more honest test. A brand counts by its own name, so
+# "Krispy Kreme Boone" is a Krispy Kreme. A name many unrelated restaurants
+# share is not a chain, though: there are 174 China Ones and 43 India
+# Palaces, and their listings almost never give the same website (one domain
+# covers 7% of China One's and 12% of India Palace's, against 90% of Denny's
+# and 98% of Laredo Taco Company's). A name whose commonest website covers
+# under a quarter of the 10 or more listings that give one is a shared name,
+# whatever the brand field says; it tags 123 of the China Ones (Dec 20, 2026).
 def norm(n):
     return re.sub(r"[^a-z0-9]", "", n.lower())
-name_count = Counter(norm(p["n"]) for p in places)
+def chain_keys(p):
+    return {k for k in (norm(p["n"]), p["bk"]) if k}
+key_count, web_count, dom_count = Counter(), Counter(), defaultdict(Counter)
 for p in places:
-    p["chain"] = p["brand"] or name_count[norm(p["n"])] >= 15
+    for k in chain_keys(p):
+        key_count[k] += 1
+        if p["dom"]:
+            web_count[k] += 1
+            dom_count[k][p["dom"]] += 1
+def shared_name(k):
+    return web_count[k] >= 10 and dom_count[k].most_common(1)[0][1] < 0.25 * web_count[k]
+# A chain's own website marks its branches whatever they are called: "Krispy
+# Kreme Boone", whose brand field says Krispy Kreme Thailand, gives
+# krispykreme.com. A chain's site is the domain on three in four or more of a
+# 15-plus name's listings that give one; hosting domains shared by unrelated
+# sites do not count.
+HOSTS = {"com.mx", "co.uk", "com.hk", "com.au", "co.nz", "com.br", "hub.biz", "blogspot.com", "squarespace.com",
+         "webflow.io", "yolasite.com", "site123.me", "jimdosite.com", "netlify.app", "vercel.app", "github.io"}
+chain_site = set()
+for k, n in key_count.items():
+    if n >= 15 and web_count[k] >= 10:
+        d, m = dom_count[k].most_common(1)[0]
+        if m >= 0.75 * web_count[k] and d not in HOSTS:
+            chain_site.add(d)
+for p in places:
+    p["chain"] = any(key_count[k] >= 15 and not shared_name(k) for k in chain_keys(p)) or p["dom"] in chain_site
+print("chains", sum(1 for p in places if p["chain"]), "of", len(places), "; shared names not counted as chains:",
+      sum(1 for k, c in key_count.items() if c >= 15 and shared_name(k)), file=sys.stderr)
 
 # Grid index, 0.1 degree cells.
 grid = {}
@@ -735,7 +1037,8 @@ def pair(c, g, need=NICHE["min_places"]):
         st = street_of(p["st"])
         if st:
             streets[" ".join(w for w in st.split() if w not in DIRS.values())] += 1
-    wide = sum(1 for d, p in near(c["lat"], c["lng"], 3.0) if niche_match(g)(p))
+    ring = [(d, p) for d, p in near(c["lat"], c["lng"], 3.0) if niche_match(g)(p)]
+    wide = len(ring)
     seen, shown = set(), []
     for d, p in sorted(ps, key=lambda dp: (dp[1]["chain"], dp[0])):   # local first, then closest
         k = norm(p["n"])
@@ -743,16 +1046,32 @@ def pair(c, g, need=NICHE["min_places"]):
             continue
         seen.add(k)
         shown.append((d, p))
-        if len(shown) == 10:
+        if len(shown) == LIST_MAX:
             break
     shown.sort(key=lambda dp: dp[0])
+    # Fewer than LIST_MAX within a mile: the next closest out to three miles, a
+    # short drive or bus ride, listed apart from the walkable ones (Dec 20, 2026).
+    # A page with six Thai places within a mile is thin; the same six plus the
+    # six beyond them answer "where is Thai food near campus".
+    far = []
+    for d, p in sorted(ring, key=lambda dp: dp[0]):
+        if len(shown) + len(far) >= LIST_MAX:
+            break
+        k = norm(p["n"])
+        if d <= 1.0 or k in seen:
+            continue
+        seen.add(k)
+        far.append((d, p))
+    row = lambda d, p: {"n": p["n"], "c": cuisine(p), "st": p["st"], "loc": p["loc"], "reg": p["reg"], "zip": p["zip"],
+                        "lat": p["lat"], "lng": p["lng"], "mi": round(d, 1), "chain": p["chain"]}
     return {
         "campus": c["s"], "food": g, "n": len(ps), "w": sum(1 for d, p in ps if d <= 0.5), "n3": wide,
         "loc": round(100 * sum(1 for d, p in ps if not p["chain"]) / len(ps)),
         "st": [[s_, n] for s_, n in streets.most_common(2) if n >= 2],
-        "places": [{"n": p["n"], "c": cuisine(p), "st": p["st"], "loc": p["loc"], "reg": p["reg"], "zip": p["zip"],
-                    "lat": p["lat"], "lng": p["lng"], "mi": round(d, 1), "chain": p["chain"]} for d, p in shown],
+        "places": [row(d, p) for d, p in shown],
+        **({"far": [row(d, p) for d, p in far]} if far else {}),
     }
+LIST_MAX = 12
 
 # One page per family of food per campus, so a campus gets "Thai", "Mexican"
 # and "coffee" rather than "Asian", "Chinese" and "sushi". Within a family the

@@ -34,8 +34,8 @@ module.exports = [
     good: [
       ["Injera with real sourness", "The flatbread is fermented teff batter and should taste distinctly sour, like a spongy sourdough. Bland, sweet injera means a short ferment or a heavy wheat blend, and it flattens everything served on it."],
       ["Teff, or at least mostly teff", "Pure teff injera is darker, more fragile and more sour. Many restaurants cut it with wheat or barley for cost and handling. Neither is wrong, but a place that says which it uses is a place paying attention."],
-      ["Niter kibbeh you can smell", "The spiced clarified butter underlying most wat. Cardamom, fenugreek, ginger, korarima. If the stews smell only of chilli, the butter is doing no work."],
-      ["Berbere that is layered, not just hot", "A dozen-plus spices, not a chilli powder. Good berbere is fragrant before it is hot."],
+      ["Niter kibbeh you can smell", "The spiced clarified butter underlying most wat. Cardamom, fenugreek, ginger, korarima. If the stews smell only of chili, the butter is doing no work."],
+      ["Berbere that is layered, not just hot", "A dozen-plus spices, not a chili powder. Good berbere is fragrant before it is hot."],
       ["A proper fasting platter", "Ethiopian Orthodox fasting days mean no animal products, so almost every restaurant keeps a full vegan spread. A deep one is the strongest single indicator of a serious kitchen, and it is among the best vegan food in any US city."],
     ],
     order: [
@@ -52,7 +52,7 @@ module.exports = [
   },
   {
     s: "filipino-food",
-    qa: ["What should you order at a Filipino restaurant?", "Sisig, chopped pork served sizzling with calamansi and chilli; adobo, braised in vinegar, soy, garlic and bay; sinigang, the sour tamarind soup that is the most distinctly Filipino dish on the menu; crisp-skinned lechon kawali; and halo-halo, shaved ice with ube, beans and leche flan. Good Filipino sourness is genuinely sour."],
+    qa: ["What should you order at a Filipino restaurant?", "Sisig, chopped pork served sizzling with calamansi and chili; adobo, braised in vinegar, soy, garlic and bay; sinigang, the sour tamarind soup that is the most distinctly Filipino dish on the menu; crisp-skinned lechon kawali; and halo-halo, shaved ice with ube, beans and leche flan. Good Filipino sourness is genuinely sour."],
     n: "Filipino food",
     h1: "How to find good Filipino food",
     title: "How to Find Good Filipino Food Near You",
@@ -68,7 +68,7 @@ module.exports = [
       ["Kamayan available", "The banana-leaf communal feast eaten by hand. A restaurant offering it is confident and usually cooking for Filipino customers, not around them."],
     ],
     order: [
-      ["Sisig", "Chopped pork jowl and ear, griddled, served sizzling with calamansi and chilli. The single best thing to order first."],
+      ["Sisig", "Chopped pork jowl and ear, griddled, served sizzling with calamansi and chili. The single best thing to order first."],
       ["Adobo", "Braised in vinegar, soy, garlic and bay. Every family makes it differently and the variation is the point."],
       ["Sinigang", "Sour tamarind soup with pork or shrimp. The most distinctly Filipino thing on the menu."],
       ["Lechon kawali or lechon belly", "Crisp-skinned pork, with liver sauce."],
@@ -81,7 +81,7 @@ module.exports = [
   },
   {
     s: "peruvian-food",
-    qa: ["What is leche de tigre?", "The citrus marinade left in the bowl after ceviche is cured: lime, salt, chilli, red onion and the juices of the fish. Good Peruvian places sell it as a shot on its own. It goes with ceviche cured to order, for about fifteen minutes rather than four hours, which is how good ceviche is made."],
+    qa: ["What is leche de tigre?", "The citrus marinade left in the bowl after ceviche is cured: lime, salt, chili, red onion and the juices of the fish. Good Peruvian places sell it as a shot on its own. It goes with ceviche cured to order, for about fifteen minutes rather than four hours, which is how good ceviche is made."],
     n: "Peruvian food",
     h1: "How to find good Peruvian food",
     title: "How to Find Good Peruvian Food Near You",
@@ -90,9 +90,9 @@ module.exports = [
     lede:
       "Peru has three cuisines braided together — indigenous Andean, Spanish colonial, and a century of Japanese and Chinese immigration — and a good Peruvian restaurant will have all three on one menu without comment.",
     good: [
-      ["Ceviche cured to order", "Fish, lime, salt, chilli, red onion. Fifteen minutes, not four hours. Ceviche that has been sitting is opaque and firm all the way through; fresh ceviche is still translucent at the centre."],
+      ["Ceviche cured to order", "Fish, lime, salt, chili, red onion. Fifteen minutes, not four hours. Ceviche that has been sitting is opaque and firm all the way through; fresh ceviche is still translucent at the center."],
       ["Leche de tigre worth drinking", "The citrus marinade left in the bowl. Good places sell it as a shot on its own, which tells you they consider it a product rather than a by-product."],
-      ["Ají amarillo and ají panca, used properly", "Peruvian chillies are fruity rather than punishing. If the heat is generic, the pastes are generic."],
+      ["Ají amarillo and ají panca, used properly", "Peruvian chiles are fruity rather than punishing. If the heat is generic, the pastes are generic."],
       ["A rotisserie you can see", "Pollo a la brasa is charcoal-roasted marinated chicken. A visible rotisserie with birds turning is the whole signal."],
       ["Chifa and Nikkei on the menu", "Chinese-Peruvian and Japanese-Peruvian cooking are not fusion novelties here, they are century-old traditions. Their presence means a kitchen cooking real Peruvian food."],
     ],
@@ -100,7 +100,7 @@ module.exports = [
       ["Ceviche mixto", "Fish plus shellfish, with sweet potato and corn. The benchmark dish."],
       ["Lomo saltado", "Beef stir-fried with onion, tomato and soy, served with fries and rice. Chifa influence in one plate."],
       ["Pollo a la brasa", "With ají verde sauce. Order a quarter bird and the green sauce by the tub."],
-      ["Ají de gallina", "Shredded chicken in a creamy yellow chilli sauce. Mild and deeply savoury."],
+      ["Ají de gallina", "Shredded chicken in a creamy yellow chili sauce. Mild and deeply savory."],
       ["Anticuchos", "Grilled beef heart skewers. Better than it sounds and a street-food staple."],
     ],
     signals:
@@ -117,12 +117,12 @@ module.exports = [
     desc:
       "The Cuban sandwich, ropa vieja, lechon asado and cafecito — what to look for and what to order.",
     lede:
-      "Cuban food is garlic, citrus, cumin and slow time. There is almost no chilli heat in it, which surprises people who expect Caribbean cooking to be hot, and the flavour comes from mojo — sour orange and crushed garlic — rather than from spice.",
+      "Cuban food is garlic, citrus, cumin and slow time. There is almost no chili heat in it, which surprises people who expect Caribbean cooking to be hot, and the flavor comes from mojo — sour orange and crushed garlic — rather than from spice.",
     good: [
       ["A working sandwich press", "The cubano is pressed until the bread is thin, crisp and fused. A sandwich assembled and not pressed is a different, lesser thing."],
       ["Real Cuban bread", "Lard in the dough, thin crackly crust, airy inside. It is what makes a cubano work and it is the component most often substituted."],
       ["Mojo you can smell", "Sour orange, garlic, oregano, cumin. Pork marinated in it overnight. If the roast pork tastes only of salt, the mojo was an afterthought."],
-      ["A ventanita", "The walk-up window. A café with one is serving the neighbourhood's daily coffee habit, not just its lunch trade."],
+      ["A ventanita", "The walk-up window. A café with one is serving the neighborhood's daily coffee habit, not just its lunch trade."],
       ["Black beans cooked separately", "Frijoles negros should have their own seasoning and a bay-leaf depth, not be a scoop from a can beside the rice."],
     ],
     order: [
@@ -139,7 +139,7 @@ module.exports = [
   },
   {
     s: "turkish-food",
-    qa: ["What should you order at a Turkish restaurant?", "Adana kebab, hand-minced spiced lamb grilled over charcoal on a flat skewer, is the benchmark. Then lahmacun, thin flatbread with spiced lamb rolled up with lemon and parsley; pide; İskender, döner over bread with tomato sauce, yoghurt and browned butter; and, in the morning, kahvaltı, the huge Turkish breakfast spread."],
+    qa: ["What should you order at a Turkish restaurant?", "Adana kebab, hand-minced spiced lamb grilled over charcoal on a flat skewer, is the benchmark. Then lahmacun, thin flatbread with spiced lamb rolled up with lemon and parsley; pide; İskender, döner over bread with tomato sauce, yogurt and browned butter; and, in the morning, kahvaltı, the huge Turkish breakfast spread."],
     n: "Turkish food",
     h1: "How to find good Turkish food",
     title: "How to Find Good Turkish Food Near You",
@@ -159,7 +159,7 @@ module.exports = [
       ["Lahmacun", "Thin flatbread with spiced minced lamb, rolled with lemon and parsley. Order two."],
       ["Pide", "Boat-shaped flatbread with cheese, egg or minced meat."],
       ["Kahvaltı", "The Turkish breakfast: cheeses, olives, tomato, cucumber, honey, clotted cream, eggs, endless bread and tea. Order it for two and clear your morning."],
-      ["İskender", "Döner over bread with tomato sauce and yoghurt, finished with browned butter at the table."],
+      ["İskender", "Döner over bread with tomato sauce and yogurt, finished with browned butter at the table."],
     ],
     signals:
       "Turkish searches weight bread and charcoal mentions heavily, because those two things separate a serious grill from a wrap counter. Kahvaltı on a menu is treated as a strong positive — it is a commitment of kitchen time and product that only a restaurant cooking for Turkish customers usually makes.",
@@ -179,7 +179,7 @@ module.exports = [
     good: [
       ["Hummus that is silky and warm", "Properly made hummus is smooth to the point of pourable, generously oiled, often served warm. Cold, thick, grainy hummus is the default everywhere else and the fastest way to judge a kitchen here."],
       ["Bread made on site", "Pita arriving hot and inflated. Manakish baked to order is even better."],
-      ["A long mezze list", "Twenty or more cold and hot small plates. This is the cuisine's centre of gravity and a short list means a short kitchen."],
+      ["A long mezze list", "Twenty or more cold and hot small plates. This is the cuisine's center of gravity and a short list means a short kitchen."],
       ["Real tabbouleh", "Overwhelmingly parsley, with bulgur as a minor component. If it arrives as a grain salad with flecks of green, it has been inverted."],
       ["Charcoal for the grills", "Shish taouk and kafta over charcoal. Same rule as every grill tradition in the region."],
     ],
@@ -233,7 +233,7 @@ module.exports = [
     desc:
       "Jerk, curry goat, oxtail and patties — what separates a real Jamaican kitchen and what to order.",
     lede:
-      "Jerk is a cooking method, not a sauce. Done properly it means pimento wood smoke and a long slow cook, and the difference between that and jerk-flavoured grilled chicken is the whole question.",
+      "Jerk is a cooking method, not a sauce. Done properly it means pimento wood smoke and a long slow cook, and the difference between that and jerk-flavored grilled chicken is the whole question.",
     good: [
       ["Smoke, from a drum or a pit", "Real jerk is smoked over pimento wood in a converted oil drum. A visible drum outside is the strongest signal in this cuisine."],
       ["Scotch bonnet doing the heat", "Fruity and floral before it is hot. If the heat is flat, it is cayenne."],
@@ -245,7 +245,7 @@ module.exports = [
       ["Jerk chicken or pork", "Ask for it with the pan drippings. Quarter chicken, hard dough bread on the side."],
       ["Oxtail", "With butter beans, rice and peas. The dish most Jamaicans would order."],
       ["Curry goat", "Bone-in, long-cooked, with a Jamaican curry powder that is its own thing."],
-      ["Ackee and saltfish", "The national dish, traditionally breakfast. Eggy-looking, savoury, unlike anything else."],
+      ["Ackee and saltfish", "The national dish, traditionally breakfast. Eggy-looking, savory, unlike anything else."],
       ["Festival", "Slightly sweet fried cornmeal dumplings. Order them with the jerk."],
     ],
     signals:
@@ -320,7 +320,7 @@ module.exports = [
     desc:
       "Schnitzel, wurst, spätzle and the beer hall — what to look for and what to order.",
     lede:
-      "German restaurants in America tend to be either a genuine neighbourhood institution with eighty years behind it or a themed beer hall, and the two are easy to tell apart once you know that schnitzel is the tell.",
+      "German restaurants in America tend to be either a genuine neighborhood institution with eighty years behind it or a themed beer hall, and the two are easy to tell apart once you know that schnitzel is the tell.",
     good: [
       ["Schnitzel pounded properly thin", "It should overhang the plate and be no thicker than a coin. Thick schnitzel has not been pounded and will be dry at the edges before the middle cooks."],
       ["A dry, puffed crust", "Good schnitzel breading separates slightly from the meat and blisters. Soggy breading means the oil was not hot enough."],
@@ -336,7 +336,7 @@ module.exports = [
       ["Pretzel with obatzda", "Soft pretzel with a spiced cheese spread."],
     ],
     signals:
-      "German searches read for schnitzel preparation and house-made sausage language, and weight long-running family ownership heavily — this is a cuisine where the hundred-year-old neighbourhood place is nearly always better than the newer themed one, and reviews say so plainly.",
+      "German searches read for schnitzel preparation and house-made sausage language, and weight long-running family ownership heavily — this is a cuisine where the hundred-year-old neighborhood place is nearly always better than the newer themed one, and reviews say so plainly.",
     related: ["polish-food", "sandwiches", "burgers"],
     situations: ["cold-rainy-night", "big-group", "friends-visiting"],
   },
@@ -351,7 +351,7 @@ module.exports = [
     lede:
       "Pupusas are the most under-appreciated cheap food in America: a thick hand-patted corn cake stuffed with cheese, beans or pork, griddled, and served with pickled cabbage and thin tomato salsa. Two of them is lunch for about six dollars.",
     good: [
-      ["Patted by hand, in view", "You can usually see someone forming them. Hand-patted pupusas are slightly uneven and thicker at the centre; pressed ones are perfect circles."],
+      ["Patted by hand, in view", "You can usually see someone forming them. Hand-patted pupusas are slightly uneven and thicker at the center; pressed ones are perfect circles."],
       ["Curtido that has actually fermented", "The pickled cabbage slaw should be sour and slightly funky, not a fresh slaw with vinegar poured on. It is the acid that makes the whole thing work."],
       ["Loroco on the menu", "An edible flower bud used with cheese in the best-known filling. Its presence means a kitchen sourcing properly."],
       ["Rice-flour pupusas offered", "Pupusas de arroz are a western Salvadoran variant. Offering both is a sign of a kitchen that knows the regional difference."],
@@ -411,7 +411,7 @@ module.exports = [
     good: [
       ["Tahdig, and them being proud of it", "The crisp rice crust from the bottom of the pot. A restaurant that offers it as a dish rather than hiding it is confident in its rice, which is the foundation of everything else."],
       ["Rice that is separate and fluffy", "Each grain distinct, no clumping, faintly buttery. Sticky Persian rice means it was boiled rather than steamed."],
-      ["Real saffron, used visibly", "Saffron rice should be streaked, not uniformly yellow. Uniform yellow is turmeric or colouring."],
+      ["Real saffron, used visibly", "Saffron rice should be streaked, not uniformly yellow. Uniform yellow is turmeric or coloring."],
       ["Slow-cooked herb stews", "Ghormeh sabzi takes hours of frying herbs down. If it is bright green it was rushed; it should be dark."],
       ["Charcoal for the kebabs", "Koobideh especially. Same rule as every grill cuisine in the region."],
     ],
@@ -420,7 +420,7 @@ module.exports = [
       ["Ghormeh sabzi", "Herb, kidney bean and lamb stew with dried lime. The national dish and the best test."],
       ["Fesenjan", "Chicken in a pomegranate and walnut sauce. Sweet, sour and unlike anything else."],
       ["Tahdig, as a side", "If it is available, order it. It usually sells out."],
-      ["Doogh", "Salted yoghurt drink with mint. An acquired taste that arrives quickly."],
+      ["Doogh", "Salted yogurt drink with mint. An acquired taste that arrives quickly."],
     ],
     signals:
       "Persian searches read for tahdig and named stews rather than kebab alone, because kebab is where the cuisine overlaps with every other grill tradition and the stews are where it does not. Saffron and rice-quality language in reviews is weighted heavily — it is what Persian customers comment on.",
@@ -429,7 +429,7 @@ module.exports = [
   },
   {
     s: "afghan-food",
-    qa: ["What should you order at an Afghan restaurant?", "Kabuli pulao, the national dish: long-grain rice steamed with lamb and topped with caramelised carrot and raisins, ideally with lamb shank. Then mantu, beef dumplings with yoghurt and split peas, or aushak, leek dumplings with garlic-and-mint yoghurt. Bolani, a griddled stuffed flatbread, makes a good starter. Afghan food is aromatic rather than hot."],
+    qa: ["What should you order at an Afghan restaurant?", "Kabuli pulao, the national dish: long-grain rice steamed with lamb and topped with caramelized carrot and raisins, ideally with lamb shank. Then mantu, beef dumplings with yogurt and split peas, or aushak, leek dumplings with garlic-and-mint yogurt. Bolani, a griddled stuffed flatbread, makes a good starter. Afghan food is aromatic rather than hot."],
     n: "Afghan food",
     h1: "How to find good Afghan food",
     title: "How to Find Good Afghan Food Near You",
@@ -438,18 +438,18 @@ module.exports = [
     lede:
       "Afghan food sits where Persian, Indian and Central Asian cooking meet, and it takes the best parts of each: Persian rice technique, Indian spicing at a gentler level, and Central Asian dumplings. It is also one of the most consistently underrated cuisines in America.",
     good: [
-      ["Kabuli pulao done properly", "Long-grain rice steamed with lamb, topped with caramelised carrot and raisin. The rice should be separate and faintly sweet, not a pilaf."],
-      ["Dumplings folded by hand", "Mantu and aushak are labour-intensive and the pleating shows whether someone is doing it properly."],
-      ["Chaka on everything", "Strained yoghurt with garlic and dried mint, spooned over dumplings. If it is plain yoghurt, a step was skipped."],
+      ["Kabuli pulao done properly", "Long-grain rice steamed with lamb, topped with caramelized carrot and raisin. The rice should be separate and faintly sweet, not a pilaf."],
+      ["Dumplings folded by hand", "Mantu and aushak are labor-intensive and the pleating shows whether someone is doing it properly."],
+      ["Chaka on everything", "Strained yogurt with garlic and dried mint, spooned over dumplings. If it is plain yogurt, a step was skipped."],
       ["Bread from a tandoor", "Afghan naan is long, ridged and enormous. Baked on site it arrives hot."],
-      ["Restrained spicing", "Afghan food is aromatic rather than hot. A kitchen adding chilli heat is cooking for the wrong expectation."],
+      ["Restrained spicing", "Afghan food is aromatic rather than hot. A kitchen adding chili heat is cooking for the wrong expectation."],
     ],
     order: [
       ["Kabuli pulao", "The national dish. Order it with lamb shank."],
-      ["Mantu", "Beef dumplings with yoghurt, split peas and dried mint."],
+      ["Mantu", "Beef dumplings with yogurt, split peas and dried mint."],
       ["Aushak", "Leek dumplings, and usually the better of the two."],
       ["Kofta challow", "Meatballs in a tomato sauce with rice."],
-      ["Bolani", "Stuffed flatbread with potato or pumpkin, griddled. Order it as a starter."],
+      ["Bolani", "Stuffed flatbread with potato or pumpkin, griddled. Order it as an appetizer."],
     ],
     signals:
       "Afghan searches read for the specific dish names, since Afghan restaurants are frequently signed as Mediterranean or Middle Eastern and would be missed by a cuisine filter. Mantu, aushak and kabuli pulao on a menu are close to conclusive.",
@@ -468,7 +468,7 @@ module.exports = [
       "Malaysian food is Malay, Chinese and Indian cooking that has been in the same place long enough to become one cuisine. A single menu will run from a coconut rice breakfast to a Hokkien noodle stir-fry to a South Indian flatbread, and all three will be authentic.",
     good: [
       ["Roti canai flipped and stretched to order", "Layered, flaky, served with dhal and curry. It has to be made fresh; reheated roti is leathery."],
-      ["Sambal made in house", "Chilli, shrimp paste, tamarind, pounded. It is the backbone of the cuisine and a jarred version is immediately obvious."],
+      ["Sambal made in house", "Chili, shrimp paste, tamarind, pounded. It is the backbone of the cuisine and a jarred version is immediately obvious."],
       ["Wok hei on the fried noodles", "Char kway teow needs a fierce burner. Without the char it is just noodles in sauce."],
       ["Laksa broth with body", "Curry laksa should be rich with coconut and shrimp paste; asam laksa sour with tamarind and fish. They are different dishes and a kitchen should distinguish them."],
       ["Belacan on the menu", "Fermented shrimp paste. Its presence means the kitchen is cooking properly — and it is worth knowing about if you avoid shellfish."],
@@ -477,8 +477,8 @@ module.exports = [
       ["Nasi lemak", "Coconut rice with sambal, anchovies, peanuts, egg and cucumber. The national breakfast."],
       ["Roti canai", "With dhal and chicken curry for dipping."],
       ["Curry laksa", "Or asam laksa if you want the sour one. Ask which they do better."],
-      ["Char kway teow", "Flat noodles with prawn, egg, Chinese sausage and chives, hard-fried."],
-      ["Hainanese chicken rice", "Poached chicken with rice cooked in the stock, with ginger-scallion and chilli sauces."],
+      ["Char kway teow", "Flat noodles with shrimp, egg, Chinese sausage and chives, hard-fried."],
+      ["Hainanese chicken rice", "Poached chicken with rice cooked in the stock, with ginger-scallion and chili sauces."],
     ],
     signals:
       "Malaysian searches read for named dishes and for belacan and sambal language, and treat the Malay-Chinese-Indian spread on one menu as a positive rather than a sign of a scattered kitchen. Reviews mentioning wok hei or roti made to order are weighted heavily.",
@@ -494,29 +494,29 @@ module.exports = [
     desc:
       "Jollof, egusi, suya and fufu — Nigerian, Ghanaian and Senegalese cooking, and what to order.",
     lede:
-      "West African food is among the fastest-growing restaurant categories in America and among the least covered. It is built on stews eaten with a starchy swallow, on smoked and dried fish for depth, and on a chilli heat that is present but rarely punishing.",
+      "West African food is among the fastest-growing restaurant categories in America and among the least covered. It is built on stews eaten with a starchy swallow, on smoked and dried fish for depth, and on a chili heat that is present but rarely punishing.",
     good: [
       ["A named country", "Nigerian, Ghanaian, Senegalese, Ivorian. Jollof alone is claimed by several and cooked differently by each — the rivalry is genuine and the rice is genuinely different."],
       ["Jollof with smoke and body", "Rice cooked in a tomato-pepper base until the bottom catches slightly. That faint smokiness is the point, and pale jollof has been steamed rather than cooked down."],
       ["Real egusi texture", "Ground melon seed stew should be thick and slightly grainy, with bitter leaf or spinach through it."],
       ["Fresh swallow", "Fufu, eba, amala, pounded yam. Made properly it is smooth and elastic, eaten with the hand, and not something you chew."],
-      ["Suya with yaji", "Grilled skewers dusted with a groundnut and chilli spice mix. If it tastes only of chilli the yaji is thin."],
+      ["Suya with yaji", "Grilled skewers dusted with a groundnut and chili spice mix. If it tastes only of chili the yaji is thin."],
     ],
     order: [
       ["Jollof rice", "With chicken or fish. Ask whether it is Nigerian or Ghanaian and let them tell you why theirs is better."],
       ["Egusi soup with pounded yam", "The dish to order if you order one thing."],
-      ["Suya", "Beef skewers, as a starter or on their own."],
+      ["Suya", "Beef skewers, as an appetizer or on their own."],
       ["Thieboudienne", "Senegalese fish and rice, the national dish, usually only at Senegalese places."],
       ["Puff puff", "Sweet fried dough. Order them while you wait."],
     ],
     signals:
-      "West African searches read for national labels and for dish names like egusi, suya and thieboudienne, because many of these kitchens operate out of markets or shared spaces and are poorly categorised in place data. The matcher treats an uncategorised listing with the right dishes on its menu as a strong candidate.",
+      "West African searches read for national labels and for dish names like egusi, suya and thieboudienne, because many of these kitchens operate out of markets or shared spaces and are poorly categorized in place data. The matcher treats an uncategorised listing with the right dishes on its menu as a strong candidate.",
     related: ["ethiopian-food", "jamaican-food", "soup"],
     situations: ["big-group", "friends-visiting", "on-a-budget"],
   },
   {
     s: "spanish-food",
-    qa: ["What is socarrat?", "Socarrat is the caramelised, slightly crisp layer of rice that forms on the bottom of a paella pan, and it is the point of the dish. It only develops when paella is cooked to order, which takes thirty to forty minutes, so good places say so and suggest ordering early. Paella that arrives quickly was made ahead."],
+    qa: ["What is socarrat?", "Socarrat is the caramelized, slightly crisp layer of rice that forms on the bottom of a paella pan, and it is the point of the dish. It only develops when paella is cooked to order, which takes thirty to forty minutes, so good places say so and suggest ordering early. Paella that arrives quickly was made ahead."],
     n: "Spanish food",
     h1: "How to find good Spanish food and tapas",
     title: "How to Find Good Spanish Food and Tapas Near You",
@@ -526,15 +526,15 @@ module.exports = [
       "Tapas is a way of eating, not a category of food, and the American version frequently misses that — small plates ordered all at once and delivered together is a tasting menu, not tapas. The real thing is sequential, standing up, and closer to a bar crawl than a dinner.",
     good: [
       ["Jamón sliced by hand, to order", "Ibérico or serrano, off the leg, thin enough to see through. Pre-sliced vacuum-packed ham has a different texture entirely."],
-      ["Tortilla española that is runny in the middle", "Potato and onion omelette, set outside, barely cooked at the centre. A firm tortilla all the way through has been overcooked."],
-      ["Paella with socarrat", "The caramelised crust on the bottom of the pan. It is the point, it takes attention, and a good kitchen will mention it."],
+      ["Tortilla española that is runny in the middle", "Potato and onion omelette, set outside, barely cooked at the center. A firm tortilla all the way through has been overcooked."],
+      ["Paella with socarrat", "The caramelized crust on the bottom of the pan. It is the point, it takes attention, and a good kitchen will mention it."],
       ["Paella cooked to order", "It takes 30–40 minutes and good places say so. Paella that arrives in ten minutes was made earlier."],
       ["Good olive oil, and a lot of it", "Spanish cooking uses it as an ingredient, not a medium. Bread with oil and salt should be worth eating on its own."],
     ],
     order: [
       ["Jamón ibérico", "With pan con tomate. Start here."],
       ["Tortilla española", "A wedge, room temperature, which is correct."],
-      ["Gambas al ajillo", "Prawns in garlic and olive oil, sizzling, with bread for the oil."],
+      ["Gambas al ajillo", "Shrimp in garlic and olive oil, sizzling, with bread for the oil."],
       ["Pulpo a la gallega", "Octopus with paprika and potato."],
       ["Paella valenciana or de marisco", "For the table, ordered early."],
     ],
@@ -547,20 +547,20 @@ module.exports = [
   /* ---- dishes and formats -------------------------------------------------- */
   {
     s: "banh-mi",
-    qa: ["What is in a banh mi?", "A light, crackly Vietnamese baguette made partly with rice flour, spread with liver pâté and butter or mayonnaise, then filled with cold cuts or grilled pork, pickled daikon and carrot, cilantro and fresh chilli. The dac biet, or combination, is the one to judge a shop by, and chay is the vegetarian version, usually tofu."],
+    qa: ["What is in a banh mi?", "A light, crackly Vietnamese baguette made partly with rice flour, spread with liver pâté and butter or mayonnaise, then filled with cold cuts or grilled pork, pickled daikon and carrot, cilantro and fresh chili. The dac biet, or combination, is the one to judge a shop by, and chay is the vegetarian version, usually tofu."],
     n: "banh mi",
     h1: "How to find a good banh mi",
     title: "How to Find a Good Banh Mi Near You",
     desc:
       "The bread is the whole thing. What separates a great banh mi from a soggy one, and what to order.",
     lede:
-      "A banh mi is one of the best value sandwiches in America — usually five to eight dollars for something built from pâté, cured meat, pickled vegetables, chilli and herbs. And it lives or dies on a baguette that almost no other sandwich uses.",
+      "A banh mi is one of the best value sandwiches in America — usually five to eight dollars for something built from pâté, cured meat, pickled vegetables, chili and herbs. And it lives or dies on a baguette that almost no other sandwich uses.",
     good: [
       ["A crust that shatters", "Vietnamese baguettes use rice flour, which makes them lighter and crisper than French ones and gives an airy, almost hollow interior. A dense bakery baguette makes a heavy sandwich and is the most common failure."],
       ["Baked that morning, ideally on site", "Vietnamese baguettes go stale within hours. Shops that bake their own or take delivery twice a day are the ones to find."],
-      ["Pâté and butter, both", "The traditional base is liver pâté and a mayonnaise or butter. Skipping either is a common Americanisation and it flattens the sandwich."],
+      ["Pâté and butter, both", "The traditional base is liver pâté and a mayonnaise or butter. Skipping either is a common Americanization and it flattens the sandwich."],
       ["Do chua with real bite", "Pickled daikon and carrot, still crunchy, genuinely sour. Limp pickles mean they were made too far ahead."],
-      ["Fresh chilli and cilantro at the end", "Added to order. If the sandwich is pre-made and wrapped, the herbs have wilted."],
+      ["Fresh chili and cilantro at the end", "Added to order. If the sandwich is pre-made and wrapped, the herbs have wilted."],
     ],
     order: [
       ["Thit nguoi (đặc biệt)", "The combination — several cured pork cuts, pâté, the works. The one to judge by."],
@@ -576,17 +576,17 @@ module.exports = [
   },
   {
     s: "birria",
-    qa: ["What is birria?", "A Jalisco stew of goat or beef braised for hours in a sauce of dried chillies such as guajillo and ancho, until it shreds without effort. It's served with its consommé, the skimmed braising liquid, for dipping. Quesabirria tacos — tortillas dipped in the fat and griddled red and crisp with cheese — made it famous; goat is the original."],
+    qa: ["What is birria?", "A Jalisco stew of goat or beef braised for hours in a sauce of dried chiles such as guajillo and ancho, until it shreds without effort. It's served with its consommé, the skimmed braising liquid, for dipping. Quesabirria tacos — tortillas dipped in the fat and griddled red and crisp with cheese — made it famous; goat is the original."],
     n: "birria",
     h1: "How to find good birria",
     title: "How to Find Good Birria Near You",
     desc:
       "Quesabirria, consommé and the real thing — what separates good birria from a trend.",
     lede:
-      "Birria is a slow-braised chilli stew from Jalisco, traditionally goat, traditionally served in a bowl. The griddled cheese taco with a cup of consommé for dipping is a recent Tijuana-by-way-of-Los-Angeles invention, it is genuinely excellent, and it is not what birria means in Mexico.",
+      "Birria is a slow-braised chili stew from Jalisco, traditionally goat, traditionally served in a bowl. The griddled cheese taco with a cup of consommé for dipping is a recent Tijuana-by-way-of-Los-Angeles invention, it is genuinely excellent, and it is not what birria means in Mexico.",
     good: [
-      ["Consommé with fat on top", "The braising liquid, skimmed and served for dipping. It should be deeply red, rich, and have a visible layer of chilli-stained fat. Thin, pale consommé means a short braise."],
-      ["Dried chillies, not chilli powder", "Guajillo, ancho, chile de árbol, rehydrated and blended. The colour and the depth both come from there."],
+      ["Consommé with fat on top", "The braising liquid, skimmed and served for dipping. It should be deeply red, rich, and have a visible layer of chili-stained fat. Thin, pale consommé means a short braise."],
+      ["Dried chiles, not chili powder", "Guajillo, ancho, chile de árbol, rehydrated and blended. The color and the depth both come from there."],
       ["Meat that shreds without effort", "Four hours minimum. If it holds its shape it was rushed."],
       ["Goat available, not just beef", "Birria de chivo is the original. A place offering it is cooking the tradition rather than the trend."],
       ["Tortillas dipped in the fat before griddling", "That is what makes a quesabirria taco red and crisp. Dry-griddled tortillas with stew inside are something else."],
@@ -673,7 +673,7 @@ module.exports = [
       "Shawarma is meat stacked on a vertical spit, roasted slowly, and shaved off in thin crisp-edged slices as the outside cooks. If the meat was not shaved off a turning spit in front of you, it is not shawarma — it is a meat wrap.",
     good: [
       ["A visible, turning spit with meat on it", "Non-negotiable. A spit that is bare or not turning at lunchtime means the meat is coming from a pan."],
-      ["Shaved thin, with crisp edges", "The exterior caramelises and is shaved off; the next layer cooks. Thick chunks mean it was carved in bulk earlier."],
+      ["Shaved thin, with crisp edges", "The exterior caramelizes and is shaved off; the next layer cooks. Thick chunks mean it was carved in bulk earlier."],
       ["A spit that looks hand-stacked", "Layers of marinated meat and fat, uneven. A perfectly smooth cone is a commercial pre-formed cylinder."],
       ["Toum or tahini made there", "Lebanese garlic emulsion or a proper sesame sauce. Both are made fresh in good places and both are obvious when they are not."],
       ["Bread warmed on the grill", "Pita or saj bread heated in the meat fat. It makes the whole thing."],
@@ -692,7 +692,7 @@ module.exports = [
   },
   {
     s: "gyros",
-    qa: ["What is in a gyro?", "Meat shaved from a vertical spit — pork is the default in Greece, while chicken and beef-and-lamb cones are common in the US — crisped on the flat-top, then wrapped in thick, oiled, grilled pita with tomato, onion and thick, garlicky tzatziki. Asking for fries inside is the Greek way. Limp, grey meat and watery tzatziki are warning signs."],
+    qa: ["What is in a gyro?", "Meat shaved from a vertical spit — pork is the default in Greece, while chicken and beef-and-lamb cones are common in the US — crisped on the flat-top, then wrapped in thick, oiled, grilled pita with tomato, onion and thick, garlicky tzatziki. Asking for fries inside is the Greek way. Limp, gray meat and watery tzatziki are warning signs."],
     n: "gyros",
     h1: "How to find a good gyro",
     title: "How to Find a Good Gyro Near You",
@@ -702,9 +702,9 @@ module.exports = [
       "Most American gyro meat comes off a commercially produced cone of blended beef and lamb, and there is nothing dishonest about that — it is what the dish became here. But a handful of places stack their own pork or chicken, and the difference is immediate.",
     good: [
       ["Hand-stacked meat, where you can find it", "In Greece the gyro is usually pork, stacked in layers on the spit. A place doing that rather than slicing a commercial cone is rare and worth seeking out."],
-      ["Crisped on the flat-top after shaving", "Even cone meat is transformed by a minute on the griddle. Limp, grey gyro meat went straight from spit to pita."],
+      ["Crisped on the flat-top after shaving", "Even cone meat is transformed by a minute on the griddle. Limp, gray gyro meat went straight from spit to pita."],
       ["Pita that is oiled and grilled", "Thick Greek-style pita, brushed and warmed. Cold supermarket pita is the most common failing."],
-      ["Tzatziki that is thick and sharp", "Strained yoghurt, a lot of garlic, cucumber squeezed dry. Thin, watery tzatziki has not been drained."],
+      ["Tzatziki that is thick and sharp", "Strained yogurt, a lot of garlic, cucumber squeezed dry. Thin, watery tzatziki has not been drained."],
       ["Fries in the wrap, on request", "The Greek way. A place that offers it is following the tradition rather than the American adaptation."],
     ],
     order: [
@@ -740,7 +740,7 @@ module.exports = [
       ["A falafel sandwich", "In pita or laffa, with salad, pickles, tahini and hot sauce."],
       ["A falafel plate", "With hummus, salads and bread. Better for judging the components."],
       ["Ask for them fresh", "At a busy place this costs you four minutes and is always worth it."],
-      ["Sabich as an alternative", "Fried aubergine, egg, amba and tahini in pita. Same counters, often better."],
+      ["Sabich as an alternative", "Fried eggplant, egg, amba and tahini in pita. Same counters, often better."],
       ["Amba, if offered", "Pickled mango sauce. Divisive and excellent."],
     ],
     signals:
@@ -750,7 +750,7 @@ module.exports = [
   },
   {
     s: "empanadas",
-    qa: ["What is the difference between Argentine and Colombian empanadas?", "Argentine and Chilean empanadas use a wheat pastry and are usually baked, with fillings like beef, onion, egg, olive and cumin; the Chilean pino is larger. Colombian empanadas have a corn shell, are fried, and come with a thin ají chilli sauce. Either way, the filling should be cooked separately and the edges crimped by hand."],
+    qa: ["What is the difference between Argentine and Colombian empanadas?", "Argentine and Chilean empanadas use a wheat pastry and are usually baked, with fillings like beef, onion, egg, olive and cumin; the Chilean pino is larger. Colombian empanadas have a corn shell, are fried, and come with a thin ají chili sauce. Either way, the filling should be cooked separately and the edges crimped by hand."],
     n: "empanadas",
     h1: "How to find good empanadas",
     title: "How to Find Good Empanadas Near You",
@@ -768,7 +768,7 @@ module.exports = [
     order: [
       ["Argentine carne", "Beef, onion, egg, olive, cumin. The benchmark, and the olive belongs."],
       ["Humita", "Creamed sweetcorn. The best vegetarian one in most kitchens."],
-      ["Colombian de carne with ají", "Corn shell, fried, with the thin chilli sauce that comes with it."],
+      ["Colombian de carne with ají", "Corn shell, fried, with the thin chili sauce that comes with it."],
       ["Chilean pino", "Large, baked, with beef, onion, egg and olive."],
       ["Two or three at a time", "They are smaller than they look."],
     ],
@@ -779,23 +779,23 @@ module.exports = [
   },
   {
     s: "tamales",
-    qa: ["How can you tell if tamales are good?", "The masa should be light, almost fluffy, from fat beaten through it — real lard gives the flavour — and spread thin, because the masa is the vehicle, not the meal. Tamales should arrive steamed and hot, not microwaved. Order rojo and verde the first time, rajas con queso as the vegetarian option, and a Oaxacan mole tamal in banana leaf."],
+    qa: ["How can you tell if tamales are good?", "The masa should be light, almost fluffy, from fat beaten through it — real lard gives the flavor — and spread thin, because the masa is the vehicle, not the meal. Tamales should arrive steamed and hot, not microwaved. Order rojo and verde the first time, rajas con queso as the vegetarian option, and a Oaxacan mole tamal in banana leaf."],
     n: "tamales",
     h1: "How to find good tamales",
     title: "How to Find Good Tamales Near You",
     desc:
       "Masa that is light, lard that is real, and why the best tamales are sold from a cooler.",
     lede:
-      "Tamales are labour, which is why they are traditionally made in large batches for holidays and why the best ones are frequently sold from a cooler outside a church, a laundromat or a market rather than from a restaurant.",
+      "Tamales are labor, which is why they are traditionally made in large batches for holidays and why the best ones are frequently sold from a cooler outside a church, a laundromat or a market rather than from a restaurant.",
     good: [
       ["Masa that is light, not dense", "Properly beaten masa with fat whipped through it is almost fluffy. Dense, heavy masa means it was not beaten enough — the most common failure."],
-      ["Real lard", "Manteca gives the flavour and the texture. Vegetable shortening makes a tamal that is technically correct and tastes of nothing."],
+      ["Real lard", "Manteca gives the flavor and the texture. Vegetable shortening makes a tamal that is technically correct and tastes of nothing."],
       ["A thin layer of masa", "The masa is the vehicle, not the meal. A thick wall with a teaspoon of filling is a bad ratio."],
       ["Steamed, still hot", "Tamales are steamed and should arrive hot and moist. Reheated in a microwave they go rubbery."],
       ["Regional variety", "Oaxacan tamales are wrapped in banana leaf and flatter; Mexican-American ones in corn husk. Both are right, and a place offering several is cooking a tradition."],
     ],
     order: [
-      ["Rojo and verde", "Pork in red chilli, chicken in green. Buy one of each the first time."],
+      ["Rojo and verde", "Pork in red chili, chicken in green. Buy one of each the first time."],
       ["Rajas con queso", "Poblano strips and cheese. The best vegetarian option."],
       ["Oaxacan mole tamal", "Banana leaf, mole negro. A different dish and worth finding."],
       ["Dulce", "Sweet tamales, often pink, with raisin or pineapple."],
@@ -817,7 +817,7 @@ module.exports = [
     lede:
       "Poke in Hawaii is cubed raw fish seasoned simply and sold by weight from a deli case. The mainland version — a bowl you assemble from twelve toppings — is a different product, and the main risk with it is that the fish becomes the least considered ingredient.",
     good: [
-      ["Fish that looks translucent, not flat red", "Fresh ahi has depth and slight translucency. Uniform bright red usually means it was treated with carbon monoxide to hold colour, which is legal and tells you it is not fresh-cut."],
+      ["Fish that looks translucent, not flat red", "Fresh ahi has depth and slight translucency. Uniform bright red usually means it was treated with carbon monoxide to hold color, which is legal and tells you it is not fresh-cut."],
       ["Cut to order, or a case that turns over fast", "Pre-cubed fish sitting in dressing goes mushy at the edges."],
       ["Restrained seasoning", "Traditional poke is shoyu, sesame oil, onion, limu, inamona. If the fish is buried in spicy mayo, you cannot taste whether it is good."],
       ["A short topping list", "The best poke counters offer a few things well. Twenty toppings is a salad bar with fish in it."],
@@ -846,9 +846,9 @@ module.exports = [
     lede:
       "Hot pot is a simmering pot of broth at the table and a pile of raw ingredients you cook yourself. It takes two hours, it is the single best cold-weather group meal available, and the broth is the only thing the kitchen actually makes.",
     good: [
-      ["Broth made from scratch", "Especially mala. A good Sichuan broth is fragrant with peppercorn and chilli before it is hot. Broth from a packet is uniformly salty."],
+      ["Broth made from scratch", "Especially mala. A good Sichuan broth is fragrant with peppercorn and chili before it is hot. Broth from a packet is uniformly salty."],
       ["A split pot offered", "Two broths in one pan so the table can have both spicy and mild. Standard at good places."],
-      ["A real sauce bar", "Sesame paste, fermented tofu, chilli oil, garlic, cilantro, chive flower. The sauce is half the meal and a thin bar is a bad sign."],
+      ["A real sauce bar", "Sesame paste, fermented tofu, chili oil, garlic, cilantro, chive flower. The sauce is half the meal and a thin bar is a bad sign."],
       ["Meat sliced thin and fresh", "Paper-thin, arranged, slightly marbled. Frozen bricks that arrive still icy have been held."],
       ["Hand-made items", "House-made fish balls, shrimp paste, handmade noodles pulled at the table. These are the things that separate a good hot pot restaurant from a supply-chain one."],
     ],
@@ -873,7 +873,7 @@ module.exports = [
     desc:
       "Carts versus order sheets, the four benchmark dishes, and why you should go before noon.",
     lede:
-      "Dim sum is a Cantonese lunch service of dozens of small steamed and fried dishes, traditionally pushed around on carts. Cart service is charming and made-to-order is usually better food — the trade is between theatre and everything arriving hot.",
+      "Dim sum is a Cantonese lunch service of dozens of small steamed and fried dishes, traditionally pushed around on carts. Cart service is charming and made-to-order is usually better food — the trade is between theater and everything arriving hot.",
     good: [
       ["Har gow with a translucent, pleated skin", "Shrimp dumplings in a wheat-starch wrapper. At least seven pleats, thin enough to see the filling, holding together when lifted. The single hardest item and the fairest test."],
       ["Siu mai with distinct pork texture", "You should see and feel individual pieces of pork and shrimp, not a homogenous paste."],
@@ -905,7 +905,7 @@ module.exports = [
       "Bibimbap is rice with seasoned vegetables, meat and an egg, mixed at the table with gochujang. The version worth seeking out is dolsot bibimbap, served in a stone bowl hot enough to crisp the rice against the sides while you eat.",
     good: [
       ["A stone bowl that is genuinely hot", "It should still be sizzling when it reaches you and crisping the rice for several minutes after. A warm bowl produces no crust and misses the point."],
-      ["Namul prepared individually", "Each vegetable — spinach, bean sprouts, fernbrake, carrot, courgette — seasoned separately. If they all taste the same they were cooked together."],
+      ["Namul prepared individually", "Each vegetable — spinach, bean sprouts, fernbrake, carrot, zucchini — seasoned separately. If they all taste the same they were cooked together."],
       ["Fernbrake on the plate", "Gosari, a seasoned bracken fern, is laborious to prepare and a good indicator of a kitchen cooking properly."],
       ["Gochujang served on the side", "So you control it. Pre-mixed bibimbap takes the decision away and is usually over-sauced."],
       ["Banchan that are varied and refilled", "Same rule as anywhere Korean: the side dishes tell you about the kitchen before the main arrives."],
@@ -935,7 +935,7 @@ module.exports = [
     good: [
       ["Noodles with real chew", "Good udon has a dense, springy resistance — koshi. Soft, mushy udon has been overcooked or came frozen and reheated badly."],
       ["Made or cut on site", "Handmade udon is slightly irregular in width. Some excellent shops use frozen Sanuki-style noodles, which is legitimate, but fresh is different."],
-      ["Dashi that tastes of kombu and katsuobushi", "Clear, light, deeply savoury. If it tastes only of salt and soy, it is from a concentrate."],
+      ["Dashi that tastes of kombu and katsuobushi", "Clear, light, deeply savory. If it tastes only of salt and soy, it is from a concentrate."],
       ["A short menu", "Udon shops that also do ramen, sushi and teriyaki are not making their own noodles."],
       ["Tempura fried to order", "If they serve it alongside, it should arrive crisp, not from a warmer."],
     ],
@@ -947,7 +947,7 @@ module.exports = [
       ["Kitsune udon", "With sweet fried tofu. The classic vegetarian-ish option."],
     ],
     signals:
-      "Udon searches weight specialisation heavily — a shop doing only udon and tempura over a general Japanese menu — and read for handmade and dashi language in reviews, which is what people mention when a shop is genuinely good.",
+      "Udon searches weight specialization heavily — a shop doing only udon and tempura over a general Japanese menu — and read for handmade and dashi language in reviews, which is what people mention when a shop is genuinely good.",
     related: ["japanese-food", "ramen", "noodles", "soup"],
     situations: ["cold-rainy-night", "eating-alone", "stressed"],
   },
@@ -960,7 +960,7 @@ module.exports = [
     desc:
       "Rice porridge that took hours, and why it's the best thing to eat when you feel terrible.",
     lede:
-      "Congee is rice cooked in far too much water for far too long until the grains break down into a savoury porridge. It is breakfast across much of Asia, it is what you eat when you are ill, and it is almost impossible to find done badly in a place that specialises in it.",
+      "Congee is rice cooked in far too much water for far too long until the grains break down into a savory porridge. It is breakfast across much of Asia, it is what you eat when you are ill, and it is almost impossible to find done badly in a place that specializes in it.",
     good: [
       ["Grains fully broken down", "Good congee is smooth and creamy with no distinct grains left. If you can see whole rice, it was rushed — it takes hours."],
       ["Stock, not water", "The best congee is cooked in chicken or pork stock. Water-based congee is comforting; stock-based congee is a dish."],
@@ -1020,7 +1020,7 @@ module.exports = [
     lede:
       "A deli cures and cooks its own meat. A sandwich shop buys it sliced. Both can make you lunch, but only one of them is doing the thing the word means, and the difference is visible from the door.",
     good: [
-      ["A slicer running constantly", "Meat sliced when you order it. Pre-sliced deli meat oxidises and goes leathery within hours, and it is the single biggest quality variable."],
+      ["A slicer running constantly", "Meat sliced when you order it. Pre-sliced deli meat oxidizes and goes leathery within hours, and it is the single biggest quality variable."],
       ["Pastrami hand-carved, not machine-sliced", "Jewish delis carve navel pastrami by hand in thick irregular slices. Machine-thin pastrami is a different eating experience entirely."],
       ["Meat cured on site, or a named supplier", "The good ones will tell you. Vagueness usually means a distributor."],
       ["Pickles from a barrel", "Half-sour and full-sour, from brine rather than a jar, brought to the table unasked."],
@@ -1069,7 +1069,7 @@ module.exports = [
   },
   {
     s: "boba",
-    qa: ["How can you tell if a boba shop is good?", "Fresh tapioca pearls, cooked within the last few hours, are chewy with a soft centre — ask when they were made. Good shops brew real tea rather than using powders, let you choose sweetness and ice, and make their brown sugar syrup in house. Order a classic milk tea at half sugar first: if that's good, the rest will be."],
+    qa: ["How can you tell if a boba shop is good?", "Fresh tapioca pearls, cooked within the last few hours, are chewy with a soft center — ask when they were made. Good shops brew real tea rather than using powders, let you choose sweetness and ice, and make their brown sugar syrup in house. Order a classic milk tea at half sugar first: if that's good, the rest will be."],
     n: "boba",
     h1: "How to find good boba",
     title: "How to Find Good Boba Tea Near You",
@@ -1078,11 +1078,11 @@ module.exports = [
     lede:
       "Boba is tea, milk and cooked tapioca pearls, and the failure mode is almost always the same: the tea is an afterthought and the drink is sugar. The good shops start from tea that would be worth drinking on its own.",
     good: [
-      ["Pearls cooked within the last few hours", "Tapioca has a four-hour window. Fresh pearls are chewy with a soft centre; old pearls are hard in the middle or dissolving at the edges."],
-      ["Tea brewed, not powdered", "A good shop brews and discards. If the menu is all powder-based flavours, the tea is a vehicle for sugar."],
+      ["Pearls cooked within the last few hours", "Tapioca has a four-hour window. Fresh pearls are chewy with a soft center; old pearls are hard in the middle or dissolving at the edges."],
+      ["Tea brewed, not powdered", "A good shop brews and discards. If the menu is all powder-based flavors, the tea is a vehicle for sugar."],
       ["Adjustable sweetness and ice", "25%, 50%, 75%, 100%. A shop that does not offer it is not expecting you to taste the tea."],
-      ["Brown sugar syrup made in house", "For brown sugar drinks specifically — it should be caramelised and slightly bitter, not just sweet."],
-      ["A queue of people who look particular about it", "Boba shops live and die on repeat customers who know exactly what they want."],
+      ["Brown sugar syrup made in house", "For brown sugar drinks specifically — it should be caramelized and slightly bitter, not just sweet."],
+      ["A line of people who look particular about it", "Boba shops live and die on repeat customers who know exactly what they want."],
     ],
     order: [
       ["Classic milk tea, 50% sugar", "The baseline. If it is good here, everything else will be."],
@@ -1092,7 +1092,7 @@ module.exports = [
       ["Less ice, if you want to taste it", "Standard ice dilutes quickly."],
     ],
     signals:
-      "Boba searches read for fresh-pearl and brewed-tea language and for sweetness-customisation mentions. Because these shops attract high ratings on decor and speed, the matcher discounts that and reads specifically for what people say about the tea and the texture of the pearls.",
+      "Boba searches read for fresh-pearl and brewed-tea language and for sweetness-customization mentions. Because these shops attract high ratings on decor and speed, the matcher discounts that and reads specifically for what people say about the tea and the texture of the pearls.",
     related: ["chinese-food", "japanese-food", "breakfast"],
     situations: ["finals-week", "hot-day", "first-date"],
   },
@@ -1109,7 +1109,7 @@ module.exports = [
     good: [
       ["Named by origin, not just 'oysters'", "Kumamoto, Wellfleet, Blue Point, Shigoku. A raw bar that names the beds is buying deliberately; a menu that says oysters is buying whatever."],
       ["Shucked to order, in view", "Never pre-shucked and held. A shucking station you can see is the format that works."],
-      ["Liquor still in the shell", "The natural liquid should be present and clear. A dry oyster was shucked too early or rinsed, and rinsing removes the flavour."],
+      ["Liquor still in the shell", "The natural liquid should be present and clear. A dry oyster was shucked too early or rinsed, and rinsing removes the flavor."],
       ["Cut cleanly from the shell", "The adductor muscle severed, no shell fragments. Sloppy shucking means a rushed or inexperienced bar."],
       ["High turnover", "Oysters are alive until shucked. A busy raw bar is a safer raw bar, and that is a genuine food-safety point rather than a preference."],
     ],
@@ -1127,7 +1127,7 @@ module.exports = [
   },
   {
     s: "halal-food",
-    qa: ["What is halal cart food?", "The halal cart is its own genre, made famous in New York: chicken or lamb over rice with white sauce and hot sauce, served from a street cart, often late into the night. A cart with a queue at 1am is the signal to look for. Beyond the carts, halal kitchens serve biryani, nihari, karahi and Uyghur laghman."],
+    qa: ["What is halal cart food?", "The halal cart is its own genre, made famous in New York: chicken or lamb over rice with white sauce and hot sauce, served from a street cart, often late into the night. A cart with a line at 1am is the signal to look for. Beyond the carts, halal kitchens serve biryani, nihari, karahi and Uyghur laghman."],
     n: "halal food",
     h1: "How to find good halal food",
     title: "How to Find Good Halal Food Near You",
@@ -1137,7 +1137,7 @@ module.exports = [
       "Halal covers an enormous range of cuisines, from a New York street cart to a Uyghur noodle house to a Pakistani biryani kitchen. What follows is about finding good food among them; the question of certification and standards is a separate one.",
     good: [
       ["A stated standard, not just a sign", "Fully halal kitchen, halal meat only, or certified by a named body. These are different things and the good places say which."],
-      ["A cart with a queue at 1am", "The halal cart is its own genre — chicken or lamb over rice, white sauce, hot sauce. The line is the review."],
+      ["A cart with a line at 1am", "The halal cart is its own genre — chicken or lamb over rice, white sauce, hot sauce. The line is the review."],
       ["Bread from a tandoor", "Across Pakistani, Afghan and Uyghur kitchens, bread baked on site is the reliable signal."],
       ["Whole-animal cooking", "Nihari, paya, haleem. Dishes that take overnight and indicate a kitchen cooking for its own community."],
       ["Rice treated as a discipline", "Biryani and pulao should have separate, long grains and layered seasoning, not be a rice dish with sauce through it."],

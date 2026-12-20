@@ -31,7 +31,7 @@ const FAMILY_LABELS = {
   // --- how it tastes ---
   Heat: "How spicy you go",
   Texture: "Crispy or creamy",
-  Flavor: "Flavours you chase",
+  Flavor: "Flavors you chase",
   Portion: "How much food",
   Diet: "Dietary needs",
 

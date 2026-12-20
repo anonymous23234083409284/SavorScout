@@ -25,7 +25,7 @@ module.exports = [
     ],
     why: [
       "The common mistake is to choose the most impressive restaurant available. Impressive often means loud, theatrical and long, with a tasting menu that takes three hours and dictates the pace of the evening. That works for some couples and actively gets in the way for others.",
-      "What tends to matter more is a room where you can hear each other, a table that feels private, and a menu you will both enjoy rather than endure. Meaning beats prestige: the cuisine of a place you travelled together, or the kind of restaurant where your relationship started.",
+      "What tends to matter more is a room where you can hear each other, a table that feels private, and a menu you will both enjoy rather than endure. Meaning beats prestige: the cuisine of a place you traveled together, or the kind of restaurant where your relationship started.",
       "Telling the restaurant it is an anniversary when you book is worth doing. Good restaurants will seat you well, and many will do something small. It costs nothing and changes the table you get.",
     ],
     look: {
@@ -35,7 +35,7 @@ module.exports = [
         ["Booths or corner tables", "Ask for one when booking."],
         ["Food you both love", "Not the restaurant one of you has wanted to try for months."],
         ["Unhurried service", "No pressure to turn the table."],
-        ["Something that means something", "A cuisine, a neighbourhood, a view with a story attached."],
+        ["Something that means something", "A cuisine, a neighborhood, a view with a story attached."],
       ],
     },
     query: "quiet, romantic, good for conversation, special occasion",
@@ -80,7 +80,7 @@ module.exports = [
     lede: "Valentine's Day is the night restaurants are most crowded, most expensive and most likely to serve a rushed fixed menu. It can still be lovely — but going in with the right expectations, or on a different night, makes a real difference.",
     why: [
       "Many restaurants switch to a prix-fixe menu on February 14th, double-seat the room and turn tables quickly. That is not malicious; it is how they handle twice the normal demand. But it means the meal you get is often not the restaurant at its best.",
-      "There are three good strategies. Book early at somewhere you already know is excellent. Pick a restaurant that does not lean into the holiday — a great neighbourhood place, a sushi counter, a ramen bar — where the night feels normal. Or celebrate on the 13th or the 15th, when the same restaurant is calm and the full menu is back.",
+      "There are three good strategies. Book early at somewhere you already know is excellent. Pick a restaurant that does not lean into the holiday — a great neighborhood place, a sushi counter, a ramen bar — where the night feels normal. Or celebrate on the 13th or the 15th, when the same restaurant is calm and the full menu is back.",
       "What makes the evening special is mostly not the venue. Attention, a table where you can talk, and food you both love matter more than roses on the table.",
     ],
     look: {
@@ -100,20 +100,20 @@ module.exports = [
   },
   {
     s: "mothers-day",
-    qa: ["Where should you eat on Mother's Day?", "Plan around her favourite food, not what an ad suggests. Mother's Day is one of the busiest restaurant days of the year, so book ahead and aim for an early lunch or late afternoon rather than 11am brunch. Choose a calm room where she can relax instead of managing the table, and skip fixed holiday menus."],
+    qa: ["Where should you eat on Mother's Day?", "Plan around her favorite food, not what an ad suggests. Mother's Day is one of the busiest restaurant days of the year, so book ahead and aim for an early lunch or late afternoon rather than 11am brunch. Choose a calm room where she can relax instead of managing the table, and skip fixed holiday menus."],
     h1: "Where to eat on Mother's Day",
     title: "Mother's Day Brunch or Dinner — How to Pick a Restaurant",
     desc: "Mother's Day is the busiest restaurant day of the year. How to pick somewhere she will actually enjoy, and when to book.",
     lede: "Mother's Day is consistently one of the busiest restaurant days in America, and most of that is brunch. The best plan is the one built around what she actually likes — not what a Mother's Day ad suggests she should.",
     why: [
       "Brunch is the default, which is why brunch places are overwhelmed: long waits, rushed service, and kitchens running flat out. If she loves brunch, book weeks ahead. If she doesn't particularly, a quiet lunch or early dinner somewhere she likes will be much more relaxed.",
-      "The question to ask is what she would choose. Her favourite cuisine, the restaurant she always mentions, somewhere from her own background — that is more meaningful than the most popular brunch spot in town.",
+      "The question to ask is what she would choose. Her favorite cuisine, the restaurant she always mentions, somewhere from her own background — that is more meaningful than the most popular brunch spot in town.",
       "If she is coming with young children, practical things matter: high chairs, space for a pushchair, food that arrives quickly. A beautiful restaurant where the kids cannot sit still is not a gift.",
     ],
     look: {
       intro: "What to look for on Mother's Day:",
       items: [
-        ["Her favourite food", "Not yours."],
+        ["Her favorite food", "Not yours."],
         ["Reservations", "Essential at popular places."],
         ["A calm room", "Somewhere she can relax rather than manage the table."],
         ["Family-friendly if needed", "High chairs, space, quick service."],
@@ -121,27 +121,27 @@ module.exports = [
       ],
     },
     query: "brunch, reservations, nice but relaxed, family",
-    avoid: "Waiting in a ninety-minute brunch queue, choosing somewhere loud, and fixed holiday menus that are worse value than the regular one. If the whole family is coming, avoid anywhere with only small tables.",
+    avoid: "Waiting in a ninety-minute brunch line, choosing somewhere loud, and fixed holiday menus that are worse value than the regular one. If the whole family is coming, avoid anywhere with only small tables.",
     group: "Book early, choose the time she prefers, and let her pick the restaurant if she wants to. If there are young children, sit near an exit and order quickly.",
     dishes: ["brunch", "eggs-benedict", "pancakes", "crepes", "bakery"],
     related: ["meeting-the-parents", "with-grandparents", "celebrating"],
   },
   {
     s: "fathers-day",
-    qa: ["Where should you eat on Father's Day?", "Start from what he actually enjoys — barbecue, steak, seafood or a favourite cuisine — at a relaxed place where he can stay as long as he likes. Book or arrive early, since steakhouses fill up and barbecue sells out. Outdoor seating is often the pick in June, and a screen matters if there's a game he wants to watch."],
+    qa: ["Where should you eat on Father's Day?", "Start from what he actually enjoys — barbecue, steak, seafood or a favorite cuisine — at a relaxed place where he can stay as long as he likes. Book or arrive early, since steakhouses fill up and barbecue sells out. Outdoor seating is often the pick in June, and a screen matters if there's a game he wants to watch."],
     h1: "Where to eat on Father's Day",
     title: "Father's Day Dinner or Lunch — How to Pick a Restaurant",
     desc: "How to pick a Father's Day restaurant around what he actually enjoys: barbecue, steak, a long lunch or watching the game.",
     lede: "Father's Day is busy but less overwhelmed than Mother's Day, and the plan that works best is the one built around the specific thing he enjoys — which is often less formal than people assume.",
     why: [
-      "Steakhouses and barbecue joints are the obvious picks, and both get busy. But plenty of fathers would rather have a long, unhurried lunch at a favourite neighbourhood spot, or a big table at a place with a game on, than a formal dinner.",
-      "Ask what he would choose. The cuisine of somewhere he has travelled, the place he always orders from, or a restaurant that does one thing he loves perfectly — the best ribs, a proper fish and chips — makes the day feel thought about.",
-      "Barbecue sells out. If his favourite is a smokehouse, go early; the best brisket and ribs are usually gone by mid-afternoon.",
+      "Steakhouses and barbecue joints are the obvious picks, and both get busy. But plenty of fathers would rather have a long, unhurried lunch at a favorite neighborhood spot, or a big table at a place with a game on, than a formal dinner.",
+      "Ask what he would choose. The cuisine of somewhere he has traveled, the place he always orders from, or a restaurant that does one thing he loves perfectly — the best ribs, a proper fish and chips — makes the day feel thought about.",
+      "Barbecue sells out. If his favorite is a smokehouse, go early; the best brisket and ribs are usually gone by mid-afternoon.",
     ],
     look: {
       intro: "What to look for on Father's Day:",
       items: [
-        ["His favourite food", "Barbecue, steak, seafood, a particular cuisine."],
+        ["His favorite food", "Barbecue, steak, seafood, a particular cuisine."],
         ["Relaxed atmosphere", "Somewhere he can stay as long as he likes."],
         ["Reservations or early arrival", "Steakhouses book up; barbecue sells out."],
         ["A screen, if it matters", "If there's a game he'd want to watch."],
@@ -149,7 +149,7 @@ module.exports = [
       ],
     },
     query: "barbecue or steakhouse, relaxed, good for a family group",
-    avoid: "Formal places he finds stuffy, long waits in hot queues, and fixed holiday menus. If the family is large, avoid restaurants that cannot seat everyone together.",
+    avoid: "Formal places he finds stuffy, long waits in hot lines, and fixed holiday menus. If the family is large, avoid restaurants that cannot seat everyone together.",
     dishes: ["bbq", "steak", "ribs", "brisket", "prime-rib"],
     related: ["celebrating", "watching-the-game", "big-group"],
   },
@@ -158,7 +158,7 @@ module.exports = [
     h1: "Where to eat on Thanksgiving",
     title: "Restaurants Open on Thanksgiving — How to Pick One",
     desc: "Eating Thanksgiving dinner out: which kinds of restaurants are open, when to book, and how to choose between a traditional turkey dinner and something else.",
-    lede: "Eating out on Thanksgiving is more common than people think — for small households, people working, people travelling and anyone who would rather not spend two days cooking. The choice is between a traditional turkey dinner and simply a good meal.",
+    lede: "Eating out on Thanksgiving is more common than people think — for small households, people working, people traveling and anyone who would rather not spend two days cooking. The choice is between a traditional turkey dinner and simply a good meal.",
     qa: [
       "What restaurants are open on Thanksgiving?",
       "Many hotel restaurants, steakhouses, diners and some chain restaurants open on Thanksgiving, often with a set turkey menu. Chinese, Indian, and other restaurants run by families who do not observe the holiday are frequently open with their normal menu. Hours vary widely, so check or call the same week.",
@@ -179,7 +179,7 @@ module.exports = [
       ],
     },
     query: "open on Thanksgiving, turkey dinner, reservations",
-    avoid: "Assuming a restaurant is open because its regular hours say so, booking late, and very large set menus at high prices when a smaller meal would make you happier. If travelling, avoid relying on airport and highway options alone.",
+    avoid: "Assuming a restaurant is open because its regular hours say so, booking late, and very large set menus at high prices when a smaller meal would make you happier. If traveling, avoid relying on airport and highway options alone.",
     dishes: ["american-food", "southern-food", "prime-rib", "chinese-food", "indian-food"],
     related: ["christmas-day", "with-grandparents", "eating-alone"],
   },
@@ -209,7 +209,7 @@ module.exports = [
       ],
     },
     query: "open on Christmas Day, reservations, family group",
-    avoid: "Assuming normal hours, arriving without a booking at a popular open restaurant, and paying for an expensive Christmas menu you don't really want. If you're travelling, don't leave it until the day.",
+    avoid: "Assuming normal hours, arriving without a booking at a popular open restaurant, and paying for an expensive Christmas menu you don't really want. If you're traveling, don't leave it until the day.",
     dishes: ["chinese-food", "dim-sum", "indian-food", "peking-duck", "seafood"],
     related: ["thanksgiving", "new-years-eve", "big-group"],
   },
@@ -223,7 +223,7 @@ module.exports = [
     why: [
       "Many restaurants run a fixed menu on New Year's Eve, often with two seatings — an early one that ends by 8:30 and a late one with champagne at midnight. The early seating is usually calmer and better value. The late one is a party.",
       "If your night has another destination, eat near it. Getting across town after midnight is the hardest part of New Year's Eve in most cities, and choosing a restaurant within walking distance of where you'll end up solves most of the problem.",
-      "For a quieter night, the opposite works: a neighbourhood favourite, a cuisine with its own New Year traditions, or a long dinner with friends that becomes the main event.",
+      "For a quieter night, the opposite works: a neighborhood favorite, a cuisine with its own New Year traditions, or a long dinner with friends that becomes the main event.",
     ],
     look: {
       intro: "What to look for on New Year's Eve:",
@@ -276,9 +276,9 @@ module.exports = [
     desc: "How to choose a restaurant for a meal after a funeral or memorial: a private room, simple food, and a place where family can talk.",
     lede: "The meal after a funeral — a repast, a wake, a reception — is about giving people a place to sit together and talk. The restaurant's job is to be calm, flexible and easy, and to take one thing off the family's list.",
     why: [
-      "The person organising this is usually grieving and short of time. The best choice is a restaurant that can handle a group on short notice, offer a private or quiet space, and serve simple food without many decisions.",
+      "The person organizing this is usually grieving and short of time. The best choice is a restaurant that can handle a group on short notice, offer a private or quiet space, and serve simple food without many decisions.",
       "Many restaurants have experience with funeral receptions and offer set menus or buffets for exactly this. When calling, say what it's for; good restaurants handle it gently and make it easy.",
-      "The food should be familiar and comforting rather than a statement. It is also worth choosing somewhere the person who died would have liked — a favourite cuisine or restaurant can make the gathering feel personal.",
+      "The food should be familiar and comforting rather than a statement. It is also worth choosing somewhere the person who died would have liked — a favorite cuisine or restaurant can make the gathering feel personal.",
     ],
     look: {
       intro: "What to look for when choosing a restaurant after a funeral:",
@@ -309,7 +309,7 @@ module.exports = [
       "Common guidance is to avoid raw or undercooked meat, fish and eggs, unpasteurised cheeses and dairy, cold deli meats unless heated until steaming, high-mercury fish such as swordfish, and raw sprouts. Guidance differs between countries and changes over time, so follow your own doctor or midwife's advice — this is a starting point, not medical advice.",
     ],
     why: [
-      "The things to watch for are well known and mostly simple to manage. Steaks and burgers can be ordered well done. Many sushi restaurants have plenty of cooked rolls. Soft cheeses can be checked for pasteurisation. Hollandaise, aioli, Caesar dressing and tiramisu sometimes contain raw egg — it is worth asking.",
+      "The things to watch for are well known and mostly simple to manage. Steaks and burgers can be ordered well done. Many sushi restaurants have plenty of cooked rolls. Soft cheeses can be checked for pasteurization. Hollandaise, aioli, Caesar dressing and tiramisu sometimes contain raw egg — it is worth asking.",
       "Nausea and cravings complicate things more than the rules do. Somewhere with a broad, simple menu helps, as does a restaurant where you can order a few small plates rather than committing to a big meal.",
       "Restaurant staff handle these questions every day. Say you are pregnant when you order; it makes the questions quicker and the answers clearer.",
     ],
@@ -419,7 +419,7 @@ module.exports = [
     lede: "'Wheelchair accessible' on a listing often means the front door is step-free and nothing else. The details that make or break a meal — the restroom, the route through the room, the table height — usually need a phone call.",
     why: [
       "Accessibility information online is often incomplete or out of date. A restaurant may have a ramp at the entrance but a restroom up a flight of stairs, or an accessible room that is only open for private events. Asking specific questions gets better answers than asking whether a place is accessible.",
-      "Newer buildings are generally easier, as are restaurants in shopping centres and hotels. Older buildings, basements and upstairs dining rooms are where problems tend to arise.",
+      "Newer buildings are generally easier, as are restaurants in shopping centers and hotels. Older buildings, basements and upstairs dining rooms are where problems tend to arise.",
       "Booking ahead and mentioning access needs lets a restaurant seat you at a suitable table, clear a route and set it up before you arrive. Most are glad to do it.",
     ],
     look: {
@@ -447,7 +447,7 @@ module.exports = [
     desc: "When you're too tired to cook, the best answer is food that's quick, comforting and doesn't need a decision. How to choose fast.",
     lede: "When you're too tired to cook, you're usually too tired to decide as well. The goal is to get something good and comforting in front of you with as few choices as possible.",
     why: [
-      "Tiredness makes everything sound either too much effort or not appealing. The answer is to go back to a reliable favourite — the takeaway you know is good, the restaurant where you always order the same thing — rather than start researching.",
+      "Tiredness makes everything sound either too much effort or not appealing. The answer is to go back to a reliable favorite — the takeout place you know is good, the restaurant where you always order the same thing — rather than start researching.",
       "Some food travels better than others. Curries, stews, noodle soups (with the broth separate), rotisserie chicken, burritos and fried rice survive a delivery trip well. Fried food and anything crispy usually doesn't.",
       "If you're too tired to cook regularly, it's worth having a short list of two or three places nearby you know are reliable, so the decision is already made.",
     ],
@@ -468,7 +468,7 @@ module.exports = [
   },
   {
     s: "quick-lunch",
-    qa: ["Where can you get a quick lunch?", "At counters and specialists that make one thing fast, within a ten-minute walk, rather than sit-down restaurants trying to be quick. Short menus mean faster kitchens, and ordering online skips the queue. Bowls, soups and sandwiches fill you up without the 3pm slump. Avoid the 12:15 rush at the most popular place nearby."],
+    qa: ["Where can you get a quick lunch?", "At counters and specialists that make one thing fast, within a ten-minute walk, rather than sit-down restaurants trying to be quick. Short menus mean faster kitchens, and ordering online skips the line. Bowls, soups and sandwiches fill you up without the 3pm slump. Avoid the 12:15 rush at the most popular place nearby."],
     h1: "Where to get a quick lunch",
     title: "Quick Lunch Near You — How to Eat Well in 30 Minutes",
     desc: "How to get a good lunch fast: counters, bowls and sandwiches that are ready in minutes, and how to avoid the lunch rush.",
@@ -483,7 +483,7 @@ module.exports = [
       items: [
         ["Counter service", "Order, pay, eat."],
         ["A short menu", "Faster kitchens."],
-        ["Online ordering", "Skip the queue."],
+        ["Online ordering", "Skip the line."],
         ["Close to work", "Within a ten-minute walk."],
         ["Filling but light", "Bowls, soups, sandwiches."],
       ],
@@ -495,14 +495,14 @@ module.exports = [
   },
   {
     s: "breakfast-meeting",
-    qa: ["Where should you have a breakfast meeting?", "Somewhere that opens by 7am, is quiet enough to talk, has table service or a quick counter, and makes good coffee. Order food that's easy to eat while you're focused on the conversation, like eggs, pastries or oatmeal. Avoid popular brunch spots with queues, loud cafés, shared tables and anything messy you'll feel self-conscious eating."],
+    qa: ["Where should you have a breakfast meeting?", "Somewhere that opens by 7am, is quiet enough to talk, has table service or a quick counter, and makes good coffee. Order food that's easy to eat while you're focused on the conversation, like eggs, pastries or oatmeal. Avoid popular brunch spots with lines, loud cafés, shared tables and anything messy you'll feel self-conscious eating."],
     h1: "Where to have a breakfast meeting",
     title: "Breakfast Meeting Spots — How to Pick a Place to Talk",
     desc: "How to choose a café or restaurant for a breakfast meeting: quiet enough to talk, fast service, and food that's easy to eat while you work.",
     lede: "A breakfast meeting needs three things from a restaurant: it opens early, it's quiet enough to talk, and the food is easy to eat while you're focused on the conversation.",
     why: [
       "The best breakfast meeting spots are calm cafés and hotel restaurants that open early, take reservations and leave you alone. Busy brunch places are noisy, crowded and slow on weekdays as well as weekends.",
-      "Food choice matters more than people think. Eggs, toast, oatmeal, pastries and yoghurt are easy to eat while talking. A huge stack of pancakes or a messy breakfast sandwich is distracting.",
+      "Food choice matters more than people think. Eggs, toast, oatmeal, pastries and yogurt are easy to eat while talking. A huge stack of pancakes or a messy breakfast sandwich is distracting.",
       "Reliable wifi, outlets and enough table space for a laptop or papers can matter too, depending on the meeting.",
     ],
     look: {
@@ -510,13 +510,13 @@ module.exports = [
       items: [
         ["Opens early", "7am or earlier."],
         ["Quiet", "Low music, space between tables."],
-        ["Table service or quick counter", "No long queues."],
+        ["Table service or quick counter", "No long lines."],
         ["Easy-to-eat food", "Eggs, pastries, oatmeal."],
         ["Good coffee", "Essential."],
       ],
     },
     query: "quiet breakfast, opens early, good coffee, table service",
-    avoid: "Popular brunch spots with queues, very loud cafés, and anywhere you'll have to share a table. Avoid messy food you'll be self-conscious about.",
+    avoid: "Popular brunch spots with lines, very loud cafés, and anywhere you'll have to share a table. Avoid messy food you'll be self-conscious about.",
     dishes: ["breakfast", "coffee", "bakery", "eggs-benedict", "bagels"],
     related: ["business-dinner", "job-interview-lunch", "early-morning"],
   },
@@ -529,7 +529,7 @@ module.exports = [
     lede: "Eating healthily at restaurants is easier than people expect, as long as you choose the right kind of restaurant. Some cuisines make vegetables, lean protein and whole grains the default; others make them an effort.",
     why: [
       "Cuisines built around vegetables, grilled protein and fresh herbs — Japanese, Vietnamese, Greek, Lebanese, Korean, Ethiopian — make healthy eating natural. You don't have to modify the menu; you just order normally.",
-      "Hidden calories are mostly in sauces, dressings, fried food and portion size. Asking for dressing on the side, choosing grilled over fried, and sharing a starter rather than ordering one each are the simplest adjustments.",
+      "Hidden calories are mostly in sauces, dressings, fried food and portion size. Asking for dressing on the side, choosing grilled over fried, and sharing an appetizer rather than ordering one each are the simplest adjustments.",
       "Healthy shouldn't mean unsatisfying. A meal that leaves you hungry tends to end in snacking later; a meal with protein, vegetables and some whole grain keeps you full.",
     ],
     look: {
@@ -556,7 +556,7 @@ module.exports = [
     lede: "The best way to try a new cuisine is at a small, busy restaurant run by people from that culture, ordering the dish the kitchen is proudest of — and asking for help, which almost every restaurant is happy to give.",
     why: [
       "A restaurant full of people from the cuisine's own community is the single best sign. They know what it should taste like, and the restaurant cooks for them rather than for a general audience.",
-      "On the first visit, order the national dish or the one the restaurant is known for, plus something you'd never normally choose. Asking 'what's your favourite?' or 'what should I try first?' almost always gets a good answer and a better meal.",
+      "On the first visit, order the national dish or the one the restaurant is known for, plus something you'd never normally choose. Asking 'what's your favorite?' or 'what should I try first?' almost always gets a good answer and a better meal.",
       "Go with a friend or two. More people means more dishes, and sharing is how you learn a cuisine quickly.",
     ],
     look: {
@@ -603,18 +603,18 @@ module.exports = [
   },
   {
     s: "new-in-town",
-    qa: ["How do you find places to eat when you're new in town?", "Build a short list of reliable everyday places close to home first — a lunch spot, a takeaway, a weekend breakfast — then explore outward. Favour places popular with locals over ones reviewed mainly by visitors, try the city's local speciality, and keep a range of prices for different nights. Tourist areas and familiar chains won't teach you the city."],
+    qa: ["How do you find places to eat when you're new in town?", "Build a short list of reliable everyday places close to home first — a lunch spot, a takeout spot, a weekend breakfast — then explore outward. Favor places popular with locals over ones reviewed mainly by visitors, try the city's local speciality, and keep a range of prices for different nights. Tourist areas and familiar chains won't teach you the city."],
     h1: "Where to eat when you're new in town",
     title: "New in Town? How to Find the Good Restaurants Fast",
-    desc: "How to find good restaurants in a new city: building a short list of reliable places, finding local favourites, and avoiding the tourist traps.",
-    lede: "When you've just moved somewhere, every meal is a guess. The fastest way to stop guessing is to build a short list of reliable everyday places — a lunch spot, a takeaway, a weekend breakfast — and then explore from there.",
+    desc: "How to find good restaurants in a new city: building a short list of reliable places, finding local favorites, and avoiding the tourist traps.",
+    lede: "When you've just moved somewhere, every meal is a guess. The fastest way to stop guessing is to build a short list of reliable everyday places — a lunch spot, a takeout spot, a weekend breakfast — and then explore from there.",
     why: [
-      "Start with the basics you'll eat most often: a good coffee shop, a reliable takeaway, a cheap lunch, a weekend brunch, a place for when friends visit. Once those are settled, everything else is exploration.",
-      "Neighbours, colleagues and local reviews are better guides than city-wide lists. The best restaurant in a city is less useful than the best one fifteen minutes from your front door.",
+      "Start with the basics you'll eat most often: a good coffee shop, a reliable takeout spot, a cheap lunch, a weekend brunch, a place for when friends visit. Once those are settled, everything else is exploration.",
+      "Neighbors, colleagues and local reviews are better guides than city-wide lists. The best restaurant in a city is less useful than the best one fifteen minutes from your front door.",
       "Every city has a speciality — a regional dish or a cuisine its immigrant communities have made famous. Finding the city's version of it is the quickest way to start feeling at home.",
     ],
     look: {
-      intro: "What to prioritise when you're new in town:",
+      intro: "What to prioritize when you're new in town:",
       items: [
         ["Close to home", "Your everyday places."],
         ["Popular with locals", "Not just highly rated by visitors."],
@@ -623,7 +623,7 @@ module.exports = [
         ["A range of prices", "For different nights."],
       ],
     },
-    query: "local favourite, neighbourhood restaurant, reliable, near me",
+    query: "local favorite, neighborhood restaurant, reliable, near me",
     avoid: "Relying only on the most famous restaurants, tourist areas, and chains that feel like home but don't help you learn the city.",
     dishes: ["coffee", "tacos", "pizza", "bbq", "bakery"],
     related: ["moving-day", "eating-alone", "friends-visiting"],
@@ -684,13 +684,13 @@ module.exports = [
   },
   {
     s: "catching-up",
-    qa: ["Where should you go to catch up with a friend?", "Somewhere relaxed with no pressure to leave, quiet enough to talk, with comfortable seats and small plates you can order as you go. Pick a place that's easy for both of you to reach, ideally a middle point. Skip loud bars, table time limits, long queues and anywhere so trendy you spend the evening waiting."],
+    qa: ["Where should you go to catch up with a friend?", "Somewhere relaxed with no pressure to leave, quiet enough to talk, with comfortable seats and small plates you can order as you go. Pick a place that's easy for both of you to reach, ideally a middle point. Skip loud bars, table time limits, long lines and anywhere so trendy you spend the evening waiting."],
     h1: "Where to eat when catching up with a friend",
     title: "Catching Up With a Friend — Where to Eat and Talk",
     desc: "How to pick a restaurant for catching up with an old friend: somewhere you can talk for hours without being rushed.",
     lede: "Catching up with a friend you haven't seen in a while is about the conversation. The restaurant should be easy, relaxed and in no hurry to get rid of you.",
     why: [
-      "The best catch-up spots let you linger: a relaxed bistro, a café that turns into a wine bar, a tapas or mezze place where you keep ordering small plates. Somewhere with a two-hour table limit or a queue outside works against you.",
+      "The best catch-up spots let you linger: a relaxed bistro, a café that turns into a wine bar, a tapas or mezze place where you keep ordering small plates. Somewhere with a two-hour table limit or a line outside works against you.",
       "Small plates are well suited to catching up. You order a few things, talk, order a few more, and the meal stretches naturally as long as the conversation does.",
       "If the meal is mostly an excuse to talk, a coffee shop or a long walk to a bakery can be better than a restaurant. Choose the format that suits the time you have.",
     ],
@@ -705,22 +705,22 @@ module.exports = [
       ],
     },
     query: "relaxed, quiet, good for conversation, small plates",
-    avoid: "Loud bars, restaurants with table time limits, places with long queues and anywhere so trendy you'll spend the evening waiting.",
-    group: "If it's a group reunion, book a big table somewhere with shared plates and a set menu so nobody has to organise the bill.",
+    avoid: "Loud bars, restaurants with table time limits, places with long lines and anywhere so trendy you'll spend the evening waiting.",
+    group: "If it's a group reunion, book a big table somewhere with shared plates and a set menu so nobody has to organize the bill.",
     dishes: ["tapas", "mezze", "coffee", "izakaya", "brunch"],
     related: ["somewhere-quiet", "friends-visiting", "eating-alone"],
   },
   {
     s: "second-date",
-    qa: ["Where should you go on a second date?", "Somewhere more personal than the first — a favourite place or a cuisine you love — that's lively but not loud. Shared plates give you something to do together, and bar seating puts you side by side. Check for dietary restrictions, skip expensive tasting menus and loud bars, and have somewhere nearby for afterwards: a bar, dessert or a walk."],
+    qa: ["Where should you go on a second date?", "Somewhere more personal than the first — a favorite place or a cuisine you love — that's lively but not loud. Shared plates give you something to do together, and bar seating puts you side by side. Check for dietary restrictions, skip expensive tasting menus and loud bars, and have somewhere nearby for afterwards: a bar, dessert or a walk."],
     h1: "Where to go on a second date",
     title: "Second Date Ideas — How to Pick the Restaurant",
     desc: "How to choose a second-date restaurant: a step up from a first date, somewhere you can talk, and a chance to show a bit more of yourself.",
-    lede: "A second date is a chance to show a little more of who you are. The restaurant can be more personal than the first — a favourite place, a cuisine you love — while still being relaxed enough to talk easily.",
+    lede: "A second date is a chance to show a little more of who you are. The restaurant can be more personal than the first — a favorite place, a cuisine you love — while still being relaxed enough to talk easily.",
     why: [
       "A first date needs low stakes: drinks, coffee, somewhere easy to leave. A second date can be a real meal. Choosing a restaurant you genuinely love says something about you that a safe choice does not.",
       "Shared plates work well. Tapas, mezze, dim sum and izakayas give you something to talk about and do together, and avoid the formality of two separate plates.",
-      "Keep the budget sensible and the room relaxed. An expensive, formal restaurant can put pressure on a second date; a lively neighbourhood favourite usually doesn't.",
+      "Keep the budget sensible and the room relaxed. An expensive, formal restaurant can put pressure on a second date; a lively neighborhood favorite usually doesn't.",
     ],
     look: {
       intro: "What makes a good second-date restaurant:",
@@ -739,7 +739,7 @@ module.exports = [
   },
   {
     s: "date-night",
-    qa: ["Where should you go for date night?", "Somewhere that feels different from everyday life — new, atmospheric, or a place you both love and don't visit often enough. Look for good lighting and music, a table for two or seats at the counter, interesting drinks and somewhere nice to stroll afterwards. Skip your usual takeaway spot, family-oriented restaurants, loud sports bars and harsh lighting."],
+    qa: ["Where should you go for date night?", "Somewhere that feels different from everyday life — new, atmospheric, or a place you both love and don't visit often enough. Look for good lighting and music, a table for two or seats at the counter, interesting drinks and somewhere nice to stroll afterwards. Skip your usual takeout spot, family-oriented restaurants, loud sports bars and harsh lighting."],
     h1: "Where to go for date night",
     title: "Date Night Restaurants — How to Pick the Right One",
     desc: "How to choose a date night restaurant when you're already together: somewhere that feels like an occasion without the pressure of one.",
@@ -747,20 +747,20 @@ module.exports = [
     why: [
       "Routine is the enemy. Going somewhere new, trying a cuisine neither of you knows, or sitting at a counter instead of a table can make an ordinary week feel different.",
       "Atmosphere counts for more on date night than almost any other meal. Lighting, music and the feeling of the room shape the evening.",
-      "It doesn't need to be expensive. A great neighbourhood pasta place, a sushi counter or a wine bar with good small plates often makes a better date night than a big-occasion restaurant.",
+      "It doesn't need to be expensive. A great neighborhood pasta place, a sushi counter or a wine bar with good small plates often makes a better date night than a big-occasion restaurant.",
     ],
     look: {
       intro: "What makes a good date night restaurant:",
       items: [
         ["Atmosphere", "Lighting, music, a room you want to be in."],
-        ["Something new", "A cuisine, neighbourhood or format."],
+        ["Something new", "A cuisine, neighborhood or format."],
         ["Comfortable for two", "Tables for two, or seats at the counter."],
         ["Good drinks", "Wine, cocktails or something unusual."],
         ["A walk afterwards", "Somewhere nice to stroll."],
       ],
     },
     query: "date night, atmosphere, romantic, cocktails",
-    avoid: "Your usual takeaway spot, very family-oriented restaurants, loud sports bars and places with harsh lighting.",
+    avoid: "Your usual takeout spot, very family-oriented restaurants, loud sports bars and places with harsh lighting.",
     dishes: ["pasta", "neapolitan-pizza", "tapas", "sushi", "french-food"],
     related: ["second-date", "anniversary", "first-date"],
   },
@@ -773,7 +773,7 @@ module.exports = [
     lede: "A restaurant proposal works best when it feels private, even in a public room. The restaurant should be meaningful, quiet enough to hear each other, and — ideally — in on the plan.",
     why: [
       "Tell the restaurant when you book. Good restaurants have done this many times; they can seat you at a private corner table, time the dessert, hold the ring, chill the champagne, or simply keep staff from interrupting at the crucial moment.",
-      "Meaning matters more than prestige. The restaurant of your first date, a cuisine from somewhere you travelled together, or a place with a view you both love will mean more than the most famous room in town.",
+      "Meaning matters more than prestige. The restaurant of your first date, a cuisine from somewhere you traveled together, or a place with a view you both love will mean more than the most famous room in town.",
       "Think about how your partner feels about public attention. For some people a proposal in front of a dining room is wonderful; for others it's uncomfortable. A private dining room, a quiet corner or proposing after dinner on a walk can be better.",
     ],
     look: {
@@ -826,7 +826,7 @@ module.exports = [
     desc: "How to find somewhere good to eat early in the morning: diners, bakeries, taquerias and cafés that open before most of the city wakes up.",
     lede: "Before 7am, most restaurants are closed. The places that are open — diners, bakeries, breakfast taquerias, Chinese bakeries, dim sum houses, doughnut shops — are a particular world, and some of them are at their best at dawn.",
     why: [
-      "Early-opening restaurants serve people starting their workday: construction crews, nurses, commuters, travellers. They tend to be quick, cheap and hearty.",
+      "Early-opening restaurants serve people starting their workday: construction crews, nurses, commuters, travelers. They tend to be quick, cheap and hearty.",
       "Bakeries and doughnut shops are best early, when everything is fresh from the oven. By mid-morning the best items are often sold out.",
       "Opening hours vary and change, especially around holidays. Check before you go, particularly if you're relying on one place before an early flight or shift.",
     ],

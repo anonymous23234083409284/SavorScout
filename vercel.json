@@ -5,6 +5,32 @@
   "outputDirectory": "build",
   "routes": [
     {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "savor-scout.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://www.savorscout.net/$1"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "savor-scout-ugbv.vercel.app"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "https://www.savorscout.net/$1"
+      }
+    },
+    {
       "src": "^/static/(.*)$",
       "headers": {
         "Cache-Control": "public, max-age=31536000, immutable"
@@ -196,6 +222,27 @@
       }
     },
     {
+      "src": "^/index\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "^/(campus|near|eat|food|diet|type|what-to-eat|rankings|data|embed|about)(?:/index(?:\\.html)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/"
+      }
+    },
+    {
+      "src": "^/(.+)\\.html$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -296,6 +343,11 @@
     {
       "src": "^/campus/([^/]+)/([^/]+)$",
       "dest": "/campus/$1/$2.html",
+      "check": true
+    },
+    {
+      "src": "^/about/$",
+      "dest": "/about/index.html",
       "check": true
     },
     {

@@ -92,44 +92,110 @@ function desc(p, c) {
   const [, noun] = label(p.food);
   const who = c.d || c.n;
   const k = p.places.length;
+  const first = p.places[0];
+  const closest = first ? ` Closest: ${first.n} (${first.mi < 0.1 ? "under 0.1" : first.mi} mi).` : "";
+  const walk = p.w ? `, ${fmt(p.w)} within a ten-minute walk` : "";
   return [
-    `Looking for ${noun} near ${who}? All ${fmt(p.n)} within a mile, the closest ${k} with addresses and walking distance, and what to order.`,
-    `Looking for ${noun} near ${who}? All ${fmt(p.n)} within a mile, the closest ${k} with addresses and walking distance.`,
+    `${fmt(p.n)} ${noun} within a mile of ${who}${walk}.${closest} Addresses and distances for the closest ${k}.`,
+    `${fmt(p.n)} ${noun} within a mile of ${who}${walk}.${closest}`,
+    `${fmt(p.n)} ${noun} within a mile of ${who}${walk}. Addresses and distances for the closest ${k}.`,
     `${fmt(p.n)} ${noun} within a mile of ${who}, the closest ${k} with addresses and walking distance.`,
   ].find((d) => d.length <= 160) || `${fmt(p.n)} ${noun} within a mile of ${who}.`;
 }
 
+/* ---- what the page knows that no other page does ------------------------ */
+
+function milesBetween(a, b) {
+  const R = 3958.8, rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const ord = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+const NAME_COUNT = CAMPUSES.reduce((m, c) => m.set(c.n, (m.get(c.n) || 0) + 1), new Map());
+
+/* The same food near the closest other campuses: a neighbour's page, not
+   the same twelve cards on every page of a food. */
+function nearestSameFood(p, c, k = 6) {
+  return PAGES.filter((o) => o.food === p.food && o.campus !== p.campus)
+    .map((o) => ({ o, oc: CAMPUS.get(o.campus) }))
+    .map((x) => ({ ...x, d: Math.round(milesBetween(c, x.oc) * 10) / 10 }))
+    .sort((a, b) => a.d - b.d).slice(0, k);
+}
+
+/* The closest list, described from its own rows: how close, how many
+   independent, which chains, and what the places call themselves. */
+function listFacts(p, noun) {
+  const xs = p.places;
+  if (!xs.length) return "";
+  const q = xs.filter((x) => x.mi <= 0.25).length;
+  const local = xs.filter((x) => !x.chain).length;
+  const chains = [...new Set(xs.filter((x) => x.chain).map((x) => x.n))];
+  const tags = Object.entries(xs.reduce((m, x) => { if (x.c) m[x.c] = (m[x.c] || 0) + 1; return m; }, {}))
+    .sort((a, b) => b[1] - a[1]);
+  const out = [];
+  out.push(`The closest is ${xs[0].n}, ${xs[0].mi < 0.1 ? "under 0.1 miles" : `${xs[0].mi} ${xs[0].mi === 1 ? "mile" : "miles"}`} from campus` +
+    `${xs.length > 1 ? `; the farthest of these ${xs.length} is ${xs[xs.length - 1].mi} ${xs[xs.length - 1].mi === 1 ? "mile" : "miles"} away` : ""}.` +
+    `${q ? ` ${q === xs.length ? "All of them are" : `${q} ${q === 1 ? "is" : "are"}`} within a quarter mile, about a five-minute walk.` : ""}`);
+  out.push(local === xs.length ? `None of the ${xs.length} is a chain.`
+    : local === 0 ? `All ${xs.length} are chains: ${listSentence(chains)}.`
+    : `${local} of the ${xs.length} are independent; the ${chains.length === 1 ? "chain is" : "chains are"} ${listSentence(chains)}.`);
+  const tagText = (t) => (/^(Tex-Mex|Cajun|Latin|Pan-Asian|Middle Eastern|Southern|Hawaiian|[A-Z][a-z]+(an|ese|ish|ian|ic|ch|ai|ani|ali))\b/.test(t) ? t : t.toLowerCase());
+  if (tags.length > 1) out.push(`The listings describe themselves as ${listSentence(tags.slice(0, 4).map(([t, n]) => `${tagText(t)} (${n})`))}.`);
+  return out.join(" ");
+}
+
 /* ---- the page ----------------------------------------------------------- */
 
-function build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml }) {
+function build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml, sceneFor, sourceNote }) {
   const c = CAMPUS.get(p.campus);
   const dish = DISH.get(p.food);
   const [L, noun] = label(p.food);
   const short = shortOf(c);
   const url = `${ORIGIN}${urlPath(p)}`;
   const place = `${c.c}, ${c.r}`;
+  const campusLive = !isParked(`/campus/${c.s}`);
   const app = `/#near=${encodeURIComponent(place)}&craving=${encodeURIComponent(inSentence(dish.n))}`;   // a fragment, not a new URL (see page.js)
   const trail = [HOME, HUB,
     { name: STATES[c.r] || c.r, url: `${ORIGIN}/campus/${c.r.toLowerCase()}` },
     { name: short, url: `${ORIGIN}/campus/${c.s}` },
     { name: L, url }];
 
-  const siblings = PAGES.filter((o) => o.campus === p.campus && o.food !== p.food);
-  const sameFood = PAGES.filter((o) => o.food === p.food && o.campus !== p.campus).slice(0, 12);
+  const siblings = PAGES.filter((o) => o.campus === p.campus && o.food !== p.food).sort((a, b) => b.n - a.n);
+  const sameFood = nearestSameFood(p, c);
 
+  /* Where this food sits in the campus's whole food scene, when both are
+     counted over the same mile. */
+  const sc = sceneFor ? sceneFor(`campus/${c.s}`) : null;
+  const sameMile = sc && sc.r === 1 && sc.n >= p.n;
+  /* The type's rank among everything listed there, only where the scene
+     counted this food the same way (same total), so the two never disagree. */
+  const typeRank = sc ? sc.top.findIndex((t) => t[1] === p.food && t[2] === p.n) : -1;
+  const Noun = noun[0].toUpperCase() + noun.slice(1);
+  const scene = sameMile
+    ? `${Noun} make up ${Math.round((p.n / sc.n) * 100)}% of the ${fmt(sc.n)} places to eat within a mile of ${short}` +
+      `${typeRank >= 0 ? `, the ${typeRank === 0 ? "most common" : `${ord(typeRank + 1)} most common`} type of food listed there` : ""}.`
+    : "";
+  const walkShare = p.n ? Math.round((p.w / p.n) * 100) : 0;
+  const lede = `Open map listings put ${fmt(p.n)} ${noun} within a mile of ${c.n}` +
+    `${p.w ? `, ${fmt(p.w)} of them (${walkShare}%) within a ten-minute walk` : ", none of them within a ten-minute walk"}` +
+    `${p.n3 > p.n ? `, and ${fmt(p.n3)} within 3 miles` : ""}.`;
+
+  const chains = [...new Set(p.places.filter((x) => x.chain).map((x) => x.n))];
   const qa = [
     [`How many ${noun} are near ${short}?`,
-      `Open map listings put ${fmt(p.n)} ${noun} within a mile of ${c.n}` +
-      `${p.w ? `, ${fmt(p.w)} of them within a ten-minute walk` : ""}${p.n3 > p.n ? `, and ${fmt(p.n3)} within 3 miles` : ""}. ` +
-      `About ${p.loc}% are independent rather than chains.`],
+      `${lede} About ${p.loc}% are independent rather than chains.`],
     [`Which ${noun} are closest to ${short}?`,
       `${listSentence(p.places.slice(0, 5).map((x) => `${x.n} (${x.mi < 0.1 ? "under 0.1" : x.mi} mi)`))}.`],
     ...(p.st.length ? [[`Where are most ${noun} near ${short}?`,
       `The busiest ${p.st.length === 1 ? "street is" : "streets are"} ${listSentence(p.st.map(([s, n]) => `${s} (${n})`))}.`]] : []),
+    [`Are the ${noun} near ${short} mostly chains?`,
+      `${p.loc >= 50 ? "No" : "Yes"}: about ${p.loc}% of the ${fmt(p.n)} within a mile are independent.` +
+      `${chains.length ? ` Chains among the closest ${p.places.length}: ${listSentence(chains)}.` : ` None of the closest ${p.places.length} is a chain.`}`],
   ];
 
   const body = `      ${crumbHtml(trail)}
-      <h1>${esc(sentenceLabel(p.food))} near ${esc(c.n)}${c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? ` (${esc(c.a)})` : ""}</h1>
+      <h1>${esc(sentenceLabel(p.food))} near ${esc(c.n)}${c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? ` (${esc(c.a)})` : ""}${NAME_COUNT.get(c.n) > 1 ? ` in ${esc(c.c)}, ${esc(c.r)}` : ""}</h1>
       <p><a class="cta" href="${app}">Find ${esc(inSentence(dish.n))} near ${esc(short)} &rarr;</a></p>
       <div class="stats">
         <div class="stat"><b>${fmt(p.n)}</b><span>${esc(noun)} within 1 mile</span></div>
@@ -137,51 +203,39 @@ function build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml }) {
         <div class="stat"><b>${p.loc}%</b><span>independent, not chains</span></div>
       </div>
       <p class="lede">
-        Open map listings put ${fmt(p.n)} ${esc(noun)} within a mile of ${esc(c.n)}${p.w ? `, ${fmt(p.w)} of them within a ten-minute walk` : ""}${p.n3 > p.n ? `, and ${fmt(p.n3)} within 3 miles` : ""}.
+        ${esc(lede)}
         ${p.st.length ? `The busiest ${p.st.length === 1 ? "street is" : "streets are"} ${listSentence(p.st.map(([s, n]) => `${esc(s)} (${n})`))}.` : ""}
+        ${esc(scene)}
       </p>
 
       <h2>The closest ${esc(noun)} to ${esc(short)}</h2>
+      <p>${esc(listFacts(p, noun))}</p>
       <ul class="spots">
         ${p.places.map((x) => `<li><a href="${mapsLink(x)}" rel="nofollow noopener" target="_blank"><strong>${esc(x.n)}</strong></a>` +
           `${x.c ? ` <span class="pill pill--sm pill--plain">${esc(x.c)}</span>` : ""} · ${x.mi < 0.1 ? "under 0.1 miles" : `${x.mi} ${x.mi === 1 ? "mile" : "miles"}`}` +
           `<br><span class="addr">${esc([x.st, x.loc].filter(Boolean).join(", "))}</span></li>`).join("\n        ")}
       </ul>
-      <p class="note">
-        Chosen local-first, then listed by distance from campus: a starting point, not a ranking. Listings from
-        <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data (${dataMonth(DATA.source)});
-        they carry no prices or opening hours, so check before you go.
-      </p>
-
-      <h2>What to order</h2>
-      <ul>
-        ${dish.order.slice(0, 4).map(([h, t]) => `<li><strong>${esc(h)}</strong> — ${esc(t)}</li>`).join("\n        ")}
-      </ul>
-
-      <h2>How to spot a good one</h2>
-      <ul>
-        ${dish.good.slice(0, 3).map(([h, t]) => `<li><strong>${esc(h)}</strong> — ${esc(t)}</li>`).join("\n        ")}
-      </ul>
-      <p>The whole picture is in the <a href="/food/${p.food}">${esc(inSentence(dish.n))} guide</a>.</p>
+      ${sourceNote(dataMonth(DATA.source))}
+      <p>What to order, and how to tell a good one: the <a href="/food/${p.food}">${esc(inSentence(dish.n))} guide</a>.</p>
 
       <h2>Questions about ${esc(noun)} near ${esc(short)}</h2>
       <dl class="faq">
         ${qa.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("\n        ")}
       </dl>
-
+${sameFood.length ? `
+      <h2>${esc(sentenceLabel(p.food))} near other campuses close by</h2>
+      <p>The nearest campuses with their own ${esc(noun)} page, and how many each has within a mile (${esc(short)}: ${fmt(p.n)}).</p>
+      <ul class="cards">
+        ${sameFood.map(({ o, oc, d }) => `<li class="card"><a href="${urlPath(o)}">${esc(L)} near ${esc(shortOf(oc))}</a>` +
+          `<span class="meta">${fmt(o.n)} within a mile · ${d} ${d === 1 ? "mile" : "miles"} away · ${esc(oc.c)}, ${esc(oc.r)}</span></li>`).join("\n        ")}
+      </ul>` : ""}
       <h2>More near ${esc(short)}</h2>
       <p class="pills">
-        <a class="pill" href="/campus/${c.s}">All food near ${esc(short)}</a>
-        ${siblings.map((o) => `<a class="pill" href="${urlPath(o)}">${esc(label(o.food)[0])} near ${esc(short)}</a>`).join("\n        ")}
+        ${campusLive ? `<a class="pill" href="/campus/${c.s}">All food near ${esc(short)}</a>` : ""}
+        ${siblings.map((o) => `<a class="pill" href="${urlPath(o)}">${esc(label(o.food)[0])} near ${esc(short)} <span class="ct">${fmt(o.n)}</span></a>`).join("\n        ")}
       </p>
-${sameFood.length ? `
-      <h2>${esc(L)} near other campuses</h2>
-      <ul class="cards">
-        ${sameFood.map((o) => { const oc = CAMPUS.get(o.campus); return `<li class="card"><a href="${urlPath(o)}">${esc(L)} near ${esc(shortOf(oc))}</a>` +
-          `<span class="meta">${fmt(o.n)} within a mile · ${esc(oc.c)}, ${esc(oc.r)}</span></li>`; }).join("\n        ")}
-      </ul>` : ""}
       <hr>
-      <p><a href="/campus/${c.s}">${esc(c.n)}</a> &middot; <a href="/food/${p.food}">${esc(dish.n)} guide</a> &middot;
+      <p>${campusLive ? `<a href="/campus/${c.s}">${esc(c.n)}</a> &middot; ` : ""}<a href="/food/${p.food}">${esc(dish.n)} guide</a> &middot;
          <a href="/campus/">All campuses</a></p>`;
 
   const ld = {

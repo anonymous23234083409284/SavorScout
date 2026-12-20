@@ -176,7 +176,7 @@ const indexBody = `      ${crumbHtml(hubTrail)}
          <a href="/eat/">Cities</a> &middot;
          <a href="/">Savor Scout home</a></p>`;
 fs.writeFileSync(path.join(outDir, "index.html"), render(shell, {
-  title: "Food Personality Types — What Kind of Eater Are You? | Savor Scout",
+  title: "Food Personality Types: What Kind of Eater Are You?",
   desc: "Eight food personality types, and a free 7-day quiz that tells you which one you are. Your answers change what Savor Scout recommends.",
   url: `${ORIGIN}/type/`,
   body: indexBody,

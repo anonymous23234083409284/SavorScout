@@ -1081,7 +1081,7 @@ module.exports = [
     h1: "How to find good dosa",
     title: "How to Find Good Dosa Near You",
     desc: "Crisp fermented crepes, sambar and chutneys: what makes great dosa and how to find a real South Indian restaurant.",
-    lede: "Dosa is a large, thin, crisp crepe of fermented rice and lentil batter, from South India. It comes with sambar and coconut chutney, is usually vegetarian, and is one of the cheapest, best meals in any city with a South Indian restaurant.",
+    lede: "Dosa is a large, thin, crisp crepe of fermented rice and lentil batter, from South India. It comes with sambar and coconut chutney, is usually vegetarian, and is a full meal on its own in any city with a South Indian restaurant.",
     good: [
       ["Crisp, golden, thin", "The edges should crackle; the centre is slightly soft. Thick, pale dosa is undercooked or badly fermented."],
       ["Sour from fermentation", "A good batter is fermented overnight and has a gentle tang."],

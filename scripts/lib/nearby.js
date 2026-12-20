@@ -55,12 +55,7 @@ function spotsHtml(spots, { heading, from, appLink, ctaText }) {
           `${p.c ? ` ${cuisinePill(p)}` : ""} · ${distance(p.mi)}` +
           `<br><span class="addr">${esc([p.st, p.loc].filter(Boolean).join(", "))}</span></li>`).join("\n        ")}
       </ul>
-      <p class="note">
-        Chosen local-first, then listed by distance from ${esc(from)}: a starting point, not a
-        ranking. Listings from <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a>
-        open data (${spots.month || dataMonth(DATA.source)}); hours and openings change, so check before you go.
-        Want one picked for what you're craving instead? <a href="${appLink}">${esc(ctaText)}</a>.
-      </p>`;
+      ${sourceNote(spots.month || dataMonth(DATA.source))}`;
 }
 
 function schemaType(p) {
@@ -104,23 +99,27 @@ function spotsLd(spots, name) {
  * the page's counts. "Restaurants near <campus>" is a search for the list
  * itself; five examples sent people straight back to the results.
  */
-const DIR_FILE = path.join(__dirname, "..", "data", "campus-places.json");
-const DIR = fs.existsSync(DIR_FILE) ? JSON.parse(fs.readFileSync(DIR_FILE, "utf8")) : { pages: {}, max: 50 };
+const load = (f) => { const p = path.join(__dirname, "..", "data", f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : { pages: {}, max: 50 }; };
+const DIR = load("campus-places.json");
+/* The same list for a city, measured from its centre: data/city-places.json,
+   from the same fetch and in the same shape. */
+const CITY_DIR = load("city-places.json");
 
 /* { r: the radius in miles, n: how many places are within it, rows: the
    closest of them, up to DIR.max }, or null for a campus with almost none. */
-function directoryFor(slug) {
-  const page = DIR.pages[slug];
+function directoryFor(slug, src = DIR) {
+  const page = src.pages[slug];
   if (!page || page.rows.length < 3) return null;
   return {
     r: page.r,
     n: page.n,
-    month: monthOf(DIR, slug),
+    month: monthOf(src, slug),
     /* "Genki Omakase | Sushi • Japanese": a listing's name, then its own tags. */
     rows: page.rows.map(([n, c, st, loc, reg, zip, lat, lng, mi, g, chain]) =>
       ({ n: n.split(/\s+[|•]\s+/)[0], c, st, loc, reg, zip, lat, lng, mi, ...(g ? { g } : {}), chain: !!chain })),
   };
 }
+const cityDirectoryFor = (slug) => directoryFor(slug, CITY_DIR);
 
 /* Straight-line distance, so the bands say "about": a walking route runs a
    little longer than the crow flies. */
@@ -157,17 +156,33 @@ function directoryHtml(dir, { who, from, appLink, ctaText, bands = BANDS, max = 
     `<br><span class="addr">${esc([p.st, p.loc].filter(Boolean).join(", "))}</span></li>`;
   return `
       <h2>${esc(heading)}</h2>
-      <p>${intro || (complete ? `${rows.length} places, closest first.` : `Closest first, out of ${n.toLocaleString("en-US")} within ${milesWord(r)}.`)}
-        Distances are straight-line from ${esc(from)}, so ${esc(route)} runs a little longer.</p>
+      <p>${intro || listIntro(rows, n, r, complete)} Distances are straight-line from ${esc(from)}.</p>
 ${shown.map((g) => `      <h3>${esc(g.title)} <span class="band">· ${esc(g.sub)} (${g.items.length})</span></h3>
       <ul class="spots">
         ${g.items.map(item).join("\n        ")}
       </ul>`).join("\n")}
-      <p class="note">
-        Listings from <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data
-        (${month}), open places with a street address only. Hours and openings change, so check before
-        you go. Want one picked for what you're craving instead? <a href="${appLink}">${esc(ctaText)}</a>.
-      </p>${embed ? embedHtml(embed) : ""}`;
+      ${sourceNote(month)}${embed ? embedHtml(embed) : ""}`;
+}
+
+/* What the list itself says, in one line: how many, how close the nearest
+   are, and how many of the shown ones are independent. Different on every
+   page, because it is counted from the page's own rows. */
+function listIntro(rows, n, r, complete) {
+  const near5 = rows.filter((p) => Math.round(p.mi * 10) / 10 <= 0.25).length;
+  const local = rows.filter((p) => !p.chain).length;
+  const head = complete ? `${rows.length} places, closest first.` : `The closest ${rows.length} of ${n.toLocaleString("en-US")} within ${milesWord(r)}.`;
+  const close = near5 ? ` ${near5 === rows.length ? "All" : near5} ${near5 === 1 ? "is" : "are"} within a quarter mile.` : "";
+  const indie = local === rows.length ? " None of them is a chain." : ` ${local} of the ${rows.length} ${local === 1 ? "is" : "are"} independent.`;
+  return `${head}${close}${indie}`;
+}
+
+/* The source line under a list. Methodology lives on /about/data, once,
+   rather than in forty words under every list on the site. */
+function sourceNote(month) {
+  return `<p class="note">
+        Listings: <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data, ${month}
+        (<a href="/about/data">how we count</a>). No hours or prices, so check before you go.
+      </p>`;
 }
 
 /* The "put this on your site" line under a place list: a free map of the same
@@ -178,4 +193,4 @@ function embedHtml(key) {
 }
 
 module.exports = {
-  embedHtml, spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, mapsLink };
+  embedHtml, spotsFor, spotsHtml, spotsLd, directoryFor, cityDirectoryFor, directoryHtml, mapsLink, sourceNote };

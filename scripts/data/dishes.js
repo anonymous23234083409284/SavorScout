@@ -494,7 +494,7 @@ module.exports = [
     desc:
       "Where to get a proper breakfast: what makes a good diner, and the breakfast traditions worth trying instead.",
     lede:
-      "Breakfast is the cheapest good meal available in most American towns, and the one where an unremarkable-looking place is most likely to be excellent. The signal is almost entirely about who is inside at seven in the morning.",
+      "Breakfast is the meal where an unremarkable-looking place is most likely to be excellent, in almost any American town. The signal is almost entirely about who is inside at seven in the morning.",
     good: [
       ["A full counter at 7am", "Regulars eating alone at a counter on a weekday is the strongest signal in this entire category. It cannot be manufactured and it does not show up in a rating."],
       ["A flat-top that has been running for decades", "A well-seasoned griddle cooks eggs and hash browns differently, and the people who have been working it for years are the reason to be there."],
@@ -651,7 +651,7 @@ module.exports = [
       ["A regional identity, stated", "Sichuan, Hunan, Cantonese, Shanghainese, Dongbei, Xinjiang, Fujianese. A restaurant that names its region is cooking something specific. One that offers all of it is cooking a takeout menu."],
       ["Two menus, or a second page", "Common and worth asking about. Many restaurants run a translated regional menu alongside the American-Chinese one, and it is frequently where the good food is."],
       ["Wok hei", "The smoky char of a properly hot wok, unmistakable in fried rice, chow fun and stir-fried greens. Underpowered burners cannot produce it."],
-      ["Vegetables cooked with attention", "Stir-fried greens with garlic is the cheapest thing on many menus and one of the best tests of the kitchen."],
+      ["Vegetables cooked with attention", "Stir-fried greens with garlic is one of the simplest things on the menu and one of the clearest tests of the kitchen."],
       ["Numbing, not just hot", "For Sichuan food specifically. Real Sichuan peppercorn produces a tingling numbness distinct from chilli heat. Its absence means the kitchen is cooking Sichuan-style rather than Sichuan."],
     ],
     order: [

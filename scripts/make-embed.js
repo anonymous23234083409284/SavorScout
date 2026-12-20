@@ -245,7 +245,7 @@ const body = `      ${crumbHtml(trail)}
         <h3>Is it free?</h3>
         <p>Yes, for any site, personal or commercial. There's no key and no limit.</p>
         <h3>My place isn't listed. Can I add it?</h3>
-        <p>The map covers every US college campus on SavorScout, ${VENUES.length.toLocaleString("en-US")} venues and the 1,000 largest cities. Tell us what you'd like added through the <a href="/about/">about page</a>.</p>
+        <p>The map covers every US college campus on SavorScout, ${VENUES.length.toLocaleString("en-US")} venues and the 1,000 largest cities. Where the numbers come from: <a href="/about/data">our sources</a>.</p>
         <h3>Can I change the colors?</h3>
         <p>Add <code>&amp;accent=</code> and a hex color to the map link (for example <code>?accent=00539b</code> for your school blue), <code>?theme=light</code> or <code>?theme=dark</code> to fix the theme, or <code>?bg=transparent</code> to let your page show through.</p>
       </div>

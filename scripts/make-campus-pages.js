@@ -42,15 +42,15 @@
 const fs = require("fs");
 const path = require("path");
 const {
-  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle,
+  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked,
 } = require("./lib/page");
 const STATES = require("./data/states");
-const { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml } = require("./lib/nearby");
+const { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, sourceNote } = require("./lib/nearby");
 const { GROUP_ENABLED } = require("./lib/features");
 const NICHE = require("./lib/niche");
 const { PRIORITY, isPriority, preferSearched, askedQa } = require("./lib/search");
 const { sceneFor, sceneHtml, neighboursHtml, inline, listSentence, leaders, ranksHtml, faq, withFaq,
-  cravingsHtml, budgetHtml, openNowHtml } = require("./lib/scene");
+  cravingsHtml, compareHtml, walkNote } = require("./lib/scene");
 
 /* Pages Google ranks on page one without anyone clicking get a description
    built from their own numbers: a count and three cuisines say more about what
@@ -224,7 +224,16 @@ const WHO = "make-campus-pages";
 /* The exclusion rule and the filtered list live in lib/campuses.js, because the
    city generator needs to know which states have campuses too — see the comment
    there. */
-const { CAMPUSES, BY_STATE: CAMPUS_BY_STATE } = require("./lib/campuses");
+const { CAMPUSES: ALL_CAMPUSES } = require("./lib/campuses");
+/* Only the campuses whose pages are published: a parked page (data/parked.json)
+   is not built, counted or listed, so every number on a hub matches the list
+   under it. */
+const CAMPUSES = ALL_CAMPUSES.filter((c) => !isParked(`/campus/${c.s}`));
+const CAMPUS_BY_STATE = {};
+for (const c of CAMPUSES) (CAMPUS_BY_STATE[c.r] = CAMPUS_BY_STATE[c.r] || []).push(c);
+/* Three Bethel Universities, two Marians, two Lincolns: a shared name gets its
+   town in the h1, so no two pages carry the same heading. */
+const NAME_COUNT = ALL_CAMPUSES.reduce((m, c) => m.set(c.n, (m.get(c.n) || 0) + 1), new Map());
 
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
 /* "Saint Louis" in IPEDS, "St. Louis" in the city list: one key for both. */
@@ -292,7 +301,7 @@ const LEVEL = {
 
 function nearestCities(c, k) {
   const cos = Math.cos((c.lat * Math.PI) / 180);
-  return CITIES
+  return CITIES.filter((o) => !isParked(`/eat/${o.s}`))
     .map((o) => {
       const dx = (o.lng - c.lng) * cos;
       const dy = o.lat - c.lat;
@@ -316,7 +325,7 @@ function nearestBigCity(c) {
   const cos = Math.cos((c.lat * Math.PI) / 180);
   let best = null;
   for (const o of CITIES) {
-    if (o.p < 100000) continue;
+    if (o.p < 100000 || isParked(`/eat/${o.s}`)) continue;
     const dx = (o.lng - c.lng) * cos;
     const dy = o.lat - c.lat;
     const d2 = dx * dx + dy * dy;
@@ -421,7 +430,7 @@ function page(c) {
   const list = spotsLd(dir ? dir.rows : spots, `Places to eat near ${c.n}`);
 
   const body = `      ${crumbHtml(trail)}
-      <h1>Restaurants near ${esc(c.n)}${abbr ? ` (${esc(abbr)})` : ""}</h1>
+      <h1>Restaurants near ${esc(c.n)}${abbr ? ` (${esc(abbr)})` : ""}${NAME_COUNT.get(c.n) > 1 ? ` in ${esc(c.c)}, ${esc(c.r)}` : ""}</h1>
       <p><a class="cta" href="${appLink}">Find somewhere to eat near ${esc(shortName)} &rarr;</a></p>
 ${dir ? directoryHtml(dir, {
   who: shortName, from: c.at || "the campus",
@@ -433,11 +442,10 @@ ${dir ? directoryHtml(dir, {
   ctaText: `Ask Savor Scout near ${shortName}`,
 })}
 ${sceneHtml(sceneFor(`campus/${c.s}`), { where: shortName, around: `around ${shortName}`, isCampus: true })}
+${compareHtml("campus", c.s, shortName, STATES[c.r] || c.r)}
 ${cravingsHtml(sc0, `near ${shortName}`)}
 ${NICHE.campusLinksHtml(c)}
 ${ranksHtml("campus", c.s, shortName)}
-${budgetHtml(sc0, shortName, appLink)}
-${openNowHtml(shortName, appLink)}
 
       <h2>The campus</h2>
       <ul>
@@ -447,11 +455,7 @@ ${otherNames.length ? `        <li><strong>Other names, current or former</stron
         <li><strong>Size</strong> — ${esc(sz.label)}</li>
         <li><strong>Type</strong> — ${esc(lvl.type(c.pub, lv))}</li>
       </ul>
-      <p class="note">
-        Campus figures are from IPEDS, the US Department of Education's institutional survey.
-        Size is reported as the survey's own bracket rather than an exact headcount, because
-        that is what the public dataset gives and we would rather quote it than estimate.
-      </p>
+      <p class="note">Campus facts: IPEDS, US Department of Education (<a href="/about/data">sources</a>).</p>
 
       <h2>Nearby cities</h2>
       <ul>
@@ -472,15 +476,11 @@ ${GROUP_ENABLED ? `
         <a href="/what-to-eat/big-group">how that works, and why the veto is the move that matters</a>.
       </p>
 ` : ""}
-      <h2>Guides worth reading</h2>
-      <ul>
-        ${lvl.guides.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("\n        ")}
-      </ul>
 ${qa ? qa.html : ""}
 ${neighboursHtml(c)}
       <hr>
       <p><a href="/campus/${c.r.toLowerCase()}">All campuses in ${esc(STATES[c.r] || c.r)}</a> &middot;
-         <a href="/campus/">All ${CAMPUSES.length} campuses</a> &middot;
+         <a href="/campus/">All ${CAMPUSES.length.toLocaleString("en-US")} campuses</a> &middot;
          <a href="/eat/">Cities</a> &middot;
          <a href="/">Savor Scout home</a></p>`;
 
@@ -490,9 +490,8 @@ ${neighboursHtml(c)}
     name: title,
     description: desc,
     url,
-    /* The day the full lists went on these pages. Change it when the page's
-       content changes, not on every build. */
-    dateModified: "2026-11-04",
+    /* dateModified comes from data/lastmod.json (lib/page.js), which moves
+       only when the page's content does. */
     about: {
       "@type": "CollegeOrUniversity",
       name: c.n,
@@ -525,7 +524,7 @@ CAMPUSES.forEach((c) => {
 
 /* ---- campus x cuisine pages (lib/niche.js) -------------------------------- */
 for (const p of NICHE.PAGES) {
-  const n = NICHE.build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml });
+  const n = NICHE.build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml, sceneFor, sourceNote });
   fs.mkdirSync(path.join(outDir, p.campus), { recursive: true });
   fs.writeFileSync(path.join(outDir, p.campus, `${p.food}.html`),
     render(shell, { title: n.title, desc: n.desc, url: n.url, body: n.body, ld: n.ld, who: WHO }));
@@ -560,24 +559,29 @@ function stateHub(st) {
   const rows = list.map((c) => {
     const guides = NICHE.campusInlineLinks(c);
     return `        <li><a href="/campus/${c.s}">${esc(c.n)}</a> — ${esc(c.c)}, ` +
-      `${esc(SIZE[c.sz].label)}${guides ? ` · ${guides}` : ""}</li>`;
+      `${esc(SIZE[c.sz].label)}${walkNote(c.s)}${guides ? ` · ${guides}` : ""}</li>`;
   }).join("\n");
+  /* Which campuses in the state have the most within a ten-minute walk, and
+     which the fewest: the state's own spread, counted. */
+  const walk = list.map((c) => ({ c, w: (sceneFor(`campus/${c.s}`) || {}).w })).filter((x) => x.w != null)
+    .sort((a, b) => b.w - a.w);
+  const name3 = (xs) => listSentence(xs.map((x) => `${x.c.a && x.c.a.length <= 12 ? x.c.a : x.c.n} (${x.w})`));
+  const spread = walk.length >= 6
+    ? ` The most places to eat within a ten-minute walk: ${esc(name3(walk.slice(0, 3)))}. The fewest: ${esc(name3(walk.slice(-3).reverse()))}.`
+    : walk.length >= 2 ? ` Within a ten-minute walk: ${esc(name3(walk))}.` : "";
 
   const body = `      ${crumbHtml(trail)}
       <h1>Where to eat near ${esc(name)} campuses</h1>
       <p class="lede">
         ${list.length} ${esc(name)} ${list.length === 1 ? "campus" : "campuses"}${twoYear
           ? `, ${twoYear} of them two-year ${twoYear === 1 ? "college" : "colleges"}` : ""}${big
-          ? `, and ${big} with 20,000 students or more` : ""}. Pick yours and Savor Scout opens
-        with the location already set.
+          ? `, and ${big} with 20,000 students or more` : ""}, each with the places to eat around it listed, closest first.
       </p>
       <p><a class="cta" href="/">Find somewhere to eat &rarr;</a></p>
 
       <h2>What eating near these campuses is like</h2>
       <p>
-        Of the ${list.length} here, ${shape}. That matters more than it sounds: a campus in a city
-        has too many options and needs a filter, while a rural one has too few and needs a drive.
-        Each page below starts from whichever problem that campus actually has.
+        Of the ${list.length} here, ${shape}.${spread}
       </p>
 
       <h2>${esc(name)} campuses</h2>
@@ -585,15 +589,8 @@ function stateHub(st) {
 ${rows}
       </ul>
 
-      <h2>Guides worth reading</h2>
-      <ul>
-        <li><a href="/what-to-eat/finals-week">What to eat during finals week</a></li>
-        <li><a href="/what-to-eat/on-a-budget">Where to eat when you're broke</a></li>
-        <li><a href="/what-to-eat/late-night">Where to eat late at night</a></li>
-${CITY_STATES.has(st) ? `        <li><a href="/eat/${st.toLowerCase()}">${esc(name)} cities</a></li>
-` : ""}      </ul>
       <hr>
-      <p><a href="/campus/">All states</a> &middot; <a href="/">Savor Scout home</a></p>`;
+      <p><a href="/campus/">All states</a> &middot;${CITY_STATES.has(st) && !isParked(`/eat/${st.toLowerCase()}`) ? ` <a href="/eat/${st.toLowerCase()}">${esc(name)} cities</a> &middot;` : ""} <a href="/">Savor Scout home</a></p>`;
 
   return {
     url,
@@ -603,8 +600,10 @@ ${CITY_STATES.has(st) ? `        <li><a href="/eat/${st.toLowerCase()}">${esc(na
         `Where to Eat Near ${name} Campuses — ${list.length} ${kind}`,
         `Where to Eat Near ${name} Campuses`,
       ]),
-      desc: `Food near ${list.length} ${name} ${twoYear ? "college and university" : "university"} campuses. Savor Scout picks one restaurant ` +
-        `based on what you're craving instead of handing you a list.`,
+      desc: [
+        `Restaurants near ${list.length} ${name} ${list.length === 1 ? "campus" : "campuses"}, listed closest first.${walk.length ? ` Most within a ten-minute walk: ${name3(walk.slice(0, 2))}.` : ""}`,
+        `Restaurants near ${list.length} ${name} ${list.length === 1 ? "campus" : "campuses"}, with the places to eat around each listed closest first.`,
+      ].find((d) => d.length <= 160) || `Restaurants near ${list.length} ${name} campuses.`,
       url, body, who: WHO,
       ld: JSON.stringify({
         "@context": "https://schema.org",

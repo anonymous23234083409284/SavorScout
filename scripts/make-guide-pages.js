@@ -90,7 +90,6 @@ const dietMap = new Map(DIETS.map((x) => [x.s, x]));
 /* Top cities by population, for the "where" grid on every dish page. These link
    to the city pages rather than to the app so the link graph actually connects
    the two classes — a dish page is the hub a thousand city pages were missing. */
-const TOP_CITIES = [...CITIES].sort((a, b) => b.p - a.p).slice(0, 60);
 
 const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
 const list = (items) => `<ul>\n${items.map((i) => `        <li>${i}</li>`).join("\n")}\n      </ul>`;
@@ -353,12 +352,7 @@ ${paras(x.why)}
       ${defs(x.look.items)}
 
       <h2>Try this search</h2>
-      <p>
-        Savor Scout takes a sentence rather than a category, so the criteria above can go
-        straight into the box. For this, something like <strong>&ldquo;${esc(x.query)}&rdquo;</strong>
-        works — it reads menus and reviews for those specific things and comes back with one
-        place and the reasons it picked it.
-      </p>
+      <p>For this one, try <strong>&ldquo;${esc(x.query)}&rdquo;</strong>: Savor Scout reads menus and reviews for those words and comes back with one place and its reasons.</p>
       <p><a class="cta" href="${app(x.query)}">Search &ldquo;${esc(x.query)}&rdquo; &rarr;</a></p>
 
       <h2>What usually goes wrong</h2>
@@ -430,8 +424,6 @@ function dishPage(x) {
   const url = `${ORIGIN}/food/${x.s}`;
   const trail = [HOME, FOOD_HUB, { name: x.n, url }];
 
-  const cityLinks = TOP_CITIES.map((c) =>
-    `<li><a href="/eat/${c.s}">${esc(c.c)}, ${esc(c.r)}</a></li>`).join("\n        ");
   const relDish = (x.related || []).map((d) =>
     `<a href="/food/${d}">${esc(dishMap.get(d).n)}</a>`).join(", ");
   const relSit = (x.situations || []).map((s) =>
@@ -461,16 +453,7 @@ ${guideLinksHtml(x.s)}
       <p><a class="cta" href="${app(x.n)}">Find ${esc(inSentence(x.n))} near you &rarr;</a></p>
 ${deep && deep.faq ? faqHtml(deep.faq) : ""}
 
-      <h2>Looking in a particular city?</h2>
-      <p>
-        Each of these opens Savor Scout with the location already set, so you can say what
-        you want and it searches from there. It covers ${CITIES.length.toLocaleString("en-US")}
-        US cities in total &mdash; these are simply the largest.
-      </p>
-      <ul class="cols">
-        ${cityLinks}
-      </ul>
-      <p><a href="/eat/">All ${CITIES.length.toLocaleString("en-US")} cities &rarr;</a></p>
+      <p>Looking in one city? <a href="/eat/">Every city we cover</a>, by state.</p>
 
 ${SHELLFISH.has(x.s) ? `
       <p class="note">Shellfish allergy at the table? <a href="/diet/shellfish-allergy">Where shellfish hides on a menu, and what to ask before you order</a>.</p>
@@ -677,7 +660,7 @@ hub({
 hub({
   dir: "food",
   hubNode: FOOD_HUB,
-  title: "Food Guides — How to Find the Good Version of Anything | Savor Scout",
+  title: "Food Guides: How to Find the Good Version of Anything",
   desc: `${DISHES.length} guides to finding good food: what separates a great taco, ramen, pizza or barbecue from an average one, and what to order.`,
   h1: "How to find the good version of anything",
   intro:
@@ -700,7 +683,7 @@ hub({
 hub({
   dir: "diet",
   hubNode: DIET_HUB,
-  title: "Eating Out With a Dietary Restriction — Practical Guides | Savor Scout",
+  title: "Eating Out With a Dietary Restriction: Practical Guides",
   desc: `${DIETS.length} practical guides to eating out with an allergy or dietary restriction: what goes wrong in kitchens, what to ask, and which cuisines are structurally easier.`,
   h1: "Eating out with a restriction",
   intro:

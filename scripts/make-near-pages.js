@@ -30,14 +30,16 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth } = require("./lib/page");
+const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth, isParked } = require("./lib/page");
 const STATES = require("./data/states");
 const { spotsLd, directoryHtml } = require("./lib/nearby");
-const { sceneHtml, faq, withFaq, cravingsHtml, openNowHtml } = require("./lib/scene");
+const { sceneHtml, faq, withFaq, cravingsHtml } = require("./lib/scene");
 const { CAMPUSES } = require("./lib/campuses");
 
 const WHO = "make-near-pages";
-const VENUES = require("./data/near-points.json");
+/* Only venues whose pages are published (data/parked.json): a parked venue is
+   not built, listed on a hub or offered as a neighbour. */
+const VENUES = require("./data/near-points.json").filter((v) => !isParked(`/near/${v.s}`));
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "near-places.json"), "utf8"));
 const MONTH = dataMonth(DATA.source);
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
@@ -357,6 +359,43 @@ const inArea = (a) => {
   return ON_THE.test(a) ? `on the ${x.replace(/^the /, "")}` : THE.test(a) ? `in the ${x}` : `in ${x}`;
 };
 
+/* ---- how a venue compares with the others of its kind -------------------
+ *
+ * Ranked on what a visitor can use: places within a ten-minute walk, or for
+ * an airport, a national park, a theme park, a race track or a ski resort,
+ * where nobody walks out to eat, places within 3 miles. */
+const WALKLESS = new Set(["airport", "natpark", "themepark", "racetrack", "ski"]);
+const median = (xs) => { const v = xs.slice().sort((a, b) => a - b); const m = v.length >> 1; return v.length ? (v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2)) : 0; };
+const POOL = {};
+for (const v of VENUES) {
+  const d = DATA.pages[v.s];
+  if (!d) continue;
+  (POOL[v.k] = POOL[v.k] || []).push({ v, m: WALKLESS.has(v.k) ? d.sc.n3 || 0 : d.sc.w || 0, loc: d.sc.loc });
+}
+function compareVenue(v, who) {
+  const pool = POOL[v.k] || [];
+  const me = pool.find((x) => x.v.s === v.s);
+  if (!me || pool.length < 5) return "";
+  const K = KINDS[v.k];
+  const kinds = K.crumb.toLowerCase().replace(/^nfl/, "NFL");
+  const what = WALKLESS.has(v.k) ? "within 3 miles" : "within a ten-minute walk";
+  const medM = median(pool.map((x) => x.m)), medLoc = median(pool.map((x) => x.loc));
+  const top = pool.slice().sort((a, b) => b.m - a.m)[0];
+  const rows = [
+    [`#${1 + pool.filter((x) => x.m > me.m).length}`, `of the ${pool.length} ${kinds} on Savor Scout for places to eat ${what}: ${fmt(me.m)}, against ${fmt(medM)} for the typical one`],
+    [`${me.loc}%`, `independent rather than chains${me.loc > medLoc ? ", more than" : me.loc < medLoc ? ", less than" : ", the same as"} the typical one (${medLoc}%)`],
+  ];
+  const tail = top.v.s === v.s
+    ? `<p>No other ${esc(K.one)} on Savor Scout has more places to eat ${what}.</p>`
+    : `<p>The most ${what} of any of them: <a href="/near/${top.v.s}">${esc(top.v.n)}</a>, ${esc(top.v.c)}, ${esc(top.v.r)} (${fmt(top.m)}).</p>`;
+  return `
+      <h2>How ${esc(who)} compares</h2>
+      <ul class="ranks">
+        ${rows.map(([b, t]) => `<li><b>${b}</b><span>${esc(t)}</span></li>`).join("\n        ")}
+      </ul>
+      ${tail}`;
+}
+
 const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
 const HUB = { name: "Stadiums, airports & more", url: `${ORIGIN}/near/` };
 const hubNode = (k) => ({ name: KINDS[k].crumb, url: `${ORIGIN}/near/${KINDS[k].hub}` });
@@ -405,6 +444,10 @@ function page(v) {
      hospital down the road), the town's page, and campuses close by. */
   const others = VENUES.filter((o) => o.s !== v.s).map((o) => ({ o, d: round1(miles(v, o)) }))
     .filter((x) => x.d <= (air ? 12 : 8)).sort((a, b) => a.d - b.d).slice(0, 6);
+  /* The nearest venues of the same kind, at any distance (the next ski
+     resort, the next zoo), so every venue is reachable from its neighbours. */
+  const sameKind = VENUES.filter((o) => o.k === v.k && o.s !== v.s && !others.some((x) => x.o.s === o.s))
+    .map((o) => ({ o, d: Math.round(miles(v, o)) })).sort((a, b) => a.d - b.d).slice(0, 3);
   const camps = CAMPUSES.map((c) => ({ c, d: round1(miles(v, c)) })).filter((x) => x.d <= (air ? 6 : 3))
     .sort((a, b) => a.d - b.d).slice(0, 4);
   const mi = (d) => `${d < 0.1 ? "under 0.1" : d} ${d === 1 ? "mile" : "miles"}`;
@@ -448,17 +491,13 @@ ${directoryHtml(dir, {
   route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split, month: MONTH, embed: `near/${v.s}`,
 })}
 ${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
+${compareVenue(v, who)}
 ${cravingsHtml(sc, `near ${who}`)}
-${openNowHtml(who, appLink)}
 
       <h2>About ${esc(v.n)}</h2>
       <ul>
         ${facts.join("\n        ")}
       </ul>
-      <p class="note">
-        The ${esc(K.one)}'s location is from its own records in Overture Maps open data. Every count and
-        distance on this page is from the same open listings, counted in a straight line from that point.
-      </p>
 
       <h2>More places nearby</h2>
       <ul class="cards">
@@ -467,6 +506,8 @@ ${openNowHtml(who, appLink)}
             `<span class="meta">City guide</span></li>`] : []),
           ...others.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
             `<span class="meta">${esc(KINDS[o.k].label)} · ${mi(d)} away</span></li>`),
+          ...sameKind.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
+            `<span class="meta">${esc(KINDS[o.k].label)} · ${esc(o.c)}, ${esc(o.r)} · ${d} ${d === 1 ? "mile" : "miles"} away</span></li>`),
           ...camps.map(({ c, d }) => `<li class="card"><a href="/campus/${c.s}">Near ${esc(c.a && c.a.length <= 24 ? c.a : c.n)}</a>` +
             `<span class="meta">Campus · ${mi(d)} away</span></li>`),
         ].join("\n        ")}
@@ -576,11 +617,16 @@ ${states.map((st) => `
 ${ORDER.map((k) => {
     const K = KINDS[k];
     const vs = VENUES.filter((v) => v.k === k).sort(byPlace);
+    /* Where the kind has its own hub, the six with the most places to eat
+       around them and a link to the rest; where that hub is parked
+       (data/parked.json), all of them, so none is left without a way in. */
+    const hubLive = !isParked(`/near/${K.hub}`);
+    const most = hubLive ? vs.slice().sort((a, b) => built.get(b.s).n - built.get(a.s).n).slice(0, 6) : vs;
     return `
       <h2>${esc(K.hubTitle.replace(/^Restaurants Near/, "Near"))}</h2>
-      <p>${esc(K.hubIntro(vs.length))} <a href="/near/${K.hub}">All ${vs.length}, by state</a>.</p>
+      <p>${esc(K.hubIntro(vs.length))}${hubLive && most.length < vs.length ? ` The ${most.length} with the most places to eat around them; <a href="/near/${K.hub}">all ${vs.length}, by state</a>.` : ""}</p>
       <ul class="cards">
-        ${vs.map(card).join("\n        ")}
+        ${most.map(card).join("\n        ")}
       </ul>`;
   }).join("")}
       <hr>

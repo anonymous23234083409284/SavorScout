@@ -109,7 +109,7 @@ module.exports = [
       ["Ask about fish sauce and oyster sauce by name", "Do not ask whether a dish has shellfish. Ask whether it has fish sauce, oyster sauce or shrimp paste, because staff frequently do not classify those as shellfish."],
       ["Ask whether the fryer is shared", "At any restaurant that serves fried seafood, assume it is unless told otherwise."],
       ["Ask about the stock", "Seafood stock underlies paella, bisque, cioppino, some risotto and many soups, including dishes with no visible seafood."],
-      ["Consider the airborne question", "For people who react to cooking vapour, a busy seafood restaurant is a risk regardless of what is ordered. Only you know whether that applies."],
+      ["Consider the airborne question", "For people who react to cooking vapor, a busy seafood restaurant is a risk regardless of what is ordered. Only you know whether that applies."],
     ],
     cuisines: [
       ["Higher risk", "Thai, Vietnamese, Filipino, Malaysian, Indonesian and Cantonese cooking, because of fish sauce, shrimp paste and oyster sauce. Any seafood restaurant, because of shared equipment. Spanish and Portuguese, where seafood stock is widespread. Cajun and Creole."],
@@ -136,7 +136,7 @@ module.exports = [
       "Dairy is the restriction most likely to be undone by something nobody mentioned, because butter is a cooking medium rather than an ingredient. A grilled steak is dairy-free until it is finished with butter in the pan, which is standard practice and appears on no menu.",
     wrong: [
       "Butter is the main issue and it is nearly invisible. Restaurant vegetables are frequently finished in it, bread arrives brushed with it, steaks are basted in it, and sauces are mounted with it at the last second. Asking whether a dish contains dairy often gets a no, because the person answering is thinking about cheese and cream.",
-      "Then there are the less obvious sources: milk powder in bread and buns, whey in processed meats and seasoning blends, casein in some non-dairy creamers, ghee in Indian cooking, and butter in a great many things that seem savoury and simple.",
+      "Then there are the less obvious sources: milk powder in bread and buns, whey in processed meats and seasoning blends, casein in some non-dairy creamers, ghee in Indian cooking, and butter in a great many things that seem savory and simple.",
       "It is worth being clear about which situation you are in, because it changes what matters. Lactose intolerance is a digestive issue where quantity and type matter — aged hard cheeses and butter contain very little lactose, and many people tolerate them. A milk protein allergy is a different thing entirely, where trace amounts matter and the advice looks much more like the nut allergy page.",
     ],
     ask: [
@@ -147,8 +147,8 @@ module.exports = [
       ["Check the bread", "Frequently contains milk powder, and almost always arrives buttered."],
     ],
     cuisines: [
-      ["Structurally easy", "Most Chinese cooking, where dairy is largely absent from the tradition. Vietnamese, Thai and Japanese, which use coconut and stock rather than cream. Most Levantine and North African cooking outside of yoghurt-based dishes. Jewish delis and any kosher restaurant serving meat, since kosher law separates meat and dairy entirely — which makes a kosher meat restaurant one of the most reliably dairy-free rooms you can walk into."],
-      ["Harder", "French, northern Italian, and most American fine dining, all of which are built on butter and cream. Indian, where ghee, paneer, cream and yoghurt run through much of the northern menu — though South Indian food is far easier. Bakeries and most desserts."],
+      ["Structurally easy", "Most Chinese cooking, where dairy is largely absent from the tradition. Vietnamese, Thai and Japanese, which use coconut and stock rather than cream. Most Levantine and North African cooking outside of yogurt-based dishes. Jewish delis and any kosher restaurant serving meat, since kosher law separates meat and dairy entirely — which makes a kosher meat restaurant one of the most reliably dairy-free rooms you can walk into."],
+      ["Harder", "French, northern Italian, and most American fine dining, all of which are built on butter and cream. Indian, where ghee, paneer, cream and yogurt run through much of the northern menu — though South Indian food is far easier. Bakeries and most desserts."],
     ],
     tool:
       "Setting dairy-free, lactose or milk as a dietary term makes Savor Scout read menus and reviews for it, and because dairy tends to be discussed in reviews — people mention accommodating kitchens and dairy-free options by name — the review channel does a lot of the work here.",
@@ -168,7 +168,7 @@ module.exports = [
     desc:
       "Egg turns up in far more than breakfast. Where it hides on restaurant menus, what to ask, and which cuisines are easier.",
     lede:
-      "Egg is a binder, a glaze, an emulsifier and a wash, which means it appears throughout a menu in dishes that contain nothing recognisable as an egg.",
+      "Egg is a binder, a glaze, an emulsifier and a wash, which means it appears throughout a menu in dishes that contain nothing recognizable as an egg.",
     wrong: [
       "The binder problem is the biggest one: egg holds together meatballs, burgers, crab cakes, falafel at some places, fish cakes and most breaded coatings. Anything crumbed has almost certainly been through an egg wash before it hit the breadcrumbs.",
       "Then the emulsifiers. Mayonnaise, aioli, hollandaise, béarnaise, Caesar dressing and a great many creamy dressings are egg-based. So is fresh pasta, most of the time. So are meringue, custard, ice cream, mousse and a large share of the dessert menu.",
@@ -201,11 +201,11 @@ module.exports = [
     h1: "Eating out with a sesame allergy",
     title: "Eating Out With a Sesame Allergy — What to Look For",
     desc:
-      "Sesame is now a major labelled allergen and it is in more restaurant food than most people realise. Where it hides and how to ask.",
+      "Sesame is now a major labeled allergen and it is in more restaurant food than most people realize. Where it hides and how to ask.",
     lede:
-      "Sesame became the ninth major allergen required to be labelled on packaged food in the United States in 2023, which changed the grocery aisle and changed almost nothing about restaurants, where labelling rules do not apply the same way.",
+      "Sesame became the ninth major allergen required to be labeled on packaged food in the United States in 2023, which changed the grocery aisle and changed almost nothing about restaurants, where labeling rules do not apply the same way.",
     wrong: [
-      "Tahini is ground sesame, which puts sesame at the centre of hummus, baba ganoush, halva and most Levantine sauces — including the sauce on a shawarma or falafel wrap that appears to be yoghurt. This is the largest single source and it is frequently not described as sesame anywhere.",
+      "Tahini is ground sesame, which puts sesame at the center of hummus, baba ganoush, halva and most Levantine sauces — including the sauce on a shawarma or falafel wrap that appears to be yogurt. This is the largest single source and it is frequently not described as sesame anywhere.",
       "Sesame oil is a finishing oil across Chinese, Korean and Japanese cooking, added at the end for aroma rather than used for frying. That means it is in dressings, marinades, dipping sauces and noodle dishes without appearing in any ingredient description. Gomashio, furikake and many Korean banchan are sesame-based.",
       "Then the visible-but-overlooked: burger buns, bagels, breadsticks, crackers, and the seed mixes on bread baskets. A sesame seed bun is obvious; sesame in a spice blend like za'atar or dukkah is not.",
     ],
@@ -277,7 +277,7 @@ module.exports = [
     wrong: [
       "The structural problem is the menu built around a central protein. When a kitchen designs every dish around a piece of meat, the vegetarian item is whatever is left once it has been removed, and it is usually a pasta or a risotto that has been on the menu unchanged for years. Nothing in a rating will tell you this.",
       "The hidden animal products are the other half. Chicken stock in soups, risotto and rice. Anchovy in Caesar dressing, Worcestershire sauce and puttanesca. Rennet in many traditional cheeses, including Parmigiano-Reggiano, which matters to some vegetarians and not others. Gelatin in desserts. Lard in refried beans and pastry. Fish sauce across Southeast Asian cooking.",
-      "The fix is the same as for vegans: look for the traditions where vegetables are the main event. India has the largest vegetarian food culture on earth. The Levantine mezze tradition, Sichuan and Cantonese vegetable cooking, southern Italian cooking and Ethiopian fasting food all qualify, and none of them will hand you a sad plate of grilled courgette.",
+      "The fix is the same as for vegans: look for the traditions where vegetables are the main event. India has the largest vegetarian food culture on earth. The Levantine mezze tradition, Sichuan and Cantonese vegetable cooking, southern Italian cooking and Ethiopian fasting food all qualify, and none of them will hand you a sad plate of grilled zucchini.",
     ],
     ask: [
       ["Ask whether the soup is vegetarian, not whether it has meat in it", "Different questions, and only the first one covers stock."],
@@ -347,7 +347,7 @@ module.exports = [
     wrong: [
       "The main thing to know is that kosher supervision is specific and documented. A restaurant under supervision displays a hechsher from a certifying agency, and which agency it is matters to many people. Style is not supervision: a delicatessen serving pastrami and matzo ball soup may be kosher-style and entirely unsupervised, and the menu will look identical.",
       "The meat and dairy separation is the structural feature that shapes the menu. A kosher meat restaurant serves no dairy at all — no butter, no cheese, no cream — which is why it is also one of the most reliably dairy-free environments available to anyone avoiding milk for other reasons. A dairy restaurant serves no meat, which usually makes it vegetarian or pescatarian by construction.",
-      "Hours are the practical wrinkle. Supervised restaurants close before sundown on Friday and reopen after nightfall on Saturday, and close entirely for major festivals. Checking this before travelling is worth doing, because listings are frequently wrong about it.",
+      "Hours are the practical wrinkle. Supervised restaurants close before sundown on Friday and reopen after nightfall on Saturday, and close entirely for major festivals. Checking this before traveling is worth doing, because listings are frequently wrong about it.",
     ],
     ask: [
       ["Ask which agency certifies it", "The question that actually matters, and supervised restaurants answer it immediately."],
@@ -378,7 +378,7 @@ module.exports = [
     desc:
       "Eating out with IBS or on a low-FODMAP plan: where garlic and onion hide, what to ask, and which cuisines are structurally easier.",
     lede:
-      "The hard part of eating out on a low-FODMAP plan is that the two most common triggers — garlic and onion — are the base layer of almost every savoury kitchen in the world, and they are present long before anything reaches a menu description.",
+      "The hard part of eating out on a low-FODMAP plan is that the two most common triggers — garlic and onion — are the base layer of almost every savory kitchen in the world, and they are present long before anything reaches a menu description.",
     wrong: [
       "Garlic and onion are in the stock, the mirepoix, the sofrito, the marinade and the spice blend. A dish can contain no visible onion and still be built on it, which is why asking for a dish without onion frequently produces a plate that is no different. This is the single biggest practical obstacle and it is worth understanding before you order rather than after.",
       "The second issue is that low-FODMAP is quantity-dependent in a way allergies are not. Small amounts of many foods are tolerated where larger amounts are not, and tolerances are individual. That makes restaurant eating a matter of managing load across a meal rather than avoiding a list of ingredients outright.",
@@ -406,16 +406,16 @@ module.exports = [
 
   {
     s: "keto-and-low-carb",
-    qa: ["How do you eat keto or low-carb at a restaurant?", "Ask for it grilled with the sauce on the side, and swap the starch for a vegetable — almost always possible, rarely offered. The hidden carbohydrate is usually sugar in something savoury: marinades, dressings and anything glazed, sticky, crispy or teriyaki. Steakhouses, Korean barbecue, churrascarias and Greek or Levantine grills are the easy rooms."],
+    qa: ["How do you eat keto or low-carb at a restaurant?", "Ask for it grilled with the sauce on the side, and swap the starch for a vegetable — almost always possible, rarely offered. The hidden carbohydrate is usually sugar in something savory: marinades, dressings and anything glazed, sticky, crispy or teriyaki. Steakhouses, Korean barbecue, churrascarias and Greek or Levantine grills are the easy rooms."],
     n: "keto and low-carb",
     h1: "Eating out on keto or low-carb",
     title: "Eating Out on Keto or Low-Carb — What to Order",
     desc:
       "How to eat out low-carb without ordering a sad plate of lettuce: the cuisines that work, the hidden sugar, and what to ask.",
     lede:
-      "Eating low-carb in restaurants is mostly easy and occasionally sabotaged, and the sabotage is nearly always sugar in something savoury rather than an obvious carbohydrate you could see coming.",
+      "Eating low-carb in restaurants is mostly easy and occasionally sabotaged, and the sabotage is nearly always sugar in something savory rather than an obvious carbohydrate you could see coming.",
     wrong: [
-      "Sugar is a standard seasoning in far more savoury cooking than people expect. Barbecue sauce, teriyaki, most Thai dishes, sweet and sour anything, ketchup-based sauces, many marinades, balsamic glazes and a great deal of salad dressing all carry meaningful sugar. A sauced dish is where the carbohydrate goes when there is no bread on the plate.",
+      "Sugar is a standard seasoning in far more savory cooking than people expect. Barbecue sauce, teriyaki, most Thai dishes, sweet and sour anything, ketchup-based sauces, many marinades, balsamic glazes and a great deal of salad dressing all carry meaningful sugar. A sauced dish is where the carbohydrate goes when there is no bread on the plate.",
       "The second source is the thickener. Sauces and gravies are thickened with flour or cornstarch, breading adds more than people estimate, and battered anything is substantially carbohydrate by weight.",
       "The third thing worth knowing is that restaurant portions of protein and fat are generous while portions of vegetables often are not, so the practical move is usually to order a protein plainly and add a vegetable side rather than to look for a dish that happens to fit."
     ],
@@ -427,7 +427,7 @@ module.exports = [
       ["Ask about the marinade for grilled meat", "The usual hidden sugar source at barbecue and Asian restaurants."],
     ],
     cuisines: [
-      ["Easy", "Steakhouses and grills. Korean barbecue, where meat is cooked plainly at the table — watch the marinated cuts. Brazilian churrascaria. Greek and Levantine grills, where the meat, salads and yoghurt dishes are all straightforwardly low-carb. Japanese sashimi. Most seafood restaurants."],
+      ["Easy", "Steakhouses and grills. Korean barbecue, where meat is cooked plainly at the table — watch the marinated cuts. Brazilian churrascaria. Greek and Levantine grills, where the meat, salads and yogurt dishes are all straightforwardly low-carb. Japanese sashimi. Most seafood restaurants."],
       ["Harder", "Anywhere built on a starch — Italian, Mexican outside of fajitas and grilled plates, most Chinese, most Indian, sandwich shops, and barbecue with sweet sauce, where the meat is fine and the sauce is not."],
     ],
     tool:

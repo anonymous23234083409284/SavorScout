@@ -46,6 +46,7 @@ const {
 } = require("./lib/page");
 const STATES = require("./data/states");
 const { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, sourceNote } = require("./lib/nearby");
+const { whereHtml } = require("./lib/map");
 const { GROUP_ENABLED } = require("./lib/features");
 const NICHE = require("./lib/niche");
 const { PRIORITY, isPriority, preferSearched, askedQa } = require("./lib/search");
@@ -90,7 +91,7 @@ function dataDesc(c, sc, town, shown, dataFirst = false) {
     : " Get a free pick for your craving.";
   if (n < 12) {
     const head = `Only ${sc.n} ${sc.n === 1 ? "place" : "places"} to eat right by ${who}`;
-    const more = town ? `; ${town.c}, ${town.miles} miles away, has far more.` : ".";
+    const more = town ? `; ${town.c}, ${town.miles === 1 ? "a mile" : `${town.miles} miles`} away, has far more.` : ".";
     return [`${head}${more}${close}`, `${head}${more}`, `${head}.`].find((d) => d.length <= 160);
   }
   const top = leaders(sc.top, 3).map((t) => inline(t[0], t[1]));
@@ -425,7 +426,7 @@ function page(c) {
      searcher using them can be matched to it. */
   const otherNames = (c.al || []).filter((s) => s && s !== c.n);
 
-  const qa = faq({ name: shortName, near: `near ${shortName}`, sc: sc0, spots,
+  const qa = faq({ name: shortName, near: `near ${shortName}`, near2: "near campus", sc: sc0, spots,
     extra: askedQa(pagePath, { near: `near ${shortName}`, sc: sc0 }) });
   const list = spotsLd(dir ? dir.rows : spots, `Places to eat near ${c.n}`);
 
@@ -441,7 +442,11 @@ ${dir ? directoryHtml(dir, {
   appLink,
   ctaText: `Ask Savor Scout near ${shortName}`,
 })}
-${sceneHtml(sceneFor(`campus/${c.s}`), { where: shortName, around: `around ${shortName}`, isCampus: true })}
+${sceneHtml(sceneFor(`campus/${c.s}`), { where: "campus", around: "around campus", isCampus: true })
+  /* The map and its words open the scene section: where the listed places
+     are, drawn from their own coordinates (lib/map.js). */
+  .replace(/(<h2>[\s\S]*?<\/h2>)/, (h) => `${h}${dir ? whereHtml(c, dir.rows, { from: "campus", label: "Campus",
+    streets: (sc0 && sc0.st) || [], title: `Map of the ${dir.rows.length} places to eat closest to ${c.n}` }) : ""}`)}
 ${compareHtml("campus", c.s, shortName, STATES[c.r] || c.r)}
 ${cravingsHtml(sc0, `near ${shortName}`)}
 ${NICHE.campusLinksHtml(c)}

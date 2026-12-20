@@ -120,7 +120,7 @@ function sceneHtml(sc, { where, around, isCampus, drive }) {
         within ${radius} ${sc.st.length === 1 ? "is" : "are"} ${listSentence(sc.st.map(([st, n]) => `${esc(st)} (${fmt(n)})`))}.
       </p>` : ""}${hi}
 ${sc.top.length ? `
-      <p class="pills-label">Every type of food listed within ${radius}, most first:</p>
+      <p class="pills-label">${sc.top.length >= 10 ? `The ${sc.top.length} most common types` : "The types"} within ${radius}, with how many of each:</p>
       <p class="pills">
         ${sc.top.map((t) => pill(t[0], t[1], t[2])).join("\n        ")}
       </p>` : ""}`;
@@ -140,7 +140,10 @@ const tagText = (t) => (/^(Tex-Mex|Cajun|Latin|Pan-Asian|Middle Eastern|Southern
    "places to eat ..." ("near RPI", "in central Waco"). Every answer is built
    from the same numbers shown above it, so the FAQ can never disagree with the
    page. Returns { html, ld } or null when there is nothing to answer with. */
-function faq({ name, near, sc, spots, extra = [] }) {
+/* `near2` asks the later questions ("near campus", "in Waco") once the first
+   has named the place in full: four questions each spelling out "Appalachian
+   State University" read as a page repeating its subject, not answering it. */
+function faq({ name, near, near2 = near, sc, spots, extra = [] }) {
   const qa = [];
   if (spots && spots.length) {
     qa.push([`What restaurants are ${near}?`,
@@ -149,7 +152,7 @@ function faq({ name, near, sc, spots, extra = [] }) {
   }
   if (sc) {
     const radius = `${sc.r} ${sc.r === 1 ? "mile" : "miles"}`;
-    qa.push([`How many places to eat are ${near}?`,
+    qa.push([`How many places to eat are ${qa.length ? near2 : near}?`,
       `Open map listings put ${fmt(sc.n)} places to eat within ${radius}` +
       `${sc.w ? `, ${fmt(sc.w)} of them within a ten-minute walk` : ""}` +
       `${sc.n3 > sc.n && sc.r < 3 ? `, and ${fmt(sc.n3)} within 3 miles` : ""}. About ${sc.loc}% are independent rather than chains; ` +
@@ -157,13 +160,13 @@ function faq({ name, near, sc, spots, extra = [] }) {
       `${count(sc.ff, "is a fast-food counter", "are fast-food counters")}.`]);
     if (sc.st && sc.st.length) {
       const streets = sc.st.map(([st, n]) => `${st} (${fmt(n)} ${n === 1 ? "place" : "places"})`);
-      qa.push([`Where is the food ${near}?`,
+      qa.push([`Where is the food ${near2}?`,
         `The busiest ${streets.length === 1 ? "street is" : "streets are"} ${listSentence(streets)}.`]);
     }
     const top = leaders(sc.top, 4);
     if (top.length) {
-      qa.push([`What kind of food is ${near}?`,
-        `The most common types are ${listSentence(top.map((t) => `${inline(t[0], t[1])} (${fmt(t[2])})`))}.` +
+      qa.push([`What kind of food is ${near2}?`,
+        `The most common ${top.length === 1 ? "type is" : "types are"} ${listSentence(top.map((t) => `${inline(t[0], t[1])} (${fmt(t[2])})`))}.` +
         (sc.hi.length ? ` Unusually common compared with the rest of the country: ${listSentence(sc.hi.map((h) => inline(h[0], h[1])))}.` : "")]);
     }
   }
@@ -274,8 +277,8 @@ function compareHtml(kind, slug, name, stateName) {
   const noun = kind === "campus" ? "campuses" : "cities";
   const inState = pool.filter((x) => x.st === me.st);
   const rows = [];
-  const walkFrom = kind === "campus" ? "" : " of the centre";
-  rows.push([`#${rankOf(pool, me.w)}`, `of the ${fmt(pool.length)} ${noun} we count for places to eat within a ten-minute walk${walkFrom}: ${fmt(me.w)}, against ${fmt(MED[kind].w)} for the typical one`]);
+  const walkFrom = kind === "campus" ? "" : " of the center";
+  rows.push([`#${rankOf(pool, me.w)}`, `of the ${fmt(pool.length)} ${noun} we count for places to eat within a ten-minute walk${walkFrom}: ${fmt(me.w)}, ${me.w === MED[kind].w ? "exactly the typical count" : `against ${fmt(MED[kind].w)} for the typical one`}`]);
   if (inState.length >= 3) rows.push([`#${rankOf(inState, me.w)}`, `of ${inState.length} in ${stateName} by the same count`]);
   rows.push([`${me.loc}%`, `independent rather than chains${me.loc > MED[kind].loc ? ", more than" : me.loc < MED[kind].loc ? ", less than" : ", the same as"} the typical ${kind === "campus" ? "campus" : "city"} (${MED[kind].loc}%)`]);
   /* The nearest place that beats it on the walk count, for anyone choosing
@@ -415,7 +418,7 @@ function cityCampusesHtml(city) {
   return `
       <h2>Campuses in and near ${esc(city.c)}</h2>
       <ul class="cards">
-        ${near.map((o) => campusCard(o, `${o.miles < 1 ? "in town" : `${o.miles} miles`}${walkNote(o.s)}`)).join("\n        ")}
+        ${near.map((o) => campusCard(o, `${o.miles < 1 ? "in town" : o.miles === 1 ? "1 mile" : `${o.miles} miles`}${walkNote(o.s)}`)).join("\n        ")}
       </ul>`;
 }
 

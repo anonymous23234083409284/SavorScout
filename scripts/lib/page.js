@@ -189,6 +189,20 @@ const STYLE = `
   .ss-static .stat b{display:block;font-size:clamp(24px,4.4vw,32px);line-height:1.05;color:var(--ink);letter-spacing:-.02em;
     font-variant-numeric:tabular-nums}
   .ss-static .stat span{display:block;font-size:13px;line-height:1.35;color:var(--mid);margin-top:5px}
+  .ss-static .map{margin:4px 0 18px}
+  .ss-static .map svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:18px;
+    border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,rgba(255,95,31,.07),rgba(255,255,255,.015) 72%)}
+  .map .rg{fill:none;stroke:rgba(253,248,242,.14);stroke-dasharray:2 3}
+  .map .rl{fill:var(--mid);font:500 7.5px 'IBM Plex Mono',ui-monospace,monospace;text-anchor:middle}
+  .map .d1,.map .d2,.map .d3{fill:none;stroke-linecap:round;stroke-width:5.2}
+  .map .d1{stroke:#ffc857}.map .d2{stroke:#ff5f1f}.map .d3{stroke:#ff2e88;opacity:.75}
+  .map .ctr{fill:var(--ink)}
+  .map .cl{fill:var(--ink);font:600 8.5px 'Space Grotesk',system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#07050b;stroke-width:3px}
+  .map .st{fill:var(--ink);font:600 9px 'Space Grotesk',system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#07050b;stroke-width:3.2px}
+  .map .nn{fill:var(--soft);font:600 8px 'IBM Plex Mono',ui-monospace,monospace}
+  .ss-static .map figcaption{text-align:center;font-size:13.5px;line-height:1.7;color:var(--soft);margin-top:8px}
+  .ss-static .map .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 10px;vertical-align:baseline}
+  .ss-static .map .k1{background:#ffc857}.ss-static .map .k2{background:#ff5f1f}.ss-static .map .k3{background:#ff2e88}
   .ss-static .spots{list-style:none;padding:0;margin:0 0 14px}
   .ss-static .spots li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
   .ss-static .spots li:first-child{padding-top:2px}
@@ -433,6 +447,7 @@ const KICKERS = [
   [/^\/diet\//, "Dietary guide"],
   [/^\/type\/$/, "Food personalities"],
   [/^\/type\//, "Food personality"],
+  [/^\/about\/$/, "About"],
   [/^\/about\//, "About the data"],
 ];
 const NAV = [["/campus/", "Campuses"], ["/rankings/", "Rankings"], ["/eat/", "Cities"], ["/food/", "Food"], ["/what-to-eat/", "What to eat"], ["/diet/", "Diets"]];
@@ -466,7 +481,7 @@ function footer() {
     <nav class="ss-foot__nav" aria-label="Site">
       <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">College food rankings</a><a href="/eat/">Cities</a><a href="/near/">Stadiums, theme parks &amp; more</a><a href="/food/">Food guides</a></div>
       <div><p>Decide</p><a href="/what-to-eat/">What to eat when&hellip;</a><a href="/diet/">Dietary guides</a><a href="/type/">Food personalities</a></div>
-      <div><p>Savor Scout</p><a href="/">Find a place to eat</a><a href="/about/data">Where our data comes from</a></div>
+      <div><p>Savor Scout</p><a href="/">Find a place to eat</a><a href="/about/">About Savor Scout</a><a href="/about/data">Where our data comes from</a><a href="/data/">Open dataset</a></div>
     </nav>
   </div>
   <div class="ss-foot__base">
@@ -509,7 +524,7 @@ function shareHtml(url, title) {
           <button type="button" class="ss-share__save" data-act="save">Save image</button>` : "";
   const emb = slug ? `
         <details class="ss-share__emb"><summary>Put this card on your site</summary>
-          <textarea readonly rows="4" onclick="this.select()">${snippet}</textarea></details>` : "";
+          <textarea readonly rows="4" aria-label="Embed code for this card" onclick="this.select()">${snippet}</textarea></details>` : "";
   const head = slug
     ? `<div><p class="ss-share__h">Food facts about this campus</p>
           <p class="ss-share__s">Things almost no other campus can say. Swipe through, pick one, post it to your story.</p></div>
@@ -613,15 +628,42 @@ function layout(body, { url, desc, title, share: withShare = true }) {
     toc.push([id, title]);
     return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim()}\n      </section>`;
   });
+  /* The menu names each section in a few words. The headings spell out the
+     page's subject ("The food scene around Appalachian State University"), and
+     the menu is printed twice (side column and phone chips), so copying the
+     headings put the name on the page three times per section: a page that
+     says its subject thirty times reads as stuffed, to people and to Google. */
+  const h1m = pre.match(/<h1>([\s\S]*?)<\/h1>/);
+  const subject = h1m ? textOf(h1m[1]).replace(/^.*?\b(?:near|in|around|at)\s+/i, "") : "";
+  const subjects = [...new Set([subject, subject.split(/\s+in\s+|\s*\(/)[0], subject.replace(/,\s*[A-Z]{2}$/, ""),
+    (subject.match(/\(([^)]+)\)/) || [])[1] || ""]
+    .map((s) => s.trim()).filter((s) => s.length > 2))].sort((a, b) => b.length - a.length);
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const tocLabel = (t) => {
+    let s = t
+      .replace(/^The (\d[\d,]*) (places to eat|[a-z -]+?) closest to .+$/i, "The $1 closest")
+      .replace(/^Every place to eat within (.+?) of .+$/i, "Every place within $1")
+      .replace(/^The food scene (?:around|in|near) .+$/i, "The food scene")
+      .replace(/^How .+ compares$/i, "How it compares")
+      .replace(/^Questions about .+$/i, "Questions")
+      .replace(/^Food guides for .+$/i, "Food guides")
+      .replace(/^More near .+$/i, "More nearby");
+    for (const sub of subjects) {
+      s = s.replace(new RegExp(`\\s+(?:closest to|close to|near|around|for|at|in|of|to|from)\\s+(?:central |downtown )?${reEsc(sub)}\\b`, "i"), "");
+    }
+    return s;
+  };
   const tocHtml = (cls) => (toc.length >= 3 ? `
       <nav class="ss-toc ${cls}" aria-label="On this page">
         <p class="ss-toc__h">On this page</p>
-        <ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ol>
+        <ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(tocLabel(t))}</a></li>`).join("")}</ol>
       </nav>` : "");
   const links = [...tail.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]);
   const endnav = links.length ? `\n      <nav class="ss-endnav" aria-label="More">\n        ${links.join("\n        ")}\n      </nav>` : "";
 
-  const share = url && withShare ? shareHtml(url, title || "") : "";
+  /* "Send them this page so everyone sees the same list" is for a page with a
+     list on it, not for the pages about the site itself. */
+  const share = url && withShare && !/\/about\//.test(url) ? shareHtml(url, title || "") : "";
   const main = laterForm && sections.length
     ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
     : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;
@@ -721,6 +763,9 @@ ${footer()}`);
 
   /* The marker meta stays: App.js reads it to leave a generated page's title
      alone, should the app ever be mounted on one again. */
+  /* The shell's robots tag allows large image previews; a noindexed page
+     gets its own value instead of a second, conflicting tag. */
+  if (isNoindexed(url)) html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, "");
   return html
     .replace("</head>",
       (isNoindexed(url) ? '<meta name="robots" content="noindex, follow">' : "") +

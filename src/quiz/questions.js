@@ -18,7 +18,7 @@
    3. THE SCENE HAS TO BE UNIVERSAL. A question about a specific chain or a
       regional dish is unanswerable for half the people who see it. Scenes are
       built from things that exist everywhere: a menu, a friend's suggestion,
-      a queue, a late train home.
+      a line, a late train home.
 
    `weight` marks the questions that discriminate hardest — usually the ones
    with a real cost attached. A question where the adventurous answer risks
@@ -28,7 +28,7 @@
 
 export const DIMENSIONS = {
   heat:      { key: "heat",      day: 1, label: "Heat",      emoji: "🌶️", high: "Heat seeker",  low: "Keeps it mild" },
-  sweet:     { key: "sweet",     day: 2, label: "Sweet",     emoji: "🍰", high: "Sweet tooth",  low: "Savoury to the end" },
+  sweet:     { key: "sweet",     day: 2, label: "Sweet",     emoji: "🍰", high: "Sweet tooth",  low: "Savory to the end" },
   value:     { key: "value",     day: 3, label: "Value",     emoji: "💸", high: "Hunts value",  low: "Pays for the room" },
   adventure: { key: "adventure", day: 4, label: "Adventure", emoji: "🧭", high: "Orders blind", low: "Orders the sure thing" },
   lateNight: { key: "lateNight", day: 5, label: "Late night",emoji: "🌙", high: "Night owl",    low: "Early table" },
@@ -53,7 +53,7 @@ export const QUESTIONS = {
     },
     {
       id: "heat_2",
-      scene: "There's a bottle of chilli oil on the table.",
+      scene: "There's a bottle of chili oil on the table.",
       q: "The food arrives already seasoned.",
       a: { text: "It's going on anyway. Everything's better with it.", emoji: "🌶️" },
       b: { text: "I'll taste it first — they seasoned it for a reason.", emoji: "🥄" },
@@ -61,7 +61,7 @@ export const QUESTIONS = {
     },
     {
       id: "heat_3",
-      scene: "A dish on the menu has a little chilli symbol next to it.",
+      scene: "A dish on the menu has a little chili symbol next to it.",
       q: "It's the thing you were going to order anyway.",
       a: { text: "Good. That's a recommendation, not a warning.", emoji: "😈" },
       b: { text: "I'll ask how hot it actually is before I commit.", emoji: "🤔" },
@@ -106,7 +106,7 @@ export const QUESTIONS = {
       id: "sweet_3",
       scene: "The sauce on your main is a bit sweet.",
       q: "Glaze, honey, something fruity.",
-      a: { text: "Perfect. Sweet and savoury together is the best part.", emoji: "🍯" },
+      a: { text: "Perfect. Sweet and savory together is the best part.", emoji: "🍯" },
       b: { text: "Slightly too much. I'd rather it leaned salty.", emoji: "🧂" },
       weight: 1,
     },
@@ -121,7 +121,7 @@ export const QUESTIONS = {
     {
       id: "sweet_5",
       scene: "A place is famous for exactly one thing: its dessert.",
-      q: "The savoury food is fine. Not special.",
+      q: "The savory food is fine. Not special.",
       a: { text: "Worth the trip on its own. I'd go just for that.", emoji: "🎂" },
       b: { text: "Then I'd rather eat somewhere the food is the point.", emoji: "🍽️" },
       weight: 2,
@@ -139,7 +139,7 @@ export const QUESTIONS = {
     },
     {
       id: "value_2",
-      scene: "Plastic chairs, paper plates, a queue out the door.",
+      scene: "Plastic chairs, paper plates, a line out the door.",
       q: "The food smells incredible.",
       a: { text: "This is exactly where I want to eat.", emoji: "🪑" },
       b: { text: "I'd rather sit down properly for the same money.", emoji: "🍷" },
@@ -163,7 +163,7 @@ export const QUESTIONS = {
     },
     {
       id: "value_5",
-      scene: "A takeaway counter with no seating and a handwritten menu.",
+      scene: "A takeout counter with no seating and a handwritten menu.",
       q: "You've got nowhere to be.",
       a: { text: "Perfect. The best food usually looks like this.", emoji: "📝" },
       b: { text: "I'd like somewhere to actually sit and eat it.", emoji: "🪟" },
@@ -191,7 +191,7 @@ export const QUESTIONS = {
     {
       id: "adventure_3",
       scene: "A cuisine you've genuinely never eaten opens nearby.",
-      q: "You don't recognise a single dish.",
+      q: "You don't recognize a single dish.",
       a: { text: "Booking it this week.", emoji: "🧭" },
       b: { text: "I'll wait until someone I trust says it's good.", emoji: "⏳" },
       weight: 1,

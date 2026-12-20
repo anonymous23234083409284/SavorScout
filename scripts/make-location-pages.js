@@ -45,6 +45,7 @@ const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-citie
   .filter((c) => !isParked(`/eat/${c.s}`));
 const STATES = require("./data/states");
 const { spotsLd, cityDirectoryFor, directoryHtml } = require("./lib/nearby");
+const { whereHtml } = require("./lib/map");
 /* Cities with a map on /embed/ (city-places.json, from fetch-nearby-places.py). */
 const EMBEDDABLE = new Set(Object.keys(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "data", "city-places.json"), "utf8")).pages));
 const { GROUP_ENABLED } = require("./lib/features");
@@ -52,6 +53,52 @@ const { sceneFor, sceneHtml, cityCampusesHtml, ranksHtml, faq, withFaq, cravings
   listSentence } = require("./lib/scene");
 const { CAMPUSES, BY_STATE: CAMPUS_BY_STATE } = require("./lib/campuses");
 const { isPriority, askedQa } = require("./lib/search");
+
+/* Stadiums, airports and the rest near each city (Dec 20, 2026). Every venue
+   page already links to its city's page; this is the way back, so a venue is
+   not reachable only from its hub. A city lists the venues within 25 miles,
+   nearest first (up to 8), plus any venue farther out whose own page names
+   this city as its city guide. The city a venue names is the one
+   make-near-pages.js picks: its own town's page, or else the nearest. */
+const VENUE_LABEL = { stadium: "NFL stadium", ballpark: "Ballpark", arena: "Arena", airport: "Airport", hospital: "Hospital",
+  themepark: "Theme park", convention: "Convention center", attraction: "Landmark", zoo: "Zoo", aquarium: "Aquarium",
+  mall: "Mall", museum: "Museum", natpark: "Park or monument", station: "Train station", cruiseport: "Cruise port",
+  college: "College stadium", concert: "Concert venue or theater", casino: "Casino resort", racetrack: "Race track",
+  collegearena: "College arena", ski: "Ski resort", fairground: "Fairgrounds", soccer: "Soccer stadium",
+  minorballpark: "Minor league ballpark", springtraining: "Spring training ballpark",
+  hockeyarena: "Minor league hockey arena", garden: "Botanical garden" };
+const LIVE_VENUES = require("./data/near-points.json").filter((v) => !isParked(`/near/${v.s}`));
+const ALL_CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
+const mi2 = (a, b) => {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.sqrt(h));
+};
+const townKey = (name, st) => `${name.toLowerCase().replace(/\./g, "").replace(/^saint /, "st ")}|${st}`;
+const CITY_BY_TOWN = new Map(ALL_CITIES.map((x) => [townKey(x.c, x.r), x]));
+const VENUE_CITY = new Map(LIVE_VENUES.map((v) => {
+  const own = CITY_BY_TOWN.get(townKey(v.c, v.r));
+  if (own) return [v.s, own.s];
+  let best = null, bestD = Infinity;
+  for (const o of ALL_CITIES) { const d = mi2(v, o); if (d < bestD) { best = o; bestD = d; } }
+  return [v.s, best && best.s];
+}));
+const venueName = (v) => (v.k === "airport" && v.code
+  ? (v.short && v.short[0] && v.short[0] !== v.code ? `${v.short[0]} (${v.code})` : v.code)
+  : (v.short && v.short[0]) || v.n);
+function cityVenuesHtml(city) {
+  const all = LIVE_VENUES.map((v) => ({ v, d: Math.round(mi2(city, v) * 10) / 10 }));
+  const near = all.filter((x) => x.d <= 25).sort((a, b) => a.d - b.d || a.v.n.localeCompare(b.v.n)).slice(0, 8);
+  const farOwn = all.filter((x) => x.d > 25 && VENUE_CITY.get(x.v.s) === city.s).sort((a, b) => a.d - b.d);
+  const list = [...near, ...farOwn];
+  if (!list.length) return "";
+  return `
+      <h2>Stadiums, airports and more near ${esc(city.c)}</h2>
+      <ul class="cards">
+        ${list.map(({ v, d }) => `<li class="card"><a href="/near/${v.s}">Restaurants near ${esc(venueName(v))}</a>` +
+          `<span class="meta">${esc(VENUE_LABEL[v.k] || "Venue")} · ${esc(v.c)}, ${esc(v.r)} · ${d < 1 ? "in town" : d === 1 ? "1 mile" : `${d} miles`}</span></li>`).join("\n        ")}
+      </ul>`;
+}
 
 /* Hand-written food identity for the 50 largest cities.
  *
@@ -277,7 +324,7 @@ function page(shell, city) {
   const nearby = rows.length ? rows.filter((p) => !p.chain).slice(0, 5) : null;
 
   const title = cityTitle(place, sc) || fitTitle([
-    `Where to Eat in ${place}: Places to Eat Near the Centre`,
+    `Where to Eat in ${place}: Places to Eat Near the Center`,
     `Where to Eat in ${place} | Savor Scout`,
     `Where to Eat in ${place}`,
   ]);
@@ -304,14 +351,14 @@ function page(shell, city) {
      URL that resolves to the homepage instead of on a page that could rank. */
   const nearLinks = near
     .map((n) => { const o = sceneFor(`eat/${n.s}`);
-      return `<li><a href="/eat/${n.s}">${esc(n.c)}, ${esc(n.r)}</a> — about ${n.miles} miles away` +
-        `${o ? ` · ${fmt(o.n)} places to eat within ${o.r} ${o.r === 1 ? "mile" : "miles"} of its centre` : ""}</li>`; })
+      return `<li><a href="/eat/${n.s}">${esc(n.c)}, ${esc(n.r)}</a> — about ${n.miles === 1 ? "a mile" : `${n.miles} miles`} away` +
+        `${o ? ` · ${fmt(o.n)} places to eat within ${o.r} ${o.r === 1 ? "mile" : "miles"} of its center` : ""}</li>`; })
     .join("\n        ");
 
   const m = METRO.get(slug);
 
   const spots = dir ? directoryHtml(dir, {
-    who: `central ${name}`, from: `the centre of ${name}`, appLink: app, ctaText: `Ask Savor Scout in ${name}`,
+    who: `central ${name}`, from: `the center of ${name}`, appLink: app, ctaText: `Ask Savor Scout in ${name}`,
     bands: CITY_BANDS, embed: EMBEDDABLE.has(slug) ? `eat/${slug}` : null,
   }) : "";
   const list = rows.length ? spotsLd(rows, `Places to eat in ${place}`) : null;
@@ -331,7 +378,7 @@ ${m.dishes.map(([n, t]) => `        <li><strong>${esc(n)}</strong> — ${esc(t)}
 ${m.areas.map(([n, t]) => `        <li><strong>${esc(n)}</strong> — ${esc(t)}</li>`).join("\n")}
       </ul>
       <p class="note">
-        Neighbourhoods and regional dishes, not restaurant recommendations: the listings on this page
+        Neighborhoods and regional dishes, not restaurant recommendations: the listings on this page
         are unranked, and we have not eaten our way around ${esc(name)}.
       </p>
 
@@ -343,10 +390,12 @@ ${m.areas.map(([n, t]) => `        <li><strong>${esc(n)}</strong> — ${esc(t)}<
 
   const body = `      ${crumbHtml(trail)}
       <h1>Where to eat in ${esc(place)}</h1>
-      <p class="lede">${esc(name)}, population about ${fmt(pop)}${sc ? `: ${fmt(sc.n)} places to eat listed within ${sc.r} ${sc.r === 1 ? "mile" : "miles"} of the centre, ${sc.w ? `${fmt(sc.w)} of them within a ten-minute walk of it` : "none of them within a ten-minute walk of it"}` : ""}.</p>
+      <p class="lede">${esc(name)}, population about ${fmt(pop)}${sc ? `: ${fmt(sc.n)} places to eat listed within ${sc.r} ${sc.r === 1 ? "mile" : "miles"} of the center, ${sc.w ? `${fmt(sc.w)} of them within a ten-minute walk of it` : "none of them within a ten-minute walk of it"}` : ""}.</p>
       <p><a class="cta" href="${app}">Find somewhere to eat in ${esc(name)} &rarr;</a></p>
 ${spots}
-${sceneHtml(sceneFor(`eat/${slug}`), { where: `central ${name}`, around: `in ${name}`, isCampus: false })}
+${sceneHtml(sceneFor(`eat/${slug}`), { where: `central ${name}`, around: `in ${name}`, isCampus: false })
+  .replace(/(<h2>[\s\S]*?<\/h2>)/, (h) => `${h}${rows.length ? whereHtml(city, rows, { from: "the center", label: "Center",
+    streets: (sc && sc.st) || [], title: `Map of the ${rows.length} places to eat closest to the center of ${name}` }) : ""}`)}
 ${compareHtml("eat", slug, name, STATES[region] || region)}
 ${cravingsHtml(sceneFor(`eat/${slug}`), `in ${name}`)}
 ${ranksHtml("city", slug, name)}
@@ -374,6 +423,7 @@ ${qa ? qa.html : ""}
       <p><a href="/eat/${region.toLowerCase()}">All ${BY_STATE[region].length}
          ${esc(STATES[region] || region)} cities &rarr;</a></p>
 ${cityCampusesHtml(city)}
+${cityVenuesHtml(city)}
       <hr>
       <p><a href="/eat/">All cities</a> &middot; <a href="/food/">Food guides</a> &middot; <a href="/campus/">Campuses</a> &middot; <a href="/">Savor Scout home</a></p>`;
 

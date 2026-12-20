@@ -175,7 +175,12 @@ ${others.map((p) => `        <li><a href="/rankings/${p.g.s}">${esc(question(p.g
         author: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
         publisher: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
         mainEntityOfPage: url,
-        isBasedOn: { "@type": "Dataset", name: "Overture Maps places", url: "https://overturemaps.org/" },
+        isBasedOn: { "@type": "Dataset", name: "Overture Maps places", url: "https://overturemaps.org/",
+          /* A Dataset node Google reads as one: it asks for a description, a
+             license and a creator even on a reference. */
+          description: "Open map data of places, restaurants and cafés among them, published by the Overture Maps Foundation.",
+          license: "https://cdla.dev/permissive-2-0/",
+          creator: { "@type": "Organization", name: "Overture Maps Foundation", url: "https://overturemaps.org/" } },
       },
       {
         "@type": "ItemList",

@@ -33,6 +33,7 @@ const path = require("path");
 const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth, isParked } = require("./lib/page");
 const STATES = require("./data/states");
 const { spotsLd, directoryHtml } = require("./lib/nearby");
+const { whereHtml } = require("./lib/map");
 const { sceneHtml, faq, withFaq, cravingsHtml } = require("./lib/scene");
 const { CAMPUSES } = require("./lib/campuses");
 
@@ -240,10 +241,23 @@ function directory(page) {
   };
 }
 
-/* "the hospital" reads wrong for a clinic or a cancer center. */
+/* "the hospital" reads wrong for a clinic or a cancer center. A park or a
+   landmark is whatever its name says it is: "Camden Hills State Park" is the
+   park, "Chelsea Market" the market, "Times Square" the square. A name that
+   does not say ("Lava Hot Springs", a town) is used whole. Without this a
+   landmark's page named it 19 times in 800 words. */
+const LANDMARK_NOUN = new Set(["park", "market", "marketplace", "square", "beach", "pier", "monument", "memorial",
+  "wharf", "boardwalk", "plaza", "falls", "canyon", "lake", "forest", "island", "bridge", "garden", "gardens",
+  "museum", "village", "seashore", "lakeshore", "preserve", "battlefield", "dam", "caverns", "caves", "tower",
+  "lighthouse", "arch", "harbor", "harbour", "landing", "fountain", "cathedral", "capitol", "observatory", "street",
+  "building", "hall", "palace", "site", "common", "quarter", "auditorium", "cove"]);
 function noun(v) {
   if (v.k === "hospital" && /Clinic|Medical Center|Cancer Center/.test(v.n)) return "the medical center";
-  if (v.k === "natpark" || v.k === "attraction") return (v.short && v.short[0]) || v.n;
+  if (v.k === "natpark" || v.k === "attraction") {
+    const last = v.n.trim().split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, "");
+    if (LANDMARK_NOUN.has(last)) return `the ${last === "harbour" ? "harbor" : last}`;
+    return (v.short && v.short[0]) || v.n;
+  }
   return `the ${KINDS[v.k].one}`;
 }
 
@@ -382,7 +396,7 @@ function compareVenue(v, who) {
   const medM = median(pool.map((x) => x.m)), medLoc = median(pool.map((x) => x.loc));
   const top = pool.slice().sort((a, b) => b.m - a.m)[0];
   const rows = [
-    [`#${1 + pool.filter((x) => x.m > me.m).length}`, `of the ${pool.length} ${kinds} on Savor Scout for places to eat ${what}: ${fmt(me.m)}, against ${fmt(medM)} for the typical one`],
+    [`#${1 + pool.filter((x) => x.m > me.m).length}`, `of the ${pool.length} ${kinds} on Savor Scout for places to eat ${what}: ${fmt(me.m)}, ${me.m === medM ? "exactly the typical count" : `against ${fmt(medM)} for the typical one`}`],
     [`${me.loc}%`, `independent rather than chains${me.loc > medLoc ? ", more than" : me.loc < medLoc ? ", less than" : ", the same as"} the typical one (${medLoc}%)`],
   ];
   const tail = top.v.s === v.s
@@ -463,11 +477,12 @@ function page(v) {
       ? [`<li><strong>Other names, current or former</strong> — ${(v.aka || []).filter((a) => a !== former).map(esc).join(", ")}</li>`] : []),
     `<li><strong>Measured from</strong> — ${air ? "the middle of the airport (its reference point among the runways)"
       : v.k === "themepark" ? (CASTLE[v.s] ? `${esc(CASTLE[v.s])}, in the middle of the park` : "the middle of the park")
-        : `${esc(v.n)}'s own map point`}</li>`,
+        : `${noun(v).startsWith("the ") ? noun(v) : esc(v.n)}'s own map point`}</li>`,
   ];
 
   const spots = (data.spots || []).filter((p) => !NOT_FOOD.test(p.n));
-  const qa = faq({ name: who, near: `near ${who}`, sc: air ? { ...sc, w: 0 } : sc, spots: spots.length ? spots : null });
+  const qa = faq({ name: who, near: `near ${who}`, near2: noun(v).startsWith("the ") ? `near ${noun(v)}` : `near ${who}`,
+    sc: air ? { ...sc, w: 0 } : sc, spots: spots.length ? spots : null });
   /* A list that keeps only a few places from inside the terminals, or the
      park's gates, says so. */
   const inner = dir.rows.filter((p) => Math.round(p.mi * 10) / 10 <= dir.split).length;
@@ -479,18 +494,25 @@ function page(v) {
         ${dir.rows.length - inner} closest beyond it: ${dir.rows.length} of the ${fmt(dir.n)} places within ${milesWord(dir.r)}.`,
   } : {};
   const list = spotsLd(dir.rows, `Places to eat near ${v.n}`);
+  /* Where distances are measured from, and how the page refers to the venue
+     once its name has been said: "the stadium", "the medical center". */
+  const mapFrom = air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park"
+    : v.k === "natpark" ? `${noun(v).startsWith("the ") ? noun(v) : who}'s map point` : noun(v);
+  const generic = noun(v).startsWith("the ");
 
   const body = `      ${crumbHtml(trail)}
       <h1>Restaurants near ${esc(v.n)}${v.code ? ` (${esc(v.code)})` : ""}${former ? ` (formerly ${esc(former)})` : ""}</h1>
       <p class="lede">${lede}</p>
       <p><a class="cta" href="${appLink}">Find somewhere to eat near ${esc(who)} &rarr;</a></p>
 ${directoryHtml(dir, {
-  who, from: air ? "the middle of the airport" : v.k === "themepark" ? "the middle of the park" : v.k === "natpark" ? `${who}'s map point` : noun(v),
+  who, from: mapFrom,
   appLink, ctaText: `Ask Savor Scout near ${who}`,
   bands: air ? AIR_BANDS : WIDE.has(v.k) ? parkBands(K.one) : walkBands(noun(v)), max: DATA.max,
   route: air ? "a drive" : WIDE.has(v.k) ? "a walk or drive" : "a walk", ...split, month: MONTH, embed: `near/${v.s}`,
 })}
-${sceneHtml(sc, { where: who, around: `around ${who}`, drive: air })}
+${sceneHtml(sc, { where: generic ? noun(v) : who, around: `around ${generic ? noun(v) : who}`, drive: air })
+  .replace(/(<h2>[\s\S]*?<\/h2>)/, (h) => `${h}${whereHtml(v, dir.rows, { from: mapFrom, label: K.label || "Here",
+    streets: sc.st || [], title: `Map of the ${dir.rows.length} places to eat closest to ${v.n}` })}`)}
 ${compareVenue(v, who)}
 ${cravingsHtml(sc, `near ${who}`)}
 

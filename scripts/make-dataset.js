@@ -152,7 +152,7 @@ const COUNT_COLS = [
   ["places_1_mile", (r) => r.m, "integer", "Places to eat within 1 mile."],
   ["places_3_miles", (r) => r.t, "integer", "Places to eat within 3 miles."],
   ["nearest_place_miles", (r) => r.near, "number", "Straight-line distance to the closest place to eat, in miles (blank if none within 3 miles)."],
-  ["pct_chain_1mi", (r) => r.chain, "number", "Share of places within 1 mile that are chains (a listed brand, or a name found 15+ times in the US), in percent. Blank if none."],
+  ["pct_chain_1mi", (r) => r.chain, "number", "Share of places within 1 mile that are chains (a name or brand found 15+ times in the US, other than a name many unrelated restaurants share), in percent. Blank if none."],
   ["fast_food_1mi", (r) => r.ff, "integer", "Fast-food places within 1 mile."],
   ["cafes_1mi", (r) => r.cafe, "integer", "Coffee shops and cafés within 1 mile."],
   ["food_types_1mi", (r) => r.kinds, "integer", "Distinct kinds of food (cuisines and formats such as pizza, sushi or bakery) within 1 mile."],
@@ -263,8 +263,13 @@ American Community Survey 5-year), which are public domain.
 - A count is of listed places. Map data misses some places and keeps some that
   have closed; Overture is among the most complete open sources, but treat any
   single count as an estimate, and differences of a few places as noise.
-- Chain: a place with a brand in the data, or whose name appears 15 or more
-  times across the US.
+- Chain: a place whose name, or brand in the data, appears 15 or more times
+  across the US. A name many unrelated restaurants share (China One, Golden
+  Dragon) is not a chain: their listings almost never give the same website.
+  Under a quarter of them giving the commonest one marks a shared name.
+- Duplicates: two listings of one name within about 350 feet, or at the same
+  street address, are counted once. Two sources can pin one door up to a few
+  miles apart; the pin kept is the one the data is surest of.
 
 ## Columns
 
@@ -403,7 +408,8 @@ ${top.map((r) => rankRow(r, maxH)).join("\n")}
       <h2>How it was counted</h2>
       <ul>
         <li><strong>Places</strong> are the restaurants, casual eateries, fast-food places and cafés in the Overture Maps places release ${esc(RELEASE)} (${esc(MONTH)}), with Overture's confidence score of 0.7 or more and not marked closed. Grocery stores, bars and caterers are not counted.</li>
-        <li><strong>Chains</strong> are places with a brand in the data, or whose name appears 15 or more times across the US.</li>
+        <li><strong>Chains</strong> are places whose name, or brand in the data, appears 15 or more times across the US. A name that many unrelated restaurants share, such as China One or Golden Dragon, is not a chain: their listings almost never give the same website.</li>
+        <li><strong>Duplicates</strong>: two listings of one name within about 350 feet, or at the same street address, are counted once, keeping the map pin the data is surest of.</li>
         <li><strong>Distances</strong> are straight lines from the campus point. Half a mile is about a 10-minute walk; a real walk is longer where streets don't run straight.</li>
         <li><strong>Campus points</strong> are the federal IPEDS coordinates, corrected by hand where that point sits off the main campus. Online-only schools and district offices are left out.</li>
         <li><strong>Limits:</strong> map data misses some places and keeps some that have closed. Treat one campus's count as an estimate and a difference of a few places as noise. Comparisons across hundreds of campuses are far sturdier than any single number.</li>
@@ -447,9 +453,20 @@ ${top.map((r) => rankRow(r, maxH)).join("\n")}
         temporalCoverage: RELEASE.slice(0, 7),
         variableMeasured: CAMPUS_COLS.slice(10, 19).map(([n, , , d]) => ({ "@type": "PropertyValue", name: n, description: d })),
         isBasedOn: [
-          { "@type": "Dataset", name: `Overture Maps places, release ${RELEASE}`, url: "https://overturemaps.org/", license: "https://cdla.dev/permissive-2-0/" },
-          { "@type": "Dataset", name: "County Business Patterns 2022", url: "https://www.census.gov/programs-surveys/cbp.html" },
-          { "@type": "Dataset", name: "IPEDS", url: "https://nces.ed.gov/ipeds/" },
+          /* Google reads each of these as a Dataset of its own and asks for a
+             description and a creator even on a reference. */
+          { "@type": "Dataset", name: `Overture Maps places, release ${RELEASE}`, url: "https://overturemaps.org/",
+            description: "Open map data of places, restaurants and cafes among them, published by the Overture Maps Foundation.",
+            license: "https://cdla.dev/permissive-2-0/",
+            creator: { "@type": "Organization", name: "Overture Maps Foundation", url: "https://overturemaps.org/" } },
+          { "@type": "Dataset", name: "County Business Patterns 2022", url: "https://www.census.gov/programs-surveys/cbp.html",
+            description: "Annual counts of business establishments by industry and county, from the US Census Bureau.",
+            license: "https://www.usa.gov/government-works",
+            creator: { "@type": "Organization", name: "US Census Bureau", url: "https://www.census.gov/" } },
+          { "@type": "Dataset", name: "IPEDS", url: "https://nces.ed.gov/ipeds/",
+            description: "The Integrated Postsecondary Education Data System: the US Department of Education's annual survey of colleges and universities.",
+            license: "https://www.usa.gov/government-works",
+            creator: { "@type": "Organization", name: "National Center for Education Statistics", url: "https://nces.ed.gov/" } },
         ],
         citation: CITE,
         distribution: [

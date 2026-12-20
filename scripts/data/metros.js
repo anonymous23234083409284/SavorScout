@@ -49,7 +49,7 @@ module.exports = [
     s: "los-angeles-ca",
     identity: [
       "Los Angeles is the best eating city in America and the hardest to eat well in, for the same reason: the good food is spread across five hundred square miles of strip malls, and nothing about a building's exterior tells you what is happening inside it.",
-      "The organising fact is immigration. LA has the largest Mexican, Korean, Thai, Armenian, Filipino and Iranian populations in the country, and in most cases those communities cook for themselves rather than for visitors. A strip mall in the San Gabriel Valley will have regional Chinese cooking that does not exist east of here.",
+      "The organizing fact is immigration. LA has the largest Mexican, Korean, Thai, Armenian, Filipino and Iranian populations in the country, and in most cases those communities cook for themselves rather than for visitors. A strip mall in the San Gabriel Valley will have regional Chinese cooking that does not exist east of here.",
     ],
     dishes: [
       ["Tacos", "Al pastor from a trompo, carne asada from a truck, and a salsa bar that means it. The single thing LA does better than anywhere else in the US."],
@@ -91,7 +91,7 @@ module.exports = [
     s: "houston-tx",
     identity: [
       "Houston is the most ethnically diverse large city in the United States, and its food shows it more directly than anywhere else — partly because it has no zoning, so a Vietnamese crawfish place, a Nigerian restaurant and a Texas barbecue joint can sit on the same block.",
-      "The city's signature invention is a collision: Viet-Cajun crawfish, created when Vietnamese immigrants took over Gulf Coast seafood traditions and added garlic butter, lemongrass and chilli. It exists elsewhere now, but it started here.",
+      "The city's signature invention is a collision: Viet-Cajun crawfish, created when Vietnamese immigrants took over Gulf Coast seafood traditions and added garlic butter, lemongrass and chili. It exists elsewhere now, but it started here.",
     ],
     dishes: [
       ["Viet-Cajun crawfish", "Boiled then tossed in garlic butter with lemongrass. Seasonal, messy, and genuinely a Houston creation."],
@@ -111,7 +111,7 @@ module.exports = [
     s: "philadelphia-pa",
     identity: [
       "Philadelphia is a sandwich city that spent forty years being known for its worst sandwich. The cheesesteak is fine — genuinely good when the meat is chopped properly and cooked on the same surface as the onions — but the roast pork with broccoli rabe and sharp provolone is the better one, and locals will tell you so unprompted.",
-      "It is also, per capita, one of the strongest independent restaurant cities in the country, helped by a long-standing BYOB culture that let small kitchens open without a liquor licence.",
+      "It is also, per capita, one of the strongest independent restaurant cities in the country, helped by a long-standing BYOB culture that let small kitchens open without a liquor license.",
     ],
     dishes: [
       ["Roast pork sandwich", "Long-roasted pork, broccoli rabe, sharp provolone, on a seeded roll. The city's actual best sandwich."],
@@ -177,7 +177,7 @@ module.exports = [
     dishes: [
       ["Baja fish taco", "Battered, fried, cabbage, crema, lime, on corn. Judged on whether the batter is still crisp when it reaches you."],
       ["California burrito", "Carne asada, cheese, guacamole and french fries. A San Diego invention, and a serious one."],
-      ["Aguachile and ceviche", "Sinaloan-style, citrus and chilli forward. Best in the Mexican neighbourhoods rather than on the water."],
+      ["Aguachile and ceviche", "Sinaloan-style, citrus and chili forward. Best in the Mexican neighborhoods rather than on the water."],
       ["Carne asada from a taco shop", "The late-night default, and a whole category of restaurant here."],
       ["Craft beer, and food built around it", "More breweries than almost any US city, which has shaped the casual dining scene."],
     ],
@@ -231,11 +231,11 @@ module.exports = [
   {
     s: "austin-tx",
     identity: [
-      "Austin's two defining foods pull in different directions: barbecue that people queue three hours for, and breakfast tacos that cost two dollars and take ninety seconds. Both are genuine, and the second one is what Austin actually eats.",
-      "The city also effectively normalised the food truck as a permanent restaurant format rather than a temporary one, and a meaningful share of the best cooking here still happens out of a trailer in a gravel lot.",
+      "Austin's two defining foods pull in different directions: barbecue that people line up three hours for, and breakfast tacos that cost two dollars and take ninety seconds. Both are genuine, and the second one is what Austin actually eats.",
+      "The city also effectively normalized the food truck as a permanent restaurant format rather than a temporary one, and a meaningful share of the best cooking here still happens out of a trailer in a gravel lot.",
     ],
     dishes: [
-      ["Central Texas brisket", "Salt and pepper, post oak, sliced to order. The queue is real and the fatty end is the one to order."],
+      ["Central Texas brisket", "Salt and pepper, post oak, sliced to order. The line is real and the fatty end is the one to order."],
       ["Breakfast tacos", "Flour tortilla, egg, potato, bacon or chorizo. Daily food, and a live rivalry with San Antonio over the origin."],
       ["Queso", "Chile con queso as a dish in its own right, not a side."],
       ["Food truck cooking", "Everything from Thai to Venezuelan, often from chefs who left restaurants to do one thing properly."],
@@ -245,7 +245,7 @@ module.exports = [
       ["East Austin", "Trailers, taquerias and much of the newer independent cooking."],
       ["North Lamar and Rundberg", "The genuinely international corridor — Vietnamese, Indian, Ethiopian, Mexican."],
     ],
-    searches: ["brisket without a three hour queue", "breakfast tacos", "food truck dinner", "queso and a margarita"],
+    searches: ["brisket without a three-hour line", "breakfast tacos", "food truck dinner", "queso and a margarita"],
     foods: ["bbq", "tacos", "breakfast", "mexican-food"],
   },
   {
@@ -312,13 +312,13 @@ module.exports = [
   {
     s: "columbus-oh",
     identity: [
-      "Columbus is where chain restaurants test their new menu items, because its demographics track the national average unusually closely. That is a real and slightly unflattering fact about the city, and it obscures a much more interesting one: it has a large Somali population, a historic German neighbourhood, and its own style of pizza.",
+      "Columbus is where chain restaurants test their new menu items, because its demographics track the national average unusually closely. That is a real and slightly unflattering fact about the city, and it obscures a much more interesting one: it has a large Somali population, a historic German neighborhood, and its own style of pizza.",
       "Columbus-style pizza is thin, cut into squares, and covered edge to edge with pepperoni that cups and chars. Locals do not think of it as regional. It is.",
     ],
     dishes: [
       ["Columbus-style pizza", "Thin, square-cut, pepperoni to the edge. A genuine regional style with almost no national recognition."],
       ["Somali food", "One of the largest Somali communities in the US. Suqaar, bariis and sambusa are widely available."],
-      ["German Village cooking", "Sausage, schnitzel and a preserved 19th-century brick neighbourhood to eat it in."],
+      ["German Village cooking", "Sausage, schnitzel and a preserved 19th-century brick neighborhood to eat it in."],
       ["The buckeye", "Peanut butter and chocolate confection. Not a meal, but unavoidable."],
       ["Mid-Ohio barbecue and chicken", "A solid, unshowy tradition the city does well."],
     ],
@@ -357,7 +357,7 @@ module.exports = [
     ],
     dishes: [
       ["Steak", "The Stockyards are a working heritage rather than a theme, and the steakhouse tradition here is the real thing."],
-      ["Chicken-fried steak", "Tenderised beef, breaded, fried, under cream gravy. A Texas staple and done seriously here."],
+      ["Chicken-fried steak", "Tenderized beef, breaded, fried, under cream gravy. A Texas staple and done seriously here."],
       ["Texas barbecue", "Brisket and beef ribs, salt and pepper, oak."],
       ["Tex-Mex", "An older, plate-based tradition — enchiladas, chile con queso, fajitas."],
       ["Breakfast burritos and tacos", "Daily food, cheap, and available from six in the morning."],
@@ -372,11 +372,11 @@ module.exports = [
   {
     s: "detroit-mi",
     identity: [
-      "Detroit gave the world a genuinely distinct pizza — rectangular, baked in blue steel automotive parts pans, with cheese pushed to the edges so it caramelises against the wall into a crust. That edge is the entire point, and the style has spread nationally in the last decade.",
+      "Detroit gave the world a genuinely distinct pizza — rectangular, baked in blue steel automotive parts pans, with cheese pushed to the edges so it caramelizes against the wall into a crust. That edge is the entire point, and the style has spread nationally in the last decade.",
       "The other defining fact is Dearborn, immediately west, which has one of the largest Arab-American populations in the country. The Lebanese, Yemeni and Iraqi food in the metro area is among the best in North America.",
     ],
     dishes: [
-      ["Detroit-style pizza", "Rectangular, thick, crisp caramelised cheese edge, sauce often ladled on top."],
+      ["Detroit-style pizza", "Rectangular, thick, crisp caramelized cheese edge, sauce often ladled on top."],
       ["Coney dog", "Natural casing hot dog, beanless chili, onions, mustard. Two rival coney restaurants sit next door to each other downtown."],
       ["Lebanese and Yemeni food in Dearborn", "Shawarma, mezze, fatteh, and salta. Worth the drive from anywhere in the metro."],
       ["Polish food in Hamtramck", "Pierogi, kielbasa and paczki, especially before Lent."],
@@ -393,15 +393,15 @@ module.exports = [
   {
     s: "el-paso-tx",
     identity: [
-      "El Paso and Ciudad Juárez are functionally one metropolitan area split by a river, and the food does not recognise the border. This is the oldest continuously settled corner of Texas, and its Mexican food is northern Chihuahuan — beef, wheat flour tortillas, dried chillies — rather than the interior traditions most Americans know.",
+      "El Paso and Ciudad Juárez are functionally one metropolitan area split by a river, and the food does not recognize the border. This is the oldest continuously settled corner of Texas, and its Mexican food is northern Chihuahuan — beef, wheat flour tortillas, dried chiles — rather than the interior traditions most Americans know.",
       "It also has a strong claim on the origin of the frozen margarita and on nachos, invented just across the border in the 1940s.",
     ],
     dishes: [
-      ["Chile relleno and chiles toreados", "Dried and fresh chillies used with more range than almost anywhere in the US."],
+      ["Chile relleno and chiles toreados", "Dried and fresh chiles used with more range than almost anywhere in the US."],
       ["Flour tortillas", "Northern Mexican wheat country. Made that morning, and a completely different product from a packet."],
       ["Gorditas and menudo", "Weekend food, and the menudo here is taken seriously."],
-      ["Machaca", "Dried, shredded beef, rehydrated and cooked with eggs or chilli. A Chihuahuan staple."],
-      ["Nachos", "Invented in Piedras Negras and popularised along this border."],
+      ["Machaca", "Dried, shredded beef, rehydrated and cooked with eggs or chili. A Chihuahuan staple."],
+      ["Nachos", "Invented in Piedras Negras and popularized along this border."],
     ],
     areas: [
       ["Central and south El Paso", "Long-running family restaurants and bakeries."],
@@ -478,7 +478,7 @@ module.exports = [
     ],
     dishes: [
       ["Ethiopian food", "Injera, doro wat, kitfo, and vegetarian fasting platters that are among the best vegan meals in the country."],
-      ["Half-smoke", "A coarse, half-pork half-beef smoked sausage, split and griddled, with chilli and onions. Genuinely local."],
+      ["Half-smoke", "A coarse, half-pork half-beef smoked sausage, split and griddled, with chili and onions. Genuinely local."],
       ["Mumbo sauce", "A sweet-tangy red sauce served with fried chicken and wings. A DC creation."],
       ["Chesapeake blue crab", "Steamed with Old Bay, eaten with a mallet on newspaper. Seasonal, and closer to Baltimore's tradition."],
       ["Salvadoran pupusas", "A very large Salvadoran community, and pupuserias throughout the region."],
@@ -493,8 +493,8 @@ module.exports = [
   {
     s: "boston-ma",
     identity: [
-      "Boston is a cold-water seafood city with an Italian-American neighbourhood at its centre, and its food is at its best when it is least elaborate: a lobster roll, a plate of fried clams, a bowl of chowder made with cream and not flour.",
-      "The city also eats considerably more diversely than its reputation suggests — there are large Brazilian, Haitian, Vietnamese, Dominican and Cape Verdean communities, most of them outside the neighbourhoods visitors walk through.",
+      "Boston is a cold-water seafood city with an Italian-American neighborhood at its center, and its food is at its best when it is least elaborate: a lobster roll, a plate of fried clams, a bowl of chowder made with cream and not flour.",
+      "The city also eats considerably more diversely than its reputation suggests — there are large Brazilian, Haitian, Vietnamese, Dominican and Cape Verdean communities, most of them outside the neighborhoods visitors walk through.",
     ],
     dishes: [
       ["Lobster roll", "Two schools: cold with mayonnaise, or warm with butter. Both legitimate; pick a side."],
@@ -534,8 +534,8 @@ module.exports = [
   {
     s: "baltimore-md",
     identity: [
-      "Baltimore's food is Chesapeake food, and the blue crab organises everything. Steamed crabs covered in Old Bay, eaten with a wooden mallet on a table covered in brown paper, is a communal ritual rather than a meal, and it runs from spring to autumn.",
-      "The city also has two under-known local dishes — pit beef and lake trout — that have nothing to do with the harbour and everything to do with how Baltimore actually eats.",
+      "Baltimore's food is Chesapeake food, and the blue crab organizes everything. Steamed crabs covered in Old Bay, eaten with a wooden mallet on a table covered in brown paper, is a communal ritual rather than a meal, and it runs from spring to autumn.",
+      "The city also has two under-known local dishes — pit beef and lake trout — that have nothing to do with the harbor and everything to do with how Baltimore actually eats.",
     ],
     dishes: [
       ["Steamed blue crabs", "Old Bay, mallets, brown paper, several hours. Seasonal and worth planning around."],
@@ -634,13 +634,13 @@ module.exports = [
   {
     s: "milwaukee-wi",
     identity: [
-      "The Friday fish fry is the organising ritual of eating in Milwaukee. It is not a restaurant special; it is a citywide weekly event with Catholic and German roots, served in supper clubs, taverns, church halls and bowling alleys, usually cod or perch with potato pancakes and rye bread.",
+      "The Friday fish fry is the organizing ritual of eating in Milwaukee. It is not a restaurant special; it is a citywide weekly event with Catholic and German roots, served in supper clubs, taverns, church halls and bowling alleys, usually cod or perch with potato pancakes and rye bread.",
       "The city's German brewing heritage also produced a bratwurst culture and a frozen custard tradition that is denser and richer than ice cream and fiercely defended.",
     ],
     dishes: [
       ["Friday fish fry", "Cod, perch or walleye, fried, with potato pancakes, coleslaw and rye. A weekly institution."],
       ["Bratwurst", "Simmered in beer and onions, then grilled. Served with a hard roll and stadium mustard."],
-      ["Frozen custard", "Egg yolk in the base makes it denser than ice cream. The flavour of the day is a real system."],
+      ["Frozen custard", "Egg yolk in the base makes it denser than ice cream. The flavor of the day is a real system."],
       ["Supper club dining", "Old Fashioneds, relish trays, prime rib. A Wisconsin format worth understanding before you go."],
       ["Cheese curds", "Fresh ones squeak. Fried ones are the bar version and also correct."],
     ],
@@ -754,11 +754,11 @@ module.exports = [
   {
     s: "kansas-city-mo",
     identity: [
-      "Kansas City barbecue is the most inclusive of the American regional styles — it smokes everything rather than specialising in one animal — and it is defined by a thick, sweet, tomato-and-molasses sauce that the other barbecue regions regard with suspicion.",
-      "Its great contribution is burnt ends: the fatty point end of the brisket, cubed and returned to the smoker until the edges caramelise. They were once given away and are now frequently the most expensive thing on the menu.",
+      "Kansas City barbecue is the most inclusive of the American regional styles — it smokes everything rather than specializing in one animal — and it is defined by a thick, sweet, tomato-and-molasses sauce that the other barbecue regions regard with suspicion.",
+      "Its great contribution is burnt ends: the fatty point end of the brisket, cubed and returned to the smoker until the edges caramelize. They were once given away and are now frequently the most expensive thing on the menu.",
     ],
     dishes: [
-      ["Burnt ends", "Cubed brisket point, twice-smoked, caramelised. A Kansas City invention and the thing to order."],
+      ["Burnt ends", "Cubed brisket point, twice-smoked, caramelized. A Kansas City invention and the thing to order."],
       ["Sauced ribs", "Thick, sweet, tomato-and-molasses. A different proposition from Memphis or Texas."],
       ["Smoked everything", "Turkey, sausage, chicken, pork, beef. The style's defining breadth."],
       ["Burger and steak tradition", "A cattle-town history that predates the barbecue fame."],
@@ -768,14 +768,14 @@ module.exports = [
       ["The 18th and Vine district", "Jazz history and long-running barbecue."],
       ["Westside and the River Market", "Mexican bakeries and taquerias, plus independent restaurants."],
     ],
-    searches: ["burnt ends", "ribs, sauced", "somewhere for a big group", "barbecue without the queue"],
+    searches: ["burnt ends", "ribs, sauced", "somewhere for a big group", "barbecue without the line"],
     foods: ["bbq", "burgers", "steak", "sandwiches"],
   },
   {
     s: "mesa-az",
     identity: [
       "Mesa is part of the Phoenix metropolitan area and eats Sonoran like the rest of it, but it has its own character: a large and long-established Mormon population that shaped the city's early food culture, and more recently substantial Brazilian, Somali and Middle Eastern communities.",
-      "In practice that means the Mexican food is northern Sonoran — flour tortillas, beef, dried chillies — and the rest is more varied than the suburban layout suggests.",
+      "In practice that means the Mexican food is northern Sonoran — flour tortillas, beef, dried chiles — and the rest is more varied than the suburban layout suggests.",
     ],
     dishes: [
       ["Sonoran Mexican", "Flour tortillas, carne asada, machaca. Northern Mexican rather than interior."],
@@ -801,7 +801,7 @@ module.exports = [
       ["Chesapeake blue crab", "Steamed with Old Bay, or in crab cakes with minimal filler. Seasonal."],
       ["Virginia oysters", "The bay and seaside grow distinctly different oysters, and good places name the water."],
       ["Filipino food", "Lumpia, adobo, pancit and kamayan. A major community and a genuine local cuisine."],
-      ["Virginia ham", "Salt-cured, aged, intensely savoury. Sliced thin on a biscuit is the way in."],
+      ["Virginia ham", "Salt-cured, aged, intensely savory. Sliced thin on a biscuit is the way in."],
       ["She-crab soup", "A Lowcountry-Chesapeake crossover, rich with crab roe and sherry."],
     ],
     areas: [
@@ -895,7 +895,7 @@ module.exports = [
     s: "miami-fl",
     identity: [
       "Miami is a Latin American city that happens to be in the United States, and its food follows accordingly. Cuban cooking is the foundation — the city has the largest Cuban population outside Cuba — but Haitian, Venezuelan, Colombian, Peruvian, Nicaraguan and Argentine communities all cook here at depth.",
-      "The ritual that organises the day is the cafecito: a small, very sweet espresso taken standing at a ventanita, the walk-up window on the side of a Cuban café, several times a day.",
+      "The ritual that organizes the day is the cafecito: a small, very sweet espresso taken standing at a ventanita, the walk-up window on the side of a Cuban café, several times a day.",
     ],
     dishes: [
       ["Cuban sandwich", "Roast pork, ham, Swiss, pickles, mustard, pressed. The Miami version omits the salami Tampa insists on."],
@@ -915,7 +915,7 @@ module.exports = [
   {
     s: "oakland-ca",
     identity: [
-      "Oakland is more diverse than San Francisco across the bay, considerably cheaper, and has a stronger claim to the Bay Area's best everyday eating. Its food is Mexican, Ethiopian, Cambodian, Vietnamese, Yemeni and Southern soul food, largely in neighbourhood restaurants rather than destination ones.",
+      "Oakland is more diverse than San Francisco across the bay, considerably cheaper, and has a stronger claim to the Bay Area's best everyday eating. Its food is Mexican, Ethiopian, Cambodian, Vietnamese, Yemeni and Southern soul food, largely in neighborhood restaurants rather than destination ones.",
       "It also has a genuine Black culinary tradition dating to the Second World War migration, which produced a soul food and barbecue culture that still defines large parts of the city.",
     ],
     dishes: [
@@ -936,7 +936,7 @@ module.exports = [
     s: "minneapolis-mn",
     identity: [
       "Minneapolis has the largest Somali population in North America, and East African food here is everyday food rather than a speciality. It also has large Hmong, Oromo, Ethiopian, Mexican and Vietnamese communities, which together make it far more varied than its Scandinavian reputation suggests.",
-      "Its own contribution to the American canon is the Juicy Lucy: a burger with the cheese sealed inside the patty, so it melts into a molten core. Two neighbouring bars have claimed the invention for decades and neither is backing down.",
+      "Its own contribution to the American canon is the Juicy Lucy: a burger with the cheese sealed inside the patty, so it melts into a molten core. Two neighboring bars have claimed the invention for decades and neither is backing down.",
     ],
     dishes: [
       ["Juicy Lucy", "Cheese sealed inside the patty. Wait before biting; the inside is genuinely molten."],
@@ -981,7 +981,7 @@ module.exports = [
     dishes: [
       ["Polish Boy", "Kielbasa, fries, coleslaw and barbecue sauce in a bun. A genuine Cleveland creation."],
       ["Pierogi", "Potato and cheese, butter and onions. Available everywhere and taken seriously."],
-      ["Hungarian and Slovenian food", "Paprikash, stuffed cabbage, klobasa. Long-running neighbourhood restaurants."],
+      ["Hungarian and Slovenian food", "Paprikash, stuffed cabbage, klobasa. Long-running neighborhood restaurants."],
       ["Lake Erie perch and walleye", "Freshwater fish, usually fried, and a Friday staple."],
       ["Corned beef sandwiches", "An oversized deli tradition from the city's Jewish delis."],
     ],

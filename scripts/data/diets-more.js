@@ -22,7 +22,7 @@ module.exports = [
     wrong: [
       "Fish is a hidden ingredient in a surprising number of cuisines. Fish sauce is the backbone of Thai, Vietnamese, Cambodian, Lao and Filipino cooking. Dashi, made from bonito flakes, is in most Japanese soups, sauces and even tamago. Anchovies are in Caesar dressing, puttanesca, many Italian sauces and some pizza. Worcestershire sauce contains anchovies, which matters in burgers, Bloody Marys and steak sauces.",
       "The second risk is cross-contact. Shared fryers are the most common: a restaurant that fries fish and fries in the same oil will transfer fish protein to fries and other fried food. Grills, cutting boards and utensils in seafood-heavy kitchens carry similar risks.",
-      "Kimchi, many Korean stews and some Chinese sauces include fish or fish sauce too. If a dish has a deeply savoury, umami flavour you can't quite place, it is worth asking.",
+      "Kimchi, many Korean stews and some Chinese sauces include fish or fish sauce too. If a dish has a deeply savory, umami flavor you can't quite place, it is worth asking.",
     ],
     ask: [
       ["Does this contain fish sauce, anchovy, dashi or Worcestershire?", "Name them specifically. 'Does it have fish?' often gets 'no' for a dish built on fish sauce."],
@@ -111,7 +111,7 @@ module.exports = [
     h1: "Eating out as a pescatarian",
     title: "Eating Out as a Pescatarian — Best Cuisines and What to Ask",
     desc: "Eating out pescatarian: which cuisines make it easy, where meat stock and lard hide, and how to order well beyond the salmon dish.",
-    lede: "Pescatarian eating — vegetarian plus fish and seafood — is one of the easiest diets to keep at restaurants, because so many cuisines treat fish as a centrepiece. The traps are meat stock, bacon and lard in otherwise safe dishes.",
+    lede: "Pescatarian eating — vegetarian plus fish and seafood — is one of the easiest diets to keep at restaurants, because so many cuisines treat fish as a centerpiece. The traps are meat stock, bacon and lard in otherwise safe dishes.",
     wrong: [
       "The most common problem is hidden meat stock. Soups, risottos, rice dishes, gravies and braised vegetables are often made with chicken or beef stock. French onion soup is classically beef-based; many Mexican rice dishes use chicken stock.",
       "Bacon, pancetta and ham also appear in places you might not expect: in greens, clam chowder, salads, beans and pasta sauces. Lard is common in Mexican beans, tortillas and pastry.",
@@ -126,7 +126,7 @@ module.exports = [
     ],
     cuisines: [
       ["Easy", "Japanese (sushi, sashimi, tempura, soba), Mediterranean and Greek (grilled fish, mezze), Portuguese and Spanish, Peruvian (ceviche), Indian (fish curries and vegetarian dishes), Thai and Vietnamese (seafood and fish sauce-based dishes), seafood restaurants."],
-      ["Harder", "Barbecue and steakhouses, where options can be thin. Some Chinese and Korean menus heavy on pork and beef. Diners and Southern kitchens, where meat stock and bacon fat flavour many vegetables."],
+      ["Harder", "Barbecue and steakhouses, where options can be thin. Some Chinese and Korean menus heavy on pork and beef. Diners and Southern kitchens, where meat stock and bacon fat flavor many vegetables."],
     ],
     tool: "Pescatarian works as a search term, but the better search usually describes what you want — grilled fish, seafood, vegetarian dishes — because that's what menus actually say.",
     limit: "Meat stock and lard are rarely listed. Ask about soups, rice and beans.",
@@ -136,7 +136,7 @@ module.exports = [
   },
   {
     s: "low-sodium",
-    qa: ["How do you eat low-sodium at a restaurant?", "Ask whether a made-to-order dish can be cooked without added salt, get sauces and dressings on the side, and choose plainly grilled protein that hasn't been brined. Skip or share the soup, bread and pickles, and use lemon, herbs or vinegar for flavour. Soy sauce, fish sauce, miso and cured meats are big sources. Follow your own doctor's guidance."],
+    qa: ["How do you eat low-sodium at a restaurant?", "Ask whether a made-to-order dish can be cooked without added salt, get sauces and dressings on the side, and choose plainly grilled protein that hasn't been brined. Skip or share the soup, bread and pickles, and use lemon, herbs or vinegar for flavor. Soy sauce, fish sauce, miso and cured meats are big sources. Follow your own doctor's guidance."],
     n: "low-sodium",
     h1: "Eating out on a low-sodium diet",
     title: "Eating Out on a Low-Sodium Diet — What to Order and Ask",
@@ -152,13 +152,13 @@ module.exports = [
       ["Sauce and dressing on the side", "So you control the amount."],
       ["Is the meat brined or marinated?", "Unbrined, plainly grilled protein is lower in sodium."],
       ["Skip the soup, bread and pickles", "Or share them."],
-      ["Lemon, herbs or vinegar instead", "For flavour without salt."],
+      ["Lemon, herbs or vinegar instead", "For flavor without salt."],
     ],
     cuisines: [
       ["Easier", "Mediterranean and Greek (grilled fish, vegetables, olive oil and lemon), Indian dishes cooked to order, steakhouses with plain grilled meat, seafood restaurants with simple preparations, salad and grain bowl places with dressing on the side."],
       ["Harder", "Chinese, Japanese and Korean (soy sauce, miso), Thai and Vietnamese (fish sauce), barbecue, delis, ramen and soup shops, pizza, and anything cured, pickled or fermented."],
     ],
-    tool: "Savor Scout can find made-to-order kitchens, grilled dishes and places that mention accommodating dietary requests, which is where low-sodium requests are most likely to be honoured.",
+    tool: "Savor Scout can find made-to-order kitchens, grilled dishes and places that mention accommodating dietary requests, which is where low-sodium requests are most likely to be honored.",
     limit: "No menu lists sodium content accurately for made-to-order food, and brines and stocks are invisible. Follow the guidance of your own doctor or dietitian.",
     related: ["heart-healthy", "diabetes-friendly", "low-fodmap"],
     dishes: ["greek-food", "seafood", "salad", "steak"],
@@ -185,8 +185,8 @@ module.exports = [
       ["Water or unsweetened drinks", "Ask what's unsweetened."],
     ],
     cuisines: [
-      ["Easier", "Steakhouses and grills, Mediterranean and Greek (grilled meat, salads, yoghurt), Korean barbecue (meat and vegetables, light on rice), Japanese sashimi, seafood restaurants, Middle Eastern grills — where protein and vegetables are central."],
-      ["Harder", "Pasta- and pizza-focused Italian, many Chinese takeout dishes with sweet sauces, Thai dishes with palm sugar, Mexican meals heavy on rice and tortillas, breakfast and brunch places centred on pancakes and pastries."],
+      ["Easier", "Steakhouses and grills, Mediterranean and Greek (grilled meat, salads, yogurt), Korean barbecue (meat and vegetables, light on rice), Japanese sashimi, seafood restaurants, Middle Eastern grills — where protein and vegetables are central."],
+      ["Harder", "Pasta- and pizza-focused Italian, many Chinese takeout dishes with sweet sauces, Thai dishes with palm sugar, Mexican meals heavy on rice and tortillas, breakfast and brunch places centered on pancakes and pastries."],
     ],
     tool: "Savor Scout can search for grilled, vegetables-first and made-to-order restaurants, and read reviews that mention accommodating dietary requests — the places where swaps are easy.",
     limit: "Carbohydrate counts for restaurant meals are estimates at best, and hidden sugar is rarely listed. Follow your own care team's guidance on managing meals out.",
@@ -226,16 +226,16 @@ module.exports = [
   },
   {
     s: "high-protein",
-    qa: ["How do you get enough protein when eating out?", "Choose places where protein is the centre of the plate: steakhouses, churrascarias, Korean barbecue, Middle Eastern grills and shawarma plates, rotisserie chicken, sashimi, poke and seafood. Ask to add extra protein, order double meat and half rice at bowl and burrito places, and prefer grilled to fried. Pasta, pizza and pastry-heavy menus make it harder."],
+    qa: ["How do you get enough protein when eating out?", "Choose places where protein is the center of the plate: steakhouses, churrascarias, Korean barbecue, Middle Eastern grills and shawarma plates, rotisserie chicken, sashimi, poke and seafood. Ask to add extra protein, order double meat and half rice at bowl and burrito places, and prefer grilled to fried. Pasta, pizza and pastry-heavy menus make it harder."],
     n: "high-protein",
     h1: "Eating out on a high-protein diet",
     title: "High-Protein Restaurant Meals — What to Order Where",
     desc: "How to get plenty of protein at restaurants: the cuisines and dishes that make it easy, and how to avoid protein that comes with a lot else.",
-    lede: "Getting enough protein at restaurants is easy at some places and hard at others. The trick is choosing cuisines where protein is the centre of the plate rather than a topping.",
+    lede: "Getting enough protein at restaurants is easy at some places and hard at others. The trick is choosing cuisines where protein is the center of the plate rather than a topping.",
     wrong: [
       "Many restaurant meals are built around carbohydrate with a small amount of protein: pasta with a few pieces of chicken, a rice bowl with a modest scoop of meat, a sandwich with thin slices. They can be filling without providing much protein.",
       "The opposite issue is that high-protein dishes often come with lots of fat or sauce — fried chicken, creamy curries, cheese-heavy plates — which may or may not suit your goals.",
-      "Vegetarian high-protein options exist but need more planning: tofu, tempeh, lentils, beans, eggs, paneer and Greek yoghurt are the main sources at restaurants.",
+      "Vegetarian high-protein options exist but need more planning: tofu, tempeh, lentils, beans, eggs, paneer and Greek yogurt are the main sources at restaurants.",
     ],
     ask: [
       ["Can I add extra protein?", "Most restaurants will for a small charge."],
@@ -246,7 +246,7 @@ module.exports = [
     ],
     cuisines: [
       ["Easy", "Steakhouses, Brazilian churrascaria, Korean barbecue, Middle Eastern grills and shawarma plates, rotisserie chicken shops, Greek, Japanese sashimi, poke, seafood restaurants, burrito places (double meat)."],
-      ["Harder", "Pasta- and pizza-focused places, many noodle and rice-centred dishes, bakeries and brunch spots built on pancakes and pastries, and many salad bars without added protein."],
+      ["Harder", "Pasta- and pizza-focused places, many noodle and rice-centered dishes, bakeries and brunch spots built on pancakes and pastries, and many salad bars without added protein."],
     ],
     tool: "Savor Scout reads menus for grilled proteins, plates and add-ons, and a search like 'high protein, grilled chicken, rice bowl' reads more reliably than the diet name alone.",
     limit: "Protein content is rarely listed on menus. Portion descriptions help but are estimates.",
@@ -264,8 +264,8 @@ module.exports = [
     lede: "Heart-healthy eating usually means less saturated fat and salt and more vegetables, fish, whole grains and olive oil. Several cuisines do this by default — and the Mediterranean diet that most heart-health advice is modelled on is, after all, a restaurant cuisine too.",
     wrong: [
       "Restaurant cooking uses more butter, cream, salt and frying than home cooking. A vegetable side finished with butter, a fish fried rather than grilled, or a salad with a creamy dressing can turn a heart-healthy order into something else.",
-      "Processed and cured meats — bacon, sausage, deli meats, ham — are high in saturated fat and salt. They appear in many dishes as flavouring rather than the main ingredient.",
-      "Portion size matters. Even healthy dishes can come in portions twice the size you'd serve at home. Sharing, taking half home or ordering starters as a main all help.",
+      "Processed and cured meats — bacon, sausage, deli meats, ham — are high in saturated fat and salt. They appear in many dishes as flavoring rather than the main ingredient.",
+      "Portion size matters. Even healthy dishes can come in portions twice the size you'd serve at home. Sharing, taking half home or ordering appetizers as a main course all help.",
     ],
     ask: [
       ["Grilled, steamed or baked, not fried", "For fish and chicken."],
@@ -290,13 +290,13 @@ module.exports = [
     h1: "Eating out as a Jain",
     title: "Eating Out on a Jain Diet — Where to Go and What to Ask",
     desc: "Jain food at restaurants: no meat, fish, eggs, onion, garlic, potatoes or root vegetables. Which restaurants can accommodate it and what to ask.",
-    lede: "A Jain diet is vegetarian and also excludes root vegetables — onion, garlic, potatoes, carrots, ginger and others — as well as eggs and often honey. That rules out the base of most savoury cooking, so the kitchen has to know what it's doing.",
+    lede: "A Jain diet is vegetarian and also excludes root vegetables — onion, garlic, potatoes, carrots, ginger and others — as well as eggs and often honey. That rules out the base of most savory cooking, so the kitchen has to know what it's doing.",
     qa: [
       "What is Jain food?",
       "Jain food follows the principle of ahimsa, or non-violence, toward all living beings. It is vegetarian, excludes eggs, and avoids root vegetables such as onion, garlic, potatoes, carrots and beets, because harvesting them kills the whole plant and the organisms in the soil. Many Jains also avoid honey and eating after sunset. Practice varies between individuals and families.",
     ],
     wrong: [
-      "Onion and garlic are in almost every savoury dish in almost every cuisine, including most Indian dishes. A vegetarian Indian restaurant is not automatically Jain-friendly, because its curry bases usually start with onion, garlic and ginger.",
+      "Onion and garlic are in almost every savory dish in almost every cuisine, including most Indian dishes. A vegetarian Indian restaurant is not automatically Jain-friendly, because its curry bases usually start with onion, garlic and ginger.",
       "Potatoes are in samosas, dosa masala, many curries and nearly every side of fries. Carrots and beets are in many salads. Even sauces and stocks bought in by a restaurant often contain onion or garlic powder.",
       "The good news is that many Indian vegetarian restaurants — especially Gujarati, Rajasthani and South Indian ones — offer Jain versions of dishes, prepared without root vegetables, if you ask. Some list them on the menu.",
     ],

@@ -96,7 +96,7 @@ function cityVenuesHtml(city) {
       <h2>Stadiums, airports and more near ${esc(city.c)}</h2>
       <ul class="cards">
         ${list.map(({ v, d }) => `<li class="card"><a href="/near/${v.s}">Restaurants near ${esc(venueName(v))}</a>` +
-          `<span class="meta">${esc(VENUE_LABEL[v.k] || "Venue")} · ${esc(v.c)}, ${esc(v.r)} · ${d < 1 ? "in town" : d === 1 ? "1 mile" : `${d} miles`}</span></li>`).join("\n        ")}
+          `<span class="meta">${esc(VENUE_LABEL[v.k] || "Venue")}${v.c === city.c && v.r === city.r ? "" : ` · ${esc(v.c)}, ${esc(v.r)}`} · ${d < 1 ? "in town" : d === 1 ? "1 mile" : `${d} miles`}</span></li>`).join("\n        ")}
       </ul>`;
 }
 

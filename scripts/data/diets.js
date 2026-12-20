@@ -24,7 +24,7 @@ module.exports = [
     qa: ["How do you eat out gluten-free?","Tell the restaurant it's a medical requirement, not a preference — that changes how the kitchen handles it. Then ask the three questions that matter: is there a dedicated fryer, is gluten-free pasta cooked in separate water, and what's in the sauce. Cuisines built on corn or rice — Mexican, Vietnamese, South Indian — are structurally easier."],
     n: "gluten-free",
     h1: "Eating out gluten-free",
-    title: "Eating Out Gluten-Free — How to Find Restaurants That Get It Right",
+    title: "Eating Out Gluten-Free: Finding Restaurants That Get It Right",
     desc:
       "How to eat out gluten-free or with coeliac disease: what actually goes wrong in kitchens, the questions worth asking, and which cuisines are structurally easier.",
     lede:

@@ -113,14 +113,14 @@ function sceneHtml(sc, { where, around, isCampus, drive }) {
       <p>
         Open listings put ${fmt(sc.n)} places to eat within ${radius} of ${esc(where)}, ${walk}${sc.n3 > sc.n && sc.r < 3 ? `,
         and ${fmt(sc.n3)} within 3 miles` : ""}.${lead}
-        ${sc.ff ? `${sc.ff === 1 ? "One is a fast-food counter" : `${fmt(sc.ff)} are fast-food counters`}; the rest are sit-down restaurants, cafés, bakeries and takeaway spots.` : ""}
+        ${sc.ff ? `${sc.ff === 1 ? "One is a fast-food counter" : `${fmt(sc.ff)} are fast-food counters`} (${pct(sc.ff, sc.n)}% of the total${MED[kindOf(sc)] ? `; ${MED[kindOf(sc)].ff}% is typical` : ""}).` : ""}
       </p>${sc.st && sc.st.length ? `
       <p>
         <strong>${drive ? "Where the food is" : "Where to walk"}:</strong> ${sc.st.length === 1 ? "the street with the most places to eat" : "the streets with the most places to eat"}
         within ${radius} ${sc.st.length === 1 ? "is" : "are"} ${listSentence(sc.st.map(([st, n]) => `${esc(st)} (${fmt(n)})`))}.
       </p>` : ""}${hi}
 ${sc.top.length ? `
-      <p class="pills-label">By type of food — tap one for what to order and how to spot a good one:</p>
+      <p class="pills-label">Every type of food listed within ${radius}, most first:</p>
       <p class="pills">
         ${sc.top.map((t) => pill(t[0], t[1], t[2])).join("\n        ")}
       </p>` : ""}`;
@@ -130,6 +130,9 @@ ${sc.top.length ? `
 function count(n, one, many) {
   return n === 0 ? `none ${many}` : n === 1 ? `one ${one}` : `${fmt(n)} ${many}`;
 }
+
+/* A listing's own tag mid-sentence: "Mexican" keeps its capital, "Pizza" does not. */
+const tagText = (t) => (/^(Tex-Mex|Cajun|Latin|Pan-Asian|Middle Eastern|Southern|Hawaiian|[A-Z][a-z]+(an|ese|ish|ian|ic|ch|ai|ani|ali))\b/.test(t) ? t : t.toLowerCase());
 
 /* ---- questions people search, answered from the page's own data -------- */
 
@@ -142,8 +145,7 @@ function faq({ name, near, sc, spots, extra = [] }) {
   if (spots && spots.length) {
     qa.push([`What restaurants are ${near}?`,
       `A few to start with, nearest first: ${listSentence(spots.map((p) =>
-        `${p.n}${p.c ? ` (${p.c.toLowerCase()}, ${p.mi < 0.1 ? "under 0.1" : p.mi} mi)` : ""}`))}. ` +
-      `They are chosen local-first, then listed by distance; a starting point, not a ranking.`]);
+        `${p.n}${p.c ? ` (${tagText(p.c)}, ${p.mi < 0.1 ? "under 0.1" : Math.round(p.mi * 10) / 10} mi)` : ""}`))}.`]);
   }
   if (sc) {
     const radius = `${sc.r} ${sc.r === 1 ? "mile" : "miles"}`;
@@ -211,37 +213,90 @@ function cravingsHtml(sc, where) {
       <p>
         <strong>Popular cravings ${esc(where)}</strong>, within ${radius}:
         ${listSentence(hits.map(([label, href, n], i) => `<a href="${href}">${label}</a> (${fmt(n)}${i === 0 ? ` ${n === 1 ? "place" : "places"}` : ""})`))}.
-        Each guide covers what to order and how to tell a good kitchen from an average one.
       </p>`;
 }
 
-/* Every campus page: where the cheap meals are, and the guide to finding them. */
-function budgetHtml(sc, name, appLink) {
-  const fast = sc && sc.ff
-    ? ` Of the places listed nearby, ${fmt(sc.ff)} ${sc.ff === 1 ? "is a fast-food counter" : "are fast-food counters"}: the cheapest default, rarely the cheapest good meal.`
-    : "";
-  return `
-      <h2>Eating on a student budget near ${esc(name)}</h2>
-      <p>
-        Cheap and bad overlap much less than price filters suggest.${fast} The value is usually in lunch
-        specials, counter service, short menus and dishes built on rice, noodles, bread or beans.
-        <a href="/what-to-eat/on-a-budget">Where to eat when you're broke</a> covers what to look for, or
-        <a href="${appLink}&craving=${encodeURIComponent("cheap eats")}">search cheap eats near ${esc(name)}</a>.
-      </p>`;
+/* Removed 20 December: the student-budget paragraph and the "open right now"
+   note. Each printed the same sixty words on every campus, city and venue
+   page (and the budget one leaned on "cheapest"); the guides they pointed to
+   are linked from the guide hubs. */
+
+/* ---- how a place compares ------------------------------------------------
+ *
+ * The same few numbers for every campus and city, ranked against all the
+ * others: places within a ten-minute walk, the independent share, the
+ * fast-food share. Each line is a fact about this place relative to the rest,
+ * so no two pages say the same thing. */
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const kindOf = (sc) => sc && sc.__kind;
+const median = (xs) => { const v = xs.slice().sort((a, b) => a - b); const m = v.length >> 1; return v.length ? (v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2)) : 0; };
+const POOL = { campus: [], eat: [] };
+for (const [key, sc] of Object.entries(DATA.pages)) {
+  const [kind, slug] = key.split("/");
+  if (!POOL[kind]) continue;
+  Object.defineProperty(sc, "__kind", { value: kind, enumerable: false });
+  const st = kind === "campus" ? (CAMPUS.get(slug) || {}).r : (CITY.get(slug) || {}).r;
+  if (!st) continue;
+  POOL[kind].push({ slug, st, w: sc.w || 0, loc: sc.loc, ff: pct(sc.ff || 0, sc.n), n: sc.n });
+}
+const MED = {};
+for (const kind of Object.keys(POOL)) {
+  MED[kind] = { w: median(POOL[kind].map((x) => x.w)), loc: median(POOL[kind].map((x) => x.loc)), ff: median(POOL[kind].map((x) => x.ff)) };
+}
+const rankOf = (list, v) => 1 + list.filter((x) => x.w > v).length;
+const ordinal = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+
+/* "· 85 within a 10-minute walk" for a campus card, from that campus's own count. */
+function walkNote(slug) {
+  const sc = DATA.pages[`campus/${slug}`];
+  return !sc ? "" : sc.w ? ` · ${fmt(sc.w)} within a 10-minute walk` : " · none within a 10-minute walk";
 }
 
-/* "Open now" searches are real and big, but nothing here knows live hours, so
-   this sends them where the honest help is: the late-night guide on how to
-   check, and a search, with the caveat said out loud. */
-function openNowHtml(name, appLink) {
+function neighbourLine(c, near) {
+  const me = DATA.pages[`campus/${c.s}`];
+  const name = c.a || c.n;
+  const counted = near.filter((o) => DATA.pages[`campus/${o.s}`]);
+  if (!me || !counted.length) return `The closest campuses to ${name}.`;
+  const fewer = counted.filter((o) => (DATA.pages[`campus/${o.s}`].w || 0) < (me.w || 0)).length;
+  return `The closest campuses to ${name}, with how many places to eat each has within a ten-minute walk. ` +
+    (fewer === counted.length ? `${name} (${fmt(me.w || 0)}) has more than any of them.`
+      : fewer === 0 ? `${name} (${fmt(me.w || 0)}) has fewer than all of them.`
+      : `${name} (${fmt(me.w || 0)}) has more than ${fewer} of these ${counted.length}.`);
+}
+
+/* `kind` is "campus" or "eat"; `slug` the page's own. */
+function compareHtml(kind, slug, name, stateName) {
+  const sc = DATA.pages[`${kind}/${slug}`];
+  const pool = POOL[kind];
+  if (!sc || !pool || pool.length < 20) return "";
+  const me = pool.find((x) => x.slug === slug);
+  if (!me) return "";
+  const noun = kind === "campus" ? "campuses" : "cities";
+  const inState = pool.filter((x) => x.st === me.st);
+  const rows = [];
+  const walkFrom = kind === "campus" ? "" : " of the centre";
+  rows.push([`#${rankOf(pool, me.w)}`, `of the ${fmt(pool.length)} ${noun} we count for places to eat within a ten-minute walk${walkFrom}: ${fmt(me.w)}, against ${fmt(MED[kind].w)} for the typical one`]);
+  if (inState.length >= 3) rows.push([`#${rankOf(inState, me.w)}`, `of ${inState.length} in ${stateName} by the same count`]);
+  rows.push([`${me.loc}%`, `independent rather than chains${me.loc > MED[kind].loc ? ", more than" : me.loc < MED[kind].loc ? ", less than" : ", the same as"} the typical ${kind === "campus" ? "campus" : "city"} (${MED[kind].loc}%)`]);
+  /* The nearest place that beats it on the walk count, for anyone choosing
+     between them. A page that is parked is named but not linked. */
+  const base = kind === "campus" ? CAMPUS.get(slug) : CITY.get(slug);
+  const hrefOf = (x) => (kind === "campus" ? `/campus/${x}` : `/eat/${x}`);
+  const more = base && pool.filter((x) => x.w > me.w && x.slug !== slug && !isParked(hrefOf(x.slug)))
+    .map((x) => ({ ...x, o: kind === "campus" ? CAMPUS.get(x.slug) : CITY.get(x.slug) }))
+    .filter((x) => x.o).map((x) => ({ ...x, d: Math.round(miles(base, x.o)) })).sort((a, b) => a.d - b.d)[0];
+  let tail = "";
+  if (more && more.d <= 150) {
+    const label = kind === "campus" ? more.o.n : `${more.o.c}, ${more.o.r}`;
+    const link = `<a href="${hrefOf(more.slug)}">${esc(label)}</a>`;
+    tail = `
+      <p>The nearest ${kind === "campus" ? "campus" : "city"} with more places within a ten-minute walk is ${link}, about ${more.d} ${more.d === 1 ? "mile" : "miles"} away, with ${fmt(more.w)}.</p>`;
+  }
   return `
-      <p class="note">
-        <strong>Need somewhere open right now?</strong> These listings do not carry live opening hours, and
-        late at night a fair share of what is listed as open is not. The
-        <a href="/what-to-eat/late-night">late-night guide</a> covers how to check before you go, or
-        <a href="${appLink}&craving=${encodeURIComponent("late night food")}">search late-night food near ${esc(name)}</a>
-        and call ahead.
-      </p>`;
+      <h2>How ${esc(name)} compares</h2>
+      <ul class="ranks">
+        ${rows.map(([b, t]) => `<li><b>${b}</b><span>${esc(t)}</span></li>`).join("\n        ")}
+      </ul>${tail}`;
 }
 
 /* ---- campus neighbours -------------------------------------------------- */
@@ -260,8 +315,11 @@ function systemOf(name) {
   return null;
 }
 
+/* Campuses whose pages are published (data/parked.json): only these are
+   offered as neighbours, so no card points at a page that is not there. */
+const LIVE_CAMPUSES = CAMPUSES.filter((c) => !isParked(`/campus/${c.s}`));
 const BY_SYSTEM = new Map();
-for (const c of CAMPUSES) {
+for (const c of LIVE_CAMPUSES) {
   const s = systemOf(c.ipeds || c.n);
   if (!s) continue;
   if (!BY_SYSTEM.has(s)) BY_SYSTEM.set(s, []);
@@ -269,7 +327,7 @@ for (const c of CAMPUSES) {
 }
 
 function nearestCampuses(from, k, maxMiles, skip) {
-  return CAMPUSES
+  return LIVE_CAMPUSES
     .filter((o) => o.s !== skip)
     .map((o) => ({ ...o, miles: Math.round(miles(from, o) * 10) / 10 }))
     .filter((o) => o.miles <= maxMiles)
@@ -285,7 +343,7 @@ function campusCard(o, note) {
 /* A campus with no other campus within 60 miles appears in no "Nearby
    campuses" list, so only its state's hub links to it. Each such campus links
    to its three nearest, whatever the distance, and is listed on their pages. */
-const REMOTE = new Set(CAMPUSES.filter((c) => !nearestCampuses(c, 1, 60, c.s).length).map((c) => c.s));
+const REMOTE = new Set(LIVE_CAMPUSES.filter((c) => !nearestCampuses(c, 1, 60, c.s).length).map((c) => c.s));
 const FARTHER = new Map();
 for (const s of REMOTE) {
   const c = CAMPUS.get(s);
@@ -301,8 +359,8 @@ for (const s of REMOTE) {
 const ALSO = new Map();
 {
   const listed = new Set();
-  for (const c of CAMPUSES) nearestCampuses(c, 6, 60, c.s).forEach((o) => listed.add(o.s));
-  for (const c of CAMPUSES) {
+  for (const c of LIVE_CAMPUSES) nearestCampuses(c, 6, 60, c.s).forEach((o) => listed.add(o.s));
+  for (const c of LIVE_CAMPUSES) {
     if (listed.has(c.s) || REMOTE.has(c.s)) continue;
     const o = nearestCampuses(c, 1, 60, c.s)[0];
     if (!ALSO.has(o.s)) ALSO.set(o.s, []);
@@ -319,12 +377,12 @@ function neighboursHtml(c) {
   const sisters = system
     ? (BY_SYSTEM.get(system) || []).filter((o) => o.s !== c.s && !near.some((n) => n.s === o.s) && !far.some((n) => n.s === o.s)).slice(0, 6)
     : [];
-  const cards = (l) => l.map((o) => campusCard(o, `${o.miles} ${o.miles === 1 ? "mile" : "miles"}`)).join("\n        ");
+  const cards = (l) => l.map((o) => campusCard(o, `${o.miles} ${o.miles === 1 ? "mile" : "miles"}${walkNote(o.s)}`)).join("\n        ");
   let html = "";
   if (near.length) {
     html += `
       <h2>Nearby campuses</h2>
-      <p>Comparing schools, or eating with friends across town? These are the closest campuses to ${esc(c.a || c.n)}.</p>
+      <p>${esc(neighbourLine(c, near))}</p>
       <ul class="cards">
         ${cards(near)}
       </ul>`;
@@ -356,9 +414,8 @@ function cityCampusesHtml(city) {
   if (!near.length) return "";
   return `
       <h2>Campuses in and near ${esc(city.c)}</h2>
-      <p>Each has its own page: what is within walking distance and a few places to start with.</p>
       <ul class="cards">
-        ${near.map((o) => campusCard(o, o.miles < 1 ? "in town" : `${o.miles} miles`)).join("\n        ")}
+        ${near.map((o) => campusCard(o, `${o.miles < 1 ? "in town" : `${o.miles} miles`}${walkNote(o.s)}`)).join("\n        ")}
       </ul>`;
 }
 
@@ -399,11 +456,11 @@ function ranksHtml(type, slug, name) {
   const list = (RANKS[type].get(slug) || []).filter((r) => guideHref(r.g)).sort((a, b) => a.rank - b.rank || b.n - a.n).slice(0, 8);
   if (!list.length) return "";
   const among = type === "city"
-    ? `the ${fmt(CITIES.length)} US cities on Savor Scout`
-    : `the ${fmt(CAMPUSES.length)} campuses on Savor Scout, counting what is within a mile`;
+    ? `the ${fmt(POOL.eat.length)} US cities we count`
+    : `the ${fmt(POOL.campus.length)} campuses we count, by what is within a mile`;
   return `
       <h2>Where ${esc(name)} stands out</h2>
-      <p>Among ${among}, ${esc(name)} ranks near the top for these. Each guide covers what to order and how to tell a good one.</p>
+      <p>Among ${among}, ${esc(name)} ranks near the top for these:</p>
       <ul class="ranks">
         ${list.map((r) => `<li><b>#${r.rank}</b><span>for <a href="${guideHref(r.g)}">${esc(guideName(r.g))}</a>` +
           ` — ${fmt(r.n)} ${esc(r.kind)} listed</span></li>`).join("\n        ")}
@@ -454,9 +511,8 @@ function whereHtml(g, name) {
           `<br><span class="addr">${esc([e.st, e.loc].filter(Boolean).join(", "))}</span></li>`).join("\n        ")}
       </ul>` : ""}
       <p class="note">
-        Counts are listings in <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a>
-        open data (${dataMonth(DATA.source)}), counted by the town in each address. Independent places only in the
-        examples above, and they are a starting point rather than a ranking.
+        Counts: <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps</a> open data, ${dataMonth(DATA.source)},
+        by the town in each address (<a href="/about/data">how we count</a>).
       </p>`;
 }
 
@@ -492,5 +548,5 @@ function whereLd(g, name, slug) {
 
 module.exports = {
   sceneFor, sceneHtml, neighboursHtml, cityCampusesHtml, guideFor, whereHtml, whereLd, guideHref, pill,
-  systemOf, inline, listSentence, leaders, ranksHtml, faq, withFaq, cravingsHtml, budgetHtml, openNowHtml,
+  systemOf, inline, listSentence, leaders, ranksHtml, faq, withFaq, cravingsHtml, compareHtml, walkNote, ordinal,
 };

@@ -413,7 +413,7 @@ ${top.map((r) => rankRow(r, maxH)).join("\n")}
       <h2>Questions</h2>
       <div class="faq">
         <h3>Can I use this in an article, a paper or an app?</h3>
-        <p>Yes. Credit SavorScout and link to this page. You don't need to ask, but we'd like to see what you make: tell us through the <a href="/about/">about page</a>.</p>
+        <p>Yes. Credit SavorScout and link to this page; you don't need to ask first. How every figure is counted is on <a href="/about/data">where the numbers come from</a>.</p>
         <h3>Why does a campus I know have a low count?</h3>
         <p>Usually because the food is just past half a mile, or along a road the map lists under another town. The <code>places_1_mile</code> and <code>nearest_place_miles</code> columns show how far the nearest food really is.</p>
         <h3>How often is it updated?</h3>
@@ -489,7 +489,9 @@ ${campusRows.map((r) => rankRow(r, maxH)).join("\n")}
         "@type": "ItemList",
         name: title,
         itemListOrder: "https://schema.org/ItemListOrderDescending",
-        numberOfItems: campusRows.length,
+        /* The schema lists the top 100, so it says 100: a count that differs
+           from the list it describes is a structured-data error. */
+        numberOfItems: Math.min(100, campusRows.length),
         itemListElement: campusRows.slice(0, 100).map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, ...(r.url ? { url: r.url } : {}) })),
       },
       breadcrumb(trail),

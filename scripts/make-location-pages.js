@@ -35,23 +35,23 @@ const fs = require("fs");
 const path = require("path");
 
 const {
-  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle,
+  BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked,
 } = require("./lib/page");
 
 const WHO = "make-location-pages";
-const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
+/* Only cities whose pages are published (data/parked.json): a parked city is
+   not built, counted or linked, so every count on a hub matches its list. */
+const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"))
+  .filter((c) => !isParked(`/eat/${c.s}`));
 const STATES = require("./data/states");
-const { spotsFor, spotsHtml, spotsLd, embedHtml } = require("./lib/nearby");
+const { spotsLd, cityDirectoryFor, directoryHtml } = require("./lib/nearby");
 /* Cities with a map on /embed/ (city-places.json, from fetch-nearby-places.py). */
 const EMBEDDABLE = new Set(Object.keys(JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "data", "city-places.json"), "utf8")).pages));
 const { GROUP_ENABLED } = require("./lib/features");
-const { sceneFor, sceneHtml, cityCampusesHtml, ranksHtml, faq, withFaq, cravingsHtml, openNowHtml, leaders, inline,
+const { sceneFor, sceneHtml, cityCampusesHtml, ranksHtml, faq, withFaq, cravingsHtml, compareHtml, leaders, inline,
   listSentence } = require("./lib/scene");
 const { CAMPUSES, BY_STATE: CAMPUS_BY_STATE } = require("./lib/campuses");
 const { isPriority, askedQa } = require("./lib/search");
-/* Counted, not typed: the guide and campus counts in the footer list were
-   written as "30" and "637" and stayed that way while both doubled. */
-const SITUATION_COUNT = require("./data/situations").length + require("./data/situations-more").length;
 
 /* Hand-written food identity for the 50 largest cities.
  *
@@ -89,18 +89,6 @@ const BY_STATE = {};
 CITIES.forEach((c) => { (BY_STATE[c.r] = BY_STATE[c.r] || []).push(c); });
 Object.values(BY_STATE).forEach((l) => l.sort((a, b) => b.p - a.p));
 
-/* Each craving now has a real page behind it at /food/<slug>. They used to link
-   to `/?near=…&craving=…`, which is the homepage with a query string — a URL
-   that declares the homepage as its canonical, so a thousand pages were
-   spending their internal links on something that could never rank. The slug is
-   the destination; the label is what a person searching would actually type. */
-const CRAVINGS = [
-  ["tacos", "tacos"], ["pizza", "pizza"], ["sushi", "sushi"], ["burgers", "burgers"],
-  ["ramen", "ramen"], ["wings", "wings"], ["chinese-food", "chinese food"],
-  ["italian-food", "italian food"], ["thai-food", "thai food"], ["mexican-food", "mexican food"],
-  ["bbq", "barbecue"], ["seafood", "seafood"], ["brunch", "brunch"],
-  ["indian-food", "indian food"], ["sandwiches", "sandwiches"], ["noodles", "noodles"],
-];
 
 const fmt = (n) => n.toLocaleString("en-US");
 const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
@@ -124,33 +112,6 @@ function nearest(city, k = 6) {
     ...x.o,
     miles: Math.round(Math.sqrt(x.d2) * 69),
   }));
-}
-
-/* Copy chosen by population, so the description is accurate rather than just
-   different. A city of 40,000 genuinely does have a different problem from
-   one of 4 million: too few obvious options versus far too many. */
-function sizeCopy(city) {
-  const p = city.p;
-  if (p >= 1000000) return {
-    tier: "metro",
-    problem: `${city.c} has more restaurants than anyone could work through, which is exactly why picking one is so hard. Every list you open is longer than the last.`,
-    angle: `In a city this size the problem is never a lack of options — it is that thirty good ones look identical on a map.`,
-  };
-  if (p >= 250000) return {
-    tier: "large",
-    problem: `${city.c} has plenty of places to eat, and that is the problem. A ranked list of thirty gets you no closer to a decision than you were before you opened it.`,
-    angle: `Enough choice to argue about for twenty minutes, which is usually what happens.`,
-  };
-  if (p >= 100000) return {
-    tier: "mid",
-    problem: `${city.c} has more than enough places to eat — the trouble is choosing between them without spending longer deciding than eating.`,
-    angle: `A city this size has real range, and range is what makes the decision slow.`,
-  };
-  return {
-    tier: "small",
-    problem: `${city.c} does not have infinite options, and that brings its own problem: you have been to most of them, and picking again is somehow still hard.`,
-    angle: `Somewhere this size rewards knowing which places are actually worth the trip.`,
-  };
 }
 
 /* The dining paragraph.
@@ -201,7 +162,7 @@ function diningHtml(city) {
     above: (v, m) => `That is <strong>${v} per 10,000 residents</strong>, comfortably above the national median of ${m}. Enough range that the deciding takes longer than the eating.`,
     level: (v, m) => `That works out at <strong>${v} per 10,000 residents</strong>, which is about level with the national median of ${m} — a normal amount of choice, and a normal amount of indecision.`,
     below: (v, m) => `That is <strong>${v} per 10,000 residents</strong>, a little under the national median of ${m}. Fewer options than average, which makes picking the right one matter more.`,
-    low: (v, m) => `That is <strong>${v} per 10,000 residents</strong>, well under the national median of ${m}. Worth widening the search radius here — the best option is often in the next town.`,
+    low: (v, m) => `That is <strong>${v} per 10,000 residents</strong>, well under the national median of ${m}. Worth widening the search radius here: the next town over often has more.`,
   };
 
   const RATIO = {
@@ -286,7 +247,7 @@ function cityDesc(name, place, sc, shown) {
   const top = leaders(sc.top, 3).map((t) => inline(t[0], t[1]));
   const lead = top.length ? ` ${top[0][0].toUpperCase()}${listSentence(top).slice(1)} ${top.length === 1 ? "leads" : "lead"}.` : "";
   const street = sc.st && sc.st.length && sc.st[0][1] >= 8 ? ` Busiest food street: ${sc.st[0][0]}.` : "";
-  const close = shown ? ` See ${WORD[shown] || shown} to start with, or get one picked for your craving.`
+  const close = shown ? ` The closest ${shown} listed with addresses and distances.`
     : ` Get one picked for your craving.`;
   /* What leads and the busiest street before the closing line: those are
      different on every page, the closing line is the same on all of them. */
@@ -294,24 +255,35 @@ function cityDesc(name, place, sc, shown) {
     `${head}${close}`, head].find((d) => d.length <= 160) || head;
 }
 
+/* Distance bands for a list measured from a city's centre point. */
+const CITY_BANDS = [
+  [0.25, "In the middle of town", "about a 5-minute walk"],
+  [0.5, "About a 10-minute walk", "a quarter to half a mile"],
+  [1.0, "A 10- to 20-minute walk", "half a mile to a mile"],
+  [2.0, "One to two miles", "a short drive, bus or bike ride"],
+  [Infinity, "Two miles or more", "a short drive"],
+];
+
 function page(shell, city) {
   const { c: name, r: region, s: slug, p: pop } = city;
   const place = `${name}, ${region}`;
   const near = nearest(city);
-  const copy = sizeCopy(city);
   const sc = sceneFor(`eat/${slug}`);
   const pagePath = `/eat/${slug}`;
-  const nearby = spotsFor(`eat/${slug}`);
+  /* Every place to eat within a mile of the centre, closest 50 first
+     (data/city-places.json): the list the page used to send people elsewhere for. */
+  const dir = cityDirectoryFor(slug);
+  const rows = dir ? dir.rows : [];
+  const nearby = rows.length ? rows.filter((p) => !p.chain).slice(0, 5) : null;
 
-  const title = (isPriority(pagePath) && cityTitle(place, sc)) || fitTitle([
-    `Where to Eat in ${place} — One Pick, Not a List | Savor Scout`,
-    `Where to Eat in ${place} — One Pick, Not a List`,
+  const title = cityTitle(place, sc) || fitTitle([
+    `Where to Eat in ${place}: Places to Eat Near the Centre`,
     `Where to Eat in ${place} | Savor Scout`,
     `Where to Eat in ${place}`,
   ]);
   /* Built from the page's own numbers where it has them. The general line it
      replaces was the same sentence on a thousand pages and ran past Google's cut. */
-  const desc = sc ? cityDesc(name, place, sc, nearby ? nearby.length : 0)
+  const desc = sc ? cityDesc(name, place, sc, rows.length)
     : `Can't decide where to eat in ${name}? Savor Scout picks one restaurant in ${place} ` +
       `based on what you're craving and shows why it chose it. Free, no app, no signup.`;
   const url = `${ORIGIN}/eat/${slug}`;
@@ -330,24 +302,19 @@ function page(shell, city) {
      had already found 1,070 of them sitting under "Alternate page with proper
      canonical tag". Not an error — but every one of those crawls was spent on a
      URL that resolves to the homepage instead of on a page that could rank. */
-  const cravingLinks = CRAVINGS
-    .map(([slug, label]) =>
-      `<li><a href="/food/${slug}">${esc(label)} in ${esc(name)}</a> — what separates` +
-      ` a good one from an average one</li>`)
-    .join("\n        ");
   const nearLinks = near
-    .map((n) => `<li><a href="/eat/${n.s}">${esc(n.c)}, ${esc(n.r)}</a> — about ${n.miles} miles away</li>`)
+    .map((n) => { const o = sceneFor(`eat/${n.s}`);
+      return `<li><a href="/eat/${n.s}">${esc(n.c)}, ${esc(n.r)}</a> — about ${n.miles} miles away` +
+        `${o ? ` · ${fmt(o.n)} places to eat within ${o.r} ${o.r === 1 ? "mile" : "miles"} of its centre` : ""}</li>`; })
     .join("\n        ");
 
   const m = METRO.get(slug);
 
-  const spots = spotsHtml(nearby, {
-    heading: `A few places to eat in ${name}`,
-    from: `central ${name}`,
-    appLink: app,
-    ctaText: `Ask Savor Scout in ${name}`,
-  }) + (nearby && nearby.length && EMBEDDABLE.has(slug) ? embedHtml(`eat/${slug}`) : "");
-  const list = spotsLd(nearby, `Places to eat in ${place}`);
+  const spots = dir ? directoryHtml(dir, {
+    who: `central ${name}`, from: `the centre of ${name}`, appLink: app, ctaText: `Ask Savor Scout in ${name}`,
+    bands: CITY_BANDS, embed: EMBEDDABLE.has(slug) ? `eat/${slug}` : null,
+  }) : "";
+  const list = rows.length ? spotsLd(rows, `Places to eat in ${place}`) : null;
   const qa = faq({ name, near: `in ${name}`, sc, spots: nearby, extra: askedQa(pagePath, { near: `in ${name}`, sc }) });
 
   /* The written opening, for the 50 cities that have one. */
@@ -364,49 +331,30 @@ ${m.dishes.map(([n, t]) => `        <li><strong>${esc(n)}</strong> — ${esc(t)}
 ${m.areas.map(([n, t]) => `        <li><strong>${esc(n)}</strong> — ${esc(t)}</li>`).join("\n")}
       </ul>
       <p class="note">
-        Neighbourhoods and regional dishes, not restaurant recommendations. We have not eaten in
-        ${esc(name)}, and a page claiming the best taco in a city it has never visited is worth
-        nothing. Savor Scout reads menus and reviews when you search, and shows why it picked what
-        it picked.
+        Neighbourhoods and regional dishes, not restaurant recommendations: the listings on this page
+        are unranked, and we have not eaten our way around ${esc(name)}.
       </p>
 
       <h2>Read up first</h2>
       <p>
         ${m.foods.map((f) => `<a href="/food/${f}">${esc(DISH_NAME.get(f))}</a>`).join(", ")} — what
         separates a good one from an average one, and what to order.
-      </p>` : `      <p class="lede">${esc(copy.problem)}</p>
-      <p>
-        Savor Scout picks <strong>one</strong> restaurant in ${esc(name)} and tells you why it
-        picked it. Say what you're craving and it reads menus and reviews for that specific
-        dish, rather than sorting places by overall star rating. Free, runs in the browser,
-        and one search needs no account.
-      </p>
-
-      <h2>Eating out in ${esc(name)}</h2>`;
+      </p>` : "";
 
   const body = `      ${crumbHtml(trail)}
       <h1>Where to eat in ${esc(place)}</h1>
+      <p class="lede">${esc(name)}, population about ${fmt(pop)}${sc ? `: ${fmt(sc.n)} places to eat listed within ${sc.r} ${sc.r === 1 ? "mile" : "miles"} of the centre, ${sc.w ? `${fmt(sc.w)} of them within a ten-minute walk of it` : "none of them within a ten-minute walk of it"}` : ""}.</p>
       <p><a class="cta" href="${app}">Find somewhere to eat in ${esc(name)} &rarr;</a></p>
 ${spots}
 ${sceneHtml(sceneFor(`eat/${slug}`), { where: `central ${name}`, around: `in ${name}`, isCampus: false })}
+${compareHtml("eat", slug, name, STATES[region] || region)}
 ${cravingsHtml(sceneFor(`eat/${slug}`), `in ${name}`)}
 ${ranksHtml("city", slug, name)}
-${openNowHtml(name, app)}
-
+${m ? `
       <h2>The food in ${esc(name)}</h2>
-${intro}
-      <p>
-        ${esc(name)} has a population of about ${fmt(pop)}. ${esc(copy.angle)}
-        Savor Scout searches up to 35 miles around ${esc(name)}, so places just outside the
-        city are still on the table when they are worth the drive.
-      </p>
+${intro}` : ""}
 
 ${diningHtml(city)}
-
-      <h2>What are you craving in ${esc(name)}?</h2>
-      <ul>
-        ${cravingLinks}
-      </ul>
 
 ${GROUP_ENABLED ? `
       <h2>Deciding as a group in ${esc(name)}</h2>
@@ -426,27 +374,8 @@ ${qa ? qa.html : ""}
       <p><a href="/eat/${region.toLowerCase()}">All ${BY_STATE[region].length}
          ${esc(STATES[region] || region)} cities &rarr;</a></p>
 ${cityCampusesHtml(city)}
-
-      <h2>How this differs from Google Maps and Yelp</h2>
-      <p>
-        Maps and Yelp are directories: they rank everything nearby and leave the deciding to
-        you. Savor Scout makes the call and shows its reasoning — the match score, what it
-        beat, and the evidence behind the pick. The underlying place data comes from the
-        same public sources, so the difference is the selection, not the data.
-      </p>
-
-      <h2>Guides</h2>
-      <ul>
-        <li><a href="/what-to-eat/">What to eat when&hellip;</a> — ${SITUATION_COUNT} guides by situation, from
-            a first date to a hangover to a group of twelve.</li>
-        <li><a href="/food/">Food guides</a> — what separates a good taco, ramen or pizza from
-            an average one.</li>
-        <li><a href="/diet/">Eating out with a restriction</a> — allergies, halal, kosher, vegan
-            and more.</li>
-        <li><a href="/campus/">Near a campus?</a> — food around ${fmt(CAMPUSES.length)} US colleges and universities.</li>
-      </ul>
       <hr>
-      <p><a href="/eat/">All cities</a> &middot; <a href="/">Savor Scout home</a></p>`;
+      <p><a href="/eat/">All cities</a> &middot; <a href="/food/">Food guides</a> &middot; <a href="/campus/">Campuses</a> &middot; <a href="/">Savor Scout home</a></p>`;
 
   const ld = JSON.stringify(withFaq({
     "@context": "https://schema.org",

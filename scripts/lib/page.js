@@ -227,7 +227,7 @@ const STYLE = `
   .ss-static .rank-tbl .bar b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
   .ss-static .rank-tbl tbody tr:last-child>*{border-bottom:0}
   .ss-static .ranks{list-style:none;padding-left:0}
-  .ss-static .ranks li{margin:0 0 8px;display:grid;grid-template-columns:42px 1fr}
+  .ss-static .ranks li{margin:0 0 8px;display:grid;grid-template-columns:58px 1fr;column-gap:8px}
   .ss-static .ranks b{color:var(--link);font-variant-numeric:tabular-nums}
   .ss-static .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;list-style:none;padding:0;margin:0 0 20px}
   .ss-static .card{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}
@@ -332,7 +332,19 @@ const STYLE = `
 /* The head tags every page must carry. A generator that cannot find one of
    these in index.html is looking at a shell that changed underneath it, and
    should stop rather than silently ship a page with the homepage's canonical. */
-function headSwaps({ title, desc, url }) {
+/* Google cuts a description at about 160 characters. One that runs over is
+   ended at its last full sentence that fits, or failing that its last whole
+   word, so no snippet stops mid-word. */
+function fitDesc(d) {
+  if (!d || d.length <= 160) return d;
+  const cut = d.slice(0, 160);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  if (end >= 70) return cut.slice(0, end + 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ", 158)).replace(/[,;:—–-]+$/, "")}…`;
+}
+
+function headSwaps({ title, desc: raw, url }) {
+  const desc = fitDesc(raw);
   return [
     [/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`],
     [/(<meta name="description" content=")[^"]*(")/i, `$1${esc(desc)}$2`],
@@ -418,7 +430,7 @@ function footer() {
   </div>
   <div class="ss-foot__base">
     <span>&copy; ${new Date().getFullYear()} SavorScout</span>
-    <a href="https://maidensail.com/startup/savor-scout" rel="dofollow"><img src="https://maidensail.com/badge/savor-scout.svg?theme=dark" alt="Featured on Maidensail" width="152" height="35" loading="lazy"></a>
+    <a href="https://maidensail.com/startup/savor-scout" rel="nofollow noopener"><img src="https://maidensail.com/badge/savor-scout.svg?theme=dark" alt="Featured on Maidensail" width="152" height="35" loading="lazy"></a>
   </div>
 </footer>`;
 }

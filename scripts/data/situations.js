@@ -37,11 +37,11 @@ module.exports = [
         ["Broth, or something that drinks like it", "Pho, ramen, congee, menudo, tortilla soup, matzo ball soup. Hot salty liquid is the single most reliable category, and every food culture has a version of it for exactly this reason."],
         ["Salt you can taste", "Under-seasoned food is genuinely unpleasant in this state. A place known for being delicate is the wrong call today."],
         ["Egg availability", "Not because eggs are magic, but because a kitchen that will put a fried egg on anything gives you a way to make a dish heavier without ordering a second one."],
-        ["Open now, close by, no wait", "Weight this far higher than you normally would. A 4.7 twenty-five minutes away loses to a 4.2 that is four minutes away."],
+        ["Close by, no wait", "Weight this far higher than you normally would. A 4.7 twenty-five minutes away loses to a 4.2 that is four minutes away."],
         ["Refills", "Somewhere that keeps filling the glass without being asked is worth more this morning than the food is."],
       ],
     },
-    query: "hot salty soup, close by, open now",
+    query: "hot salty soup, close by",
     avoid:
       "The two classic errors are ordering for the person you were last night — a giant plate you will look at once and push away — and going somewhere fashionable, where brunch means a ninety-minute wait in direct sunlight. Also: anything that arrives on a wooden board.",
     group:
@@ -180,7 +180,7 @@ module.exports = [
     s: "big-group",
     qa: ["How do you choose a restaurant for a big group?", "Book a place that can seat you at one long table rather than two round ones, with family-style or shared plates, a wide price range and a room loud enough that your table isn't the loudest thing in it. Skip twenty-seat restaurants and strict table-turn times, and don't put the choice to an open vote."],
     h1: "Where to eat with a big group",
-    title: "Where to Eat With a Big Group — How to Pick Without a 90-Minute Thread",
+    title: "Where to Eat With a Big Group Without a 90-Minute Thread",
     desc:
       "Picking a restaurant for eight or more people: the constraints nobody thinks about until it's too late, and a way to decide in one round, not forty messages.",
     lede:
@@ -306,7 +306,7 @@ module.exports = [
     s: "meeting-the-parents",
     qa: ["Where should you eat when meeting the parents?", "Somewhere quiet enough for a four-way conversation, mid-priced so nobody thinks about money, with a recognisable menu — Italian, American, a good steakhouse or a neighbourhood bistro. Book early for a corner table and chairs that are comfortable for two hours. Send the menu link in advance so nobody arrives anxious about what they can eat."],
     h1: "Where to eat when you're meeting the parents",
-    title: "Meeting the Parents — Choosing a Restaurant That Doesn't Make It Worse",
+    title: "Meeting the Parents: A Restaurant That Won't Make It Worse",
     desc:
       "How to pick a restaurant for meeting a partner's parents: the noise, price and menu decisions that quietly determine whether the evening is easy or awkward.",
     lede:
@@ -641,7 +641,7 @@ module.exports = [
         ["Something that travels", "Soup in a sealed container survives a delivery ride. Anything crisp does not."],
       ],
     },
-    query: "hot and sour soup, delivery or pickup, open now",
+    query: "hot and sour soup, delivery or pickup",
     avoid:
       "Anything delicate or expensive — you will not taste it and the money is wasted. Anything fried, which arrives soft. And do not go and sit in a restaurant with a streaming cold; get it to go.",
     dishes: ["pho", "soup", "thai-food", "chinese-food", "ramen"],

@@ -210,6 +210,12 @@ const STYLE = `
   .ss-static .spots a{border:0}
   .ss-static .spots strong{color:var(--link)}
   .ss-static .spots .addr{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;color:var(--mid)}
+  .ss-static .vf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 20px}
+  .ss-static .vf-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px 4px;background:rgba(255,255,255,.02)}
+  .ss-static .vf-box h3{margin-top:0}
+  .ss-static .vf-time{list-style:none;padding:0;margin:0 0 20px 6px;border-left:2px solid var(--line-warm)}
+  .ss-static .vf-time>li{position:relative;padding:0 0 6px 20px}
+  .ss-static .vf-time>li::before{content:"";position:absolute;left:-7px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--saffron)}
   .ss-static .faq{margin:0 0 16px}
   .ss-static .faq dt{font-weight:600;color:var(--ink);margin:0;padding:14px 0 4px;border-top:1px solid var(--line)}
   .ss-static .faq dt:first-child{border-top:0;padding-top:0}

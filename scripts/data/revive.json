@@ -1,0 +1,1007 @@
+{
+ "why": "Parked venue pages brought back in purpose-built formats (scripts/lib/venue-formats.js) instead of the shared venue template. Each stays in parked.json, so it is not published, until it is released: remove its path from parked.json and set 'released' here.",
+ "chosen": "At least 15 places to eat listed, at least 12 rows, at least half of them with a category, at most 60% of its 30 closest places shown on any one live page or on another pick, at most 3 per city; most places first within each format, kinds rotated. Then 9 swapped out (6 listed fewer than 15 places, 3 shared too many places with another page) for parked venues with at least 80 places within reach and at most 50% overlap.",
+ "released": null,
+ "pages": [
+  {
+   "s": "state-farm-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "first-horizon-park",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "california-memorial-stadium",
+   "k": "college",
+   "f": "gameday"
+  },
+  {
+   "s": "capital-one-arena",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "citi-field",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "q2-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "charlotte-sports-park",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "empower-field-at-mile-high",
+   "k": "stadium",
+   "f": "gameday"
+  },
+  {
+   "s": "chi-health-center-omaha",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "dell-diamond",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "autzen-stadium",
+   "k": "college",
+   "f": "gameday"
+  },
+  {
+   "s": "ubs-arena",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "tropicana-field",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "sports-illustrated-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "cacti-park-of-the-palm-beaches",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "lucas-oil-stadium",
+   "k": "stadium",
+   "f": "gameday"
+  },
+  {
+   "s": "john-paul-jones-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "covenant-health-park",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "bill-snyder-family-stadium",
+   "k": "college",
+   "f": "gameday"
+  },
+  {
+   "s": "golden-1-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "fenway-park",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "dicks-sporting-goods-park",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "scottsdale-stadium",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "bud-walton-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "fluor-field",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "shi-stadium",
+   "k": "college",
+   "f": "gameday"
+  },
+  {
+   "s": "little-caesars-arena",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "sutter-health-park",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "shell-energy-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "goodyear-ballpark",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "polar-park",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "mountain-america-stadium",
+   "k": "college",
+   "f": "gameday"
+  },
+  {
+   "s": "frost-bank-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "pnc-park",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "cpkc-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "roger-dean-chevrolet-stadium",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "lloyd-noble-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "melaleuca-field",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "folsom-field",
+   "k": "college",
+   "f": "gameday"
+  },
+  {
+   "s": "museum-of-modern-art",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "one-world-trade-center",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "los-angeles-zoo",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "audubon-aquarium",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "911-memorial-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "navy-pier",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "woodland-park-zoo",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "ripleys-aquarium-of-myrtle-beach",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "los-angeles-county-museum-of-art",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "golden-gate-bridge",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "zoo-miami",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "newport-aquarium",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "the-national-wwii-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "santa-monica-pier",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "jacksonville-zoo-and-gardens",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "dallas-world-aquarium",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "national-museum-of-the-us-air-force",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "venice-beach-boardwalk",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "detroit-zoo",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "virginia-aquarium-and-marine-science-center",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "brooklyn-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "gaslamp-quarter",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "riverbanks-zoo-and-garden",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "maritime-aquarium",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "san-francisco-museum-of-modern-art",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "old-town-san-diego",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "point-defiance-zoo-and-aquarium",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "moody-gardens",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "portland-museum-of-art",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "abq-biopark-zoo",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "waikiki-aquarium",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "abraham-lincoln-presidential-library-and-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "icon-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "turtle-back-zoo",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "new-england-aquarium",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "kimbell-art-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "myrtle-beach-boardwalk",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "john-ball-zoo",
+   "k": "zoo",
+   "f": "dayout"
+  },
+  {
+   "s": "aquarium-of-niagara",
+   "k": "aquarium",
+   "f": "dayout"
+  },
+  {
+   "s": "grady-memorial-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "mayo-clinic-hospital-phoenix",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "mayo-clinic-florida",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "maimonides-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "the-university-of-kansas-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "university-hospital-san-antonio",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "banner-university-medical-center-phoenix",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "boston-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "prisma-health-greenville-memorial-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "promedica-toledo-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "cook-childrens-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "denver-health-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "hilo-benioff-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "hackensack-university-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "legacy-emanuel-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "baptist-memorial-hospital-desoto",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "sarasota-memorial-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "abbott-northwestern-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "atrium-health-carolinas-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "medical-city-dallas",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "yale-new-haven-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "musc-health-university-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "maui-memorial-medical-center",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "iu-health-methodist-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "disneys-animal-kingdom",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "prairie-meadows",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "ohio-expo-center",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "garden-of-the-gods",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "vail-ski-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "universal-studios-florida",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "laurel-park",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "new-york-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "vicksburg-national-military-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "breckenridge-ski-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "universal-studios-hollywood",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "fair-grounds-race-course",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "fair-park-dallas",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "acadia-national-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "beaver-creek-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "kings-island",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "los-alamitos-race-course",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "expo-new-mexico",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "pearl-harbor-national-memorial",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "carowinds",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "watkins-glen-state-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "south-coast-plaza",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-strat",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "ala-moana-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "encore-boston-harbor",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "scottsdale-fashion-square",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "seneca-niagara-resort-and-casino",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "cherry-creek-shopping-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "paris-las-vegas",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "oakbrook-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "seminole-hard-rock-hollywood",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "fashion-island",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "irvine-spectrum-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "talking-stick-resort",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "bellevue-square",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "rivers-casino-des-plaines",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "park-meadows",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "seminole-hard-rock-tampa",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "christiana-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "lauberge-casino-resort-lake-charles",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "atl-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "brooklyn-cruise-terminal",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "jfk-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "port-of-palm-beach",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "clt-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "port-canaveral",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "ewr-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "half-moone-cruise-and-celebration-center",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "sfo-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "bell-street-cruise-terminal-at-pier-66",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "mdw-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "world-cruise-center",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "smf-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "jaxport-cruise-terminal",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "ont-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "port-everglades",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "psp-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "san-diego-cruise-ship-terminal",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "elp-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "smith-cove-cruise-terminal-at-pier-91",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "segerstrom-center-for-the-arts",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "fox-theater-oakland",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "fiddlers-green-amphitheatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "st-augustine-amphitheatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "jiffy-lube-live",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "forest-hills-stadium",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "saratoga-performing-arts-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "merriweather-post-pavilion",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "pine-knob-music-theatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "hayden-homes-amphitheater",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "xfinity-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "palace-theatre-manchester",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "anaheim-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "kansas-city-union-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "safe-credit-union-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "main-street-station-richmond",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "tucson-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "30th-street-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "monona-terrace",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "miamicentral",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "virginia-beach-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "wilmington-station-delaware",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "raleigh-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "mccormick-place",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "miami-beach-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "boise-centre",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "huntington-place",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "chase-field",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "washington-monument",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "robert-wood-johnson-university-hospital",
+   "k": "hospital",
+   "f": "visitor"
+  },
+  {
+   "s": "seaworld-san-antonio",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "six-flags-magic-mountain",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "disneyland",
+   "k": "themepark",
+   "f": "gateway"
+  },
+  {
+   "s": "denny-sanford-premier-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "ford-wyoming-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "pennsylvania-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "music-city-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "perimeter-mall",
+   "k": "mall",
+   "f": "inside"
+  }
+ ]
+}

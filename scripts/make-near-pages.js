@@ -30,17 +30,28 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth, isParked } = require("./lib/page");
+const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, dataMonth, isParked, fitTitle } = require("./lib/page");
 const STATES = require("./data/states");
 const { spotsLd, directoryHtml } = require("./lib/nearby");
-const { whereHtml } = require("./lib/map");
+const { whereHtml, mapHtml } = require("./lib/map");
+const formats = require("./lib/venue-formats");
 const { sceneHtml, faq, withFaq, cravingsHtml } = require("./lib/scene");
 const { CAMPUSES } = require("./lib/campuses");
 
 const WHO = "make-near-pages";
 /* Only venues whose pages are published (data/parked.json): a parked venue is
    not built, listed on a hub or offered as a neighbour. */
-const VENUES = require("./data/near-points.json").filter((v) => !isParked(`/near/${v.s}`));
+const POINTS = require("./data/near-points.json");
+const VENUES = POINTS.filter((v) => !isParked(`/near/${v.s}`));
+/* Venues whose page is built in its own format (lib/venue-formats.js) rather
+   than the shared one below. A parked one is built only for review, into the
+   folder REVIVE_PREVIEW names, until its path leaves data/parked.json. */
+const REVIVE = new Map(require("./data/revive.json").pages.map((p) => [p.s, p.f]));
+/* Their listings: the closest 150 out to a wider radius, and exact counts by
+   distance, town and side (from fetch-nearby-places.py). */
+const GUIDES_FILE = path.join(__dirname, "data", "venue-guides.json");
+const GUIDES = fs.existsSync(GUIDES_FILE) ? JSON.parse(fs.readFileSync(GUIDES_FILE, "utf8")).pages : {};
+const PREVIEW = process.env.REVIVE_PREVIEW;
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "near-places.json"), "utf8"));
 const MONTH = dataMonth(DATA.source);
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
@@ -500,6 +511,21 @@ function page(v) {
     : v.k === "natpark" ? `${noun(v).startsWith("the ") ? noun(v) : who}'s map point` : noun(v);
   const generic = noun(v).startsWith("the ");
 
+  const around = [
+    ...(city ? [`<li class="card"><a href="/eat/${city.s}">Restaurants in ${esc(city.c)}, ${esc(city.r)}</a>` +
+      `<span class="meta">City guide</span></li>`] : []),
+    ...others.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
+      `<span class="meta">${esc(KINDS[o.k].label)} · ${mi(d)} away</span></li>`),
+    ...sameKind.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
+      `<span class="meta">${esc(KINDS[o.k].label)} · ${esc(o.c)}, ${esc(o.r)} · ${d} ${d === 1 ? "mile" : "miles"} away</span></li>`),
+    ...camps.map(({ c, d }) => `<li class="card"><a href="/campus/${c.s}">Near ${esc(c.a && c.a.length <= 24 ? c.a : c.n)}</a>` +
+      `<span class="meta">Campus · ${mi(d)} away</span></li>`),
+  ];
+  const format = REVIVE.get(v.s);
+  const G = format && GUIDES[v.s];
+  if (format && !G) console.warn(`${WHO}: no venue-guides data for ${v.s}, so it is built in the shared format`);
+  if (G) return formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail, former, mapFrom, generic, around });
+
   const body = `      ${crumbHtml(trail)}
       <h1>Restaurants near ${esc(v.n)}${v.code ? ` (${esc(v.code)})` : ""}${former ? ` (formerly ${esc(former)})` : ""}</h1>
       <p class="lede">${lede}</p>
@@ -523,16 +549,7 @@ ${cravingsHtml(sc, `near ${who}`)}
 
       <h2>More places nearby</h2>
       <ul class="cards">
-        ${[
-          ...(city ? [`<li class="card"><a href="/eat/${city.s}">Restaurants in ${esc(city.c)}, ${esc(city.r)}</a>` +
-            `<span class="meta">City guide</span></li>`] : []),
-          ...others.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
-            `<span class="meta">${esc(KINDS[o.k].label)} · ${mi(d)} away</span></li>`),
-          ...sameKind.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">Near ${esc(shortName(o))}</a>` +
-            `<span class="meta">${esc(KINDS[o.k].label)} · ${esc(o.c)}, ${esc(o.r)} · ${d} ${d === 1 ? "mile" : "miles"} away</span></li>`),
-          ...camps.map(({ c, d }) => `<li class="card"><a href="/campus/${c.s}">Near ${esc(c.a && c.a.length <= 24 ? c.a : c.n)}</a>` +
-            `<span class="meta">Campus · ${mi(d)} away</span></li>`),
-        ].join("\n        ")}
+        ${around.join("\n        ")}
       </ul>
 ${qa ? qa.html : ""}
       <hr>
@@ -564,17 +581,74 @@ ${qa ? qa.html : ""}
   return { url, title, html: render(shell, { title, desc, url, body, ld, who: WHO }), n: dir.n, r: dir.r };
 }
 
+
+/* A venue page in its own format (lib/venue-formats.js): what the page is
+   for decides its sections, so a hospital's page and a ballpark's are
+   different pages, not one page with other names. */
+function formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail, former, mapFrom, generic, around }) {
+  const bare = (n) => n.replace(/^the /i, "").toLowerCase();
+  const aka = [...new Set([...(former ? [former] : []), ...(v.aka || [])])].filter((a) => bare(a) !== bare(v.n));
+  /* Not places to eat, though the listings file them as food ("United Airlines Cargo"). */
+  const rows = G.rows.filter((row) => !NOT_FOOD.test(row[0]) && !/\bcargo\b/i.test(row[0])).map(([n, c, st, loc, reg, zip, lat, lng, mi, g, chain]) =>
+    ({ n: n.split(/\s+[|•]\s+/)[0], c, st, loc, reg, zip, lat, lng, mi, ...(g ? { g } : {}), chain: !!chain }));
+  const g = formats.build(format, {
+    v, one: K.one, who, the: generic ? noun(v) : who, mapFrom, rows, G, sc,
+    map: (rows) => mapHtml(v, rows, { from: mapFrom, label: K.label || "Here", streets: sc.st || [],
+      title: `Map of the ${rows.length} places to eat on this page, around ${v.n}` }),
+    aka, around, appLink, month: MONTH, place,
+  });
+  const title = fitTitle([...g.titles.map((t) => `${t} | Savor Scout`), ...g.titles]);
+  const body = `      ${crumbHtml(trail)}
+      <h1>${g.h1}</h1>
+${g.body}
+      <hr>
+      <p><a href="/near/${K.hub}">All ${esc(K.crumb.toLowerCase().replace(/^nfl/, "NFL"))}</a> &middot;
+         <a href="/near/">Stadiums, airports &amp; more</a> &middot;
+         ${city ? `<a href="/eat/${city.s}">${esc(city.c)}</a> &middot;` : ""}
+         <a href="/">Savor Scout home</a></p>`;
+  const ld = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description: g.desc,
+    url,
+    about: {
+      "@type": K.schema,
+      name: v.n,
+      ...(aka.length ? { alternateName: aka } : {}),
+      ...(v.code ? { iataCode: v.code } : {}),
+      address: { "@type": "PostalAddress", addressLocality: v.c, addressRegion: v.r, addressCountry: "US" },
+      geo: { "@type": "GeoCoordinates", latitude: v.lat, longitude: v.lng },
+    },
+    ...(g.ld ? { mainEntity: g.ld } : {}),
+    isPartOf: { "@type": "WebSite", name: "Savor Scout", url: `${ORIGIN}/` },
+    breadcrumb: breadcrumb(trail),
+  });
+  return { url, title, html: render(shell, { title, desc: g.desc, url, body, ld, who: WHO }), n: G.n, r: G.r, format };
+}
+
 /* ---- write ---------------------------------------------------------------- */
 
 const outDir = path.join(BUILD, "near");
 fs.mkdirSync(outDir, { recursive: true });
 const urls = [];
+/* Pages in their own format get a sitemap of their own, so Search Console
+   reports on them apart from the rest. */
+const guideUrls = [];
 const built = new Map();
 for (const v of VENUES) {
   const p = page(v);
   fs.writeFileSync(path.join(outDir, `${v.s}.html`), p.html);
-  urls.push({ loc: p.url, pri: "0.7", freq: "monthly" });
+  (p.format ? guideUrls : urls).push({ loc: p.url, pri: "0.7", freq: "monthly" });
   built.set(v.s, p);
+}
+/* Parked pages in their own format, built where they can be reviewed and
+   nowhere near the site. */
+if (PREVIEW) {
+  fs.mkdirSync(PREVIEW, { recursive: true });
+  const held = POINTS.filter((v) => REVIVE.has(v.s) && isParked(`/near/${v.s}`));
+  for (const v of held) fs.writeFileSync(path.join(PREVIEW, `${v.s}.html`), page(v).html);
+  console.log(`${WHO}: ${held.length} parked venue guides built for review in ${PREVIEW}`);
 }
 
 const card = (v) => {
@@ -669,4 +743,5 @@ ${ORDER.map((k) => {
 }
 
 emit("near", urls);
+emit("venue-guides", guideUrls);
 console.log(`${WHO}: ${VENUES.length} venue pages and ${ORDER.length + 1} hubs`);

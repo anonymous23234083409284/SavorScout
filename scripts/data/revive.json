@@ -1,7 +1,7 @@
 {
  "why": "Parked venue pages brought back in purpose-built formats (scripts/lib/venue-formats.js) instead of the shared venue template. Each stays in parked.json, so it is not published, until it is released: remove its path from parked.json and set 'released' here.",
  "chosen": "At least 15 places to eat listed, at least 12 rows, at least half of them with a category, at most 60% of its 30 closest places shown on any one live page or on another pick, at most 3 per city; most places first within each format, kinds rotated. Then 9 swapped out (6 listed fewer than 15 places, 3 shared too many places with another page) for parked venues with at least 80 places within reach and at most 50% overlap.",
- "released": null,
+ "released": "2026-12-22",
  "pages": [
   {
    "s": "state-farm-center",

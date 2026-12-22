@@ -1252,6 +1252,90 @@ print("venue pages", len(venue_pages), "of", len(VENUES), file=sys.stderr)
 write("near-places", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": DIRECTORY_MAX,
                       "pages": venue_pages})
 
+# ---------------------------------------------------------------------------
+# The venue guides (scripts/data/revive.json, scripts/lib/venue-formats.js):
+# venues whose page is laid out around why people go there. Those layouts
+# work in bands a directory of fifty cannot fill (after the game, a mile and a
+# half out; the towns around an airport), so each gets the closest GUIDE_MAX
+# places out to a wider radius, plus exact counts from every place, not just
+# the ones kept: by distance band, by town, by side of the venue, and the one
+# street address most of the closest share (a mall's, a casino's).
+# Written to scripts/data/venue-guides.json.
+# ---------------------------------------------------------------------------
+GUIDE_MAX = 150
+GUIDE_BANDS = (0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 8.0)
+SIDE = ("north", "east", "south", "west")
+
+
+def side_of(lat, lng, p):
+    y = math.sin(math.radians(p["lng"] - lng)) * math.cos(math.radians(p["lat"]))
+    x = (math.cos(math.radians(lat)) * math.sin(math.radians(p["lat"])) -
+         math.sin(math.radians(lat)) * math.cos(math.radians(p["lat"])) * math.cos(math.radians(p["lng"] - lng)))
+    return SIDE[round(((math.degrees(math.atan2(y, x)) + 360) % 360) / 90) % 4]
+
+
+def addr_key(st):
+    """"3333 Bristol St Ste 2601" and "3333 Bristol Street" are one address."""
+    m = re.match(r"\s*(\d+[A-Za-z]?)\s+(?:[NSEW]\.?\s+)?([A-Za-z0-9]+)", st or "")
+    return f"{m.group(1)} {m.group(2).lower()}" if m else ""
+
+
+US_STATES = {"AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS", "KY",
+             "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH",
+             "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "PR"}
+with open(os.path.join(REPO, "scripts", "data", "revive.json")) as f:
+    REVIVE = {x["s"]: x["f"] for x in json.load(f)["pages"]}
+guide_pages = {}
+for v in VENUES:
+    if v["s"] not in REVIVE or v["s"] not in venue_pages:
+        continue
+    base = venue_pages[v["s"]]["dir"]["r"]
+    r = max(base, 2.0 if REVIVE[v["s"]] in ("inside", "gameday", "visitor") else 1.5)
+    found = sorted(near(v["lat"], v["lng"], r), key=lambda x: (round(x[0], 3), x[1]["n"]))
+    seen, rows, ps = set(), [], []
+    for d, p in found:
+        key = (norm(p["n"]), norm(p["st"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        ps.append((d, p))
+        if len(rows) < GUIDE_MAX:
+            name = STORE_NO.sub("", p["n"]).strip() or p["n"]
+            rows.append([name, p["lab"] or "", p["st"], p["loc"], p["reg"], p["zip"], p["lat"], p["lng"],
+                         round(d, 2), p["g"] or "", 1 if p["chain"] or name != p["n"] else 0])
+    # Towns as the listings spell them ("New York", "New york", "NEW YORK" are
+    # one), only in a US state, and only with at least three places: a town
+    # named by one or two stray listings is a typo, not a place to eat in.
+    towns = defaultdict(list)
+    for d, p in ps:
+        t, rg = (p["loc"] or "").strip(), (p["reg"] or "").strip().upper()
+        if t and rg in US_STATES:
+            towns[(t.lower(), rg)].append((d, p))
+    town_rows = []
+    for (t, rg), xs in towns.items():
+        if len(xs) < 3:
+            continue
+        shown = Counter(p["loc"].strip() for _, p in xs).most_common()
+        shown = next((n for n, _ in shown if not n.isupper() and not n.islower()), shown[0][0].title())
+        town_rows.append([shown, rg, len(xs), round(min(d for d, _ in xs), 2),
+                          [[c, k] for c, k in Counter(p["lab"] for _, p in xs if p["lab"]).most_common(3)]])
+    town_rows.sort(key=lambda x: x[3])
+    addrs = Counter(addr_key(p["st"]) for d, p in ps if d <= 0.35 and addr_key(p["st"]))
+    top_addr = addrs.most_common(1)[0] if addrs else ("", 0)
+    guide_pages[v["s"]] = {
+        "r": r, "n": len(ps), "base": base,
+        "bands": {str(b): sum(1 for d, _ in ps if d <= b) for b in GUIDE_BANDS if b <= r},
+        "sides": {s: sum(1 for d, p in ps if d <= 1.0 and side_of(v["lat"], v["lng"], p) == s) for s in SIDE},
+        "towns": town_rows[:12],
+        "addr": [top_addr[0], top_addr[1]],
+        "chains": sum(1 for _, p in ps if p["chain"]),
+        "cats": [[c, k] for c, k in Counter(p["lab"] for _, p in ps if p["lab"]).most_common(10)],
+        "rows": rows,
+    }
+print("venue guides", len(guide_pages), "of", len(REVIVE), file=sys.stderr)
+write("venue-guides", {"source": f"Overture Maps Foundation, places release {RELEASE}", "max": GUIDE_MAX,
+                       "pages": guide_pages})
+
 
 # ---------------------------------------------------------------------------
 # The open dataset (scripts/data/dataset.json -> /data/ downloads). One row per

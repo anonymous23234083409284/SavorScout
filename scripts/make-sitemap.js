@@ -101,6 +101,9 @@ const urlset = (rows) => `<?xml version="1.0" encoding="UTF-8"?>\n` +
   ).join("\n") + `\n</urlset>\n`;
 const index = [];
 for (const [file, rows] of byFile) {
+  /* A group whose pages are all parked (venue guides before their release)
+     gets no file: an empty sitemap would only list nothing with no date. */
+  if (!rows.length) continue;
   /* 50,000 URLs is the per-file limit in the sitemap spec. */
   if (rows.length > 50000) {
     console.error(`make-sitemap: sitemap-${file}.xml has ${rows.length} URLs, over the 50,000 limit.`);

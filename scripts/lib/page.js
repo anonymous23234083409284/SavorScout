@@ -340,6 +340,8 @@ const STYLE = `
     .ss-static .tbl tbody th{white-space:normal;margin:0 0 2px}
     .ss-static .tbl td+td{margin-top:3px;font-size:14.5px}
     .ss-static .tbl td+td::before{content:attr(data-label) ": ";color:var(--mid)}
+    .ss-static .vf-tbl td{margin-top:3px;font-size:14.5px}
+    .ss-static .vf-tbl td::before{content:attr(data-label) ": ";color:var(--mid)}
     .ss-static .rank-tbl .ct{width:40%}
     .ss-static .rank-tbl .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .ss-static .rank-tbl thead .sch-h::after{content:" · food street"}

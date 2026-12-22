@@ -136,11 +136,14 @@ const list = (rows) => (rows.length ? `
       <ul class="spots">
         ${track(rows).map(li).join("\n        ")}
       </ul>` : "");
+/* The first cell of each row is its label. On a phone the rows stack into
+   small cards (page.js), each value labelled from its column's heading. */
 const table = (head, rows) => `
-      <table class="tbl">
-        <thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+      <table class="tbl vf-tbl">
+        <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
         <tbody>
-          ${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("\n          ")}
+          ${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) =>
+            `<td data-label="${head[i + 1].replace(/<[^>]+>/g, "")}">${c}</td>`).join("")}</tr>`).join("\n          ")}
         </tbody>
       </table>`;
 const placeLink = (p) => `<a href="${mapsLink(track([p])[0])}" rel="nofollow noopener" target="_blank">${esc(p.n)}</a>`;

@@ -13,10 +13,18 @@
  *   gateway  parks, resorts, tracks        the towns to eat in, town by town
  *   show     concert venues, theaters      walking time to the doors
  *   timebox  convention centers, stations  by how much time you have
+ *   questions  museums                     the questions a visit raises, answered
+ *   rings    landmarks                     5, 10 and 20 minutes out, one of each kind
+ *   longstay hospitals                     a week of different meals for a long stay
+ *   family   zoos, aquariums               the kinds of food a family day runs on
+ *   parkday  theme parks                   breakfast in, dinner out, outside the gates
+ *   tailgate college football stadiums     food to pick up for the tailgate, then the game
  *
  * A venue with little within a 10-minute walk (an amphitheater by the
  * highway, a spring training park) is a drive, not a walk, and its page is
  * laid out for the drive: by town and direction rather than walking bands.
+ * Two venues a few blocks apart share their restaurants, so lists that do not
+ * promise the closest take places no other live page lists first.
  * Every other section is built from the listings and appears only when they
  * support it (diets, breakfast, a picnic, a busy food street), so two pages
  * of one format differ as their places do. Numbers come from every listing
@@ -156,12 +164,45 @@ const section = (h, p, body = "") => `
  * (its full name inside / at the start of a sentence), rows (closest first),
  * G (data/venue-guides.json), B(mi) (exact count within mi), sc, mapFrom. */
 
+/* Places other live pages already list (campus, city and venue pages, and the
+   guides built before this one), by the query of their map link. Two venues a
+   few blocks apart have the same restaurants around them, so lists that do not
+   promise "the closest" take places no other page shows first. */
+let elsewhere = new Set();
+const placeKey = (p) => mapsLink(p).split("query=")[1];
+const isElsewhere = (p) => elsewhere.has(placeKey(p));
+
 /* Places matching `test` within `hi` miles, closest first, skipping ones
-   already listed on the page unless there are too few others. */
-function pick(x, test, max, hi = Infinity, lo = -1, { fresh = true } = {}) {
+   already listed on the page unless there are too few others. Unless
+   `strict` (a list that says it is the closest), places no other page lists
+   come first, topped up with the rest, and are shown closest first. */
+function pick(x, test, max, hi = Infinity, lo = -1, { fresh = true, strict = false } = {}) {
   const all = x.rows.filter((p) => p.mi > lo && p.mi <= hi && test(p));
   const unseen = all.filter((p) => !shownRows.includes(p));
-  return (fresh && unseen.length >= Math.min(3, max) ? unseen : all).slice(0, max);
+  const pool = fresh && unseen.length >= Math.min(3, max) ? unseen : all;
+  if (strict || !fresh) return pool.slice(0, max);
+  return [...pool.filter((p) => !isElsewhere(p)), ...pool.filter(isElsewhere)].slice(0, max).sort((a, b) => a.mi - b.mi);
+}
+/* One place of each kind, closest first, places no other page lists first. */
+function oneOfEach(x, ps, max) {
+  const seen = new Set(), got = [];
+  for (const p of [...ps.filter((p) => !isElsewhere(p) && !shownRows.includes(p)), ...ps.filter((p) => isElsewhere(p) && !shownRows.includes(p))]) {
+    if (!p.c || seen.has(p.c)) continue;
+    seen.add(p.c);
+    got.push(p);
+    if (got.length >= max) break;
+  }
+  return got.sort((a, b) => a.mi - b.mi);
+}
+
+/* What the area has far more of than the US as a whole, from the venue's
+   scene: [label, guide, times as common, places]. Three places at least, and
+   twice the national share at least. */
+const standouts = (x, n = 2) => (x.sc.hi || []).filter(([, , t, k]) => t >= 2 && k >= 3).slice(0, n);
+const timesWord = (t) => (t >= 10 ? `${Math.round(t)} times` : `${Math.round(t * 10) / 10} times`);
+function standoutLine(x, [l, , t, k]) {
+  return `${cap(esc(catWord(l)))} places are ${timesWord(t)} as common within ${milesWord(x.sc.r)} of ${esc(x.the)} as across the US:
+        ${fmt(k)} of the ${fmt(x.sc.n)} places there.`;
 }
 /* How far the closest 150 reach: a count of the rows inside that is every place there. */
 const reach = (x) => (x.rows.length >= x.G.n ? Infinity : x.rows[x.rows.length - 1].mi);
@@ -247,6 +288,7 @@ function gameday(x) {
   const mile = B(1), walk = B(0.5), onFoot = walkable(B);
   const teams = v.teams ? `, home of ${v.k === "soccer" ? "" : "the "}${esc(v.teams)},` : "";
   const out = [];
+  const plan = [];
   if (onFoot) {
     const sides = SIDES.map((s) => ({ s, k: G.sides[s] || 0, ps: rows.filter((p) => p.mi <= 1 && sideOf(v, p) === s) }))
       .filter((g) => g.k).sort((a, b) => b.k - a.k);
@@ -270,18 +312,22 @@ function gameday(x) {
         afterSit.length >= 3 ? " The closest sit-down places:" : ""}`, list(after)));
     const sweet = pick(x, isSweet, 4, 1);
     if (sweet.length >= 3) out.push(section("Something sweet after", `${cap(andList(catsOf(sweet)))} within a mile.`, list(sweet)));
-    out.push(streetSection(x, "The street to walk: {street}"));
+    const street = streetSection(x, "The street to walk: {street}");
+    out.push(street);
+    plan.push(sides.length >= 2 && `which side of the ${esc(one)} you come in on`, "a quick bite before", after.length && "somewhere a little farther out once the crowd lets out",
+      sweet.length >= 3 && "something sweet after", street && "the street to walk");
   } else {
     out.push(section("Where the food is",
       `${esc(Name)} is a drive from most of its food: ${count(walk, "place")} within a 10-minute walk, ${fmt(mile)} within a mile
         and ${fmt(G.n)} within ${milesWord(G.r)}.`, towns(G).length >= 2 ? townTable(x, "Closest place") : directionGrid(x, G.r, "")));
-    out.push(section("Before the game: the closest", `Measured from ${esc(x.mapFrom)}.`, list(pick(x, () => true, 8))));
+    out.push(section("Before the game: the closest", `Measured from ${esc(x.mapFrom)}.`, list(pick(x, () => true, 8, Infinity, -1, { strict: true }))));
     const sit = pick(x, isSit, 8);
     if (sit.length >= 3) out.push(section("After the game: somewhere to sit down", `Sit-down places within ${milesWord(G.r)}, closest first.`, list(sit)));
   }
   const group = pick(x, isShare, 6, onFoot ? 1.5 : G.r);
   if (group.length >= 3) out.push(section("Feeding a group",
     `${cap(andList(catsOf(group)))}: food that splits easily, within ${onFoot ? "a mile and a half" : milesWord(G.r)}.`, list(group)));
+  if (group.length >= 3) plan.push("food for a group");
   out.push(dietSection(x, `near the ${one}`));
   return {
     h1: `Restaurants Near ${esc(v.n)}: Before and After the Game`,
@@ -292,8 +338,7 @@ function gameday(x) {
       : `${fmt(G.n)} places to eat within ${milesWord(G.r)} of ${v.n}, sorted for game day: where the food is, the closest before, and a sit-down after.`,
     lede: onFoot
       ? `${esc(Name)}${teams} has ${count(mile, "place")} to eat within a mile, ${fmt(walk)} of them within a 10-minute walk.
-        They are laid out here the way a game day runs: which side of the ${esc(one)} you come in on, a quick bite before, and
-        somewhere a little farther out once the crowd lets out.`
+        Here they are in game-day order: ${andList(plan.filter(Boolean))}.`
       : `${esc(Name)}${teams} has ${count(G.n, "place")} to eat within ${milesWord(G.r)} but ${walk ? `only ${fmt(walk)}` : "none"} within a
         10-minute walk, so most game-day food here is a short drive or a long walk away. They are laid out for that: which town the
         food is in, the closest for before, and somewhere to sit down after.`,
@@ -306,7 +351,7 @@ function visitor(x) {
   const walk = walkable(B);
   const hi = walk ? 0.75 : G.r;
   const out = [];
-  const shortest = pick(x, () => true, 6);
+  const shortest = pick(x, () => true, 6, Infinity, -1, { strict: true });
   out.push(walk
     ? section("The shortest walks", "", table(["Place", "Kind", "On foot"], shortest.map((p) =>
       [placeLink(p), esc(p.c || "—"), `about ${mins(p.mi)} min (${dist(p.mi)})`])))
@@ -381,9 +426,9 @@ function dayout(x) {
     titles: [`Restaurants Near ${v.n}: Coffee, Lunch and a Treat`, `Restaurants Near ${x.who}: Coffee, Lunch and a Treat`,
       `Restaurants Near ${x.who}: Plan Your Day`, `Restaurants Near ${x.who}`],
     desc: `A day at ${name}, meal by meal: coffee on the way in, lunch close by, something sweet after and dinner nearby. ${fmt(G.n)} places within ${milesWord(G.r)}.`,
-    lede: `A visit to ${esc(name)} can fill a day, so this page is laid out as one: coffee on the way in, a quick lunch close by,
-        something sweet after and dinner if you stay. ${walk ? `${count(B(1), "place")} to eat are within a mile.`
-        : `${count(G.n, "place")} to eat are within ${milesWord(G.r)}, though only ${fmt(B(0.5))} within a 10-minute walk.`}`,
+    lede: `${walk ? `${cap(count(B(1), "place"))} to eat ${isAre(B(1))} within a mile of ${esc(name)}, ${fmt(B(0.25))} of them within 5 minutes on foot.`
+      : `${cap(count(G.n, "place"))} to eat ${isAre(G.n)} within ${milesWord(G.r)} of ${esc(name)}, though only ${fmt(B(0.5))} within a 10-minute walk.`}${
+      steps.length >= 2 ? ` This page follows a day there: ${andList(steps.map(([, what]) => what))}.` : ""}`,
     sections: out.filter(Boolean), mapAt: 2,
   };
 }
@@ -440,8 +485,9 @@ function inside(x) {
       : `Where to eat around ${v.n}: ${fmt(outN)} places within ${milesWord(G.r)}, independents and chains apart.`,
     lede: inN
       ? `Eat inside ${esc(name)} or step out? ${count(inN, "place")} to eat ${isAre(inN)} inside the ${esc(one)} and
-        ${fmt(outN)} more ${isAre(outN)} within ${milesWord(G.r)} of it. The two are compared below: how many, how many
-        are chains, and what kind of food each has, then the places themselves.`
+        ${fmt(outN)} more ${isAre(outN)} within ${milesWord(G.r)} of it. ${inKind && outKind && outKind[1] > 0 && inKind[0] !== outKind[0]
+          ? `Inside, the commonest kind of food is ${esc(catWord(inKind[0]))}; on the streets around it, ${esc(catWord(outKind[0]))}.`
+          : inKind ? `${cap(esc(catWord(inKind[0])))} is the commonest kind of food inside and out.` : ""}`
       : `${esc(Name)} has ${count(outN, "place")} to eat within ${milesWord(G.r)}, none of them inside the ${esc(one)} itself. Here they
         are as independents and chains.`,
     sections: out.filter(Boolean), mapAt: 99,
@@ -460,8 +506,8 @@ function travel(x) {
   out.push(section(`Closest to ${esc(x.the)}`, air
     ? `Measured from the middle of the airport. The very closest listings are often the airport's own restaurants, some of them
         past security, so check which side of security a place is on before you plan a pickup around it.`
-    : "The closest to the terminal, for before you board or after you get off.", list(pick(x, () => true, 8))));
-  const local = pick(x, (p) => !p.chain, 6);
+    : "The closest to the terminal, for before you board or after you get off.", list(pick(x, () => true, 8, Infinity, -1, { strict: true }))));
+  const local = pick(x, (p) => !p.chain, 6, Infinity, -1, { strict: true });
   const indep = 100 - Math.round((100 * G.chains) / G.n);
   if (local.length) out.push(section("A last local meal", `${indep}% of the places within ${milesWord(G.r)} are not part of a chain. The closest of them:`, list(local)));
   out.push(breakfastSection(x, air ? "Breakfast before an early flight" : "Breakfast before you board", G.r));
@@ -518,7 +564,7 @@ function gateway(x) {
   out.push(byTown
     ? section(`Closest to ${esc(x.the)}`, `Measured from ${esc(x.mapFrom)}, so the first few can be on the grounds themselves.`,
       list(pick(x, () => true, 8, Infinity, -1, { fresh: false })))
-    : section("More close by", "The closest places not listed above.", list(pick(x, () => true, 8))));
+    : section("More close by", "The closest places not listed above.", list(pick(x, () => true, 8, Infinity, -1, { strict: true }))));
   out.push(breakfastSection(x, "Breakfast before an early start", G.r));
   /* On ticketed grounds the closest sit-down places are inside the gates, no
      use once you have left, so those pages list the ones over a mile out. */
@@ -604,16 +650,17 @@ function timebox(x) {
   const station = v.k === "station";
   const walk = walkable(B);
   const out = [];
+  const slots = [];
   if (walk) {
-    for (const [t, what, ps] of [
-      ["15 minutes", "coffee or something to carry", pick(x, (p) => isCoffee(p) || isQuick(p), 6, 0.2)],
-      ["30 minutes", "a quick lunch", pick(x, isQuick, 6, 0.35, 0.2)],
-      ["An hour", "sit down", pick(x, isSit, 6, 0.5)],
-      ...(station ? [] : [["After the sessions", "dinner a little farther out", pick(x, isSit, 6, 1, 0.5)]]),
-    ]) if (ps.length) out.push(section(`${t}: ${what}`, `${cap(andList(catsOf(ps)))}.`, list(ps)));
+    for (const [t, what, ps, say] of [
+      ["15 minutes", "coffee or something to carry", pick(x, (p) => isCoffee(p) || isQuick(p), 6, 0.2), "15 minutes for coffee or something to carry"],
+      ["30 minutes", "a quick lunch", pick(x, isQuick, 6, 0.35, 0.2), "30 for a quick lunch"],
+      ["An hour", "sit down", pick(x, isSit, 6, 0.5), "an hour to sit down"],
+      ...(station ? [] : [["After the sessions", "dinner a little farther out", pick(x, isSit, 6, 1, 0.5), "dinner a little farther out once the sessions end"]]),
+    ]) if (ps.length) { slots.push(say); out.push(section(`${t}: ${what}`, `${cap(andList(catsOf(ps)))}.`, list(ps))); }
     out.push(streetSection(x, station ? "The street outside: {street}" : "Where the restaurants are: {street}"));
   } else {
-    out.push(section(`Closest to ${esc(x.the)}`, `Only ${count(B(0.5), "place")} ${isAre(B(0.5))} within a 10-minute walk. The closest:`, list(pick(x, () => true, 8))));
+    out.push(section(`Closest to ${esc(x.the)}`, `Only ${count(B(0.5), "place")} ${isAre(B(0.5))} within a 10-minute walk. The closest:`, list(pick(x, () => true, 8, Infinity, -1, { strict: true }))));
     const sit = pick(x, isSit, 8);
     if (sit.length) out.push(section("Sit down nearby", `${cap(andList(catsOf(sit)))} within ${milesWord(G.r)}.`, list(sit)));
   }
@@ -627,19 +674,434 @@ function timebox(x) {
       ? [`Restaurants Near ${v.n}: Food Before Your Train`, `Restaurants Near ${x.who}: Food Before Your Train`, `Restaurants Near ${x.who}`]
       : [`Restaurants Near ${v.n}: Lunch Between Sessions`, `Restaurants Near ${x.who}: Lunch Between Sessions`, `Restaurants Near ${x.who}`],
     desc: `Food near ${name} by how much time you have, from 15 minutes to an hour${station ? "" : " and dinner after"}: ${fmt(B(0.5))} places within a 10-minute walk.`,
-    lede: `How long have you got? ${count(B(0.25), "place")} to eat ${isAre(B(0.25))} within a 5-minute walk of
-        ${esc(name)} and ${fmt(B(0.5))} within 10. They are sorted here by the time a round trip takes, from something to carry in
-        15 minutes to an hour sitting down${station ? "" : ", then dinner a little farther out once the day's sessions end"}.`,
+    lede: walk
+      ? `${cap(count(B(0.25), "place"))} to eat ${isAre(B(0.25))} within a 5-minute walk of ${esc(name)} and ${fmt(B(0.5))} within 10. They are
+        sorted here by the time a round trip takes${slots.length ? `: ${andList(slots)}` : ""}.`
+      : `${fewOnFoot(B)} of ${esc(name)}${station ? "" : ", so lunch between sessions takes planning"}: the closest places come first here, then somewhere to sit
+        down within ${milesWord(G.r)}.`,
     sections: out.filter(Boolean), mapAt: 99,
   };
 }
 
-const FORMATS = { gameday, visitor, dayout, inside, travel, gateway, show, timebox };
+/* "a quarter mile", "half a mile", "a mile and a half": a distance as words. */
+const distWord = (mi) => ({ 0.25: "a quarter mile", 0.5: "half a mile", 0.75: "three quarters of a mile", 1: "a mile", 1.5: "a mile and a half" }[mi]
+  || `${mi} miles`);
+/* The exact count within mi, or every place on the page's radius. */
+const upto = (x, mi) => (mi >= x.G.r ? x.G.n : x.B(mi));
+/* The first description that fits in 160 characters. */
+const fitDesc = (...ds) => ds.find((d) => d.length <= 160) || ds[ds.length - 1];
+const orList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} or ${xs[xs.length - 1]}`);
+const fewOnFoot = (B) => (B(0.5) ? `Only ${count(B(0.5), "place")} ${isAre(B(0.5))} within a 10-minute walk` : "Nothing is within a 10-minute walk");
+
+/* Museums: the questions a visit raises about food, each answered from the
+   listings, asked only where the listings can answer them. */
+function questions(x) {
+  const { v, rows, G, B, name } = x;
+  const walk = walkable(B);
+  const near = walk ? 0.5 : G.r;
+  const so = standouts(x);
+  const Q = {
+    door: () => {
+      const door = rows.filter((p) => p.mi <= 0.1);
+      return door.length
+        ? section(`Is there anywhere to eat at ${esc(x.the)} itself?`, door.length <= 4
+          ? `${cap(count(door.length, "listing"))} ${isAre(door.length)} within about two minutes on foot of the middle of ${esc(x.the)}. Listings
+        this close are often inside the building, a café or a restaurant you may need a ticket to reach:`
+          : `${cap(count(door.length, "listing"))} are within about two minutes on foot of the middle of ${esc(x.the)}, so food is never far.
+        The very closest can be inside the building, where you may need a ticket. The four closest:`,
+        list(door.slice(0, 4)))
+        : section(`Is there anywhere to eat at ${esc(x.the)} itself?`, `Nothing is listed right at it. The closest place is ${placeLink(rows[0])},
+        ${dist(rows[0].mi)} away${rows[0].mi <= 1 ? `, about ${mins(rows[0].mi)} minutes on foot` : ""}.`);
+    },
+    lunch: () => {
+      const lunch = pick(x, (p) => isQuick(p) || isSit(p), 6, near);
+      if (!lunch.length) return "";
+      return walk
+        ? section("Where can I get lunch within a 10-minute walk?", `${count(B(0.5), "place")} to eat ${isAre(B(0.5))} within half a mile, about 10
+        minutes on foot. Lunch places among them: ${esc(andList(catsOf(lunch)))}.`, list(lunch))
+        : section("Where is the nearest lunch?", `${fewOnFoot(B)}, so lunch here is a short drive. Lunch places within ${milesWord(G.r)}:`, list(lunch));
+    },
+    coffee: () => {
+      const cof = pick(x, isCoffee, 3, near, -1, { strict: true });
+      const k = exactly(x, isCoffee, near);
+      return cof.length ? section("Where is the closest coffee?", `${k ? `${count(k, "place")} for coffee or breakfast ${isAre(k)} within ${
+        walk ? "a 10-minute walk" : milesWord(G.r)}. ` : ""}The closest ${cof.length === 1 ? "one" : cof.length}:`, list(cof)) : "";
+    },
+    sit: () => {
+      const sit = pick(x, isSit, 5, walk ? 0.75 : G.r);
+      return sit.length >= 2 ? section("Is there a sit-down restaurant for a longer meal?", `Yes: ${esc(andList(catsOf(sit)))}, ${
+        walk ? "within about 15 minutes on foot" : `within ${milesWord(G.r)}`}.`, list(sit)) : "";
+    },
+    known: () => {
+      if (so.length) {
+        const ps = pick(x, (p) => p.c === so[0][0], 4, G.r);
+        return section("What is this area known for, food-wise?", `${so.map((s) => standoutLine(x, s)).join(" ")}${
+          ps.length ? ` The closest ${esc(catWord(so[0][0]))} places:` : ""}`, list(ps));
+      }
+      const cs = (G.cats || []).slice(0, 5);
+      return cs.length >= 3 ? section("What kinds of food are around it?", `The commonest among the ${count(G.n, "place")} within ${milesWord(G.r)}:`,
+        table(["Kind", "Places"], cs.map(([c, k]) => [esc(c), fmt(k)]))) : "";
+    },
+    street: () => (walk ? streetSection(x, "Which street nearby has the most places to eat?") : ""),
+    group: () => {
+      const g = pick(x, isShare, 5, walk ? 1 : G.r);
+      return g.length >= 3 ? section("Where can a group eat together?", `${cap(esc(andList(catsOf(g))))}: food that is easy to share, within ${
+        walk ? "a mile" : milesWord(G.r)}.`, list(g)) : "";
+    },
+    sweet: () => {
+      const s = pick(x, isSweet, 4, walk ? 0.75 : G.r);
+      return s.length >= 2 ? section("Anything sweet for after?", `${cap(esc(andList(catsOf(s))))}, closest first.`, list(s)) : "";
+    },
+    diet: () => {
+      const d = pick(x, (p) => DIET.has(p.c), 5, G.r, -1, { fresh: false });
+      if (!d.length) return "";
+      const k = exactly(x, (p) => DIET.has(p.c), G.r);
+      return section(`Is there ${esc(orList(catsOf(d)))} food nearby?`, `${k ? `${count(k, "place")} within ${milesWord(G.r)} ${isAre(k)} listed as ${
+        esc(andList(catsOf(d)))}. ` : ""}The closest:`, list(d));
+    },
+    far: () => {
+      const bands = walk ? [[0.25, "5 minutes"], [0.5, "10 minutes"], [0.75, "15 minutes"], [1, "20 minutes"]]
+        : [[0.5, "half a mile"], [1, "a mile"], [1.5, "a mile and a half"], [2, "2 miles"], [3, "3 miles"]];
+      return section(walk ? "How much is within walking distance?" : "How far is the food?", "", table([walk ? "On foot" : "Distance", "Places to eat"],
+        bands.filter(([mi]) => mi <= G.r).map(([mi, t]) => [walk ? `Within ${t} (${milesWord(mi)})` : `Within ${t}`, fmt(B(mi))])));
+    },
+  };
+  const order = walk ? ["door", "lunch", "coffee", "sit", "known", "street", "group", "sweet", "diet", "far"]
+    : ["door", "lunch", "coffee", "known", "sit", "group", "sweet", "diet", "far"];
+  const asked = order.map((k) => [k, Q[k]()]).filter(([, h]) => h);
+  const out = asked.map(([, h]) => h);
+  const TOPIC = { door: `anything at ${x.the} itself`, lunch: walk ? "lunch on foot" : "the nearest lunch", coffee: "the closest coffee",
+    sit: "a sit-down meal", known: so.length ? "what the area is known for" : "the kinds of food around it", street: "the busiest food street",
+    group: "somewhere for a group", sweet: "something sweet", diet: "food for special diets", far: walk ? "how much is in walking distance" : "how far the food is" };
+  const cof = rows.find(isCoffee);
+  const opener = walk
+    ? `${cap(count(B(0.5), "place"))} to eat ${isAre(B(0.5))} within a 10-minute walk of ${esc(name)}${
+      cof ? `, and the closest coffee is ${cof.mi <= 0.1 ? "right by it" : `${dist(cof.mi)} away`}` : ""}.`
+    : `${fewOnFoot(B)} of ${esc(name)}, but ${fmt(G.n)} ${isAre(G.n)} within ${milesWord(G.r)}, so most meals here start with a short drive.`;
+  return {
+    h1: `Where to Eat Near ${esc(name)}: What Visitors Ask`,
+    titles: [`Where to Eat Near ${name}: What Visitors Ask`, `Where to Eat Near ${x.who}: What Visitors Ask`,
+      `Where to Eat Near ${x.who}`, `Restaurants Near ${x.who}`],
+    desc: walk
+      ? fitDesc(`Where to eat near ${name}, answered: lunch on foot (${fmt(B(0.5))} places within 10 minutes), the closest coffee${so.length ? ", what the area is known for" : ""} and more.`,
+        `Where to eat near ${name}, answered: lunch on foot (${fmt(B(0.5))} places within 10 minutes), the closest coffee and more.`,
+        `Where to eat near ${x.who}: lunch on foot (${fmt(B(0.5))} places within 10 minutes), the closest coffee and more.`)
+      : fitDesc(`Where to eat near ${name}, answered: the nearest lunch, the closest coffee, a sit-down meal and how far the food is (${fmt(G.n)} places).`,
+        `Where to eat near ${name}, answered: the nearest lunch, the closest coffee and a sit-down meal (${fmt(G.n)} places).`,
+        `Where to eat near ${x.who}: the nearest lunch, the closest coffee and a sit-down meal (${fmt(G.n)} places).`),
+    lede: `${opener} What a visit raises about food, answered from the listings: ${esc(andList(asked.map(([k]) => TOPIC[k])))}.`,
+    sections: out, mapAt: 3,
+  };
+}
+
+/* Landmarks: the food around it ring by ring, how much each ring holds, what
+   it leans toward and one place of each kind in it. */
+function rings(x) {
+  const { v, rows, G, B, name, Name } = x;
+  const walk = walkable(B);
+  const R = walk
+    ? [[0, 0.25, "Within 5 minutes on foot"], [0.25, 0.5, "5 to 10 minutes on foot"], [0.5, 1, "10 to 20 minutes on foot"]]
+    : [[0, 0.5, "Within half a mile"], [0.5, 1, "Half a mile to a mile"], [1, G.r, `A mile to ${milesWord(G.r)}`]];
+  const out = [];
+  const held = [];
+  for (const [lo, hi, h] of R) {
+    const k = upto(x, hi) - (lo ? B(lo) : 0);
+    held.push(k);
+    const ring = rows.filter((p) => p.mi > lo && p.mi <= hi);
+    const where = lo ? `between ${distWord(lo)} and ${distWord(hi)}` : `within ${distWord(hi)}`;
+    if (!k) {
+      out.push(section(h, `Nothing to eat is listed ${where} of ${esc(x.the)}.`));
+      continue;
+    }
+    if (!ring.length) {
+      out.push(section(h, `${cap(count(k, "place"))} to eat ${where}. This page lists the closest ${fmt(rows.length)}, all of them nearer than that.`));
+      continue;
+    }
+    const full = hi < reach(x);
+    const ks = kinds(ring, 3);
+    const chainPct = Math.round((100 * ring.filter((p) => p.chain).length) / ring.length);
+    const ps = oneOfEach(x, ring, 5);
+    out.push(section(h, `${cap(count(k, "place"))} to eat ${where}${full && ks.length ? `, ${commonest(ks)}` : ""}${
+      full ? `; ${chainPct}% of them ${chainPct === 1 ? "is a chain" : "chains"}` : ""}. One of each kind${full ? "" : " among the closest"}:`, list(ps)));
+  }
+  const so = standouts(x);
+  if (so.length) {
+    const ps = pick(x, (p) => p.c === so[0][0], 4, G.r);
+    out.push(section(`What stands out around ${esc(x.the)}`, `${so.map((s) => standoutLine(x, s)).join(" ")}${
+      ps.length ? ` The closest ${esc(catWord(so[0][0]))} places:` : ""}`, list(ps)));
+  }
+  if (walk) out.push(streetSection(x, "A street to wander: {street}"));
+  const sit = pick(x, isSit, 5, walk ? 1 : G.r);
+  if (sit.length >= 3) out.push(section("Dinner nearby", `Sit-down places, closest first: ${esc(andList(catsOf(sit)))}.`, list(sit)));
+  const indep = pick(x, (p) => !p.chain, 5, walk ? 1 : G.r);
+  const ip = 100 - Math.round((100 * G.chains) / G.n);
+  if (indep.length >= 3) out.push(section("Independents nearby", `${ip}% of the ${count(G.n, "place")} within ${milesWord(G.r)} are not part of a chain.
+        Some of them, closest first:`, list(indep)));
+  out.push(dietSection(x, `near ${x.the}`));
+  return {
+    h1: walk ? `Restaurants Near ${esc(v.n)}: 5, 10 and 20 Minutes on Foot` : `Restaurants Near ${esc(v.n)}: Half a Mile, a Mile and Beyond`,
+    titles: walk
+      ? [`Restaurants Near ${v.n}: 5, 10 and 20 Minutes on Foot`, `Restaurants Near ${x.who}: 5, 10 and 20 Minutes on Foot`,
+        `Restaurants Near ${x.who} on Foot`, `Restaurants Near ${x.who}`]
+      : [`Restaurants Near ${v.n}: Half a Mile, a Mile and Beyond`, `Restaurants Near ${x.who}: A Mile and Beyond`,
+        `Restaurants Near ${x.who} by Distance`, `Restaurants Near ${x.who}`],
+    desc: walk
+      ? `The food around ${v.n} in rings: ${fmt(B(0.25))} places within 5 minutes on foot, ${fmt(B(0.5))} within 10 and ${fmt(B(1))} within 20, one of each kind per ring.`
+      : `The food around ${v.n} by distance: ${fmt(B(0.5))} places within half a mile, ${fmt(B(1))} within a mile and ${fmt(G.n)} within ${milesWord(G.r)}.`,
+    lede: walk
+      ? `${cap(count(B(1), "place"))} to eat ${isAre(B(1))} within a 20-minute walk of ${esc(name)}: ${fmt(held[0])} within 5 minutes, ${fmt(held[1])} between 5 and 10
+        and ${fmt(held[2])} between 10 and 20. ${held[0] * 3 >= B(1) ? "A third or more are in the closest ring, so food is rarely more than a few minutes away."
+          : held[2] * 2 >= B(1) ? "Half or more are in the outer ring, so a longer walk opens up most of the choice." : "They spread fairly evenly across the three rings."}
+        Each ring below has its count, what it leans toward and one place of each kind.`
+      : `${esc(Name)} has ${count(G.n, "place")} to eat within ${milesWord(G.r)}, ${B(0.5) ? fmt(B(0.5)) : "none"} of them within half a mile${
+        held[2] * 2 >= G.n ? " and most of them more than a mile out" : ""}. Each ring below, from half a mile out to ${milesWord(G.r)}, has its count, what it
+        leans toward and one place of each kind.`,
+    sections: out.filter(Boolean), mapAt: 3,
+  };
+}
+
+/* Hospitals, for a stay that runs for days: a week of different meals. */
+function longstay(x) {
+  const { v, rows, G, B, name } = x;
+  const walk = walkable(B);
+  const hi = walk ? 1 : G.r;
+  const span = walk ? "a 20-minute walk" : milesWord(hi);
+  const week = oneOfEach(x, rows.filter((p) => p.mi <= hi && (isSit(p) || isQuick(p))), 7);
+  const out = [];
+  if (week.length >= 4) out.push(section(week.length === 7 ? "A week of different meals" : `${cap(count(week.length, "day"))} of different meals`,
+    `${cap(count(week.length, "kind"))} of food within ${span}, and the closest place on this page for each, so no two days need to repeat:`,
+    table(["Day", "Kind of food", "Place", walk ? "On foot" : "Distance"], week.map((p, i) => [`Day ${i + 1}`, esc(p.c), placeLink(p),
+      walk ? `about ${mins(p.mi)} min (${dist(p.mi)})` : dist(p.mi)]))));
+  out.push(section(walk ? "When you cannot go far" : "The closest", walk ? `The shortest walks from ${esc(x.the)}, for a quick break:`
+    : `Measured from ${esc(x.mapFrom)}; most of the food here is a short drive.`, list(pick(x, () => true, 5, Infinity, -1, { strict: true }))));
+  const cof = pick(x, isCoffee, 4, walk ? 0.5 : G.r);
+  const k = exactly(x, isCoffee, walk ? 0.5 : G.r);
+  if (cof.length >= 2) out.push(section("Coffee runs", `${k ? `${count(k, "place")} for coffee or breakfast within ${walk ? "a 10-minute walk" : milesWord(G.r)}. ` : ""}${
+    cap(esc(andList(catsOf(cof))))}:`, list(cof)));
+  const take = pick(x, isQuick, 5, hi);
+  if (take.length >= 3) out.push(section("Takeout to bring back", `${cap(esc(andList(catsOf(take))))}: food that travels, within ${span}.`, list(take)));
+  const sit = pick(x, isSit, 5, walk ? 1.5 : G.r);
+  if (sit.length >= 3) out.push(section(`An hour away from ${esc(x.the)}`, `For a sit-down meal: ${esc(andList(catsOf(sit)))}, closest first.`, list(sit)));
+  const bf = breakfastSection(x, "Breakfast nearby", walk ? 1 : G.r);
+  out.push(bf);
+  const dt = dietSection(x, `near ${x.the}`);
+  out.push(dt);
+  const rest = [walk ? "the shortest walks" : "the closest places", cof.length >= 2 && "coffee runs", take.length >= 3 && "takeout to bring back",
+    sit.length >= 3 && "a sit-down meal away from it", bf && "breakfast", dt && "food for special diets"].filter(Boolean);
+  const opener = walk
+    ? `${cap(count(B(1), "place"))} to eat ${isAre(B(1))} within a 20-minute walk of ${esc(name)}${week.length >= 7 ? ", enough for a different kind of food every day of a week-long stay" : ""}.`
+    : `Most of the food near ${esc(name)} is a short drive away: ${count(B(1), "place")} within a mile and ${fmt(G.n)} within ${milesWord(G.r)}. When a stay runs for days, meals take planning.`;
+  const plan = week.length >= 4
+    ? `The week below runs through ${esc(andList(week.map((p) => catWord(p.c))))}, one place for each, then ${andList(rest)}.`
+    : `Below: ${andList(rest)}.`;
+  return {
+    h1: `Restaurants Near ${esc(v.n)}: A Week of Meals for Families`,
+    titles: [`Restaurants Near ${v.n}: A Week of Meals Nearby`, `Restaurants Near ${x.who}: A Week of Meals Nearby`,
+      `Restaurants Near ${x.who} for Families`, `Restaurants Near ${x.who}`],
+    desc: week.length >= 4
+      ? fitDesc(`A week of meals near ${v.n}: ${count(week.length, "kind")} of food within ${span}, one place each, plus coffee, takeout and a sit-down break.`,
+        `A week of meals near ${v.n}: ${count(week.length, "kind")} of food within ${span}, one place each, plus coffee and takeout.`,
+        `A week of meals near ${x.who}: ${count(week.length, "kind")} of food within ${span}, one place each, plus coffee and takeout.`)
+      : `Food near ${v.n} for a stay that runs for days: the closest places, coffee, takeout and a sit-down break, ${fmt(G.n)} places in all.`,
+    lede: `${opener} ${plan}`,
+    sections: out.filter(Boolean), mapAt: 2,
+  };
+}
+
+/* Zoos and aquariums: food for a family day, by the kind of food. */
+const FAMILY = ["Pizza", "Burgers", "Chicken", "Mexican", "Tacos", "Sandwiches", "Hot dogs", "Wings", "Barbecue", "Diner", "Italian", "American"];
+function family(x) {
+  const { v, rows, G, B, name } = x;
+  const walk = walkable(B);
+  const hi = walk ? 1 : G.r;
+  const span = walk ? "a 20-minute walk" : milesWord(hi);
+  const zoo = v.k === "zoo";
+  const out = [];
+  const boxes = FAMILY.map((c) => ({ c, ps: rows.filter((p) => p.c === c && p.mi <= hi) })).filter((b) => b.ps.length)
+    .sort((a, b) => b.ps.length - a.ps.length || a.c.localeCompare(b.c)).slice(0, 6);
+  if (boxes.length >= 3) out.push(section("Pick a kind of food", `Kinds of food most families can agree on: how many of each are within ${span}${
+    hi < reach(x) ? "" : " on this list"}, and two of each.`, `
+      <div class="vf-grid">
+        ${boxes.map(({ c, ps }) => {
+          const two = [...ps.filter((p) => !isElsewhere(p) && !shownRows.includes(p)), ...ps.filter((p) => isElsewhere(p) && !shownRows.includes(p))]
+            .slice(0, 2).sort((a, b) => a.mi - b.mi);
+          return `<div class="vf-box"><h3>${esc(c)}</h3><p>${count(ps.length, "place")}</p>${list(two)}</div>`;
+        }).join("\n        ")}
+      </div>`));
+  const cof = pick(x, isCoffee, 3, walk ? 0.75 : G.r);
+  if (cof.length >= 2) out.push(section("Coffee for the grown-ups", `${cap(esc(andList(catsOf(cof))))} on the way in.`, list(cof)));
+  const sweet = pick(x, isSweet, 4, hi);
+  if (sweet.length >= 2) out.push(section("A treat on the way home", `${cap(esc(andList(catsOf(sweet))))} within ${span}.`, list(sweet)));
+  if (zoo) out.push(picnicSection(x, "Packing a picnic", hi, ` Check ${esc(x.the)}'s rules on outside food before you take it in.`));
+  const sit = pick(x, isSit, 5, hi);
+  if (sit.length >= 3) out.push(section("Dinner out after", `Sit-down places, closest first: ${esc(andList(catsOf(sit)))}.`, list(sit)));
+  const so = standouts(x, 1);
+  if (so.length) {
+    const ps = pick(x, (p) => p.c === so[0][0], 3, G.r);
+    out.push(section("Something different for the grown-ups", `${standoutLine(x, so[0])}${ps.length ? " The closest:" : ""}`, list(ps)));
+  }
+  const bands = walk ? [[0.25, "Within 5 minutes on foot"], [0.5, "Within 10 minutes"], [1, "Within 20 minutes"]]
+    : [[0.5, "Within half a mile"], [1, "Within a mile"], [G.r, `Within ${milesWord(G.r)}`]];
+  out.push(section("How far is the food?", "", table(["", "Places to eat"], bands.map(([mi, t]) => [t, fmt(upto(x, mi))]))));
+  out.push(dietSection(x, `near ${x.the}`));
+  const rest = [boxes.length >= 3 && "two places of each kind", cof.length >= 2 && "coffee for the grown-ups", sweet.length >= 2 && "a treat for the way home",
+    out.some((h) => h.includes("Packing a picnic")) && "a picnic to pack", sit.length >= 3 && "dinner out after", so.length && "something different for the grown-ups"].filter(Boolean);
+  const opener = boxes.length >= 3
+    ? `The kinds of food most children will eat are close to ${esc(name)}: ${esc(catList(boxes.slice(0, 3).map((b) => [b.c, b.ps.length])))} within ${span}${hi < reach(x) ? "" : " among the places listed here"}.`
+    : `${cap(count(G.n, "place"))} to eat ${isAre(G.n)} within ${milesWord(G.r)} of ${esc(name)}, sorted here for a day out with children.`;
+  return {
+    h1: `Restaurants Near ${esc(name)}: Eating Out with Kids`,
+    titles: [`Restaurants Near ${name}: Eating Out with Kids`, `Restaurants Near ${x.who}: Eating Out with Kids`,
+      `Restaurants Near ${x.who} for Families`, `Restaurants Near ${x.who}`],
+    desc: `Family food near ${name}: ${fmt(G.n)} places within ${milesWord(G.r)}, by kind of food, with coffee, a treat for the way home${zoo ? ", a picnic" : ""} and dinner.`,
+    lede: `${opener}${rest.length ? ` Below: ${andList(rest)}.` : ""}`,
+    sections: out.filter(Boolean), mapAt: 1,
+  };
+}
+
+/* A grid of kinds of food: how many of each within hi, and two of each, places
+   no other page lists first. */
+function kindGrid(x, kindsWanted, hi) {
+  const boxes = kindsWanted.map((c) => ({ c, ps: x.rows.filter((p) => p.c === c && p.mi <= hi) })).filter((b) => b.ps.length)
+    .sort((a, b) => b.ps.length - a.ps.length || a.c.localeCompare(b.c)).slice(0, 6);
+  const html = `
+      <div class="vf-grid">
+        ${boxes.map(({ c, ps }) => {
+          const two = [...ps.filter((p) => !isElsewhere(p) && !shownRows.includes(p)), ...ps.filter((p) => isElsewhere(p) && !shownRows.includes(p))]
+            .slice(0, 2).sort((a, b) => a.mi - b.mi);
+          return `<div class="vf-box"><h3>${esc(c)}</h3><p>${count(ps.length, "place")}</p>${list(two)}</div>`;
+        }).join("\n        ")}
+      </div>`;
+  return { boxes, html };
+}
+
+/* Theme parks: the two meals outside the gates, breakfast on the way in and
+   dinner on the way out, town by town. */
+function parkday(x) {
+  const { v, G, B, name } = x;
+  const tl = towns(G);
+  const gate = B(0.25);
+  const outside = (p) => p.mi > 0.25;
+  const out = [];
+  out.push(section("Inside the gates or outside?", !gate
+    ? `Nothing is listed within a quarter mile of ${esc(x.mapFrom)}, so every place below is outside the park: ${count(G.n, "place")} within ${milesWord(G.r)}.`
+    : gate <= 5
+      ? `${cap(count(gate, "listing"))} ${isAre(gate)} within a quarter mile of ${esc(x.mapFrom)}, and listings that close can be the park's own, behind
+        the gates. The lists below start beyond that quarter mile, where ${count(G.n - gate, "place")} ${isAre(G.n - gate)} within ${milesWord(G.r)}.`
+      : `${cap(count(gate, "listing"))} are within a quarter mile of ${esc(x.mapFrom)}; that close, many can be the park's own restaurants, where you
+        need a ticket. Beyond that quarter mile ${count(G.n - gate, "more place")} ${isAre(G.n - gate)} within ${milesWord(G.r)}, and the lists below start there.`));
+  out.push(breakfastSection(x, "Breakfast on the way in", G.r, outside));
+  const sits = tl.length >= 2 ? [] : pick(x, (p) => outside(p) && isSit(p), 6, G.r);
+  if (tl.length >= 2) {
+    out.push(section("Dinner on the way out, town by town", "", townTable(x, `From ${esc(x.the)}`)));
+    for (const t of tl.slice(0, 4)) {
+      const ps = pick(x, (p) => outside(p) && sameTown(t)(p) && isSit(p), 3);
+      if (ps.length >= 2) out.push(`
+      <h3>Sit-down in ${esc(t.t)}</h3>${list(ps)}`);
+    }
+  } else if (sits.length >= 3) {
+    out.push(section("Dinner on the way out", `Sit-down places outside the gates: ${esc(andList(catsOf(sits)))}.`, list(sits)));
+  }
+  const quick = pick(x, (p) => outside(p) && isQuick(p), 5, G.r);
+  if (quick.length >= 3) out.push(section("Something quick for the drive back", `${cap(esc(andList(catsOf(quick))))}, closest first.`, list(quick)));
+  const group = pick(x, (p) => outside(p) && isShare(p), 5, G.r);
+  if (group.length >= 3) out.push(section("Feeding the whole group", `${cap(esc(andList(catsOf(group))))}: food that splits easily.`, list(group)));
+  const sweet = pick(x, (p) => outside(p) && isSweet(p), 4, G.r);
+  if (sweet.length >= 2) out.push(section("A sweet stop", `${cap(esc(andList(catsOf(sweet))))} outside the park.`, list(sweet)));
+  out.push(dietSection(x, `around ${x.the}`));
+  const below = [out.some((h) => h.includes("Breakfast on the way in")) && "breakfast on the way in",
+    out.some((h) => h.includes("Dinner on the way out")) && `dinner on the way out${tl.length >= 2 ? ", town by town" : ""}`,
+    quick.length >= 3 && "something quick for the drive back", group.length >= 3 && "food for the whole group", sweet.length >= 2 && "a sweet stop"].filter(Boolean);
+  return {
+    h1: `Restaurants Near ${esc(name)}: Before and After the Park`,
+    titles: [`Restaurants Near ${name}: Before and After the Park`, `Restaurants Near ${x.who}: Before and After the Park`,
+      `Restaurants Near ${x.who} Outside the Park`, `Restaurants Near ${x.who}`],
+    desc: `Food outside the gates of ${name}: breakfast on the way in, dinner on the way out${tl.length >= 2 ? " town by town" : ""} and a quick bite for the drive back. ${fmt(G.n)} places.`,
+    lede: `${tl.length >= 2
+      ? `The meals outside ${esc(name)} happen in ${esc(townsWord(tl))}: ${count(G.n - gate, "place")} to eat within ${milesWord(G.r)}${gate ? ", not counting those by the gates" : ""}.`
+      : `${cap(count(G.n - gate, "place"))} to eat ${isAre(G.n - gate)} within ${milesWord(G.r)} of ${esc(name)}, outside its gates${tl[0] && tl[0].k * 2 > G.n ? `, most in ${esc(tl[0].t)}` : ""}.`}${
+      below.length ? ` Below: ${andList(below)}.` : ""}`,
+    sections: out.filter(Boolean), mapAt: 2,
+  };
+}
+
+/* College football stadiums: food to pick up for the tailgate, then game day. */
+const TAILGATE = ["Pizza", "Wings", "Barbecue", "Chicken", "Sandwiches", "Tacos", "Mexican", "Burgers", "Deli", "Hot dogs"];
+function tailgate(x) {
+  const { v, G, B, name, Name } = x;
+  const walk = walkable(B);
+  const hi = walk ? 1.5 : G.r;
+  const span = walk ? "a mile and a half" : milesWord(hi);
+  const out = [];
+  const grid = kindGrid(x, TAILGATE, hi);
+  if (grid.boxes.length >= 3) out.push(section("Food to pick up for the tailgate", `Kinds of food that feed a crowd: how many of each are within ${span}${
+    hi < reach(x) ? "" : " on this list"}, and two of each.`, grid.html));
+  out.push(walk
+    ? section("Walk-up food before kickoff", `${cap(count(B(0.5), "place"))} to eat ${isAre(B(0.5))} within a 10-minute walk of ${esc(x.the)}:`, list(pick(x, () => true, 6, 0.5)))
+    : section("The closest to the stadium", `${fewOnFoot(B)}, so most game-day food is a drive. Measured from ${esc(x.mapFrom)}:`,
+      list(pick(x, () => true, 6, Infinity, -1, { strict: true }))));
+  out.push(breakfastSection(x, "Breakfast before an early kickoff", hi));
+  const sit = pick(x, isSit, 6, hi, walk ? 0.5 : -1);
+  if (sit.length >= 3) out.push(section("Dinner after the game", `Sit-down places${walk ? " a little away from the crowd" : ""}: ${esc(andList(catsOf(sit)))}.`, list(sit)));
+  if (walk) out.push(streetSection(x, "The game-day street: {street}"));
+  const cof = pick(x, isCoffee, 3, hi);
+  if (cof.length >= 2) out.push(section("Coffee for the morning drive", `${cap(esc(andList(catsOf(cof))))}, closest first.`, list(cof)));
+  out.push(dietSection(x, `near ${x.the}`));
+  const teams = v.teams ? `, home of ${v.k === "soccer" ? "" : "the "}${esc(v.teams)},` : "";
+  const top = grid.boxes.slice(0, 2);
+  const has = (h) => out.some((s) => s.includes(h));
+  const plan = [grid.boxes.length >= 3 && (top.length === 2 ? `tailgate food (${esc(catWord(top[0].c))} and ${esc(catWord(top[1].c))} lead)` : "tailgate food"),
+    walk ? "walk-up food before kickoff" : "the closest places for before the game", has("Breakfast before an early kickoff") && "breakfast for an early game",
+    sit.length >= 3 && "dinner once it is over", has("The game-day street") && "the game-day street", cof.length >= 2 && "coffee for the drive"].filter(Boolean);
+  return {
+    h1: `Restaurants Near ${esc(v.n)}: Tailgate Food and Game Day`,
+    titles: [`Restaurants Near ${v.n}: Tailgate Food and Game Day`, `Restaurants Near ${x.who}: Tailgate Food and Game Day`,
+      `Restaurants Near ${x.who} for Tailgating`, `Restaurants Near ${x.who}`],
+    desc: `Game day at ${v.n}: food to pick up for the tailgate, ${walk ? "walk-up food before kickoff" : "the closest to the stadium"}, breakfast and dinner after. ${fmt(G.n)} places.`,
+    lede: `${esc(Name)}${teams} has ${count(G.n, "place")} to eat within ${milesWord(G.r)}${walk ? `, ${fmt(B(0.5))} of them within a 10-minute walk` : ""}.
+        In the order a football Saturday goes: ${andList(plan)}.`,
+    sections: out.filter(Boolean), mapAt: 2,
+  };
+}
+
+const FORMATS = { gameday, visitor, dayout, inside, travel, gateway, show, timebox, questions, rings, longstay, family, parkday, tailgate };
+
+/* The one thing about the food around a venue that sets it apart, from its
+   listings, for the end of the lede: a kind of food far commoner than across
+   the US, one street holding a big share of the places, an unusual share of
+   chains, or else the commonest kind. Whatever is furthest from the usual
+   wins, so pages of one format open on different facts. A fact the page
+   already makes a section of is left to that section. */
+const US_CHAINS = 32; // % of the US listings in data/venue-guides.json that are chains (299,710 of 925,905)
+function notable(x, body) {
+  const { G, sc } = x;
+  const facts = [];
+  const so = standouts(x, 1)[0];
+  if (so && !/as common within/.test(body)) facts.push([Math.min(so[2], 10) / 2,
+    `${cap(esc(catWord(so[0])))} places are ${timesWord(so[2])} as common within ${milesWord(sc.r)} of ${esc(x.the)} as across the US.`]);
+  const st = (sc.st || [])[0];
+  if (st && st[1] >= 10 && sc.n && !body.includes(`<h2>${esc(st[0])}`) && !body.includes(`: ${esc(st[0])}</h2>`) && !body.includes(`${esc(st[0])} has ${st[1]} of`))
+    facts.push([(8 * st[1]) / sc.n, `${esc(st[0])} alone has ${fmt(st[1])} of the ${fmt(sc.n)} places to eat within ${milesWord(sc.r)}.`]);
+  const ch = G.n >= 20 ? Math.round((100 * G.chains) / G.n) : null;
+  if (ch !== null && !/not part of a chain|Chains<\/th>/.test(body)) {
+    if (ch <= 15) facts.push([(US_CHAINS - ch) / 10, `Only ${ch}% of the ${fmt(G.n)} places within ${milesWord(G.r)} are chains, against ${US_CHAINS}% across the US.`]);
+    else if (ch >= 50) facts.push([(ch - US_CHAINS) / 12, `${ch}% of the ${fmt(G.n)} places within ${milesWord(G.r)} are chains, against ${US_CHAINS}% across the US.`]);
+  }
+  const c0 = (G.cats || [])[0];
+  if (c0 && c0[1] >= 3) facts.push([0.4, `The commonest kind of food within ${milesWord(G.r)} is ${esc(catWord(c0[0]))}, with ${fmt(c0[1])} places.`]);
+  facts.sort((a, b) => b[0] - a[0]);
+  return facts.length ? facts[0][1] : "";
+}
+
+/* "The Huntington Library", "William J. Clinton Presidential Library": a
+   name cut at its first comma or "and", for a title nothing else fits. */
+const cutName = (n) => n.split(/, | and /)[0];
 
 /* ctx: v, one, who, the, mapFrom, rows, G, sc, map (rows -> html), aka,
    around (link cards), appLink, month. */
 function build(format, ctx) {
   shownRows.length = 0;
+  elsewhere = ctx.elsewhere || new Set();
   const key = (mi) => (Number.isInteger(mi) ? mi.toFixed(1) : String(mi));
   const B = (mi) => {
     const n = ctx.G.bands[key(mi)];
@@ -657,9 +1119,11 @@ function build(format, ctx) {
 ${map}`);
   const desc = f.desc.length > 160
     ? f.desc.split(ctx.v.n).join(ctx.who).split(name).join(nameIn(ctx.who, ctx.v.k)).replace(/ \(([A-Z]{3})\) \(\1\)/, " ($1)") : f.desc;
+  const fact = ctx.sc ? notable(x, f.sections.join("\n")) : "";
+  const titles = f.titles.some((t) => t.length <= 65) || cutName(ctx.v.n) === ctx.v.n ? f.titles : [...f.titles, `Restaurants Near ${cutName(ctx.v.n)}`];
   return {
-    h1: f.h1, titles: f.titles, desc,
-    body: `      <p class="lede">${f.lede}</p>${ctx.aka && ctx.aka.length ? `
+    h1: f.h1, titles, desc,
+    body: `      <p class="lede">${f.lede}${fact ? ` ${fact}` : ""}</p>${ctx.aka && ctx.aka.length ? `
       <p>Also known as ${esc(andList(ctx.aka))}.</p>` : ""}
       <p><a class="cta" href="${ctx.appLink}">Pick one near ${esc(ctx.who)} &rarr;</a></p>
 ${parts.join("\n")}
@@ -671,6 +1135,7 @@ ${parts.join("\n")}
       </ul>`,
     ld: spotsLd(shown, `Places to eat near ${ctx.v.n}`),
     shown: shown.length,
+    links: shown.map(placeKey),
   };
 }
 

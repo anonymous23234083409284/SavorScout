@@ -1289,7 +1289,7 @@ for v in VENUES:
     if v["s"] not in REVIVE or v["s"] not in venue_pages:
         continue
     base = venue_pages[v["s"]]["dir"]["r"]
-    r = max(base, 2.0 if REVIVE[v["s"]] in ("inside", "gameday", "visitor") else 1.5)
+    r = max(base, 2.0 if REVIVE[v["s"]] in ("inside", "gameday", "visitor", "longstay", "tailgate") else 1.5)
     found = sorted(near(v["lat"], v["lng"], r), key=lambda x: (round(x[0], 3), x[1]["n"]))
     seen, rows, ps = set(), [], []
     for d, p in found:

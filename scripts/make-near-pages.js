@@ -610,6 +610,87 @@ ${qa ? qa.html : ""}
 /* A venue page in its own format (lib/venue-formats.js): what the page is
    for decides its sections, so a hospital's page and a ballpark's are
    different pages, not one page with other names. */
+/* ---- how a guide compares with the others of its kind ---------------------
+ * Places to eat within a mile (3 miles for airports), the one count every
+ * venue page has on the same footing (lib/venue-counts.js), ranked among the
+ * live pages of the same kind that have it: where this one stands, the pages
+ * either side of it in that count, and the nearest one with more. A fact
+ * about this venue that no other page states, and links between guides to
+ * places like it, for a reader choosing between them. It is a count, and says
+ * nothing about the food. */
+const { LIVE_VENUES, countFor, radiusOf } = require("./lib/venue-counts");
+const ordinal = (n) => { const t = ["th", "st", "nd", "rd"], m = n % 100; return n + (t[(m - 20) % 10] || t[m] || t[0]); };
+const POOL_BY_KIND = new Map();
+for (const o of LIVE_VENUES) {
+  const n = countFor(o);
+  if (n == null) continue;
+  if (!POOL_BY_KIND.has(o.k)) POOL_BY_KIND.set(o.k, []);
+  POOL_BY_KIND.get(o.k).push({ o, n });
+}
+for (const pool of POOL_BY_KIND.values()) pool.sort((a, b) => b.n - a.n || a.o.n.localeCompare(b.o.n));
+function compareSection(v, K) {
+  const pool = POOL_BY_KIND.get(v.k) || [];
+  const me = (pool.find((x) => x.o.s === v.s) || {}).n;
+  if (me == null || pool.length < 12) return "";
+  const rank = 1 + pool.filter((x) => x.n > me).length;
+  const tied = pool.some((x) => x.n === me && x.o.s !== v.s);
+  const vals = pool.map((x) => x.n).sort((a, b) => a - b);
+  const med = vals[vals.length >> 1];
+  const r = radiusOf(v.k);
+  const within = r === 1 ? "within a mile" : `within ${r} miles`;
+  const plural = K.crumb.toLowerCase().replace(/^nfl/, "NFL");
+  const one = plural === "fairgrounds" ? "fairgrounds" : plural.replace(/s$/, "");
+  const name = formats.nameIn(v.n, v.k);
+  const Name = name.charAt(0).toUpperCase() + name.slice(1);
+  const link = (x) => `<a href="/near/${x.o.s}">${esc(shortName(x.o))}</a> with ${fmt(x.n)}`;
+  const words = (xs) => (xs.length === 2 ? `${link(xs[0])} and ${link(xs[1])}` : link(xs[0]));
+  const above = pool.filter((x) => x.n > me).slice(-2);
+  const level = pool.filter((x) => x.n === me && x.o.s !== v.s).slice(0, 2);
+  const below = pool.filter((x) => x.n < me).slice(0, 2);
+  /* The count against the typical one, worded by how far apart they are. */
+  const against = me >= med * 2 && med > 0 ? `${Math.round((me / med) * 10) / 10} times the typical ${one}'s ${fmt(med)}`
+    : me * 2 <= med ? `under half the typical ${one}'s ${fmt(med)}`
+      : Math.abs(me - med) <= Math.max(3, med * 0.15) ? `close to the typical ${one}'s ${fmt(med)}`
+        : me > med ? `more than the typical ${one}'s ${fmt(med)}` : `fewer than the typical ${one}'s ${fmt(med)}`;
+  /* Three wordings for each sentence, picked per page, so the guides of one
+     kind do not all open this section with the same line. */
+  const pick = (k) => [...v.s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0) + k) % 9973, 7) % 3;
+  const place = `${ordinal(rank)}${tied ? " (tied)" : ""}`;
+  const lead = [
+    `Savor Scout counts the places to eat ${within} of ${pool.length} ${esc(plural)}. ${Name}, with ${fmt(me)}, is ${place}: ${against}.`,
+    `${Name} has ${fmt(me)} places to eat ${within}, which puts it ${place} among the ${pool.length} ${esc(plural)} Savor Scout counts: ${against}.`,
+    `Of the ${pool.length} ${esc(plural)} with a Savor Scout count ${within}, ${name} comes ${place}, with ${fmt(me)}: ${against}.`,
+  ][pick(1)];
+  /* Each phrase takes how many it names, so one venue gets "is". */
+  const [up, eq, down, top, bottom] = [
+    [(n) => (n === 1 ? "just above it is" : "just above it are"), () => "level with it,", () => "just below,",
+      `no other ${esc(one)} counted has more`, "none of them has fewer"],
+    [(n) => (n === 1 ? "the next one up is" : "the next ones up are"), (n) => (n === 1 ? "level with it is" : "level with it are"),
+      (n) => (n === 1 ? "the next one down," : "the next ones down,"), "none of the others has more", "it has the fewest"],
+    [() => "ahead of it:", () => "level:", () => "behind it:", "it leads them all", "every other one has more"],
+  ][pick(2)];
+  const bits = [
+    ...(above.length ? [`${up(above.length)} ${words(above)}`] : [top]),
+    ...(level.length ? [`${eq(level.length)} ${words(level)}`] : []),
+    ...(below.length ? [`${down(below.length)} ${words(below)}`] : [bottom]),
+  ];
+  const sides = bits.join("; ").replace(/^./, (c) => c.toUpperCase()) + ".";
+  /* The nearest one with more, for anyone weighing a trip to either. */
+  const listed = new Set([...above, ...level, ...below].map((x) => x.o.s));
+  const more = pool.filter((x) => x.n > me)
+    .map((x) => ({ ...x, d: Math.round(miles(v, x.o)) })).sort((a, b) => a.d - b.d)[0];
+  const far = more && `${more.d} ${more.d === 1 ? "mile" : "miles"}`;
+  const there = more && `<a href="/near/${more.o.s}">${esc(shortName(more.o))}</a>`;
+  const near = more && more.d <= 150 && !listed.has(more.o.s) ? [
+    ` The nearest ${esc(one)} with more is ${there}, about ${far} away, with ${fmt(more.n)}.`,
+    ` For more, the closest ${esc(one)} is ${there}, about ${far} off, with ${fmt(more.n)}.`,
+    ` ${there}, about ${far} away, is the nearest ${esc(one)} with more: ${fmt(more.n)}.`,
+  ][pick(3)] : "";
+  return `
+      <h2>${ordinal(rank)} of ${pool.length} ${esc(plural)} for places to eat ${within}</h2>
+      <p>${lead} ${sides}${near}</p>`;
+}
+
 function formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail, former, mapFrom, generic, around }) {
   const bare = (n) => n.replace(/^the /i, "").toLowerCase();
   const aka = [...new Set([...(former ? [former] : []), ...(v.aka || [])])].filter((a) => bare(a) !== bare(v.n));
@@ -623,6 +704,7 @@ function formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail
     map: (rows) => mapHtml(v, rows, { from: mapFrom, label: K.label || "Here", streets: sc.st || [],
       title: `Map of the ${rows.length} places to eat on this page, around ${v.n}` }),
     aka, around, appLink, month: MONTH, place, elsewhere: tryFormat ? beforeGuides : ELSEWHERE,
+    compare: compareSection(v, K),
   });
   if (!tryFormat) for (const k of g.links) ELSEWHERE.add(k);
   const title = fitTitle([...g.titles.map((t) => `${t} | Savor Scout`), ...g.titles]);

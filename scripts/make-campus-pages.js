@@ -300,6 +300,52 @@ const LEVEL = {
   },
 };
 
+/* The venue pages within a short trip of campus, closest first: 3 miles, or
+   6 for an airport, the same reach a venue page uses for the campuses it
+   lists (make-near-pages.js), so the two link both ways. Each with how many
+   places to eat are around it (lib/venue-counts.js). */
+const { LIVE_VENUES, countFor, radiusOf, VENUE_LABEL, milesBetween } = require("./lib/venue-counts");
+function venuesNear(c, k = 5) {
+  if (typeof c.lat !== "number" || typeof c.lng !== "number") return [];
+  return LIVE_VENUES
+    .filter((v) => Math.abs(v.lat - c.lat) < 0.1 && Math.abs(v.lng - c.lng) < 0.15)
+    .map((v) => ({ v, d: Math.round(milesBetween(v, c) * 10) / 10 }))
+    .filter((x) => x.d <= (x.v.k === "airport" ? 6 : 3))
+    .sort((a, b) => a.d - b.d || a.v.n.localeCompare(b.v.n))
+    .slice(0, k);
+}
+const VENUE_FOR = { stadium: "a game", ballpark: "a game", arena: "a game or a concert", college: "a game",
+  collegearena: "a game", soccer: "a match", minorballpark: "a game", springtraining: "a spring training game",
+  hockeyarena: "a game", racetrack: "a race", concert: "a show", airport: "a flight", hospital: "a hospital visit",
+  convention: "a conference", mall: "a shopping trip", casino: "a night out", station: "a train", cruiseport: "a cruise",
+  fairground: "a fair", ski: "a ski day", themepark: "a day at the park", museum: "a museum visit",
+  zoo: "a zoo visit", aquarium: "an aquarium visit", garden: "a garden visit", attraction: "sightseeing", natpark: "a park visit" };
+const orList = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(", ")} or ${xs[xs.length - 1]}`);
+function venuesHtml(c, shortName) {
+  const vs = venuesNear(c);
+  if (!vs.length) return "";
+  const nm = (x) => esc(x.v.n);
+  const away = (d) => (d < 0.1 ? "under 0.1 miles" : `${d} ${d === 1 ? "mile" : "miles"}`);
+  const head = vs.length === 1 ? `${nm(vs[0])}, ${away(vs[0].d)} from ${esc(shortName)}`
+    : vs.length === 2 ? `${nm(vs[0])} and ${nm(vs[1])}, near ${esc(shortName)}`
+      : `${nm(vs[0])}, ${nm(vs[1])} and ${vs.length - 2} more near ${esc(shortName)}`;
+  const label = (k) => (VENUE_LABEL[k] || "Venue").replace(/^(?!NFL)./, (ch) => ch.toLowerCase());
+  /* What someone heads to each kind for, from the kinds actually listed. */
+  const why = [...new Set(vs.map((x) => VENUE_FOR[x.v.k] || "a visit"))];
+  const items = vs.map((x) => {
+    const n = countFor(x.v);
+    const r = radiusOf(x.v.k);
+    const count = n == null ? "" : `, ${n.toLocaleString("en-US")} ${n === 1 ? "place" : "places"} to eat within ${r === 1 ? "a mile" : `${r} miles`}`;
+    return `<li><a href="/near/${x.v.s}">${nm(x)}</a> — ${esc(label(x.v.k))}, ${away(x.d)} away${count}</li>`;
+  });
+  return `
+      <h2>${head}</h2>
+      <p>${vs.length === 1 ? "It has its" : "Each has its"} own Savor Scout page, with the places to eat around it, for ${orList(why)}:</p>
+      <ul>
+        ${items.join("\n        ")}
+      </ul>`;
+}
+
 function nearestCities(c, k) {
   const cos = Math.cos((c.lat * Math.PI) / 180);
   return CITIES.filter((o) => !isParked(`/eat/${o.s}`))
@@ -473,6 +519,7 @@ ${big ? `      <p>
         about ${big.miles} ${big.miles === 1 ? "mile" : "miles"} away, for the nights the options by campus run out.
       </p>` : ""}
 
+${venuesHtml(c, shortName)}
 ${GROUP_ENABLED ? `
       <h2>Deciding as a group</h2>
       <p>

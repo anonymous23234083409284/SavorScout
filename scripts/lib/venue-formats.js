@@ -1782,7 +1782,7 @@ ${map}`);
 ${parts.join("\n")}
       <p>Distances are straight lines from ${esc(ctx.mapFrom)}${/minutes? on foot|-minute walk|min \(|minutes away on foot/.test(parts.join(" ") + f.lede)
         ? "; walking times assume about 3 miles an hour" : "; by road they are a little longer"}.</p>
-      ${sourceNote(ctx.month)}
+      ${sourceNote(ctx.month)}${ctx.compare || ""}
       <h2>Around ${esc(nameIn(ctx.who, ctx.v.k))}</h2>
       <ul class="cards">
         ${ctx.around.join("\n        ")}

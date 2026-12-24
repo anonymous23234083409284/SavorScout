@@ -1,7 +1,7 @@
 {
  "why": "Parked venue pages brought back in purpose-built formats (scripts/lib/venue-formats.js) instead of the shared venue template. Each stays in parked.json, so it is not published, until it is released: remove its path from parked.json and set 'released' here.",
- "chosen": "At least 15 places to eat listed, at least 12 rows, at least half of them with a category, at most 60% of its 30 closest places shown on any one live page or on another pick, at most 3 per city; most places first within each format, kinds rotated. Then 9 swapped out (6 listed fewer than 15 places, 3 shared too many places with another page) for parked venues with at least 80 places within reach and at most 50% overlap.",
- "released": "2026-12-22",
+ "chosen": "At least 15 places to eat listed, at least 12 rows, at least half of them with a category, at most 60% of its 30 closest places shown on any one live page or on another pick, at most 3 per city; most places first within each format, kinds rotated. Then 9 swapped out (6 listed fewer than 15 places, 3 shared too many places with another page) for parked venues with at least 80 places within reach and at most 50% overlap. On 2026-12-24, 500 more: of the 509 venue pages still parked, every one was built in a format for its kind (four of them new), with lists that take places no other live page shows first; the ones whose lists shared least with any live page or another new guide were released, and 9 stay parked.",
+ "released": "2026-12-24",
  "pages": [
   {
    "s": "state-farm-center",
@@ -1002,6 +1002,2506 @@
    "s": "perimeter-mall",
    "k": "mall",
    "f": "inside"
+  },
+  {
+   "s": "mt-bank-stadium",
+   "k": "stadium",
+   "f": "gameday"
+  },
+  {
+   "s": "northwest-stadium",
+   "k": "stadium",
+   "f": "gameday"
+  },
+  {
+   "s": "comerica-park",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "angel-stadium",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "t-mobile-park",
+   "k": "ballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "paycom-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "kia-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "delta-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "amerant-bank-arena",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "bridgestone-arena",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "prudential-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "enterprise-center",
+   "k": "arena",
+   "f": "gameday"
+  },
+  {
+   "s": "mco-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "hnl-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "boston-childrens-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "memorial-sloan-kettering-cancer-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "northwestern-memorial-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "rush-university-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "unc-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "ohio-state-wexner-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "childrens-hospital-colorado",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "las-vegas-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "venetian-expo",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "mandalay-bay-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "moscone-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "los-angeles-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "san-diego-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "george-r-brown-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "henry-b-gonzalez-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "fort-worth-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "colorado-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "phoenix-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "boston-convention-and-exhibition-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "minneapolis-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "kansas-city-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "ernest-n-morial-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "tampa-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "salt-palace-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "oregon-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "greater-columbus-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "huntington-convention-center-cleveland",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "duke-energy-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "baltimore-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "hawaii-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "greater-richmond-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "disney-california-adventure",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "disneys-hollywood-studios",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "universal-islands-of-adventure",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "universal-epic-universe",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "seaworld-san-diego",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "busch-gardens-tampa-bay",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "busch-gardens-williamsburg",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "legoland-california",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "legoland-new-york",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "knotts-berry-farm",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "californias-great-america",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "worlds-of-fun",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "dorney-park",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "michigans-adventure",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "six-flags-great-adventure",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "six-flags-over-texas",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "six-flags-over-georgia",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "six-flags-fiesta-texas",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "six-flags-st-louis",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "hersheypark",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "kennywood",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "sesame-place-philadelphia",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "adventureland",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "empire-state-building",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "radio-city-music-hall",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "the-high-line",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "lincoln-center",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "white-house",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "lincoln-memorial",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "balboa-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "fremont-street-experience",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "gateway-arch",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "the-alamo",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "beale-street",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "centennial-olympic-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "universal-citywalk-orlando",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "bayside-marketplace",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "san-diego-zoo-safari-park",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "saint-louis-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "omahas-henry-doorly-zoo-and-aquarium",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "fort-worth-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "san-antonio-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "pittsburgh-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "oregon-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "nashville-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "cleveland-metroparks-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "toledo-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "utahs-hogle-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "national-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "the-florida-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "adventure-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "new-york-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "birch-aquarium-at-scripps",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "downtown-aquarium-houston",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "aquarium-of-the-bay",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "oklahoma-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "the-grove",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-florida-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-mall-at-millenia",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-mall-at-short-hills",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "woodbury-common-premium-outlets",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "orlando-vineland-premium-outlets",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "metropolitan-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "national-air-and-space-museum",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "national-museum-of-natural-history",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "national-museum-of-african-american-history",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "steven-f-udvar-hazy-center",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "field-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "philadelphia-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-franklin-institute",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "museum-of-fine-arts-boston",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "rock-and-roll-hall-of-fame",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "world-of-coca-cola",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "country-music-hall-of-fame-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-sixth-floor-museum-at-dealey-plaza",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "perot-museum-of-nature-and-science",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "houston-museum-of-natural-science",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "museum-of-fine-arts-houston",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "denver-art-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "museum-of-pop-culture",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "nelson-atkins-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "pro-football-hall-of-fame",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "national-baseball-hall-of-fame-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-dali-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "crystal-bridges-museum-of-american-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-childrens-museum-of-indianapolis",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "grand-canyon-south-rim",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "joshua-tree-national-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "mount-rushmore-national-memorial",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "niagara-falls-state-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "penn-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "grand-central-terminal",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "los-angeles-union-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "south-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "denver-union-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "st-louis-union-station",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "salesforce-transit-center",
+   "k": "station",
+   "f": "timebox"
+  },
+  {
+   "s": "port-tampa-bay-cruise-terminals",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "flynn-cruiseport-boston",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "erato-street-cruise-terminal",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "james-r-herman-cruise-terminal",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "the-venetian-resort",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "the-cosmopolitan-of-las-vegas",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "mandalay-bay",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "new-york-new-york",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "planet-hollywood",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "flamingo-las-vegas",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "treasure-island",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "resorts-world-las-vegas",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "circus-circus",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "hard-rock-atlantic-city",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "michigan-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "neyland-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "tiger-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "darrell-k-royal-texas-memorial-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "jordan-hare-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "clemson-memorial-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "camp-randall-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "doak-campbell-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "kenan-memorial-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "williams-brice-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "davis-wade-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "kroger-field",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "boone-pickens-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "lavell-edwards-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "ross-ade-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "bobby-dodd-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "michie-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "hollywood-palladium",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "shoreline-amphitheatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "the-smith-center-for-the-performing-arts",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "beacon-theatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "the-anthem",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "9-30-club",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "blossom-music-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "straz-center-for-the-performing-arts",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "abq-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "hpn-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "tys-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "okc-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "oma-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "rno-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "gsp-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "pvd-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "sdf-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "bhm-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "ogg-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "strong-memorial-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "hershey-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "medstar-washington-hospital-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "vcu-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "riley-hospital-for-children",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "keck-hospital-of-usc",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "maine-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "hartford-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "dartmouth-hitchcock-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "washington-square-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "ghirardelli-square",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "universal-citywalk-hollywood",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "seaport-village",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "hotel-del-coronado",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "castillo-de-san-marcos",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "forsyth-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "zilker-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "klyde-warren-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "fort-worth-stockyards",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "branson-landing",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "the-island-in-pigeon-forge",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "anakeesta",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "broadway-at-the-beach",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "westfield-century-city",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "brookfield-place-new-york",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "queens-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "bal-harbour-shops",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "town-center-at-boca-raton",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "kenwood-towne-centre",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-woodlands-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "freehold-raceway-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "central-park-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "oakland-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "santa-barbara-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "tulsa-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "oklahoma-city-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "reid-park-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "brevard-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "mote-marine-laboratory-and-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "alaska-sealife-center",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "national-gallery-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "united-states-holocaust-memorial-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "whitney-museum-of-american-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "california-science-center",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "john-f-kennedy-presidential-library-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "national-civil-rights-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-mob-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-neon-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "louisville-slugger-museum-and-factory",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "milwaukee-art-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "cleveland-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-andy-warhol-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "corning-museum-of-glass",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "echopark-speedway",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "pocono-raceway",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "watkins-glen-international",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "dover-motor-speedway",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "circuit-of-the-americas",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "iowa-speedway",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "road-america",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "michelin-raceway-road-atlanta",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "saratoga-race-course",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "hollywood-casino-at-charles-town-races",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "delaware-park-racetrack",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "ruidoso-downs-race-track",
+   "k": "racetrack",
+   "f": "gateway"
+  },
+  {
+   "s": "rupp-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "kfc-yum-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "mckale-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "the-pit-albuquerque",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "pinnacle-bank-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "kohl-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "matthew-knight-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "thomas-and-mack-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "galen-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "jon-m-huntsman-center",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "ud-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "maples-pavilion",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "winter-park-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "telluride-ski-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "sun-valley-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "killington-resort",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "snow-summit",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "holiday-valley",
+   "k": "ski",
+   "f": "gateway"
+  },
+  {
+   "s": "minnesota-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "eastern-states-exposition",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "oklahoma-state-fair-park",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "arizona-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "kentucky-exposition-center",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "south-dakota-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "kansas-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "champlain-valley-exposition",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "state-fair-of-west-virginia",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "florida-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "oregon-state-fairgrounds",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "expo-idaho",
+   "k": "fairground",
+   "f": "gateway"
+  },
+  {
+   "s": "avera-mckennan-hospital-and-university-health-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "university-of-new-mexico-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "cheyenne-regional-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "northern-light-eastern-maine-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "st-lukes-boise-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "iowa-methodist-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "aurora-st-lukes-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "our-lady-of-the-lake-regional-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "loma-linda-university-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "carilion-roanoke-memorial-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "geisinger-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "suny-upstate-university-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "umass-memorial-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "parkview-regional-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "essentia-health-st-marys-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "covenant-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "st-josephs-hospital-and-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "lakeland-regional-health-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "augusta-university-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "memorial-health-university-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "gpt-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "grb-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "mfr-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "btr-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "ilm-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "cha-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "roc-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "eyw-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "mry-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "atw-airport",
+   "k": "airport",
+   "f": "travel"
+  },
+  {
+   "s": "great-plains-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "zoo-boise",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "montgomery-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "connecticuts-beardsley-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "henry-vilas-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "cameron-park-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "el-paso-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "fresno-chaffee-zoo",
+   "k": "zoo",
+   "f": "family"
+  },
+  {
+   "s": "echo-leahy-center-for-lake-champlain",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "national-mississippi-river-museum-and-aquarium",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "gulf-world-marine-park",
+   "k": "aquarium",
+   "f": "family"
+  },
+  {
+   "s": "meow-wolfs-house-of-eternal-return",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "meow-wolf-convergence-station",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "buffalo-bill-center-of-the-west",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "currier-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "mississippi-civil-rights-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "william-j-clinton-presidential-library-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "eisenhower-presidential-library-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "joslyn-art-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-legacy-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "uss-alabama-battleship-memorial-park",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "oklahoma-city-national-memorial-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "national-cowboy-and-western-heritage-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "philbrook-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "portland-art-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "oregon-museum-of-science-and-industry",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "mark-twain-house-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "saint-louis-art-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "george-w-bush-presidential-library-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "heard-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-huntington-library-art-museum-and-botanical-gardens",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "richard-nixon-presidential-library-and-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "salem-witch-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "the-strong-national-museum-of-play",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "virginia-museum-of-fine-arts",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "george-washingtons-mount-vernon",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "north-carolina-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "fernbank-museum-of-natural-history",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "high-museum-of-art",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "vizcaya-museum-and-gardens",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "ernest-hemingway-home-and-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "cincinnati-museum-center",
+   "k": "museum",
+   "f": "family"
+  },
+  {
+   "s": "mystic-seaport-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "talking-stick-resort-amphitheatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "bass-performance-hall",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "ravinia",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "tipitinas",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "cadence-bank-amphitheatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "coastal-credit-union-music-park-at-walnut-creek",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "veterans-united-home-loans-amphitheater",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "pnc-bank-arts-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "kings-theatre",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "sheas-performing-arts-center",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "louisville-palace",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "albuquerque-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "overland-park-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "palm-beach-county-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "connecticut-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "palm-springs-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "kentucky-international-convention-center",
+   "k": "convention",
+   "f": "timebox"
+  },
+  {
+   "s": "west-acres-shopping-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-empire-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "pheasant-lane-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "llbean-flagship-store",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "boise-towne-square",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "westroads-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "penn-square-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-summit-birmingham",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "mayfair-mall-wauwatosa",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "woodburn-premium-outlets",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "cherry-hill-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-mills-at-jersey-gardens",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "walden-galleria",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "westfarms",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "saint-louis-galleria",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "st-johns-town-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "pinnacle-hills-promenade",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "wild-adventures",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "canobie-lake-park",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "lake-compounce",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "funtown-splashtown-usa",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "cliffs-amusement-park",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "schlitterbahn-new-braunfels",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "owa-parks-and-resort",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "magic-springs-theme-and-water-park",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "six-flags-great-escape",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "waldameer-park-and-water-world",
+   "k": "themepark",
+   "f": "parkday"
+  },
+  {
+   "s": "church-street-marketplace",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "ben-and-jerrys-factory",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "ocean-city-boardwalk",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "siesta-key-beach",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "haystack-rock",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "harborwalk-village",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "tybee-island-pier-and-pavilion",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "harbour-town-lighthouse",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "river-street",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "eastern-market",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "old-market-omaha",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "plymouth-rock",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "winchester-mystery-house",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "diamond-head-state-monument",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "new-river-gorge-national-park-and-preserve",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "gettysburg-national-military-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "kenai-fjords-national-park",
+   "k": "natpark",
+   "f": "gateway"
+  },
+  {
+   "s": "bobcat-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "war-memorial-stadium-laramie",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "reser-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "sun-bowl-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "protective-stadium",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "alabama-cruise-terminal",
+   "k": "cruiseport",
+   "f": "travel"
+  },
+  {
+   "s": "mystic-lake-casino-hotel",
+   "k": "casino",
+   "f": "inside"
+  },
+  {
+   "s": "tql-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "audi-field",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "dignity-health-sports-park",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "interco-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "lynn-family-stadium",
+   "k": "soccer",
+   "f": "gameday"
+  },
+  {
+   "s": "sahlen-field",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "werner-park",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "innovative-field",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "cheney-stadium",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "regions-field",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "td-bank-ballpark",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "modern-woodmen-park",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "joseph-p-riley-jr-park",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "newman-outdoor-field",
+   "k": "minorballpark",
+   "f": "gameday"
+  },
+  {
+   "s": "salt-river-fields-at-talking-stick",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "hohokam-stadium",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "american-family-fields-of-phoenix",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "jetblue-park",
+   "k": "springtraining",
+   "f": "gameday"
+  },
+  {
+   "s": "banner-wyoming-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "eastridge-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "delaware-art-museum",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "hagley-museum-and-library",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "kent-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "garden-city-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "federal-hill",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "capitol-market",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "the-greenbrier",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "falls-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "monument-health-rapid-city-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "washington-pavilion",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "alaska-native-heritage-center",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "university-of-alaska-museum-of-the-north",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "st-vincent-regional-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "providence-st-patrick-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "st-peters-health-regional-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "the-coeur-dalene-resort",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "holt-arena",
+   "k": "college",
+   "f": "tailgate"
+  },
+  {
+   "s": "the-village-at-meridian",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "portsmouth-regional-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "snhu-arena",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "strawbery-banke-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "billings-farm-and-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "dock-square",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "mainegeneral-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "forrest-general-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "renaissance-at-colony-park",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "the-mall-at-barnes-crossing",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "scheels-arena",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "intrust-bank-arena",
+   "k": "concert",
+   "f": "show"
+  },
+  {
+   "s": "charles-koch-arena",
+   "k": "collegearena",
+   "f": "gameday"
+  },
+  {
+   "s": "keeper-of-the-plains",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "stormont-vail-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "overland-park-regional-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "menorah-medical-center",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "towne-east-square",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "presbyterian-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "canyon-road",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "taos-plaza",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "mercy-hospital-fort-smith",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "dickson-street",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "des-moines-art-center",
+   "k": "museum",
+   "f": "questions"
+  },
+  {
+   "s": "hanauma-bay-nature-preserve",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "dole-plantation",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "iolani-palace",
+   "k": "attraction",
+   "f": "rings"
+  },
+  {
+   "s": "kailua-beach-park",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "pearlridge-center",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "falls-park-on-the-reedy",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "patriots-point-naval-and-maritime-museum",
+   "k": "museum",
+   "f": "dayout"
+  },
+  {
+   "s": "magnolia-plantation-and-gardens",
+   "k": "attraction",
+   "f": "dayout"
+  },
+  {
+   "s": "prisma-health-richland-hospital",
+   "k": "hospital",
+   "f": "longstay"
+  },
+  {
+   "s": "haywood-mall",
+   "k": "mall",
+   "f": "inside"
+  },
+  {
+   "s": "south-carolina-state-museum",
+   "k": "museum",
+   "f": "questions"
   }
  ]
 }

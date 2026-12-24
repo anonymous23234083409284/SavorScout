@@ -52,6 +52,23 @@ const REVIVE = new Map(require("./data/revive.json").pages.map((p) => [p.s, p.f]
 const GUIDES_FILE = path.join(__dirname, "data", "venue-guides.json");
 const GUIDES = fs.existsSync(GUIDES_FILE) ? JSON.parse(fs.readFileSync(GUIDES_FILE, "utf8")).pages : {};
 const PREVIEW = process.env.REVIVE_PREVIEW;
+/* Every place a live campus, city or venue page lists, by the query of its map
+   link, so a venue guide can list places no other page shows first. The campus
+   and city pages are built before this script runs; venue pages are added as
+   they are built, the guides last, in revive.json order. */
+const ELSEWHERE = new Set();
+const MAPQ = /google\.com\/maps\/search\/\?api=1&(?:amp;)?query=([^"&]+)"/g;
+const noteLinks = (html) => { for (const m of html.matchAll(MAPQ)) ELSEWHERE.add(m[1]); };
+/* Every live campus, cuisine-near-campus and city page; parked ones are not on the site. */
+const scanLive = (dir, url) => {
+  if (!fs.existsSync(dir)) return;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) scanLive(path.join(dir, e.name), `${url}/${e.name}`);
+    else if (e.name.endsWith(".html") && e.name !== "index.html" && !isParked(`${url}/${e.name.slice(0, -5)}`)) noteLinks(fs.readFileSync(path.join(dir, e.name), "utf8"));
+  }
+};
+for (const dir of ["campus", "eat"]) scanLive(path.join(BUILD, dir), `/${dir}`);
+const REVIVE_ORDER = new Map(require("./data/revive.json").pages.map((p, i) => [p.s, i]));
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "near-places.json"), "utf8"));
 const MONTH = dataMonth(DATA.source);
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
@@ -595,8 +612,9 @@ function formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail
     v, one: K.one, who, the: generic ? noun(v) : who, mapFrom, rows, G, sc,
     map: (rows) => mapHtml(v, rows, { from: mapFrom, label: K.label || "Here", streets: sc.st || [],
       title: `Map of the ${rows.length} places to eat on this page, around ${v.n}` }),
-    aka, around, appLink, month: MONTH, place,
+    aka, around, appLink, month: MONTH, place, elsewhere: ELSEWHERE,
   });
+  for (const k of g.links) ELSEWHERE.add(k);
   const title = fitTitle([...g.titles.map((t) => `${t} | Savor Scout`), ...g.titles]);
   const body = `      ${crumbHtml(trail)}
       <h1>${g.h1}</h1>
@@ -636,9 +654,14 @@ const urls = [];
    reports on them apart from the rest. */
 const guideUrls = [];
 const built = new Map();
-for (const v of VENUES) {
+/* The shared-format pages first, then the guides in revive.json order, so each
+   guide knows what every page built before it lists. */
+const isGuide = (v) => REVIVE.has(v.s) && !!GUIDES[v.s];
+const inOrder = [...VENUES.filter((v) => !isGuide(v)), ...VENUES.filter(isGuide).sort((a, b) => REVIVE_ORDER.get(a.s) - REVIVE_ORDER.get(b.s))];
+for (const v of inOrder) {
   const p = page(v);
   fs.writeFileSync(path.join(outDir, `${v.s}.html`), p.html);
+  if (!p.format) noteLinks(p.html);
   (p.format ? guideUrls : urls).push({ loc: p.url, pri: "0.7", freq: "monthly" });
   built.set(v.s, p);
 }
@@ -646,7 +669,7 @@ for (const v of VENUES) {
    nowhere near the site. */
 if (PREVIEW) {
   fs.mkdirSync(PREVIEW, { recursive: true });
-  const held = POINTS.filter((v) => REVIVE.has(v.s) && isParked(`/near/${v.s}`));
+  const held = POINTS.filter((v) => REVIVE.has(v.s) && isParked(`/near/${v.s}`)).sort((a, b) => REVIVE_ORDER.get(a.s) - REVIVE_ORDER.get(b.s));
   for (const v of held) fs.writeFileSync(path.join(PREVIEW, `${v.s}.html`), page(v).html);
   console.log(`${WHO}: ${held.length} parked venue guides built for review in ${PREVIEW}`);
 }

@@ -99,16 +99,29 @@ function mapHtml(c, rows, { from, label = "Here", streets = [], title, caption =
     const [x, y] = xy(c, p);
     paths[band(p)].push(`M${r1(x * S)} ${r1(-y * S)}h0`);
   }
-  /* Street names where their places are, at most three, nudged apart. */
+  /* Street names where their places are, at most three, kept off each other,
+     off the centre's own label and off the ring labels. Widths are estimated
+     from the length of the text (all labels are centred on their x). */
   const labels = [];
+  const taken = [
+    { x: 0, y: 15, w: label.length * 4.9 + 6 },                       // the centre's label
+    { x: 0, y: 2, w: 14 },                                            // the centre mark
+    ...rings.map((r) => ({ x: 0, y: -r * S - 2, w: 24 })),            // "¼ mi", "1 mi"
+    { x: -100, y: -104, w: 22 },                                      // "N ↑"
+  ];
+  const clash = (x, y, w) => taken.some((t) => Math.abs(t.y - y) < 11 && Math.abs(t.x - x) < (t.w + w) / 2 + 3);
   for (const [name] of streets.slice(0, 3)) {
     const on = onStreet(pts, name);
     if (on.length < 3) continue;
-    let lx = on.reduce((a, p) => a + xy(c, p)[0], 0) / on.length * S;
-    let ly = -on.reduce((a, p) => a + xy(c, p)[1], 0) / on.length * S - 7;
-    for (const l of labels) if (Math.abs(l.y - ly) < 11 && Math.abs(l.x - lx) < 70) ly = l.y + (ly >= l.y ? 12 : -12);
-    lx = Math.max(-82, Math.min(82, lx)); ly = Math.max(-104, Math.min(108, ly));
+    const w = name.length * 5.2 + 4;
+    const lx = Math.max(-118 + w / 2, Math.min(118 - w / 2, on.reduce((a, p) => a + xy(c, p)[0], 0) / on.length * S));
+    const y0 = -on.reduce((a, p) => a + xy(c, p)[1], 0) / on.length * S - 7;
+    /* The nearest free height to where the street's places are, within 40. */
+    const ys = [0, 12, -12, 24, -24, 36, -36].map((d) => Math.max(-104, Math.min(112, y0 + d)));
+    const ly = ys.find((y) => !clash(lx, y, w));
+    if (ly === undefined) continue;   // nowhere clear: leave the street unmarked rather than overprint
     labels.push({ x: r1(lx), y: r1(ly), name });
+    taken.push({ x: lx, y: ly, w });
   }
   const s = side(c, pts);
   const desc = `${pts.length} places to eat drawn by distance and direction from ${from}` +

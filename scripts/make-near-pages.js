@@ -52,6 +52,14 @@ const REVIVE = new Map(require("./data/revive.json").pages.map((p) => [p.s, p.f]
 const GUIDES_FILE = path.join(__dirname, "data", "venue-guides.json");
 const GUIDES = fs.existsSync(GUIDES_FILE) ? JSON.parse(fs.readFileSync(GUIDES_FILE, "utf8")).pages : {};
 const PREVIEW = process.env.REVIVE_PREVIEW;
+/* Guides in other formats, for choosing the format each venue gets:
+   FORMAT_TRY names a JSON file of {slug: [format, ...]} and FORMAT_TRY_OUT a
+   folder, and each is built into <folder>/<format>/<slug>.html. They are built
+   against what the pages other than the guides list, as the first guide is, so
+   no try finds the places of its own live page taken. */
+const TRY = process.env.FORMAT_TRY ? JSON.parse(fs.readFileSync(process.env.FORMAT_TRY, "utf8")) : null;
+let tryFormat = null;
+let beforeGuides = null;
 /* Every place a live campus, city or venue page lists, by the query of its map
    link, so a venue guide can list places no other page shows first. The campus
    and city pages are built before this script runs; venue pages are added as
@@ -538,7 +546,7 @@ function page(v) {
     ...camps.map(({ c, d }) => `<li class="card"><a href="/campus/${c.s}">Near ${esc(c.a && c.a.length <= 24 ? c.a : c.n)}</a>` +
       `<span class="meta">Campus · ${mi(d)} away</span></li>`),
   ];
-  const format = REVIVE.get(v.s);
+  const format = tryFormat || REVIVE.get(v.s);
   const G = format && GUIDES[v.s];
   if (format && !G) console.warn(`${WHO}: no venue-guides data for ${v.s}, so it is built in the shared format`);
   if (G) return formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail, former, mapFrom, generic, around });
@@ -607,14 +615,16 @@ function formatPage(v, format, { K, G, url, who, sc, city, place, appLink, trail
   const aka = [...new Set([...(former ? [former] : []), ...(v.aka || [])])].filter((a) => bare(a) !== bare(v.n));
   /* Not places to eat, though the listings file them as food ("United Airlines Cargo"). */
   const rows = G.rows.filter((row) => !NOT_FOOD.test(row[0]) && !/\bcargo\b/i.test(row[0])).map(([n, c, st, loc, reg, zip, lat, lng, mi, g, chain]) =>
-    ({ n: n.split(/\s+[|•]\s+/)[0], c, st, loc, reg, zip, lat, lng, mi, ...(g ? { g } : {}), chain: !!chain }));
+    /* A slogan after the name ("Moo Moo's Creamery - The World's Best Ice
+       Cream Shop") is the listing's claim, not a name: the page shows the name. */
+    ({ n: n.split(/\s+[|•]\s+/)[0].replace(/\s+[-–—]\s+[^-–—]*\b(?:best|famous|award|rated|#1)\b.*$/i, ""), c, st, loc, reg, zip, lat, lng, mi, ...(g ? { g } : {}), chain: !!chain }));
   const g = formats.build(format, {
     v, one: K.one, who, the: generic ? noun(v) : who, mapFrom, rows, G, sc,
     map: (rows) => mapHtml(v, rows, { from: mapFrom, label: K.label || "Here", streets: sc.st || [],
       title: `Map of the ${rows.length} places to eat on this page, around ${v.n}` }),
-    aka, around, appLink, month: MONTH, place, elsewhere: ELSEWHERE,
+    aka, around, appLink, month: MONTH, place, elsewhere: tryFormat ? beforeGuides : ELSEWHERE,
   });
-  for (const k of g.links) ELSEWHERE.add(k);
+  if (!tryFormat) for (const k of g.links) ELSEWHERE.add(k);
   const title = fitTitle([...g.titles.map((t) => `${t} | Savor Scout`), ...g.titles]);
   const body = `      ${crumbHtml(trail)}
       <h1>${g.h1}</h1>
@@ -659,6 +669,7 @@ const built = new Map();
 const isGuide = (v) => REVIVE.has(v.s) && !!GUIDES[v.s];
 const inOrder = [...VENUES.filter((v) => !isGuide(v)), ...VENUES.filter(isGuide).sort((a, b) => REVIVE_ORDER.get(a.s) - REVIVE_ORDER.get(b.s))];
 for (const v of inOrder) {
+  if (TRY && !beforeGuides && isGuide(v)) beforeGuides = new Set(ELSEWHERE);
   const p = page(v);
   fs.writeFileSync(path.join(outDir, `${v.s}.html`), p.html);
   if (!p.format) noteLinks(p.html);
@@ -672,6 +683,24 @@ if (PREVIEW) {
   const held = POINTS.filter((v) => REVIVE.has(v.s) && isParked(`/near/${v.s}`)).sort((a, b) => REVIVE_ORDER.get(a.s) - REVIVE_ORDER.get(b.s));
   for (const v of held) fs.writeFileSync(path.join(PREVIEW, `${v.s}.html`), page(v).html);
   console.log(`${WHO}: ${held.length} parked venue guides built for review in ${PREVIEW}`);
+}
+
+if (TRY) {
+  beforeGuides = beforeGuides || new Set(ELSEWHERE);
+  let n = 0;
+  for (const [s, tries] of Object.entries(TRY)) {
+    const v = POINTS.find((o) => o.s === s);
+    if (!v || !GUIDES[s]) continue;
+    for (const f of tries) {
+      tryFormat = f;
+      const dir = path.join(process.env.FORMAT_TRY_OUT, f);
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, `${s}.html`), page(v).html);
+      n++;
+    }
+  }
+  tryFormat = null;
+  console.log(`${WHO}: ${n} guides built in other formats in ${process.env.FORMAT_TRY_OUT}`);
 }
 
 const card = (v) => {

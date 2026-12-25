@@ -49,6 +49,7 @@ const { spotsFor, spotsHtml, spotsLd, directoryFor, directoryHtml, sourceNote } 
 const { whereHtml } = require("./lib/map");
 const { GROUP_ENABLED } = require("./lib/features");
 const NICHE = require("./lib/niche");
+const CF = require("./lib/cuisine-formats");
 const { PRIORITY, isPriority, preferSearched, askedQa } = require("./lib/search");
 const { sceneFor, sceneHtml, neighboursHtml, inline, listSentence, leaders, ranksHtml, faq, withFaq,
   cravingsHtml, compareHtml, walkNote } = require("./lib/scene");
@@ -393,7 +394,7 @@ function page(c) {
   const sz = SIZE[c.sz];
   const near = nearestCities(c, 5);
   const big = nearestBigCity(c);
-  const shortName = c.a || c.n;
+  const shortName = NICHE.shortOf(c);   // not a run-together alias list (see lib/niche.js)
   /* IPEDS files a college as four-year once it awards any bachelor's degree,
      which now includes many community colleges. Calling Glendale Community
      College a "four-year institution" is the survey's category, not how anyone
@@ -575,8 +576,15 @@ CAMPUSES.forEach((c) => {
 });
 
 /* ---- campus x cuisine pages (lib/niche.js) -------------------------------- */
+/* Each page in the format chosen for it (lib/cuisine-formats.js), so the
+   1,700-odd pages do not all read alike; a page with clicks to keep
+   (data/cuisine-keep.json) stays the original page. */
+const nicheDeps = { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml, sceneFor, sourceNote };
+const nicheFormats = {};
 for (const p of NICHE.PAGES) {
-  const n = NICHE.build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml, sceneFor, sourceNote });
+  const fmtName = CF.formatFor(p, nicheDeps);
+  const n = fmtName ? CF.build(fmtName, p, nicheDeps) : NICHE.build(p, nicheDeps);
+  nicheFormats[fmtName || "original"] = (nicheFormats[fmtName || "original"] || 0) + 1;
   fs.mkdirSync(path.join(outDir, p.campus), { recursive: true });
   fs.writeFileSync(path.join(outDir, p.campus, `${p.food}.html`),
     render(shell, { title: n.title, desc: n.desc, url: n.url, body: n.body, ld: n.ld, who: WHO }));
@@ -754,3 +762,4 @@ urls.push({ loc: HUB.url, pri: "0.9", freq: "weekly" });
 
 emit("campus", urls);
 console.log(`${WHO}: ${CAMPUSES.length} campus pages + ${NICHE.PAGES.length} campus x cuisine pages + index across ${Object.keys(byState).length} states`);
+console.log(`${WHO}: campus x cuisine formats: ${Object.entries(nicheFormats).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${f} ${n}`).join(", ")}`);

@@ -54,7 +54,22 @@ function inSentence(n) {
 }
 const sentenceLabel = (food) => { const t = LABEL[food] ? LABEL[food][0] : DISH.get(food).n; return (t[0] + t.slice(1).toLowerCase()).replace(/\bbbq\b/i, "BBQ"); };
 
-const shortOf = (c) => c.a || c.n;
+/* The name to use after the first mention. The alias field (from IPEDS) is
+   sometimes several names run together ("UCI  UC Irvine", "Regis/Regis
+   College/RU/...", "David Lipscomb University  David Lipscomb  Lipscomb") or
+   another body's name ("... Community College District"): then the acronym
+   that spells the name's initials, or the name itself. */
+const SKIPW = new Set(["of", "the", "at", "and", "in", "for"]);
+function shortOf(c) {
+  const plain = c.n.replace(/[- ]Main Campus$/, "");
+  const a = String(c.a || "").trim();
+  if (!a) return plain;
+  const parts = a.split(/\s{2,}|\s*[\/;,|]\s*/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length === 1 && a.length <= c.n.length && !/\b(formerly|district|seminary)\b/i.test(a)) return a;
+  const initials = plain.split(/[\s-]+/).filter((w) => w && !SKIPW.has(w.toLowerCase())).map((w) => w[0].toUpperCase()).join("");
+  const acr = parts.find((x) => /^[A-Z][A-Za-z&]{2,6}$/.test(x) && (x.match(/[A-Z]/g) || []).length >= 2 && initials.startsWith(x.toUpperCase().replace(/&/g, "")));
+  return acr || plain;
+}
 const titleName = (c) => c.t || shortOf(c);
 const urlPath = (p) => `/campus/${p.campus}/${p.food}`;
 const fmt = (n) => n.toLocaleString("en-US");
@@ -320,4 +335,5 @@ function guideLinksHtml(food) {
       </ul>`;
 }
 
-module.exports = { PAGES, build, campusLinksHtml, campusInlineLinks, guideLinksHtml, urlPath, label };
+module.exports = { PAGES, build, campusLinksHtml, campusInlineLinks, guideLinksHtml, urlPath, label,
+  inSentence, sentenceLabel, shortOf, titleName, mapsLink, CAMPUS, DISH, NAME_COUNT, DATA, milesBetween };

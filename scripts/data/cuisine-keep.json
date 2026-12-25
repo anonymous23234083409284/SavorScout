@@ -1,0 +1,4 @@
+{
+  "about": "Campus x cuisine pages (/campus/<school>/<food>) that keep the original page from scripts/lib/niche.js instead of one of the formats in scripts/lib/cuisine-formats.js: the ones Search Console shows getting clicks, so a page that already earns visits is not changed under it. Add a path here and rebuild to keep it.",
+  "pages": []
+}

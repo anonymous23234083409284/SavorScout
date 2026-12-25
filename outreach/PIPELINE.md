@@ -329,6 +329,12 @@ if done right"):
   tells those sites (and any that can't take code) to upload the badge image and link it, with the alt text it gives.
 - a page that a sent kit links to stays up: before parking or redirecting any page, check `kits-sent.jsonl` and keep
   (or 301 to its replacement) every page a sent kit points at.
+- and it keeps showing what the email said: no change to page formats ships until `node outreach/kits-audit.js`
+  passes on the new build (the page prints the count next to "within", lists the restaurant by name with its
+  distance, and keeps places that print the same distance in their true order). On Dec 25 the converted
+  campus x cuisine formats staged on the dev branch failed it: 213 pages don't print the count that way, 4 list a
+  kit's restaurant below places printed at the same distance, and 90 list places in markup the audit can't read
+  yet. Those formats wait for that fix; the live pages pass.
 
 Every sentence on it is made from the page it links to, by `outreach/kits.js` (`kitText`), which the kit page and the
 email share; `scripts/make-kits.js` builds the kits (noindex, no canonical, not in the sitemap) and stops the build if

@@ -200,9 +200,13 @@ function pick() {
   const CP = JSON.parse(fs.readFileSync(path.join(DATA, "campus-places.json"), "utf8")).pages;
   const CC = JSON.parse(fs.readFileSync(path.join(DATA, "campus-cuisine.json"), "utf8"));
   const contacts = readJsonl(CONTACTS);
-  const reach = new Set(contacts.map((r) => r.k));
-  /* A place whose published address is a college's (.edu) is run by one. */
-  const eduRun = new Set(contacts.filter((r) => /\.edu$/i.test(r.e.split("@")[1] || "")).map((r) => r.k));
+  const reach = new Set(contacts.filter((r) => r.e).map((r) => r.k));
+  /* Campus dining by its website or address (a college's .edu, a dining
+     contractor's: kit_contacts.py marks it "d"), and a place whose address is
+     also a same-name place's far away ("m": more than one location, or a
+     namesake whose address it may be). Neither gets a kit. */
+  const eduRun = new Set(contacts.filter((r) => r.d || /\.edu$/i.test((r.e || "").split("@")[1] || "")).map((r) => r.k));
+  const multi = new Set(contacts.filter((r) => r.m).map((r) => r.k));
   if (!reach.size) throw new Error("no contacts: run python3 outreach/kit_contacts.py first");
   const BY = new Map(CAMPUSES.map((c) => [c.s, c]));
 
@@ -213,6 +217,7 @@ function pick() {
     if (dining(c, place)) return false;
     const k = keyOf(place.n, place.lat, place.lng);
     if (!reach.has(k)) return false;
+    if (multi.has(k)) return false;   // several locations, or a namesake far away: not who these kits are for
     if (!facts.has(k)) facts.set(k, { place, facts: [] });
     /* the distance as the page shows it (campus pages round to a tenth when printing) */
     facts.get(k).facts.push({ ...fact, mi: place.shown ?? fact.mi, c: c.s, sz: c.sz || 1 });
@@ -294,17 +299,18 @@ function pick() {
 /* ---- stats ----------------------------------------------------------------- */
 function stats(d = JSON.parse(fs.readFileSync(KITS_FILE, "utf8"))) {
   const ids = Object.keys(d.kits);
-  const sent = new Set(readJsonl(SENT).map((r) => r.id));
+  const log = readJsonl(SENT);
+  const sent = new Set(log.filter((r) => !r.skipped).map((r) => r.id)), skipped = new Set(log.filter((r) => r.skipped).map((r) => r.id));
   const by = {};
   for (const id of ids) by[d.kits[id].f] = (by[d.kits[id].f] || 0) + 1;
   const campuses = new Set(ids.map((id) => d.kits[id].c));
-  console.log(`kits: ${ids.length} across ${campuses.size} campuses; by fact: ${FACTS.map((f) => `${f} ${by[f] || 0}`).join(", ")}; emailed: ${ids.filter((i) => sent.has(i)).length}`);
+  console.log(`kits: ${ids.length} across ${campuses.size} campuses; by fact: ${FACTS.map((f) => `${f} ${by[f] || 0}`).join(", ")}; emailed: ${ids.filter((i) => sent.has(i)).length}; skipped: ${ids.filter((i) => skipped.has(i)).length}`);
 }
 
 /* ---- next / email / sent --------------------------------------------------- */
 function load() {
   const d = JSON.parse(fs.readFileSync(KITS_FILE, "utf8"));
-  const addr = new Map(readJsonl(CONTACTS).map((r) => [r.k, r.e]));
+  const addr = new Map(readJsonl(CONTACTS).filter((r) => r.e).map((r) => [r.k, r.e]));
   return { d, addr };
 }
 const hash = (e) => crypto.createHash("sha256").update(e.trim().toLowerCase()).digest("hex");
@@ -318,7 +324,7 @@ function next(n = 20) {
     if (out.length >= n) break;
     const e = addr.get(k.k);
     if (!e || done.has(id) || doneTo.has(hash(e)) || out.some((o) => o.to === e)) continue;
-    out.push({ id, to: e, name: k.n, fact: k.f, campus: k.c });
+    out.push({ id, to: e, name: k.n, where: `${k.st}, ${k.town}, ${k.reg}`, fact: k.f, campus: k.c });
   }
   for (const o of out) console.log(JSON.stringify(o));
   if (!out.length) console.log("no kits left to email");
@@ -357,19 +363,22 @@ function email(id, sample = false) {
   return out;
 }
 
-function markSent(id) {
+function markSent(id, skipped) {
   const { d, addr } = load();
   const k = d.kits[id];
   if (!k) throw new Error(`no kit ${id}`);
   const e = addr.get(k.k);
-  fs.appendFileSync(SENT, JSON.stringify({ id, date: today(), to: e ? hash(e) : null }) + "\n");
-  console.log(`recorded ${id}`);
+  /* A skip (the address does not plainly belong to the restaurant) is recorded
+     the same way, so neither the kit nor the address comes up again. */
+  fs.appendFileSync(SENT, JSON.stringify({ id, date: today(), to: e ? hash(e) : null, ...(skipped ? { skipped } : {}) }) + "\n");
+  console.log(`${skipped ? "skipped" : "recorded"} ${id}`);
 }
 
 if (require.main === module) {
-  const [cmd, arg] = process.argv.slice(2);
-  ({ pick, stats: () => stats(), next: () => next(Number(arg) || 20), email: () => email(arg, process.argv.includes("--sample")), sent: () => markSent(arg) }[cmd]
-    || (() => { console.log("usage: node outreach/kits.js pick|stats|next [N]|email <id> [--sample]|sent <id>"); process.exit(1); }))();
+  const [cmd, arg, ...rest] = process.argv.slice(2);
+  ({ pick, stats: () => stats(), next: () => next(Number(arg) || 20), email: () => email(arg, process.argv.includes("--sample")), sent: () => markSent(arg),
+     skip: () => { if (!rest.length) throw new Error("say why: node outreach/kits.js skip <id> <reason>"); markSent(arg, rest.join(" ")); } }[cmd]
+    || (() => { console.log("usage: node outreach/kits.js pick|stats|next [N]|email <id> [--sample]|sent <id>|skip <id> <reason>"); process.exit(1); }))();
 }
 
 module.exports = { NOUN, FACTS, headline, campusNames, shortOf, milesText, walkMin, kitText };

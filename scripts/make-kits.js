@@ -47,7 +47,10 @@ function main() {
     const f = path.join(BUILD, `${k.u}.html`);
     const page = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
     const h1 = (page.match(/<h1>([^<]+)<\/h1>/) || [])[1];
-    if (!h1 || !page.includes(esc(k.n))) { missing.push(id); continue; }
+    /* listed by its own name, as a whole element's text ("Don", or the listing's "Don | Japanese"),
+       not as part of another place's name ("Adriatico's New York Style") */
+    const named = new RegExp(`>${esc(k.n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?: [|•] [^<]*)?<`);
+    if (!h1 || !named.test(page)) { missing.push(id); continue; }
     const w = kitText(k, c, BY, MONTH);
     w.ut = h1.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
     (byCampus[k.c] = byCampus[k.c] || {})[place] = {

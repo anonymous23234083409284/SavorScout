@@ -28,23 +28,24 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const plain = (h) => h.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;|&#x27;/g, "'")
   .replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/\s+/g, " ");
 const shown = (t) => { const m = t.match(/(under )?(\d+(?:\.\d+)?) miles?\b/); return m ? (m[1] ? 0.05 : Number(m[2])) : null; };
-/* the places a page lists, with the distance it prints for each */
-function listed(html) {
-  const out = [], re = /<strong>([^<]+)<\/strong>/g; let m;
+/* The places a page lists: every list item with a map link, the link's text
+   as the name, and the distance it prints, in miles ("0.2 miles", "under 0.1
+   miles") or, in some formats, walking minutes ("4 minutes"). In page order. */
+function listItems(html) {
+  const out = [], re = /<li>([\s\S]*?)<\/li>/g; let m;
   while ((m = re.exec(html))) {
-    const after = html.slice(re.lastIndex, re.lastIndex + 260);
-    const cut = after.search(/<strong>|<\/li>|<\/tr>/);
-    const d = shown(plain(cut >= 0 ? after.slice(0, cut) : after));
-    if (d != null) out.push({ n: m[1], d });
+    const li = m[1];
+    const a = li.match(/<a href="https:\/\/www\.google\.com\/maps\/search\/[^"]*"[^>]*>(?:<strong>)?([^<]+)(?:<\/strong>)?<\/a>/);
+    if (!a) continue;
+    const t = plain(li);
+    const mi = t.match(/(under )?(\d+(?:\.\d+)?) miles?\b/), mins = t.match(/\b(\d+) minutes?\b/);
+    if (mi) out.push({ n: a[1], d: mi[1] ? 0.05 : Number(mi[2]), unit: "mi" });
+    else if (mins) out.push({ n: a[1], d: Number(mins[1]), unit: "min" });
   }
   return out;
 }
-/* the page's own list items (a map link, then the name), in page order */
-function listItems(html) {
-  const out = [], re = /<li><a href="https:\/\/www\.google\.com\/maps\/search\/[^"]*"[^>]*><strong>([^<]+)<\/strong>([\s\S]*?)<\/li>/g; let m;
-  while ((m = re.exec(html))) { const d = shown(plain(m[2])); if (d != null) out.push({ n: m[1], d }); }
-  return out;
-}
+/* the kit's name is the listing's name up to " | " or " • " ("Don | Japanese" is "Don") */
+const isName = (listed, n) => listed === esc(n) || listed.startsWith(esc(n) + " | ") || listed.startsWith(esc(n) + " • ");
 const bad = {}; const note = (k, s) => (bad[k] = bad[k] || []).push(s);
 let n = 0; const subjLen = []; const ran = { count: 0, rank: 0, closest0: 0, ranked: 0, also: 0, numbers: 0 };
 const pageCache = new Map();
@@ -91,25 +92,26 @@ for (const [id, k] of Object.entries(D.kits)) {
   ran.numbers++;
   for (const num of (scrub(w.fact).match(/\d[\d,]*(?:\.\d+)?/g) || [])) if (!allowed.has(num)) note("a number in the email that isn't from the page", `${id}: ${num} in "${w.fact}"`);
   /* the rank against what the page shows: no more places printed closer than the claim allows */
-  const L = listed(h), me = L.find((x) => x.n === esc(k.n) || x.n.startsWith(esc(k.n)));
+  const L0 = listItems(h), me = L0.find((x) => isName(x.n, k.n));
   if (!me) { note("restaurant not found in the page's list (can't check rank)", id); continue; }
-  const wantD = shown(KT.milesText(k.mi).toLowerCase());
-  if (me.d !== wantD) note("distance differs from the page", `${id}: kit ${KT.milesText(k.mi)}, page ${me.d}`);
+  const L = L0.filter((x) => x.unit === me.unit);   // a page may print miles in one list, minutes in another
+  const wantD = me.unit === "mi" ? shown(KT.milesText(k.mi).toLowerCase()) : KT.walkMin(k.mi);
+  if (me.d !== wantD) note("distance differs from the page", `${id}: kit ${KT.milesText(k.mi)}, page ${me.d} ${me.unit}`);
   const closer = L.filter((x) => x !== me && x.d < me.d).length;
   const maxCloser = k.f === "food" || k.f === "any" ? 0 : /indie/.test(k.f) ? null
     : W.rank ? (/one of the (\d+)/.test(W.rank) ? Number(W.rank.match(/one of the (\d+)/)[1]) - 1 : Number(W.rank.match(/(\d)/)[1]) - 1) : null;
   if (maxCloser != null) { ran.rank++; if (maxCloser === 0) ran.closest0++; else ran.ranked++; }
   /* where the list runs closest first, the restaurant's place in it can't be behind the claim */
-  const LI = listItems(h), sorted = LI.length > 1 && LI.every((x, i) => i === 0 || LI[i - 1].d <= x.d);
-  const at = LI.findIndex((x) => x.n === esc(k.n) || x.n.startsWith(esc(k.n)));
-  if (maxCloser != null && sorted && at >= 0) { ran.order = (ran.order || 0) + 1; if (at > maxCloser) note("the page lists it further down than the claim", `${id}: "${W.rank || "the closest"}", listed ${at + 1}${["st", "nd", "rd"][at] || "th"}`); }
+  const sorted = L.length > 1 && L.every((x, i) => i === 0 || L[i - 1].d <= x.d);
+  const at = L.indexOf(me);
+  if (maxCloser != null && sorted) { ran.order = (ran.order || 0) + 1; if (at > maxCloser) note("the page lists it further down than the claim", `${id}: "${W.rank || "the closest"}", listed ${at + 1}${["st", "nd", "rd"][at] || "th"}`); }
   if (maxCloser != null && closer > maxCloser) note("page prints more places closer than the claim allows", `${id}: "${W.rank || "the closest"}", page shows ${closer} closer`);
   /* "also" facts: their own pages list it, at that distance, first when "closest of all" */
   for (const [f, g, c2, m2] of k.also || []) {
     ran.also++;
     const u2 = g ? `/campus/${c2}/${g}` : `/campus/${c2}`;
     const h2 = page(u2); if (!h2) { note("an also-fact's page is missing", `${id}: ${u2}`); continue; }
-    const L2 = listed(h2), me2 = L2.find((x) => x.n === esc(k.n) || x.n.startsWith(esc(k.n)));
+    const L2a = listItems(h2), me2 = L2a.find((x) => isName(x.n, k.n)), L2 = me2 ? L2a.filter((x) => x.unit === me2.unit) : [];
     if (!me2) { note("an also-fact's page doesn't list it", `${id}: ${u2}`); continue; }
     if ((f === "food" || f === "any") && L2.some((x) => x !== me2 && x.d < me2.d)) note("an also-fact page prints a closer place", `${id}: ${u2}`);
   }

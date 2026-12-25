@@ -111,20 +111,20 @@ depend on Google, plus fresher pages from their reports.
 
 ## 3. Campus pride kits (new; reuses the restaurant kit)
 
-The same idea one level up: give a campus something to show off. From the published campus ranking (places to eat
-within half a mile, about a 10-minute walk):
+The same idea one level up: give a campus something to show off. Campus pages already print their rank (places to
+eat within a ten-minute walk), for example:
 
-- Indiana University-Bloomington: 127, the most of Indiana's 33 campuses;
-- University of Michigan-Ann Arbor: 209, the most of Michigan's 48;
-- DePaul University: 424, 12th of 1,735 US campuses;
-- 158 campuses are in the top 3 in their state, and most campuses also have Scout Facts.
+- Indiana University-Bloomington: 127, "#1 of 33 in Indiana" and "#66 of the 1,727 campuses we count";
+- University of Michigan-Ann Arbor: 209, "#1 of 48 in Michigan";
+- DePaul University: 424, "#12 of the 1,727 campuses" and "#2 of 62 in Illinois";
+- 154 campus pages print a top-3 rank in their state ("#1 of 33 in Indiana"), and most campuses also have Scout Facts.
 
 - **Who would share it:** campus offices that already show "dining near campus" (admissions and visitor centers,
   orientation, student government, off-campus housing) and campus social accounts. Student newspapers would fit
   best, but cold pitches to journalists stopped on Dec 13, so they're out unless the owner says otherwise.
 - **What they get:** the same two things as restaurants: a badge for their page and an image for their socials. The
-  badge links to the campus page, and the claim must appear on that page. Campus pages don't show the ranks yet
-  (only the open data at /data/ does); adding them is part of the build.
+  badge links to the campus page, and the claim must appear on that page; it already does, since every campus page
+  prints its national and state rank. (An earlier draft of this doc said they didn't; that was wrong.)
 - **Why not first:** the college-office emails haven't produced links, so test the pride idea on restaurants first.
   If restaurants use their kits, build this (about a day, since it reuses the kit) and send it through the
   college-pages channel in place of the plain request.

@@ -319,14 +319,22 @@ email share; `scripts/make-kits.js` builds the kits (noindex, no canonical, not 
 more than 25 kits link to a page that is missing or no longer lists them.
 
 **Who gets one** (`node outreach/kits.js pick`, re-run whenever the page data changes):
-- independents only, never a chain; never campus dining (dining halls, food courts, cafes named after the school,
-  food trucks, or a place whose published address is a college's .edu);
+- independents only, never a chain or a place with other locations; never campus dining (dining halls, food courts,
+  cafes named after the school, food trucks, or a place whose website or address is a college's .edu or a campus
+  dining contractor's: Aramark, Sodexo, Chartwells, AVI, Parkhurst ...);
 - "closest" only when nothing closer on that page is campus dining; up to 3 restaurants per page, then the
   independents within a 5-minute walk ("near");
 - one kit per restaurant: its strongest fact, the biggest campus on a tie. Order: closest of a food (pizza, coffee ...),
   closest place to eat, closest independent of a food, closest independent place to eat, then "near".
 - only places with a published email address in the Overture Maps record (`python3 outreach/kit_contacts.py` builds
   `outreach/kit-contacts.local.jsonl`, gitignored, never committed). Never guess or construct an address.
+- and only an address that is plainly the restaurant's own. Overture's published emails are not all theirs: the
+  Dec 25 check of the first 2,257 kits found a Roanoke TV station's address on two restaurants 1,700 miles apart, a
+  Maine namesake's on a Dallas restaurant, the European Commission's, a newspaper's, TCBY's and an Aramark manager's.
+  So an address is dropped when another place far away (or a nearby one with another name) publishes it too, or when
+  its domain is not the restaurant's own website's and does not plainly carry its name; a personal mailbox (Gmail and
+  the like) is kept only when no other place publishes it. The rules and their test cases are in kit_contacts.py.
+  That left 1,912 of the 2,257.
 
 **Files**
 - `scripts/data/kits.json`: the kits in send order (business names and street addresses only, no email addresses).
@@ -335,7 +343,9 @@ more than 25 kits link to a page that is missing or no longer lists them.
 - `outreach/kits-sent.jsonl`: what went out (kit id, date, sha256 of the address), committed.
 
 **Sending** (only once the owner approves; the gate, pacing and Gmail rules above all apply):
-1. `node outreach/kits.js next 20` lists the next kits not yet sent, one per address.
+1. `node outreach/kits.js next 20` lists the next kits not yet sent, one per address. Read each address next to the
+   restaurant's name before sending: skip (and note in kits-sent.jsonl as skipped) any that does not plainly belong
+   to it.
 2. `node outreach/kits.js email <id>` gives the subject, text and HTML; send it with `htmlBody` (see Rules).
 3. `node outreach/kits.js sent <id>` records it. Then pace before the next one.
 - One email per restaurant, no follow-up. A "stop" reply, or any complaint: record it and never write to that address

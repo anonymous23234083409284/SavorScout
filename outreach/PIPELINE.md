@@ -350,7 +350,41 @@ more than 25 kits link to a page that is missing or no longer lists them.
   So an address is dropped when another place far away (or a nearby one with another name) publishes it too, or when
   its domain is not the restaurant's own website's and does not plainly carry its name; a personal mailbox (Gmail and
   the like) is kept only when no other place publishes it. The rules and their test cases are in kit_contacts.py.
-  That left 1,912 of the 2,257.
+  That left 1,912 of the 2,257; the tie and online-school rules below (Dec 25) leave 1,903.
+
+**What a kit claims** (the owner, Dec 25: "3 of the best restaurants in every page are going to be marked for having
+the best ratings, reviews, etc ... play to their emotions of pride and honor"). Savor Scout has no ratings or reviews,
+so a kit never says "best" and never reads like an award. The pride is in the size of a true fact, in the page's own
+numbers:
+- the closest: "There are 62 coffee shops within a mile of DePaul University, and Broadway Cafe is the closest one to
+  campus" (or "the closest independent one");
+- for the others on a page, the exact rank: "the 2nd-closest", "the 3rd-closest", else "one of the 5 (10, 25, 50)
+  closest". Ranks are counted on the campus rows (every place within the page's radius, chains and every location
+  included, one row per business), not on a campus x cuisine page's own list, which puts local places first and one
+  location per name and so can leave out a closer chain. On a tie (two places at one map pin, or a difference of a few
+  feet) the worse place is the one said; a rank is said only in the closer half of the page's count; and where the
+  rows can't give it exactly (Asian food, which is matched by type, or a place beyond the rows' 50 closest) the kit
+  gives the count and the distance and no rank;
+- no "closest" claim when another place it would beat is at the same map pin;
+- no kits near an online school whose address in the campus data is an office (University of the People, Western
+  Governors University, UMass Global): "a 2-minute walk from campus" would mislead.
+
+**The kit email** (`emailFor` in `outreach/kits.js`; the owner: "the email is everything ... designed to be smart and
+not read like scam"). Restaurants get "Congratulations, you've been selected" award emails all the time, and they end
+with something to buy. This one is built to be the opposite:
+- a named person says who he is and what Savor Scout is, in one line;
+- one specific fact they can check, its size in the page's own count, and the public page that shows it, linked
+  right after it;
+- "That's worth celebrating": the two things, named the owner's way (a badge for the website, an image for social
+  media), then the kit link;
+- "No one pays to be on Savor Scout, and there's nothing to sign up for or buy. If anything is wrong, just reply and
+  I'll fix it.";
+- the signature, the mailing address and the "reply stop" line. No deadline, attachment, image or tracking; two links,
+  both savorscout.net, each with its own address as the link text.
+- never "congratulations", "award", "winner", "selected", "honored", "exclusive", "limited", "best", ratings or prices.
+- after a build and before a day's sends, `node outreach/kits-audit.js` must end "no problems found": it checks every
+  email against the page it links to (the count is on it, no place is printed closer than the claim allows, the
+  distance, the links, the words).
 
 **Files**
 - `scripts/data/kits.json`: the kits in send order (business names and street addresses only, no email addresses).
@@ -359,6 +393,7 @@ more than 25 kits link to a page that is missing or no longer lists them.
 - `outreach/kits-sent.jsonl`: what went out (kit id, date, sha256 of the address), committed.
 
 **Sending** (only once the owner approves; the gate, pacing and Gmail rules above all apply):
+0. After the day's build, `node outreach/kits-audit.js` ends "no problems found"; if not, fix it before any send.
 1. `node outreach/kits.js next 20` lists the next kits not yet sent, one per address. Read each address next to the
    restaurant's name before sending: skip (and note in kits-sent.jsonl as skipped) any that does not plainly belong
    to it.

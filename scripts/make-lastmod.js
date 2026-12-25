@@ -108,6 +108,7 @@ const sha = (s) => crypto.createHash("sha1").update(s).digest("hex");
 
 for (const file of walk(BUILD)) {
   if (path.basename(file) === "room.html") continue;   // noindex, never in the sitemap
+  if (path.relative(BUILD, file).startsWith(`kit${path.sep}`)) continue;   // the restaurant kits: noindex, never in the sitemap
   const html = fs.readFileSync(file, "utf8");
   const body = bodyOf(html);
   const head = pick(html, /<title>[\s\S]*?<\/title>/) + pick(html, /<meta name="description"[^>]*>/);

@@ -627,7 +627,8 @@ function layout(body, { url, desc, title }) {
 
   /* "Send them this page so everyone sees the same list" is for a page with a
      list on it, not for the pages about the site itself. */
-  const share = url && !/\/about\//.test(url) ? shareHtml(url, title || "") : "";
+  /* No "share with friends" box on the about pages or on a restaurant's own kit page. */
+  const share = url && !/\/(about|kit)\//.test(url) ? shareHtml(url, title || "") : "";
   const main = laterForm && sections.length
     ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
     : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;

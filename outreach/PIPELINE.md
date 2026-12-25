@@ -303,6 +303,54 @@ savorscout.net
   (after seeing the link in an issue) or `declined` (never write again). `news-list` shows them all.
   `newsletters.jsonl` never holds an address (news-log refuses one).
 
+## Restaurant kits: a badge for the closest places to campus (the owner's direction, Dec 25)
+
+The owner, Dec 25: "pick like 3 or so restaurants from every page, and send them emails with a badge and a social
+media brag sheet, and we could play to their pride." A restaurant that a Savor Scout page shows as the closest of its
+kind to a campus gets a free kit at `savorscout.net/kit/<campus>/<place>`:
+
+- a website badge (HTML to paste, or a PNG) linking to the page it is on;
+- an Instagram post (1080x1350) and story (1080x1920) with the campus dot map and the restaurant lit up on it;
+- a letter-size window sign with a QR code to the page, for students walking past;
+- three captions, and where the numbers come from.
+
+Every sentence on it is made from the page it links to, by `outreach/kits.js` (`kitText`), which the kit page and the
+email share; `scripts/make-kits.js` builds the kits (noindex, no canonical, not in the sitemap) and stops the build if
+more than 25 kits link to a page that is missing or no longer lists them.
+
+**Who gets one** (`node outreach/kits.js pick`, re-run whenever the page data changes):
+- independents only, never a chain; never campus dining (dining halls, food courts, cafes named after the school,
+  food trucks, or a place whose published address is a college's .edu);
+- "closest" only when nothing closer on that page is campus dining; up to 3 restaurants per page, then the
+  independents within a 5-minute walk ("near");
+- one kit per restaurant: its strongest fact, the biggest campus on a tie. Order: closest of a food (pizza, coffee ...),
+  closest place to eat, closest independent of a food, closest independent place to eat, then "near".
+- only places with a published email address in the Overture Maps record (`python3 outreach/kit_contacts.py` builds
+  `outreach/kit-contacts.local.jsonl`, gitignored, never committed). Never guess or construct an address.
+
+**Files**
+- `scripts/data/kits.json`: the kits in send order (business names and street addresses only, no email addresses).
+- `outreach/kit-contacts.local.jsonl`: the published address per place (local only).
+- `outreach/kits.local.json`: `{"postal": "..."}`, the mailing address every kit email carries (local only).
+- `outreach/kits-sent.jsonl`: what went out (kit id, date, sha256 of the address), committed.
+
+**Sending** (only once the owner approves; the gate, pacing and Gmail rules above all apply):
+1. `node outreach/kits.js next 20` lists the next kits not yet sent, one per address.
+2. `node outreach/kits.js email <id>` gives the subject, text and HTML; send it with `htmlBody` (see Rules).
+3. `node outreach/kits.js sent <id>` records it. Then pace before the next one.
+- One email per restaurant, no follow-up. A "stop" reply, or any complaint: record it and never write to that address
+  again; tell the owner.
+- Unlike the editorial emails, every kit email carries the mailing address and a "reply stop" line (US CAN-SPAM),
+  because this list runs to thousands: see "Rules" ("If volume ever grows past this hand-sized list, add both").
+- Preview without sending: `node outreach/kits.js email <id> --sample` (placeholder mailing address).
+
+**Measuring it** (GA4; UTM tags on every link the kit gives out):
+- badge clicks: source `badge`, medium `restaurant`, campaign `<campus>.<place>`;
+- window sign scans: source `sign`, medium `qr`, campaign `<place>` (the landing page names the campus);
+- kit page events: `kit_view`, `kit_download` (post, story, badge), `kit_badge_copy`, `kit_caption_copy`,
+  `kit_print`;
+- links from restaurant sites show up as referrals and in Search Console's Links report.
+
 ## Volume, follow-ups and the safety gate (the owner's direction, Nov 24: "add the follow-up and go to 60 a day")
 
 | Dates | Newsletters (8:47 am) | Journalists (10:43 am) | College pages (12:11 pm) | College pages (3:37 pm) | Emails a day |

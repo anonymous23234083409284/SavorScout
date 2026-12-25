@@ -1,9 +1,18 @@
 /* Savor Scout restaurant kit: /kit/<campus>/<place> (scripts/make-kits.js).
  *
  * Draws one restaurant's free kit in the browser from /kit/d/<campus>.json:
- * a badge for its website (HTML to paste, or a PNG), an Instagram post
- * (1080x1350) and story (1080x1920) with the campus dot map and the
- * restaurant lit up on it, and a letter-size window sign with a QR code.
+ * something to share on its website (a badge: HTML to paste, or an image to
+ * upload and link) and something to share on social media (one image, sized
+ * for a post, 1080x1350, and a story, 1080x1920, with the campus dot map and
+ * the restaurant lit up on it). The owner, Dec 25: "Stick with only the badge
+ * and the social media sharable thing."
+ *
+ * The badge is a plain link to the page that shows the claim, at its
+ * canonical address with no tracking tags, so the credit for the link goes to
+ * that page. It says what it is (Savor Scout, and the fact), never a stuffed
+ * keyword phrase, has one link, and is never a condition of anything: the
+ * restaurant chooses to show it. Visits it sends show in GA4 as referrals
+ * from the restaurant's site.
  * Everything is made on this device; nothing is uploaded. Every number on it
  * comes precomputed from the site's data (outreach/kits.js).
  */
@@ -36,7 +45,6 @@
   }
 
   /* ---- text helpers ------------------------------------------------------ */
-  var measure = document.createElement("canvas").getContext("2d");
   function wrap(ctx, text, max) {
     var words = String(text).split(/\s+/), lines = [], line = "";
     for (var i = 0; i < words.length; i++) {
@@ -81,19 +89,18 @@
     $("kit-h1").textContent = k.h1;
     $("kit-lede").innerHTML = esc(k.lede) + (k.also && k.also.length
       ? " It's also " + k.also.map(function (a) { return "<strong>" + esc(a) + "</strong>"; }).join(" and ") + "." : "");
-    ["kit-badge", "kit-social", "kit-sign", "kit-about"].forEach(function (id) { $(id).hidden = false; });
+    ["kit-badge", "kit-social", "kit-about"].forEach(function (id) { $(id).hidden = false; });
     ev("kit_view", { kit: k.camp, fact: k.f });
 
     /* 1. website badge */
     var code = badgeHtml(k);
     $("badge-preview").innerHTML = code;
     $("badge-code").value = code;
-    var link = ORIGIN + k.u + "?utm_source=badge&utm_medium=restaurant&utm_campaign=" + encodeURIComponent(k.camp);
-    $("badge-link").href = link; $("badge-link").textContent = ORIGIN + k.u;
+    $("badge-link").href = ORIGIN + k.u; $("badge-link").textContent = ORIGIN + k.u;
+    $("badge-alt").textContent = "Savor Scout: " + k.head;
     $("badge-copy").onclick = function () { copy(code, $("badge-copy")); ev("kit_badge_copy", { kit: k.camp }); };
 
-    /* 3. window sign (drawn after fonts load, below) and sources */
-    $("sign-print").onclick = function () { ev("kit_print", { kit: k.camp }); window.print(); };
+    /* where the numbers come from */
     $("kit-source").innerHTML = esc(k.src) + ' See ' + esc(k.n) + ' on <a href="' + esc(k.u) + '">' + esc(k.ut) + '</a>.';
 
     /* 2. captions */
@@ -111,10 +118,6 @@
     Promise.all([fonts, logoReady]).then(function () {
       drawCard($("post"), d, k, "post");
       drawCard($("story"), d, k, "story");
-      $("sign").innerHTML = signSvg(d, k);
-      var pr = document.createElement("div");      // what printing shows: the sign alone, on one page
-      pr.id = "kit-print"; pr.innerHTML = $("sign").innerHTML.replace(/\bkg\b/g, "kgp");   // own gradient id: the
-      document.body.appendChild(pr);                                                          // screen copy is hidden in print
       Array.prototype.forEach.call(document.querySelectorAll("[data-dl]"), function (b) {
         b.onclick = function () { download($(b.getAttribute("data-dl")), b.getAttribute("data-dl"), k); };
       });
@@ -144,16 +147,20 @@
     }, "image/png");
   }
 
-  /* ---- the badge: plain HTML with inline styles, so it works on any site ---- */
+  /* ---- the badge: plain HTML with inline styles, so it works on any site ----
+     One link, to the page's canonical address; it opens in a new tab so the
+     restaurant's visitors keep their place on its site. The spaces between the
+     parts don't show, but keep the words apart where a site strips the styles,
+     and in the link's text as search engines read it. */
   function badgeHtml(k) {
-    var href = ORIGIN + k.u + "?utm_source=badge&utm_medium=restaurant&utm_campaign=" + encodeURIComponent(k.camp);
-    return '<a href="' + esc(href) + '" style="display:inline-flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;' +
+    var href = ORIGIN + k.u;
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;' +
       'border-radius:16px;background:#13101c;border:1px solid rgba(255,200,87,.45);color:#fdf8f2;text-decoration:none;' +
       'font-family:system-ui,-apple-system,\'Segoe UI\',Roboto,sans-serif;line-height:1.2;box-shadow:0 6px 22px rgba(0,0,0,.25)">' +
-      '<img src="' + ORIGIN + '/logo-flame-128.webp" width="22" height="31" alt="" style="display:block;flex:none;border:0">' +
+      '<img src="' + ORIGIN + '/logo-flame-128.webp" width="22" height="31" alt="" style="display:block;flex:none;border:0"> ' +
       '<span style="display:block;text-align:left">' +
-      '<span style="display:block;font-size:10px;font-weight:700;letter-spacing:.16em;color:#ffc857">SAVOR SCOUT</span>' +
-      '<span style="display:block;font-size:15px;font-weight:700;margin-top:3px">' + esc(k.head) + '</span>' +
+      '<span style="display:block;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffc857">Savor Scout</span> ' +
+      '<span style="display:block;font-size:15px;font-weight:700;margin-top:3px">' + esc(k.head) + '</span> ' +
       '<span style="display:block;font-size:11.5px;color:#b9aec4;margin-top:3px">' + esc(k.sub) + ' &middot; savorscout.net</span>' +
       '</span></a>';
   }
@@ -277,54 +284,4 @@
     ctx.textBaseline = "alphabetic";
   }
 
-  /* ---- window sign: letter size, white, for printing --------------------- */
-  function signSvg(d, k) {
-    var W = 850, H = 1100, X = 70;
-    measure.font = "700 66px " + SANS;
-    var head = fit(measure, k.head, 700, 76, 46, W - 2 * X, 3);
-    var y = 230, parts = [];
-    parts.push('<rect width="' + W + '" height="' + H + '" fill="#fff"/>');
-    parts.push('<defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#ffc857"/><stop offset=".55" stop-color="#ff5f1f"/><stop offset="1" stop-color="#ff2e88"/></linearGradient></defs>');
-    parts.push('<rect width="' + W + '" height="18" fill="url(#kg)"/>');
-    measure.font = "600 26px " + MONO;
-    var bw = measure.measureText("SAVOR SCOUT").width + 6 * 10, bx = (W - (34 + 16 + bw)) / 2;   // logo, gap, letter-spaced name
-    parts.push('<image href="/logo-flame-128.webp" x="' + bx.toFixed(1) + '" y="74" width="34" height="48"/>');
-    parts.push('<text x="' + (bx + 50).toFixed(1) + '" y="108" font-family=\'' + MONO + '\' font-size="26" font-weight="600" letter-spacing="6" fill="#07050b">SAVOR SCOUT</text>');
-    head.lines.forEach(function (l, i) {
-      parts.push('<text x="' + W / 2 + '" y="' + (y + i * head.size * 1.08) + '" text-anchor="middle" font-family=\'' + SANS +
-        '\' font-size="' + head.size + '" font-weight="700" fill="#07050b">' + esc(l) + '</text>');
-    });
-    y += (head.lines.length - 1) * head.size * 1.08 + 76;
-    measure.font = "600 44px " + SANS;
-    parts.push('<text x="' + W / 2 + '" y="' + y + '" text-anchor="middle" font-family=\'' + SANS + '\' font-size="44" font-weight="600" fill="#ff5f1f">' +
-      esc(clip(measure, k.n, W - 2 * X)) + '</text>');
-    y += 52;
-    parts.push('<text x="' + W / 2 + '" y="' + y + '" text-anchor="middle" font-family=\'' + SANS + '\' font-size="26" fill="#3d3647">' + esc(k.dist) + '</text>');
-    /* QR code to the page that lists it */
-    /* Short: the fewer characters, the bigger each square, the farther away it scans. */
-    var url = ORIGIN + k.u + "?utm_source=sign&utm_medium=qr&utm_campaign=" + placeSlug;
-    var q = qrcode(0, "M"); q.addData(url); q.make();
-    var n = q.getModuleCount(), size = 330, cell = size / (n + 8), qx = (W - size) / 2, qy = y + 46, path = "";
-    for (var r = 0; r < n; r++) {          // in module units, one rectangle per run of dark squares
-      for (var c = 0; c < n; c++) {
-        if (!q.isDark(r, c)) continue;
-        var run = 1; while (c + run < n && q.isDark(r, c + run)) run++;
-        path += "M" + (c + 4) + " " + (r + 4) + "h" + run + "v1h-" + run + "z";
-        c += run - 1;
-      }
-    }
-    parts.push('<rect x="' + qx + '" y="' + qy + '" width="' + size + '" height="' + size + '" fill="#fff"/>');
-    parts.push('<g transform="translate(' + qx + ' ' + qy + ') scale(' + cell.toFixed(4) + ')"><path d="' + path + '" fill="#07050b" shape-rendering="crispEdges"/></g>');
-    y = qy + size + 34;
-    measure.font = "500 24px " + SANS;
-    wrap(measure, k.scan, W - 2 * X).forEach(function (l, i) {
-      parts.push('<text x="' + W / 2 + '" y="' + (y + i * 32) + '" text-anchor="middle" font-family=\'' + SANS + '\' font-size="24" fill="#07050b">' + esc(l) + '</text>');
-    });
-    parts.push('<text x="' + W / 2 + '" y="' + (H - 92) + '" text-anchor="middle" font-family=\'' + SANS + '\' font-size="30" font-weight="700" fill="#07050b">savorscout.net</text>');
-    measure.font = "400 15px " + SANS;
-    wrap(measure, k.fine, W - 2 * X).forEach(function (l, i) {
-      parts.push('<text x="' + W / 2 + '" y="' + (H - 56 + i * 20) + '" text-anchor="middle" font-family=\'' + SANS + '\' font-size="15" fill="#6b6475">' + esc(l) + '</text>');
-    });
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Window sign: ' + esc(k.head) + '">' + parts.join("") + '</svg>';
-  }
 })();

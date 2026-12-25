@@ -1,9 +1,9 @@
 /* Restaurant kits (outreach/kits.js, outreach/PIPELINE.md "Restaurant kits").
  *
  * One page, build/kit/index.html, serves every /kit/<campus>/<place>
- * (vercel.json). In the browser it draws that restaurant's free kit (a
- * website badge, an Instagram post and story, a printable window sign with a
- * QR code) from build/kit/d/<campus>.json, written here with every sentence
+ * (vercel.json). In the browser it draws that restaurant's free kit (a badge
+ * for its website, and an image for social media in post and story sizes)
+ * from build/kit/d/<campus>.json, written here with every sentence
  * already made from the site's data, so the page itself says nothing the
  * data does not.
  *
@@ -14,7 +14,6 @@
  * WRITES
  *   build/kit/index.html        the page
  *   build/kit/kit.js            the drawing code (scripts/kit/kit.js)
- *   build/kit/qrcode.js         QR codes (scripts/vendor/qrcode-generator.js, MIT)
  *   build/kit/d/<campus>.json   the kits for one campus, with its dot art
  */
 const fs = require("fs");
@@ -72,25 +71,25 @@ function main() {
     process.exit(1);
   }
   fs.copyFileSync(path.join(__dirname, "kit", "kit.js"), path.join(OUT, "kit.js"));
-  fs.copyFileSync(path.join(__dirname, "vendor", "qrcode-generator.js"), path.join(OUT, "qrcode.js"));
 
   const title = "Your Free Savor Scout Kit";
-  const desc = "A free badge, Instagram post and story, and window sign for a restaurant on Savor Scout's campus food map.";
+  const desc = "A free website badge and social media image for a restaurant on Savor Scout's campus food map.";
   const body = `      <h1 id="kit-h1">Your Savor Scout kit</h1>
       <p class="lede" id="kit-lede">Loading your kit&hellip;</p>
       <noscript><p>This page draws your badge and images in the browser, so it needs JavaScript.</p></noscript>
 ${STYLE}
       <section id="kit-badge" class="kit-sec" hidden>
-        <h2>1. A badge for your website</h2>
+        <h2>1. Something to share on your website: a badge</h2>
         <div class="kit-preview" id="badge-preview"></div>
-        <p>Paste this where your website lets you add HTML (Squarespace: a Code block; Wix: Embed HTML; WordPress: a Custom HTML block):</p>
+        <p>Paste this code where your website lets you add HTML (WordPress: a Custom HTML block; Squarespace: a Code block):</p>
         <textarea id="badge-code" class="kit-code" readonly rows="5" aria-label="Badge code"></textarea>
         <p class="kit-actions"><button type="button" class="kit-btn" id="badge-copy">Copy the code</button>
-          <button type="button" class="kit-btn kit-btn--quiet" id="badge-png">Download it as an image</button></p>
-        <p class="kit-small">Using the image instead? Link it to <a id="badge-link" href="/"></a></p>
+          <button type="button" class="kit-btn kit-btn--quiet" id="badge-png">Download the badge image</button></p>
+        <p class="kit-small">On Wix, Square or GoDaddy, or anywhere you can't paste code: download the badge image, add it to your page, and link it to <a id="badge-link" href="/"></a>. If it asks for a description (alt text), use &ldquo;<span id="badge-alt"></span>&rdquo;.</p>
       </section>
       <section id="kit-social" class="kit-sec" hidden>
-        <h2>2. An Instagram post and story</h2>
+        <h2>2. Something to share on social media</h2>
+        <p>One image, in two sizes: a post for your feed, and a story.</p>
         <div class="kit-shots">
           <figure><canvas id="post" width="1080" height="1350" aria-label="Instagram post"></canvas>
             <figcaption><button type="button" class="kit-btn" data-dl="post">Download the post</button></figcaption></figure>
@@ -100,17 +99,10 @@ ${STYLE}
         <h3>Captions you can use</h3>
         <ul id="captions" class="kit-caps"></ul>
       </section>
-      <section id="kit-sign" class="kit-sec" hidden>
-        <h2>3. A sign for your window</h2>
-        <p>Letter size, with a QR code that opens the page your restaurant is on. Print it, or choose &ldquo;Save as PDF&rdquo; in the print window.</p>
-        <div class="kit-sign-wrap"><div id="sign" class="kit-sign"></div></div>
-        <p class="kit-actions"><button type="button" class="kit-btn" id="sign-print">Print the sign</button></p>
-      </section>
       <section id="kit-about" class="kit-sec" hidden>
         <h2>Where this comes from</h2>
         <p id="kit-source"></p>
       </section>
-      <script src="/kit/qrcode.js" defer></script>
       <script src="/kit/kit.js" defer></script>`;
   const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc });
   let html = render(shell, { title: `${title} | Savor Scout`, desc, url: `${ORIGIN}/kit/`, body, ld, who: WHO });
@@ -147,18 +139,7 @@ const STYLE = `      <style>
         .kit-caps li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px;border-radius:14px;
           background:var(--raised);border:1px solid var(--line)}
         .kit-caps p{margin:0;font-size:15px}
-        .kit-sign-wrap{max-width:430px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:0 0 14px}
-        .kit-sign svg{display:block;width:100%;height:auto}
         @media (max-width:640px){.kit-shots{grid-template-columns:1fr}}
-        #kit-print{display:none}
-        @media print{
-          @page{size:letter;margin:.35in}
-          html,body{background:#fff!important;margin:0!important;padding:0!important}
-          body>*:not(#kit-print){display:none!important}
-          html::before,html::after,body::before,body::after{display:none!important}
-          #kit-print{display:block!important;width:7.8in;margin:0 auto}
-          #kit-print svg{display:block;width:100%;height:auto}
-        }
       </style>`;
 
 main();

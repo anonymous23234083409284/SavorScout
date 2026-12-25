@@ -306,13 +306,29 @@ savorscout.net
 ## Restaurant kits: a badge for the closest places to campus (the owner's direction, Dec 25)
 
 The owner, Dec 25: "pick like 3 or so restaurants from every page, and send them emails with a badge and a social
-media brag sheet, and we could play to their pride." A restaurant that a Savor Scout page shows as the closest of its
-kind to a campus gets a free kit at `savorscout.net/kit/<campus>/<place>`:
+media brag sheet, and we could play to their pride." Then, the same day: "Stick with only the badge and the social
+media sharable thing, and say, here's something you can share on your website (the badge), and here's something you
+can share on social media." A restaurant that a Savor Scout page shows as the closest of its kind to a campus gets a
+free kit at `savorscout.net/kit/<campus>/<place>` with just those two things:
 
-- a website badge (HTML to paste, or a PNG) linking to the page it is on;
-- an Instagram post (1080x1350) and story (1080x1920) with the campus dot map and the restaurant lit up on it;
-- a letter-size window sign with a QR code to the page, for students walking past;
-- three captions, and where the numbers come from.
+- something to share on its website: a badge (HTML to paste, or a PNG to upload and link) linking to the page it is on;
+- something to share on social media: one image, in post (1080x1350) and story (1080x1920) sizes, with the campus dot
+  map and the restaurant lit up on it, and captions to go with it;
+- and where the numbers come from. (There is no window sign, QR code or print version any more.)
+
+**The badge is a link, so it is made the way a link should be** (the owner: "we could make the badge act as a backlink
+if done right"):
+- one plain `<a href>` to the page that shows the claim, at that page's canonical address: no tracking tags, no
+  redirect, no JavaScript, no iframe. Visits it sends show in GA4 as referrals from the restaurant's site.
+- it says what it is: "Savor Scout", the fact and the distance, in words. Never a phrase written for search, never
+  hidden, one link only.
+- it opens in a new tab (`target="_blank" rel="noopener"`; not `noreferrer`, which would hide the referral).
+- free and unconditional: never ask a restaurant to add a link, never offer anything for one, never ask it to move the
+  badge or change how the link is marked. Using the badge, the image, both or neither is the restaurant's choice.
+- Wix, Square and GoDaddy put pasted code in a frame, and a link in a frame is not a link from their page, so the kit
+  tells those sites (and any that can't take code) to upload the badge image and link it, with the alt text it gives.
+- a page that a sent kit links to stays up: before parking or redirecting any page, check `kits-sent.jsonl` and keep
+  (or 301 to its replacement) every page a sent kit points at.
 
 Every sentence on it is made from the page it links to, by `outreach/kits.js` (`kitText`), which the kit page and the
 email share; `scripts/make-kits.js` builds the kits (noindex, no canonical, not in the sitemap) and stops the build if
@@ -354,12 +370,10 @@ more than 25 kits link to a page that is missing or no longer lists them.
   because this list runs to thousands: see "Rules" ("If volume ever grows past this hand-sized list, add both").
 - Preview without sending: `node outreach/kits.js email <id> --sample` (placeholder mailing address).
 
-**Measuring it** (GA4; UTM tags on every link the kit gives out):
-- badge clicks: source `badge`, medium `restaurant`, campaign `<campus>.<place>`;
-- window sign scans: source `sign`, medium `qr`, campaign `<place>` (the landing page names the campus);
-- kit page events: `kit_view`, `kit_download` (post, story, badge), `kit_badge_copy`, `kit_caption_copy`,
-  `kit_print`;
-- links from restaurant sites show up as referrals and in Search Console's Links report.
+**Measuring it** (GA4 and Search Console):
+- badge clicks: GA4 referrals whose source is the restaurant's website (the badge link carries no tags, on purpose);
+- kit page events: `kit_view`, `kit_download` (post, story, badge), `kit_badge_copy`, `kit_caption_copy`;
+- badges placed: Search Console's Links report (top linking sites), some weeks after they go up.
 
 ## Volume, follow-ups and the safety gate (the owner's direction, Nov 24: "add the follow-up and go to 60 a day")
 

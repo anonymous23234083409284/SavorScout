@@ -1,14 +1,16 @@
-/* Restaurant kits: a free website badge, Instagram post and story, and a
- * printable window sign for an independent restaurant that a Savor Scout
- * page shows as the closest of its kind to a campus.
+/* Restaurant kits: something to share on its website (a badge) and something
+ * to share on social media (an image, in post and story sizes), free, for an
+ * independent restaurant that a Savor Scout page shows as the closest of its
+ * kind to a campus. (A window sign with a QR code was dropped on Dec 25: "Stick
+ * with only the badge and the social media sharable thing.")
  *
  * WHY (the owner, Dec 25, 2026): search will come back over time; meanwhile,
  * run several passive growth loops at once and keep what works. The first is
  * Yelp-style badges: "pick like 3 or so restaurants from every page, and send
  * them emails with a badge and a social media brag sheet, and play to their
- * pride." A restaurant that puts the badge on its site, the post on Instagram
- * or the sign in its window shows Savor Scout to its own customers, for good,
- * at no cost; each one links back to the page that lists it.
+ * pride." A restaurant that puts the badge on its site or the image on
+ * Instagram shows Savor Scout to its own customers, for good, at no cost; the
+ * badge is also a link back to the page that lists it.
  *
  * WHAT A KIT SAYS: only what the site's own data shows, and only things a page
  * already says: "the closest pizza to Lipscomb University" means the closest
@@ -185,8 +187,6 @@ function kitText(k, c, BY, month) {
   return {
     h1, lede, head, sub, dist, also, caps, what, away, full, short,
     ring: milesText(k.mi).replace(" miles", " mi").replace(" mile", " mi").replace("Under", "under"),
-    scan: `Scan for every place to eat near ${short}`,
-    fine: `Distance in a straight line from the campus point. Source: Savor Scout, from Overture Maps open data (${month}).`,
     src: `Savor Scout maps the places to eat near more than 1,700 US college campuses, from Overture Maps open data (${month}). ` +
       `Distances are in a straight line from the campus point; walking times are those distances at 3 miles an hour. ` +
       `Something on this page wrong? Reply to our email and we'll fix it.`,
@@ -349,9 +349,9 @@ function email(id, sample = false) {
     `I'm Charan, and I run Savor Scout (savorscout.net), a free map of the places to eat near US college campuses. ` +
       `On our map of the places to eat near ${w.full}, ${k.n} is ${w.what}: ${w.away}.` +
       (w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""),
-    `So we made you a free kit to show it off: a badge for your website, an Instagram post and story, and a window sign with a QR code for students walking past. It's all here, ready to download:`,
+    `So we made you two free things to show it off: something you can share on your website (a badge), and something you can share on social media (an image, sized for a post and for a story). Both are here, ready to use:`,
     url,
-    `There's no cost and nothing to sign up for. If anything on it is wrong, just reply and I'll fix it.`,
+    `There's no cost and nothing to sign up for. If anything on them is wrong, just reply and I'll fix it.`,
     `Charan Nukathoti\nSavor Scout founder · savorscout.net\n${local.postal}`,
     `If you'd rather not get emails from us, reply "stop" and we won't write again.`,
   ];

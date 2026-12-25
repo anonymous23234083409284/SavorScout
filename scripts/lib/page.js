@@ -514,10 +514,13 @@ ${extra}
         </div>${emb}
       </div>
       <button type="button" class="ss-fab" aria-label="Share this page">${SHARE_ICON}<span>Share</span></button>
-      <script>(function(){var f=document.currentScript.previousElementSibling,b=f.previousElementSibling,u=b.dataset.url,t=b.dataset.title,ok=b.querySelector('.ss-share__ok');
+      <script>(function(){var f=document.currentScript.previousElementSibling,b=f.previousElementSibling,t=b.dataset.title,ok=b.querySelector('.ss-share__ok');
 function note(m){ok.textContent=m;ok.classList.add('on');setTimeout(function(){ok.classList.remove('on')},2000)}
-function copy(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){note('Link copied')},function(){prompt('Copy this link',u)});else prompt('Copy this link',u)}
-function share(){if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else copy()}
+function tag(m){var u=b.dataset.url;return u+(u.indexOf('?')<0?'?':'&')+'utm_source=share&utm_medium='+m}
+function ev(m){try{if(window.gtag)gtag('event','share',{method:m,content_type:'page',item_id:location.pathname})}catch(e){}}
+function copy(){var v=tag('copy');ev('copy');if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){note('Link copied')},function(){prompt('Copy this link',v)});else prompt('Copy this link',v)}
+function share(){if(navigator.share){ev('native');navigator.share({title:t,url:tag('native')}).catch(function(){})}else copy()}
+b.querySelectorAll('.ss-share__row a').forEach(function(a){a.addEventListener('click',function(){var m=(a.getAttribute('title')||'link').toLowerCase().replace(/[^a-z]/g,''),h=a.getAttribute('href').replace(/%(3F|26)utm_source%3Dshare%26utm_medium%3D[a-z]+/g,'');a.setAttribute('href',h.split(encodeURIComponent(b.dataset.url)).join(encodeURIComponent(tag(m))));ev(m)})});
 if(!navigator.share&&b.querySelector('[data-act=share]'))b.querySelector('.ss-share__go span').textContent='Copy link to share';
 var sb=b.querySelector('[data-act=share]');if(sb)sb.onclick=share;b.querySelector('[data-act=copy]').onclick=copy;
 f.onclick=function(){var cb=b.querySelector('[data-act=card]');if(cb){b.scrollIntoView({behavior:'smooth',block:'center'});return}if(navigator.share)share();else{b.scrollIntoView({behavior:'smooth',block:'center'});copy()}};

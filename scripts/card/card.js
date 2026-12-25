@@ -128,12 +128,14 @@ Promise.all([load(slug), fontReady()]).then(function (r) {
   if (go) go.onclick = function () {
     blob().then(function (b) {
       var f = new File([b], fileName(slug), { type: "image/png" });
-      var text = d.a + ": " + d.h.toLocaleString("en-US") + " places to eat within a 10-minute walk. " + url;
+      var u0 = share.dataset.url || url, link = u0 + (u0.indexOf("?") < 0 ? "?" : "&") + "utm_source=share&utm_medium=card";   // visits from shared cards, counted apart in GA4
+      var text = d.a + ": " + d.h.toLocaleString("en-US") + " places to eat within a 10-minute walk. " + link;
+      try { if (window.gtag) gtag("event", "share", { method: "card", content_type: "campus_card", item_id: slug }); } catch (e) { /* no analytics */ }
       if (navigator.canShare && navigator.canShare({ files: [f] })) {
         navigator.share({ files: [f], text: text }).catch(function(){});
       } else {
         save(b, slug);
-        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
+        if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function(){});
         note("Image saved and link copied");
       }
     });

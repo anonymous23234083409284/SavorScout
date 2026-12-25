@@ -96,8 +96,14 @@ const touched = (url) => {
 
    v2 hashes the <title>, the meta description and the <main> body: everything a
    reader or a results page shows, and nothing that changes on every build (the
-   bundle filename lives in <script> tags, which are excluded). */
-const V = 2;
+   bundle filename lives in <script> tags, which are excluded).
+
+   v3 (Dec 25, 2026) leaves out the <script> blocks inside <main> too: the
+   share box's code is behaviour, not something a reader sees, and a change to
+   it (tagging shared links for GA4) would otherwise date every page on the site
+   today. */
+const V = 3;
+const noScripts = (s) => s.replace(/<script\b[\s\S]*?<\/script>/g, "");
 const pick = (html, re) => (html.match(re) || [""])[0];
 const bodyOf = (html) => {
   const i = html.indexOf('<main class="ss-static"');
@@ -113,7 +119,7 @@ for (const file of walk(BUILD)) {
   const body = bodyOf(html);
   const head = pick(html, /<title>[\s\S]*?<\/title>/) + pick(html, /<meta name="description"[^>]*>/);
 
-  const hash = sha(head + body);
+  const hash = sha(head + noScripts(body));
   const url = urlFor(file);
   const before = prev[url];
 
@@ -122,6 +128,11 @@ for (const file of walk(BUILD)) {
   let isChanged;
   if (before.v === V) {
     isChanged = before.h !== hash;
+  } else if (before.v === 2) {
+    /* One-time move from v2: compare like with like (v2 hashed the body with
+       its scripts), so only a real change dates a page. Run it on a build whose
+       scripts have not changed since the last run. */
+    isChanged = before.h !== sha(head + body);
   } else {
     /* One-time move from v1. A v1 hash is of a different thing, so comparing it
        to a v2 hash would report every page on the site as changed today — the

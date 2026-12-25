@@ -1049,6 +1049,15 @@ def pair(c, g, need=NICHE["min_places"]):
         shown.append((d, p))
         if len(shown) == LIST_MAX:
             break
+    # The closest place of all is always on the list, chain or not (Dec 25,
+    # 2026). With LIST_MAX or more local places within a mile the list used to
+    # be locals only, so a chain closer than every one of them was left off
+    # and a page saying "the closest is ..." could be wrong. It takes the place
+    # of the farthest local; the counts above are of every place either way.
+    if ps and norm(ps[0][1]["n"]) not in seen:
+        seen.discard(norm(shown[-1][1]["n"]))
+        seen.add(norm(ps[0][1]["n"]))
+        shown[-1] = ps[0]
     shown.sort(key=lambda dp: dp[0])
     # Fewer than LIST_MAX within a mile: the next closest out to three miles, a
     # short drive or bus ride, listed apart from the walkable ones (Dec 20, 2026).

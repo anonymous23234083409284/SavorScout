@@ -1,0 +1,375 @@
+/* Restaurant kits: a free website badge, Instagram post and story, and a
+ * printable window sign for an independent restaurant that a Savor Scout
+ * page shows as the closest of its kind to a campus.
+ *
+ * WHY (the owner, Dec 25, 2026): search will come back over time; meanwhile,
+ * run several passive growth loops at once and keep what works. The first is
+ * Yelp-style badges: "pick like 3 or so restaurants from every page, and send
+ * them emails with a badge and a social media brag sheet, and play to their
+ * pride." A restaurant that puts the badge on its site, the post on Instagram
+ * or the sign in its window shows Savor Scout to its own customers, for good,
+ * at no cost; each one links back to the page that lists it.
+ *
+ * WHAT A KIT SAYS: only what the site's own data shows, and only things a page
+ * already says: "the closest pizza to Lipscomb University" means the closest
+ * place on Savor Scout's pizza list for that campus (straight-line distance
+ * from the campus point, Overture Maps open data). Never "best", ratings,
+ * prices or hours. Chains get no kits.
+ *
+ *   node outreach/kits.js pick          choose the kits -> scripts/data/kits.json (no addresses)
+ *   node outreach/kits.js stats         kits by fact and campus size; how many emailed
+ *   node outreach/kits.js next [N]      the next N kits not yet emailed, each with its address
+ *   node outreach/kits.js email <id>    one kit's email: subject, text and HTML
+ *   node outreach/kits.js sent <id>     record a kit as emailed (after the send and the Gmail check)
+ *
+ * Addresses come from outreach/kit-contacts.local.jsonl (outreach/kit_contacts.py,
+ * gitignored): the email each business published in Overture's places data.
+ * The sender's mailing address for the email footer is in
+ * outreach/kits.local.json ({"postal": "..."}), also gitignored; without it
+ * `email` refuses, since a commercial email needs one.
+ */
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+
+const REPO = path.join(__dirname, "..");
+const DATA = path.join(REPO, "scripts", "data");
+const KITS_FILE = path.join(DATA, "kits.json");
+const CONTACTS = path.join(__dirname, "kit-contacts.local.jsonl");
+const LOCAL = path.join(__dirname, "kits.local.json");
+const SENT = path.join(__dirname, "kits-sent.jsonl");
+const ORIGIN = "https://www.savorscout.net";
+
+/* How a kit names each food, as a place: "the closest pizza place to ...", "the closest deli to ...". */
+const NOUN = {
+  "asian-food": "Asian restaurant", pizza: "pizza place", "mexican-food": "Mexican restaurant",
+  "italian-food": "Italian restaurant", "chinese-food": "Chinese restaurant", deli: "deli",
+  coffee: "coffee shop", sandwiches: "sandwich shop", seafood: "seafood restaurant", burgers: "burger place",
+  sushi: "sushi restaurant", bakery: "bakery", "ice-cream": "ice cream shop", "japanese-food": "Japanese restaurant",
+  "korean-food": "Korean restaurant", "indian-food": "Indian restaurant", "thai-food": "Thai restaurant",
+  "vietnamese-food": "Vietnamese restaurant", bbq: "barbecue spot", dessert: "dessert spot",
+  "fried-chicken": "fried chicken spot", "halal-food": "halal spot", "mediterranean-food": "Mediterranean restaurant",
+  breakfast: "breakfast spot",
+};
+/* In the order kits are emailed. "food" (the closest pizza, coffee ...) goes
+   first: the most specific claim, and the least likely to be a campus-run
+   spot. "any" = the closest place to eat of all, from the campus page. */
+const FACTS = ["food", "any", "indie-food", "indie-any", "near"];
+/* Campus dining is not an independent restaurant and gets no kit: the dining
+   contractors, dining-hall words, and any place named after the campus itself. */
+const DINING = /\b(food truck|truck|kiosk|vending|dining|cafeteria|food court|commons|student (union|center|centre)|canteen|refectory|avi fresh|aramark|sodexo|chartwells|bon app[eé]tit|compass group|thompson hospitality|metz culinary|parkhurst|fresh ideas|pioneer college caterers|taher|lancer hospitality|culinary school|culinary institute)\b/i;
+function onCampus(name, c, short) {
+  if (DINING.test(name)) return true;
+  const n = ` ${name.toLowerCase().replace(/[^a-z0-9&]+/g, " ")} `;
+  const plain = c.n.replace(/[- ]Main Campus$/, "");
+  const initials = plain.split(/[\s-]+/).filter((w) => w && !SKIPW.has(w.toLowerCase())).map((w) => w[0]).join("");
+  const aliases = String(c.a || "").split(/\s{2,}|\s*[\/;,|]\s*/).map((x) => x.trim()).filter((x) => x.length >= 3);
+  return [plain, short, initials, ...aliases].some((x) => {
+    const w = ` ${x.toLowerCase().replace(/[^a-z0-9&]+/g, " ").trim()} `;
+    return w.trim().length >= 3 && n.includes(w);
+  });
+}
+const NEAR_MI = 0.25;          // "near": an independent within a 5-minute walk, the 2nd or 3rd on its page
+const PER_PAGE = 3;
+
+const slug = (s) => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 48).replace(/^-+|-+$/g, "") || "place";
+const keyOf = (n, lat, lng) => `${n}|${Number(lat).toFixed(5)}|${Number(lng).toFixed(5)}`;
+const today = () => new Date().toISOString().slice(0, 10);
+const readJsonl = (f) => (fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+
+/* A campus's short name: the alias students use if there is one clean one
+   (UCLA, NJIT), never the run-together IPEDS alias list. Same rule as
+   shortOf() in scripts/lib/niche.js on the seo-overhaul branch. */
+const SKIPW = new Set(["of", "the", "at", "and", "in", "for"]);
+function shortOf(c) {
+  const plain = c.n.replace(/[- ]Main Campus$/, "");
+  const a = String(c.a || "").trim();
+  if (!a) return plain;
+  const parts = a.split(/\s{2,}|\s*[\/;,|]\s*/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length === 1 && a.length <= c.n.length && !/\b(formerly|district|seminary)\b/i.test(a)) return a;
+  const initials = plain.split(/[\s-]+/).filter((w) => w && !SKIPW.has(w.toLowerCase())).map((w) => w[0].toUpperCase()).join("");
+  const acr = parts.find((x) => /^[A-Z][A-Za-z&]{2,6}$/.test(x) && (x.match(/[A-Z]/g) || []).length >= 2 && initials.startsWith(x.toUpperCase().replace(/&/g, "")));
+  return acr || plain;
+}
+function campusNames(c) {
+  const full = c.n.replace(/[- ]Main Campus$/, "");
+  const t = String(c.t || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const short = t || shortOf(c) || full;
+  return { full, short, sign: signName(c, full, short) };
+}
+
+/* The name on a restaurant's badge, post and sign, read by people who may not
+   know the campus's nickname: "Closest pizza place to Central" or "... to PU"
+   says nothing. The full name when it fits (34 characters), else a short name
+   that still stands on its own (UCLA, Virginia Tech, SUNY Oswego), else the
+   full name, which the images shrink to fit. */
+let CAMPUS_STEMS;
+function signName(c, full, short) {
+  if (!CAMPUS_STEMS) {
+    CAMPUS_STEMS = new Map();
+    for (const x of require("../scripts/lib/campuses").CAMPUSES) {
+      const st = x.n.replace(/-[^-]+ Campus$/, "");
+      CAMPUS_STEMS.set(st, (CAMPUS_STEMS.get(st) || 0) + 1);
+    }
+  }
+  let f = full.replace(/^The /, "");
+  const stem = f.replace(/-[^-]+ Campus$/, "");
+  if (stem !== f && CAMPUS_STEMS.get(c.n.replace(/-[^-]+ Campus$/, "")) === 1) f = stem;   // "University of Oklahoma-Norman Campus"
+  if (f.length > 34 && short.length >= 3 && (/\s/.test(short) || /^[A-Z][A-Za-z&-]*[A-Z][A-Za-z&-]*$/.test(short))) return short;
+  /* "to the University of Wyoming", "near the College of William & Mary" */
+  return /^The /.test(full) || /^(University|College|Community College|State University|Institute|School|Academy) of /.test(f) ? `the ${f}` : f;
+}
+
+/* The headline a kit carries, from its fact. */
+function headline(k, campusShort) {
+  const noun = NOUN[k.g];
+  switch (k.f) {
+    case "any": return `Closest place to eat to ${campusShort}`;
+    case "food": return `Closest ${noun} to ${campusShort}`;
+    case "indie-any": return `Closest independent spot to ${campusShort}`;
+    case "indie-food": return `Closest independent ${noun} to ${campusShort}`;
+    default: return `${milesText(k.mi)} from ${campusShort}`;
+  }
+}
+/* A distance exactly as the pages print it (scripts/lib/nearby.js distance(),
+   scripts/lib/niche.js): "under 0.1 miles", "0.3 miles", "1 mile". mi is the
+   shown value, already rounded to a tenth. */
+const milesText = (mi) => (mi < 0.1 ? "Under 0.1 miles" : `${mi} ${mi === 1 ? "mile" : "miles"}`);
+const walkMin = (mi) => Math.max(1, Math.round(mi * 20));   // 3 miles an hour, straight line
+
+/* ---- pick ------------------------------------------------------------------ */
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const mi = (m) => milesText(m).toLowerCase();                    // "0.1 miles", "under 0.1 miles"
+const walk = (m) => `about a ${walkMin(m)}-minute walk`;
+
+/* What a kit's fact says, in the words its page, images and email all share
+   (scripts/make-kits.js writes these into the kit's data; email() uses them).
+   BY: campus slug -> campus; month: the data's release month, for the source line. */
+function kitText(k, c, BY, month) {
+  const names = campusNames(c), short = names.sign;
+  /* mid-sentence: "near the University of Wyoming", "near the University of Texas at Austin" */
+  const full = /^The /.test(names.full) ? names.full.replace(/^The /, "the ")
+    : /^(University|College|Community College|State University|Institute|School|Academy) of /.test(names.full) ? `the ${names.full}` : names.full;
+  const noun = NOUN[k.g];
+  const head = headline(k, short);
+  const closest = k.f !== "near";
+  const what = {
+    any: "the closest place to eat to campus",
+    food: `the closest ${noun} to campus`,
+    "indie-any": "the closest independent place to eat to campus",
+    "indie-food": `the closest independent ${noun} to campus`,
+    near: `${mi(k.mi)} from campus`,
+  }[k.f];
+  const dist = closest ? `${cap(mi(k.mi))} from campus, ${walk(k.mi)}` : `${cap(walk(k.mi))} from campus`;
+  const h1 = closest ? `${k.n} is the ${head.replace(/^Closest/, "closest")}` : `${k.n} is ${mi(k.mi)} from ${short}`;
+  const away = closest ? `${mi(k.mi)} away, ${walk(k.mi)}` : walk(k.mi);
+  const lede = `On Savor Scout's map of the places to eat near ${full}, ${k.n} is ${what}: ${away}. ` +
+    `Everything on this page is yours to use, free: no sign-up, no fee.`;
+  const sub = closest ? `${mi(k.mi)} from campus` : walk(k.mi).replace(/^about a /, "") ;
+  const also = (k.also || []).map(([f, g, cs, m2]) => {
+    const c2 = BY.get(cs);
+    const s2 = c2 ? campusNames(c2).sign : cs;
+    return { any: `the closest place to eat to ${s2}`, food: `the closest ${NOUN[g]} to ${s2}`,
+      "indie-any": `the closest independent place to eat to ${s2}`, "indie-food": `the closest independent ${NOUN[g]} to ${s2}` }[f];
+  }).filter(Boolean);
+  const thing = { any: "place to eat", food: noun, "indie-any": "independent place to eat", "indie-food": `independent ${noun}` }[k.f];
+  const caps = closest ? [
+    `Fun fact: we're the closest ${thing} to ${short}. ${cap(mi(k.mi))} from campus, ${walk(k.mi)}. (Savor Scout's map of every place to eat near campus: savorscout.net)`,
+    `${cap(short)}, we're ${walk(k.mi)} away. The closest ${thing} to campus, on Savor Scout's campus food map.`,
+    `Closest ${thing} to ${short}? That's us. Come by between classes. 📍 ${cap(mi(k.mi))} from campus, per savorscout.net`,
+  ] : [
+    `${cap(short)}, we're ${walk(k.mi)} from campus. Come by between classes. 📍 (Savor Scout's campus food map: savorscout.net)`,
+    `${cap(mi(k.mi))} from ${short}, ${walk(k.mi)}. Find us on Savor Scout's map of every place to eat near campus: savorscout.net`,
+  ];
+  return {
+    h1, lede, head, sub, dist, also, caps, what, away, full, short,
+    ring: milesText(k.mi).replace(" miles", " mi").replace(" mile", " mi").replace("Under", "under"),
+    scan: `Scan for every place to eat near ${short}`,
+    fine: `Distance in a straight line from the campus point. Source: Savor Scout, from Overture Maps open data (${month}).`,
+    src: `Savor Scout maps the places to eat near more than 1,700 US college campuses, from Overture Maps open data (${month}). ` +
+      `Distances are in a straight line from the campus point; walking times are those distances at 3 miles an hour. ` +
+      `Something on this page wrong? Reply to our email and we'll fix it.`,
+  };
+}
+
+function pick() {
+  const { CAMPUSES } = require("../scripts/lib/campuses");
+  const NICHE = require("../scripts/lib/niche");
+  const { isParked } = require("../scripts/lib/page");
+  const CP = JSON.parse(fs.readFileSync(path.join(DATA, "campus-places.json"), "utf8")).pages;
+  const CC = JSON.parse(fs.readFileSync(path.join(DATA, "campus-cuisine.json"), "utf8"));
+  const contacts = readJsonl(CONTACTS);
+  const reach = new Set(contacts.map((r) => r.k));
+  /* A place whose published address is a college's (.edu) is run by one. */
+  const eduRun = new Set(contacts.filter((r) => /\.edu$/i.test(r.e.split("@")[1] || "")).map((r) => r.k));
+  if (!reach.size) throw new Error("no contacts: run python3 outreach/kit_contacts.py first");
+  const BY = new Map(CAMPUSES.map((c) => [c.s, c]));
+
+  const facts = new Map();   // place key -> {place, facts: [...]}
+  const short = new Map(CAMPUSES.map((c) => [c.s, campusNames(c).short]));
+  const dining = (c, q) => onCampus(q.n, c, short.get(c.s)) || eduRun.has(keyOf(q.n, q.lat, q.lng));
+  const add = (c, place, fact) => {
+    if (dining(c, place)) return false;
+    const k = keyOf(place.n, place.lat, place.lng);
+    if (!reach.has(k)) return false;
+    if (!facts.has(k)) facts.set(k, { place, facts: [] });
+    /* the distance as the page shows it (campus pages round to a tenth when printing) */
+    facts.get(k).facts.push({ ...fact, mi: place.shown ?? fact.mi, c: c.s, sz: c.sz || 1 });
+    return true;
+  };
+
+  /* Campus x cuisine pages: the closest place of that food (lists are complete
+     at the top: fetch-nearby-places.py always lists the closest of all), or the
+     closest independent when that one is a chain; then independents within a
+     5-minute walk. */
+  for (const p of NICHE.PAGES) {
+    const c = BY.get(p.campus);
+    if (!c || !NOUN[p.food]) continue;
+    const rows = p.places.filter((q) => q.mi <= 1.0).sort((a, b) => a.mi - b.mi);
+    if (!rows.length) continue;
+    let used = 0;
+    /* "Closest" only when nothing closer is campus dining (which gets no kit). */
+    const firstLocal = rows.findIndex((q) => !q.chain);
+    const clear = !rows.slice(0, Math.max(firstLocal, 0) + 1).some((q) => dining(c, q));
+    if (!clear) { /* no closest claim on this page */ }
+    else if (firstLocal === 0) used += add(c, rows[0], { f: "food", g: p.food, mi: rows[0].mi, u: `/campus/${p.campus}/${p.food}` });
+    else if (firstLocal > 0) used += add(c, rows[firstLocal], { f: "indie-food", g: p.food, mi: rows[firstLocal].mi, u: `/campus/${p.campus}/${p.food}` });
+    for (const q of rows.slice(Math.max(firstLocal, 0) + 1)) {
+      if (used >= PER_PAGE || q.mi > NEAR_MI) break;
+      if (!q.chain) used += add(c, q, { f: "near", g: p.food, mi: q.mi, u: `/campus/${p.campus}/${p.food}` });
+    }
+  }
+  /* Campus pages: the closest place to eat of all (rows are every place within
+     the page's radius, closest first), or the closest independent. */
+  for (const [s, pg] of Object.entries(CP)) {
+    const c = BY.get(s);
+    if (!c || isParked(`/campus/${s}`) || !pg.rows.length) continue;
+    const rows = pg.rows.map((r) => ({ n: r[0], label: r[1], st: r[2], loc: r[3], reg: r[4], zip: r[5], lat: r[6], lng: r[7], mi: r[8],
+      shown: Math.round(r[8] * 10) / 10, chain: !!r[10] }));
+    let used = 0;
+    const firstLocal = rows.findIndex((q) => !q.chain);
+    const clear = !rows.slice(0, Math.max(firstLocal, 0) + 1).some((q) => dining(c, q));
+    if (!clear) { /* no closest claim on this page */ }
+    else if (firstLocal === 0) used += add(c, rows[0], { f: "any", mi: rows[0].mi, u: `/campus/${s}` });
+    else if (firstLocal > 0 && rows[firstLocal].mi <= 1.0) used += add(c, rows[firstLocal], { f: "indie-any", mi: rows[firstLocal].mi, u: `/campus/${s}` });
+    for (const q of rows.slice(Math.max(firstLocal, 0) + 1)) {
+      if (used >= PER_PAGE || q.mi > NEAR_MI) break;
+      if (!q.chain) used += add(c, q, { f: "near", mi: q.mi, u: `/campus/${s}` });
+    }
+  }
+
+  /* One kit per restaurant: its strongest fact, the biggest campus on a tie. */
+  const rank = (f) => [FACTS.indexOf(f.f), -f.sz, f.mi];
+  const cmp = (a, b) => { const x = rank(a), y = rank(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  const kits = {}, used = new Set();
+  const entries = [...facts.values()].map((v) => ({ ...v, facts: v.facts.sort(cmp) }))
+    .sort((a, b) => cmp(a.facts[0], b.facts[0]) || a.place.n.localeCompare(b.place.n));
+  for (const { place, facts: fs_ } of entries) {
+    const top = fs_[0];
+    const c = BY.get(top.c);
+    const cosl = Math.cos((c.lat * Math.PI) / 180);
+    /* The name as its page shows it: "Punto De Sabor | Dominican Restaurant | New York" is "Punto De Sabor". */
+    const name = place.n.split(/\s+[|•]\s+/)[0].trim();      // as scripts/lib/nearby.js shows it
+    let id = `${c.s}/${slug(name)}`;
+    for (let i = 2; used.has(id); i++) id = `${c.s}/${slug(name)}-${i}`;
+    used.add(id);
+    const also = fs_.slice(1).filter((f) => f.f !== "near").slice(0, 3).map((f) => [f.f, f.g || null, f.c, f.mi]);
+    kits[id] = {
+      n: name, st: place.st || "", town: place.loc || "", reg: place.reg || "",
+      k: keyOf(place.n, place.lat, place.lng),
+      c: c.s, f: top.f, ...(top.g ? { g: top.g } : {}), mi: Math.round(top.mi * 100) / 100, u: top.u,
+      x: Math.round((place.lng - c.lng) * 69.17 * cosl * 100), y: Math.round((place.lat - c.lat) * 69.0 * 100),
+      ...(also.length ? { also } : {}),
+    };
+  }
+  const out = {
+    about: "Restaurant kits (outreach/kits.js, outreach/PIPELINE.md \"Restaurant kits\"): independent restaurants a Savor Scout page shows as the closest of their kind to a campus, in the order they are emailed. No addresses here: those are local only (outreach/kit-contacts.local.jsonl).",
+    source: CC.source, made: today(), facts: FACTS, kits,
+  };
+  fs.writeFileSync(KITS_FILE, JSON.stringify(out, null, 0) + "\n");
+  stats(out);
+}
+
+/* ---- stats ----------------------------------------------------------------- */
+function stats(d = JSON.parse(fs.readFileSync(KITS_FILE, "utf8"))) {
+  const ids = Object.keys(d.kits);
+  const sent = new Set(readJsonl(SENT).map((r) => r.id));
+  const by = {};
+  for (const id of ids) by[d.kits[id].f] = (by[d.kits[id].f] || 0) + 1;
+  const campuses = new Set(ids.map((id) => d.kits[id].c));
+  console.log(`kits: ${ids.length} across ${campuses.size} campuses; by fact: ${FACTS.map((f) => `${f} ${by[f] || 0}`).join(", ")}; emailed: ${ids.filter((i) => sent.has(i)).length}`);
+}
+
+/* ---- next / email / sent --------------------------------------------------- */
+function load() {
+  const d = JSON.parse(fs.readFileSync(KITS_FILE, "utf8"));
+  const addr = new Map(readJsonl(CONTACTS).map((r) => [r.k, r.e]));
+  return { d, addr };
+}
+const hash = (e) => crypto.createHash("sha256").update(e.trim().toLowerCase()).digest("hex");
+
+function next(n = 20) {
+  const { d, addr } = load();
+  const sent = readJsonl(SENT);
+  const done = new Set(sent.map((r) => r.id)), doneTo = new Set(sent.map((r) => r.to));
+  const out = [];
+  for (const [id, k] of Object.entries(d.kits)) {
+    if (out.length >= n) break;
+    const e = addr.get(k.k);
+    if (!e || done.has(id) || doneTo.has(hash(e)) || out.some((o) => o.to === e)) continue;
+    out.push({ id, to: e, name: k.n, fact: k.f, campus: k.c });
+  }
+  for (const o of out) console.log(JSON.stringify(o));
+  if (!out.length) console.log("no kits left to email");
+}
+
+function email(id, sample = false) {
+  const { CAMPUSES } = require("../scripts/lib/campuses");
+  const { dataMonth } = require("../scripts/lib/page");
+  const { d } = load();
+  const k = d.kits[id];
+  if (!k) throw new Error(`no kit ${id}`);
+  const local = fs.existsSync(LOCAL) ? JSON.parse(fs.readFileSync(LOCAL, "utf8")) : {};
+  /* --sample: a preview with a placeholder address, never for sending */
+  if (sample) local.postal = "[mailing address]";
+  if (!local.postal) throw new Error(`no mailing address: add {"postal": "..."} to ${path.relative(REPO, LOCAL)} (gitignored); a commercial email needs one`);
+  const BY = new Map(CAMPUSES.map((x) => [x.s, x]));
+  const w = kitText(k, BY.get(k.c), BY, dataMonth(d.source));
+  const url = `${ORIGIN}/kit/${id}`;
+  const paras = [
+    /* "Hi Bosco Fish & Seafood that 1 and only location since 1951 team" reads badly. */
+    k.n.length <= 32 && !/[(|]/.test(k.n) ? `Hi ${k.n} team,` : "Hello,",
+    `I'm Charan, and I run Savor Scout (savorscout.net), a free map of the places to eat near US college campuses. ` +
+      `On our map of the places to eat near ${w.full}, ${k.n} is ${w.what}: ${w.away}.` +
+      (w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""),
+    `So we made you a free kit to show it off: a badge for your website, an Instagram post and story, and a window sign with a QR code for students walking past. It's all here, ready to download:`,
+    url,
+    `There's no cost and nothing to sign up for. If anything on it is wrong, just reply and I'll fix it.`,
+    `Charan Nukathoti\nSavor Scout founder · savorscout.net\n${local.postal}`,
+    `If you'd rather not get emails from us, reply "stop" and we won't write again.`,
+  ];
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const html = paras.map((p) => (p === url ? `<p><a href="${url}">${url}</a></p>` : `<p>${esc(p).replace(/\n/g, "<br>")}</p>`)).join("\n");
+  const out = { id, subject: w.h1, text: paras.join("\n\n"), html };
+  if (sample) out.sample = "PREVIEW ONLY: placeholder mailing address";
+  console.log(JSON.stringify(out, null, 2));
+  return out;
+}
+
+function markSent(id) {
+  const { d, addr } = load();
+  const k = d.kits[id];
+  if (!k) throw new Error(`no kit ${id}`);
+  const e = addr.get(k.k);
+  fs.appendFileSync(SENT, JSON.stringify({ id, date: today(), to: e ? hash(e) : null }) + "\n");
+  console.log(`recorded ${id}`);
+}
+
+if (require.main === module) {
+  const [cmd, arg] = process.argv.slice(2);
+  ({ pick, stats: () => stats(), next: () => next(Number(arg) || 20), email: () => email(arg, process.argv.includes("--sample")), sent: () => markSent(arg) }[cmd]
+    || (() => { console.log("usage: node outreach/kits.js pick|stats|next [N]|email <id> [--sample]|sent <id>"); process.exit(1); }))();
+}
+
+module.exports = { NOUN, FACTS, headline, campusNames, shortOf, milesText, walkMin, kitText };

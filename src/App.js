@@ -1693,13 +1693,16 @@ function App() {
 
   const onQuizShare = useCallback(async (p) => {
     const text = `I'm ${p.name} on SavorScout — ${p.tagline}`;
-    const url = `${window.location.origin}/`;
+    /* The link opens the quiz itself (a friend who sees the result came to take
+       it, not to land on the homepage), tagged so GA4 counts these visits. */
+    const url = `${window.location.origin}/?utm_source=share&utm_medium=quiz#quiz=1`;
+    track("share_quiz");
     try {
       if (navigator.share) { await navigator.share({ title: "SavorScout", text, url }); return; }
       await navigator.clipboard.writeText(`${text} ${url}`);
       flash?.({ amount: 0 });
     } catch { /* dismissed */ }
-  }, [flash]);
+  }, [flash, track]);
 
   /* Answering a prediction. Resolves in its own frame because the grading
      moment IS the mechanic — routing it through a generic handler would clear

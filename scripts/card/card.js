@@ -68,9 +68,11 @@ Promise.all([load(slug), fontReady()]).then(function (r) {
   if (go) go.onclick = function () {
     blob().then(function (b) {
       var f = new File([b], fileName(slug), { type: "image/png" });
-      var text = ((D.facts[idx] || {}).t || "") + " " + url;
+      var u0 = share.dataset.url || url, link = u0 + (u0.indexOf("?") < 0 ? "?" : "&") + "utm_source=share&utm_medium=card";   // visits from shared cards, counted apart in GA4
+      var text = ((D.facts[idx] || {}).t || "") + " " + link;
+      try { if (window.gtag) gtag("event", "share", { method: "card", content_type: "campus_card", item_id: slug }); } catch (e) { /* no analytics */ }
       if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: text }).catch(function(){});
-      else { save(b, slug); if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){}); note("Image saved and link copied"); }
+      else { save(b, slug); if (navigator.clipboard) navigator.clipboard.writeText(link).catch(function(){}); note("Image saved and link copied"); }
     });
   };
 }).catch(function () { box.remove(); share.querySelectorAll("[data-act=card],[data-act=save],.ss-share__emb,.ss-share__nav").forEach(function(e){e.remove()}); });

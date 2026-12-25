@@ -61,8 +61,10 @@
       var lines = wrap(ctx, text, max);
       if (lines.length <= rows && lines.every(function (l) { return ctx.measureText(l).width <= max; })) return { size: s, lines: lines };
     }
+    /* Still too long at the smallest size: one more line, never dropped words
+       (a cut-off headline would change the claim). The map below gives up the room. */
     ctx.font = weight + " " + small + "px " + (family || SANS);
-    return { size: small, lines: wrap(ctx, text, max).slice(0, rows) };
+    return { size: small, lines: wrap(ctx, text, max) };
   }
   function clip(ctx, text, max) {
     if (ctx.measureText(text).width <= max) return text;

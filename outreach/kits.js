@@ -18,10 +18,22 @@
  * from the campus point, Overture Maps open data). Never "best", ratings,
  * prices or hours. Chains get no kits.
  *
+ * PRIDE, HONESTLY (the owner, Dec 25: "play to their emotions of pride and
+ * honor", "not read like scam"): the size of the fact, in the page's own
+ * numbers. "There are 62 coffee shops within a mile of DePaul University, and
+ * Broadway Cafe is the closest one to campus." Ranks are exact or not said:
+ * the closest; the 2nd- or 3rd-closest; one of the 5, 10, 25 or 50 closest
+ * (the worse place on a tie, and only in the closer half of the page's
+ * count), counted on the campus rows (rankIn). No "best", "award",
+ * "congratulations" or "selected": restaurants get those scam emails every
+ * week, there is no ratings data behind them, and an owner knows their own
+ * ratings. outreach/kits-audit.js checks every email against its page.
+ *
  *   node outreach/kits.js pick          choose the kits -> scripts/data/kits.json (no addresses)
  *   node outreach/kits.js stats         kits by fact and campus size; how many emailed
  *   node outreach/kits.js next [N]      the next N kits not yet emailed, each with its address
  *   node outreach/kits.js email <id>    one kit's email: subject, text and HTML
+ *   node outreach/kits-audit.js         every email against the built page it links to (after a build)
  *   node outreach/kits.js sent <id>     record a kit as emailed (after the send and the Gmail check)
  *
  * Addresses come from outreach/kit-contacts.local.jsonl (outreach/kit_contacts.py,
@@ -73,6 +85,10 @@ function onCampus(name, c, short) {
 }
 const NEAR_MI = 0.25;          // "near": an independent within a 5-minute walk, the 2nd or 3rd on its page
 const PER_PAGE = 3;
+/* Online schools whose address in the campus data is an office, not a campus
+   students walk out of: "a 2-minute walk from campus" would mislead the
+   restaurant and anyone who sees its badge. No kits near them. */
+const NOT_A_CAMPUS = new Set(["university-of-the-people", "western-governors-university", "university-of-massachusetts-global"]);
 
 const slug = (s) => String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/&/g, " and ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").slice(0, 48).replace(/^-+|-+$/g, "") || "place";
@@ -123,6 +139,32 @@ function signName(c, full, short) {
   return /^The /.test(full) || /^(University|College|Community College|State University|Institute|School|Academy) of /.test(f) ? `the ${f}` : f;
 }
 
+/* The words a kit's page uses for what it counts, and where the restaurant
+   ranks on it by distance. of: how many the page counts within r miles (the
+   page's own number); pos: 1 + how many on it are closer. "near" kits are 2nd
+   or 3rd by name ("the 2nd-closest place to eat"), else "one of the 5 (10,
+   25, 50) closest". The plural is the page's own (scripts/lib/niche.js label). */
+let nicheLabel;
+const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
+function pageWords(k) {
+  if (!nicheLabel) nicheLabel = require("../scripts/lib/niche").label;
+  const plural = k.g ? nicheLabel(k.g)[1] : "places to eat";
+  const one = k.g ? plural.replace(/ies$/, "y").replace(/s$/, "") : "place to eat";
+  const radius = (k.r || 1) === 1 ? "a mile" : `${k.r} miles`;
+  /* A near place's rank is said only when the rows give it exactly (pos), and
+     only in the closer half of what the page counts: "the 2nd-closest" of 4 or
+     more, "one of the 10 closest" of 20 or more. On a tie (hi > pos) the worse
+     place is the one said. */
+  let rank = null, rankNoun = null;
+  if (k.f === "near" && k.pos) {
+    const lo = k.pos, hi = k.hi || k.pos;
+    const t = [3, 5, 10, 25, 50].find((x) => hi <= x);
+    if (lo === hi && lo >= 2 && lo <= 3 && 2 * lo <= k.of) { rank = `the ${ord(lo)}-closest`; rankNoun = `${rank} ${one}`; }
+    else if (t && 2 * t <= k.of) { rank = `one of the ${t} closest`; rankNoun = `${rank} ${plural}`; }
+  }
+  return { plural, one, radius, rank, rankNoun };
+}
+
 /* The headline a kit carries, from its fact. */
 function headline(k, campusShort) {
   const noun = NOUN[k.g];
@@ -131,7 +173,10 @@ function headline(k, campusShort) {
     case "food": return `Closest ${noun} to ${campusShort}`;
     case "indie-any": return `Closest independent spot to ${campusShort}`;
     case "indie-food": return `Closest independent ${noun} to ${campusShort}`;
-    default: return `${milesText(k.mi)} from ${campusShort}`;
+    default: {
+      const W = pageWords(k);
+      return W.rankNoun ? `${cap(W.rankNoun.replace(/^the /, ""))} to ${campusShort}` : `${milesText(k.mi)} from ${campusShort}`;
+    }
   }
 }
 /* A distance exactly as the pages print it (scripts/lib/nearby.js distance(),
@@ -143,7 +188,8 @@ const walkMin = (mi) => Math.max(1, Math.round(mi * 20));   // 3 miles an hour, 
 /* ---- pick ------------------------------------------------------------------ */
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const mi = (m) => milesText(m).toLowerCase();                    // "0.1 miles", "under 0.1 miles"
-const walk = (m) => `about a ${walkMin(m)}-minute walk`;
+/* "an 8-minute walk", "an 11-minute walk", "an 18-minute walk" */
+const walk = (m) => { const n = walkMin(m); return `about ${/^(8|11|18)$/.test(String(n)) ? "an" : "a"} ${n}-minute walk`; };
 
 /* What a kit's fact says, in the words its page, images and email all share
    (scripts/make-kits.js writes these into the kit's data; email() uses them).
@@ -156,19 +202,37 @@ function kitText(k, c, BY, month) {
   const noun = NOUN[k.g];
   const head = headline(k, short);
   const closest = k.f !== "near";
+  const W = pageWords(k);
   const what = {
     any: "the closest place to eat to campus",
     food: `the closest ${noun} to campus`,
     "indie-any": "the closest independent place to eat to campus",
     "indie-food": `the closest independent ${noun} to campus`,
-    near: `${mi(k.mi)} from campus`,
+    near: W.rankNoun ? `${W.rankNoun} to campus` : `${mi(k.mi)} from campus`,
   }[k.f];
-  const dist = closest ? `${cap(mi(k.mi))} from campus, ${walk(k.mi)}` : `${cap(walk(k.mi))} from campus`;
-  const h1 = closest ? `${k.n} is the ${head.replace(/^Closest/, "closest")}` : `${k.n} is ${mi(k.mi)} from ${short}`;
-  const away = closest ? `${mi(k.mi)} away, ${walk(k.mi)}` : walk(k.mi);
-  const lede = `On Savor Scout's map of the places to eat near ${full}, ${k.n} is ${what}: ${away}. ` +
-    `Everything on this page is yours to use, free: no sign-up, no fee.`;
-  const sub = closest ? `${mi(k.mi)} from campus` : walk(k.mi).replace(/^about a /, "") ;
+  /* The page's own count makes the claim's size plain: "There are 62 coffee
+     shops within a mile of DePaul University, and Broadway Cafe is the closest
+     one to campus". Every number here is on the page the kit links to. */
+  const count = `${(k.of || 0).toLocaleString("en-US")} ${W.plural} within ${W.radius} of ${full}`;
+  const claim = { any: "the closest one", food: "the closest one", "indie-any": "the closest independent one",
+    "indie-food": "the closest independent one", near: W.rank }[k.f];
+  const only = (k.of || 0) <= 1;
+  const away = `${mi(k.mi)} away, ${walk(k.mi)}`;
+  /* fact: for the email ("our map"); lede: for the kit page */
+  const [fact, lede0] = only
+    ? Array(2).fill(`${k.n} is the only ${W.one} within ${W.radius} of ${full}: ${mi(k.mi)} from campus, ${walk(k.mi)}.`)
+    : claim
+      ? [`There are ${count}, and ${k.n} is ${claim} to campus: ${mi(k.mi)}, ${walk(k.mi)}.`,
+         `Of the ${count}, ${k.n} is ${claim} to campus: ${away}.`]
+      : [`On our map of the ${count}, ${k.n} is ${mi(k.mi)} from campus, ${walk(k.mi)}.`,
+         `On Savor Scout's map of the ${count}, ${k.n} is ${mi(k.mi)} from campus, ${walk(k.mi)}.`];
+  /* a near place with no rank says its distance in the headline; the line under it gives the walk */
+  const ranked = closest || !!W.rankNoun;
+  const dist = ranked ? `${cap(mi(k.mi))} from campus, ${walk(k.mi)}` : `${cap(walk(k.mi))} from campus`;
+  const h1 = closest ? `${k.n} is the ${head.replace(/^Closest/, "closest")}`
+    : W.rankNoun ? `${k.n} is ${W.rankNoun} to ${short}` : `${k.n} is ${mi(k.mi)} from ${short}`;
+  const lede = `${lede0} Everything on this page is yours to use, free: no sign-up, no fee.`;
+  const sub = ranked ? `${mi(k.mi)} from campus` : walk(k.mi).replace(/^about an? /, "");
   const also = (k.also || []).map(([f, g, cs, m2]) => {
     const c2 = BY.get(cs);
     const s2 = c2 ? campusNames(c2).sign : cs;
@@ -176,22 +240,62 @@ function kitText(k, c, BY, month) {
       "indie-any": `the closest independent place to eat to ${s2}`, "indie-food": `the closest independent ${NOUN[g]} to ${s2}` }[f];
   }).filter(Boolean);
   const thing = { any: "place to eat", food: noun, "indie-any": "independent place to eat", "indie-food": `independent ${noun}` }[k.f];
-  const caps = closest ? [
-    `Fun fact: we're the closest ${thing} to ${short}. ${cap(mi(k.mi))} from campus, ${walk(k.mi)}. (Savor Scout's map of every place to eat near campus: savorscout.net)`,
+  const brag = only
+    ? `We're the only ${W.one} within ${W.radius} of ${full}: ${mi(k.mi)} from campus, ${walk(k.mi)}. (Savor Scout's campus food map: savorscout.net)`
+    : claim ? `Out of ${count}, we're ${claim} to campus: ${mi(k.mi)}, ${walk(k.mi)}. (Savor Scout's campus food map: savorscout.net)` : null;
+  const caps = (closest ? [
+    brag,
     `${cap(short)}, we're ${walk(k.mi)} away. The closest ${thing} to campus, on Savor Scout's campus food map.`,
     `Closest ${thing} to ${short}? That's us. Come by between classes. 📍 ${cap(mi(k.mi))} from campus, per savorscout.net`,
   ] : [
+    brag,
     `${cap(short)}, we're ${walk(k.mi)} from campus. Come by between classes. 📍 (Savor Scout's campus food map: savorscout.net)`,
     `${cap(mi(k.mi))} from ${short}, ${walk(k.mi)}. Find us on Savor Scout's map of every place to eat near campus: savorscout.net`,
-  ];
+  ]).filter(Boolean);
   return {
-    h1, lede, head, sub, dist, also, caps, what, away, full, short,
+    h1, lede, head, sub, dist, also, caps, what, away, full, short, fact,
     ring: milesText(k.mi).replace(" miles", " mi").replace(" mile", " mi").replace("Under", "under"),
     src: `Savor Scout maps the places to eat near more than 1,700 US college campuses, from Overture Maps open data (${month}). ` +
       `Distances are in a straight line from the campus point; walking times are those distances at 3 miles an hour. ` +
       `Something on this page wrong? Reply to our email and we'll fix it.`,
   };
 }
+
+/* Where a place ranks by distance among the places a page counts, counted on
+   the campus rows: the 50 closest places of every kind, chains and every
+   location included, one row per business (fetch-nearby-places.py). A
+   campus x cuisine page's own list can't be used for this: it lists local
+   places first and one location per name, so a chain closer than a listed
+   place may be missing from it. Returns {pos, hi} (pos: 1 + how many are
+   closer; hi: the worst place it could be on a tie) or null when the rows
+   can't say: the place is beyond the 50, or the page counts Asian food,
+   which is matched by type, not by the guide the rows carry. */
+const samePin = (a, b) => Math.abs(a.lat - b.lat) < 1e-6 && Math.abs(a.lng - b.lng) < 1e-6;
+function rankIn(rows, q, counts, listBefore = 0) {
+  if (!counts) return null;
+  const at = rows.findIndex((r) => samePin(r, q) && sameBiz(q, r));
+  if (at < 0) return null;
+  const before = rows.slice(0, at).filter(counts);
+  const strictly = before.filter((r) => !samePin(r, q)).length;
+  const tiedAfter = rows.slice(at + 1).filter((r) => counts(r) && samePin(r, q)).length;
+  /* listBefore: how many the page's own list puts ahead of it (exact distances);
+     a disagreement is a tie within a few feet, and the worse rank is the one claimed */
+  return { pos: 1 + strictly, hi: Math.max(1 + before.length + tiedAfter, 1 + listBefore) };
+}
+/* The rank from a campus x cuisine page's own list, only when that list
+   provably holds every place the page counts: as many places as the count,
+   and none at a rounded 1.0 mile, where a place just past the mile could
+   stand in for a dropped one. Exact distances order the list. */
+function rankInFullList(rows, q, n) {
+  if (rows.length !== n || rows.some((r) => r.mi >= 1.0)) return null;
+  const i = rows.indexOf(q);
+  if (i < 0) return null;
+  const strictly = rows.slice(0, i).filter((r) => !samePin(r, q)).length;
+  return { pos: 1 + strictly, hi: 1 + i + rows.slice(i + 1).filter((r) => samePin(r, q)).length };
+}
+/* A "closest" claim needs a clear winner: nothing it claims to beat at the same map pin. */
+const sameBiz = (q, r) => q.n === r.n || q.n.startsWith(r.n);   // the campus rows drop store numbers
+const pinTie = (q, pools, indie) => pools.some((pool) => pool.some((r) => r !== q && !sameBiz(q, r) && samePin(r, q) && (!indie || !r.chain)));
 
 function pick() {
   const { CAMPUSES } = require("../scripts/lib/campuses");
@@ -230,37 +334,46 @@ function pick() {
      5-minute walk. */
   for (const p of NICHE.PAGES) {
     const c = BY.get(p.campus);
-    if (!c || !NOUN[p.food]) continue;
+    if (!c || !NOUN[p.food] || NOT_A_CAMPUS.has(p.campus)) continue;
     const rows = p.places.filter((q) => q.mi <= 1.0).sort((a, b) => a.mi - b.mi);
     if (!rows.length) continue;
+    const cp = (CP[p.campus] ? CP[p.campus].rows : []).map((r) => ({ n: r[0], lat: r[6], lng: r[7], g: r[9], chain: !!r[10] }));
+    const counts = p.food === "asian-food" ? null : (r) => r.g === p.food;
+    const kin = counts ? cp.filter(counts) : [];
+    /* the page's count within a mile; a near place's rank, where the rows can tell it */
+    const on = (q) => ({ of: p.n, r: 1, ...(rankIn(cp, q, counts, rows.indexOf(q)) || rankInFullList(rows, q, p.n) || {}) });
     let used = 0;
     /* "Closest" only when nothing closer is campus dining (which gets no kit). */
     const firstLocal = rows.findIndex((q) => !q.chain);
     const clear = !rows.slice(0, Math.max(firstLocal, 0) + 1).some((q) => dining(c, q));
+    const tie = (q, indie) => pinTie(q, [rows, kin], indie);
     if (!clear) { /* no closest claim on this page */ }
-    else if (firstLocal === 0) used += add(c, rows[0], { f: "food", g: p.food, mi: rows[0].mi, u: `/campus/${p.campus}/${p.food}` });
-    else if (firstLocal > 0) used += add(c, rows[firstLocal], { f: "indie-food", g: p.food, mi: rows[firstLocal].mi, u: `/campus/${p.campus}/${p.food}` });
+    else if (firstLocal === 0) { if (!tie(rows[0], false)) used += add(c, rows[0], { f: "food", g: p.food, mi: rows[0].mi, u: `/campus/${p.campus}/${p.food}`, of: p.n, r: 1, pos: 1 }); }
+    else if (firstLocal > 0) { if (!tie(rows[firstLocal], true)) used += add(c, rows[firstLocal], { f: "indie-food", g: p.food, mi: rows[firstLocal].mi, u: `/campus/${p.campus}/${p.food}`, of: p.n, r: 1 }); }
     for (const q of rows.slice(Math.max(firstLocal, 0) + 1)) {
       if (used >= PER_PAGE || q.mi > NEAR_MI) break;
-      if (!q.chain) used += add(c, q, { f: "near", g: p.food, mi: q.mi, u: `/campus/${p.campus}/${p.food}` });
+      if (!q.chain) used += add(c, q, { f: "near", g: p.food, mi: q.mi, u: `/campus/${p.campus}/${p.food}`, ...on(q) });
     }
   }
   /* Campus pages: the closest place to eat of all (rows are every place within
      the page's radius, closest first), or the closest independent. */
   for (const [s, pg] of Object.entries(CP)) {
     const c = BY.get(s);
-    if (!c || isParked(`/campus/${s}`) || !pg.rows.length) continue;
+    if (!c || isParked(`/campus/${s}`) || !pg.rows.length || NOT_A_CAMPUS.has(s)) continue;
     const rows = pg.rows.map((r) => ({ n: r[0], label: r[1], st: r[2], loc: r[3], reg: r[4], zip: r[5], lat: r[6], lng: r[7], mi: r[8],
       shown: Math.round(r[8] * 10) / 10, chain: !!r[10] }));
+    /* the page's count within its radius (1 to 4 miles), and the rank by distance */
+    const on = (q) => ({ of: pg.n, r: pg.r, ...(rankIn(rows, q, () => true) || {}) });
     let used = 0;
     const firstLocal = rows.findIndex((q) => !q.chain);
     const clear = !rows.slice(0, Math.max(firstLocal, 0) + 1).some((q) => dining(c, q));
+    const tie = (q, indie) => pinTie(q, [rows], indie);
     if (!clear) { /* no closest claim on this page */ }
-    else if (firstLocal === 0) used += add(c, rows[0], { f: "any", mi: rows[0].mi, u: `/campus/${s}` });
-    else if (firstLocal > 0 && rows[firstLocal].mi <= 1.0) used += add(c, rows[firstLocal], { f: "indie-any", mi: rows[firstLocal].mi, u: `/campus/${s}` });
+    else if (firstLocal === 0) { if (!tie(rows[0], false)) used += add(c, rows[0], { f: "any", mi: rows[0].mi, u: `/campus/${s}`, of: pg.n, r: pg.r, pos: 1 }); }
+    else if (firstLocal > 0 && rows[firstLocal].mi <= 1.0) { if (!tie(rows[firstLocal], true)) used += add(c, rows[firstLocal], { f: "indie-any", mi: rows[firstLocal].mi, u: `/campus/${s}`, of: pg.n, r: pg.r }); }
     for (const q of rows.slice(Math.max(firstLocal, 0) + 1)) {
       if (used >= PER_PAGE || q.mi > NEAR_MI) break;
-      if (!q.chain) used += add(c, q, { f: "near", mi: q.mi, u: `/campus/${s}` });
+      if (!q.chain) used += add(c, q, { f: "near", mi: q.mi, u: `/campus/${s}`, ...on(q) });
     }
   }
 
@@ -284,6 +397,7 @@ function pick() {
       n: name, st: place.st || "", town: place.loc || "", reg: place.reg || "",
       k: keyOf(place.n, place.lat, place.lng),
       c: c.s, f: top.f, ...(top.g ? { g: top.g } : {}), mi: Math.round(top.mi * 100) / 100, u: top.u,
+      of: top.of, r: top.r, ...(top.pos ? { pos: top.pos } : {}), ...(top.hi > top.pos ? { hi: top.hi } : {}),
       x: Math.round((place.lng - c.lng) * 69.17 * cosl * 100), y: Math.round((place.lat - c.lat) * 69.0 * 100),
       ...(also.length ? { also } : {}),
     };
@@ -330,6 +444,36 @@ function next(n = 20) {
   if (!out.length) console.log("no kits left to email");
 }
 
+/* The email for one kit: {subject, text, html}. Pure, so the audit can build
+   every one (outreach/PIPELINE.md, "The kit email"). */
+function emailFor(id, k, w, postal) {
+  const url = `${ORIGIN}/kit/${id}`, page = `${ORIGIN}${k.u}`;
+  /* What makes this read as real rather than as one of the "you've won an
+     award" emails restaurants get every week: a named person, one specific
+     fact they can check on a public page we link, the size of it in the
+     page's own numbers, nothing to buy, no sign-up, no deadline, and no
+     "congratulations", "award", "selected" or "best". */
+  const blocks = [
+    /* "Hi Bosco Fish & Seafood that 1 and only location since 1951 team" reads badly. */
+    k.n.length <= 32 && !/[(|]/.test(k.n) ? `Hi ${k.n} team,` : "Hello,",
+    `I'm Charan, and I run Savor Scout (savorscout.net), a free map of the places to eat near more than 1,700 US college campuses.`,
+    [`${w.fact}${w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""} Here's the page that shows it:`, page],
+    [`That's worth celebrating, so we made you two things to show it off, free:`,
+      ["a badge you can put on your website", "an image you can share on social media, sized for a post and a story"]],
+    [`They're ready to use here:`, url],
+    `No one pays to be on Savor Scout, and there's nothing to sign up for or buy. If anything is wrong, just reply and I'll fix it.`,
+    `Charan Nukathoti\nSavor Scout founder · savorscout.net\n${postal}`,
+    `If you'd rather not get emails from us, reply "stop" and we won't write again.`,
+  ];
+  const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const isUrl = (x) => typeof x === "string" && x.startsWith(ORIGIN);
+  const text = blocks.map((b) => [].concat(b).map((x) => (Array.isArray(x) ? x.map((i) => `- ${i}`).join("\n") : x)).join("\n")).join("\n\n");
+  const html = blocks.map((b) => [].concat(b).map((x) => (Array.isArray(x)
+    ? `<ul>${x.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
+    : isUrl(x) ? `<p><a href="${x}">${x}</a></p>` : `<p>${esc(x).replace(/\n/g, "<br>")}</p>`)).join("\n")).join("\n");
+  return { subject: w.h1, text, html, links: [page, url] };
+}
+
 function email(id, sample = false) {
   const { CAMPUSES } = require("../scripts/lib/campuses");
   const { dataMonth } = require("../scripts/lib/page");
@@ -342,22 +486,8 @@ function email(id, sample = false) {
   if (!local.postal) throw new Error(`no mailing address: add {"postal": "..."} to ${path.relative(REPO, LOCAL)} (gitignored); a commercial email needs one`);
   const BY = new Map(CAMPUSES.map((x) => [x.s, x]));
   const w = kitText(k, BY.get(k.c), BY, dataMonth(d.source));
-  const url = `${ORIGIN}/kit/${id}`;
-  const paras = [
-    /* "Hi Bosco Fish & Seafood that 1 and only location since 1951 team" reads badly. */
-    k.n.length <= 32 && !/[(|]/.test(k.n) ? `Hi ${k.n} team,` : "Hello,",
-    `I'm Charan, and I run Savor Scout (savorscout.net), a free map of the places to eat near US college campuses. ` +
-      `On our map of the places to eat near ${w.full}, ${k.n} is ${w.what}: ${w.away}.` +
-      (w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""),
-    `So we made you two free things to show it off: something you can share on your website (a badge), and something you can share on social media (an image, sized for a post and for a story). Both are here, ready to use:`,
-    url,
-    `There's no cost and nothing to sign up for. If anything on them is wrong, just reply and I'll fix it.`,
-    `Charan Nukathoti\nSavor Scout founder · savorscout.net\n${local.postal}`,
-    `If you'd rather not get emails from us, reply "stop" and we won't write again.`,
-  ];
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const html = paras.map((p) => (p === url ? `<p><a href="${url}">${url}</a></p>` : `<p>${esc(p).replace(/\n/g, "<br>")}</p>`)).join("\n");
-  const out = { id, subject: w.h1, text: paras.join("\n\n"), html };
+  const { subject, text, html } = emailFor(id, k, w, local.postal);
+  const out = { id, subject, text, html };
   if (sample) out.sample = "PREVIEW ONLY: placeholder mailing address";
   console.log(JSON.stringify(out, null, 2));
   return out;
@@ -381,4 +511,4 @@ if (require.main === module) {
     || (() => { console.log("usage: node outreach/kits.js pick|stats|next [N]|email <id> [--sample]|sent <id>|skip <id> <reason>"); process.exit(1); }))();
 }
 
-module.exports = { NOUN, FACTS, headline, campusNames, shortOf, milesText, walkMin, kitText };
+module.exports = { NOUN, FACTS, NOT_A_CAMPUS, headline, campusNames, shortOf, milesText, walkMin, kitText, emailFor, pageWords };

@@ -456,7 +456,7 @@ function emailFor(id, k, w, postal) {
   const blocks = [
     /* "Hi Bosco Fish & Seafood that 1 and only location since 1951 team" reads badly. */
     k.n.length <= 32 && !/[(|]/.test(k.n) ? `Hi ${k.n} team,` : "Hello,",
-    `I'm Charan, and I run Savor Scout (savorscout.net), a free map of the places to eat near more than 1,700 US college campuses.`,
+    `I'm Charan, and I run Savor Scout (savorscout.net), a free map of places to eat in and around US cities, metros, and communities.`,
     [`${w.fact}${w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""} Here's the page that shows it:`, page],
     [`That's worth celebrating, so we made you two things to show it off, free:`,
       ["a badge you can put on your website", "an image you can share on social media, sized for a post and a story"]],

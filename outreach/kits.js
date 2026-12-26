@@ -255,7 +255,7 @@ function kitText(k, c, BY, month) {
   return {
     h1, lede, head, sub, dist, also, caps, what, away, full, short, fact,
     ring: milesText(k.mi).replace(" miles", " mi").replace(" mile", " mi").replace("Under", "under"),
-    src: `Savor Scout maps the places to eat near more than 1,700 US college campuses, from Overture Maps open data (${month}). ` +
+    src: `Savor Scout maps places to eat in and around US cities, metros, and communities, from Overture Maps open data (${month}). ` +
       `Distances are in a straight line from the campus point; walking times are those distances at 3 miles an hour. ` +
       `Something on this page wrong? Reply to our email and we'll fix it.`,
   };

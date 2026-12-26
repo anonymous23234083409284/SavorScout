@@ -458,14 +458,6 @@
       "check": true
     },
     {
-      "src": "^/kit/[a-z0-9-]+/[a-z0-9-]+/?$",
-      "dest": "/kit/index.html",
-      "headers": {
-        "X-Robots-Tag": "noindex",
-        "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
-      }
-    },
-    {
       "src": "^/.*$",
       "status": 404,
       "dest": "/404.html"

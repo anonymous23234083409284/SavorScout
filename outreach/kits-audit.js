@@ -9,9 +9,11 @@
  * is the page's; the page prints no place closer than the claim allows and,
  * where its list runs closest first, doesn't list the restaurant further down
  * than the claim; the distance matches the page; the page is indexable and is
- * its own canonical; the two links are the page and the kit, with the
- * address as the link text; the HTML and plain text say the same; the kit is
- * built. Exits 1 on any problem. (outreach/PIPELINE.md, "The kit email")
+ * its own canonical; the one link is that page, with the address as the link
+ * text, and no kit page is linked; the page marks the restaurant beside its
+ * name with the label the email promises ("We've marked it on our page"); the
+ * email says what's attached; the HTML and plain text say the same. Exits 1
+ * on any problem. (outreach/PIPELINE.md, "The kit email")
  */
 const fs = require("fs"), path = require("path");
 const R = process.argv[2] || path.join(__dirname, "..");
@@ -46,11 +48,19 @@ function listItems(html) {
 }
 /* the kit's name is the listing's name up to " | " or " • " ("Don | Japanese" is "Don") */
 const isName = (listed, n) => listed === esc(n) || listed.startsWith(esc(n) + " | ") || listed.startsWith(esc(n) + " • ");
+/* the first list item whose map link is the restaurant's own name */
+function entryOf(h, n) {
+  const re = /<li>([\s\S]*?)<\/li>/g; let m;
+  while ((m = re.exec(h))) {
+    const a = m[1].match(/<a href="https:\/\/www\.google\.com\/maps\/search\/[^"]*"[^>]*>(?:<strong>)?([^<]+)(?:<\/strong>)?<\/a>/);
+    if (a && isName(a[1], n)) return m[1];
+  }
+  return null;
+}
 const bad = {}; const note = (k, s) => (bad[k] = bad[k] || []).push(s);
 let n = 0; const subjLen = []; const ran = { count: 0, rank: 0, closest0: 0, ranked: 0, also: 0, numbers: 0 };
 const pageCache = new Map();
 const page = (u) => { if (!pageCache.has(u)) { const f = path.join(B, `${u}.html`); pageCache.set(u, fs.existsSync(f) ? fs.readFileSync(f, "utf8") : null); } return pageCache.get(u); };
-const kitDirs = new Map();
 for (const [id, k] of Object.entries(D.kits)) {
   n++;
   const c = BY.get(k.c);
@@ -59,28 +69,35 @@ for (const [id, k] of Object.entries(D.kits)) {
   subjLen.push(e.subject.length);
   const names = [k.n, w.full, w.short, c.n].filter(Boolean).sort((a, b) => b.length - a.length);
   const scrub = (s) => names.reduce((t, x) => t.split(x).join(" "), s).replace(/https:\/\/www\.savorscout\.net\/\S*/g, " ");
-  for (const [what, s] of [["subject", e.subject], ["text", e.text], ["badge", w.head + " " + w.sub], ["captions", w.caps.join(" ")], ["lede", w.lede]]) {
+  const mk = KT.markText(k);
+  for (const [what, s] of [["subject", e.subject], ["text", e.text], ["badge", w.head + " " + w.sub], ["page label", mk || ""], ["captions", w.caps.join(" ")]]) {
     const m1 = scrub(s).match(CLAIM), m2 = scrub(s).match(SCAM);
     if (m1) note(`claim word in ${what}`, `${id}: "${m1[0]}"`);
     if (m2) note(`award/scam word in ${what}`, `${id}: "${m2[0]}"`);
   }
   if (/@/.test(e.text + e.html + e.subject)) note("an @ in the email", id);
-  /* links: the page, then the kit; link text is the address itself */
-  if (e.links[0] !== ORIGIN + k.u || e.links[1] !== `${ORIGIN}/kit/${id}`) note("links", id);
+  /* one link, the page; its text is the address itself; no kit page anywhere */
+  if (e.links.length !== 1 || e.links[0] !== ORIGIN + k.u) note("links", id);
   const anchors = [...e.html.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
-  if (anchors.length !== 2 || anchors.some((a) => a[1] !== a[2]) || anchors[0][1] !== e.links[0] || anchors[1][1] !== e.links[1]) note("html anchors", id);
+  if (anchors.length !== 1 || anchors[0][1] !== anchors[0][2] || anchors[0][1] !== e.links[0]) note("html anchors", id);
+  if (/\/kit\//.test(e.text + e.html)) note("links a kit page", id);
+  /* what's attached is said, and named as the renderer names it */
+  if (!/They're attached to this email:/.test(e.text) || e.files.length !== 3 || !e.files.every((f) => f.startsWith(id.split("/")[1] + "-savor-scout-"))) note("attachments", id);
   const htmlText = plain(e.html.replace(/<li>/g, " - ").replace(/<\/p>|<br>|<\/li>|<\/ul>/g, " ")).replace(/\s+/g, " ").trim();
   if (htmlText !== e.text.replace(/\s+/g, " ").trim()) note("html and text differ", id);
-  /* the kit itself is built */
-  const [cs, place] = id.split("/");
-  if (!kitDirs.has(cs)) { const f = path.join(B, "kit/d", `${cs}.json`); kitDirs.set(cs, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")).kits : {}); }
-  if (!kitDirs.get(cs)[place]) note("kit not built", id);
   /* the page the email links to */
   const h = page(k.u);
   if (!h) { note("linked page missing", id); continue; }
   const can = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
   if (can !== ORIGIN + k.u) note("linked page canonical differs", `${id}: ${can}`);
   if (/<meta name="robots" content="[^"]*noindex/i.test(h)) note("linked page is noindex", id);
+  /* the page marks it, beside its own name, with the label the email promises */
+  const li = entryOf(h, k.n);
+  if (mk) {
+    ran.label = (ran.label || 0) + 1;
+    if (!li || !li.includes(`<span class="ss-mark"`) || !li.includes(`>${esc(mk)}</span>`)) note("the page doesn't mark it", `${id}: "${mk}"`);
+    if (!/We've marked it on our page:/.test(e.text)) note("email doesn't say it's marked", id);
+  } else if (/marked/.test(e.text) || (li && li.includes("ss-mark"))) note("marked without a label to show", id);
   const t = plain(h);
   const of = k.of.toLocaleString("en-US");
   const within = k.r === 1 ? "(?:a|1) mile" : `${k.r} miles`;

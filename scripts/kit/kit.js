@@ -1,4 +1,5 @@
-/* Savor Scout restaurant kit: /kit/<campus>/<place> (scripts/make-kits.js).
+/* Savor Scout restaurant kit, drawn on a local page by outreach/kit-files.js
+ * (not on the site since Dec 26: the images go out as email attachments).
  *
  * Draws one restaurant's free kit in the browser from /kit/d/<campus>.json:
  * something to share on its website (a badge: HTML to paste, or an image to

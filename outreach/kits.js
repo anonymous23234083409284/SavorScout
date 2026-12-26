@@ -241,16 +241,16 @@ function kitText(k, c, BY, month) {
   }).filter(Boolean);
   const thing = { any: "place to eat", food: noun, "indie-any": "independent place to eat", "indie-food": `independent ${noun}` }[k.f];
   const brag = only
-    ? `We're the only ${W.one} within ${W.radius} of ${full}: ${mi(k.mi)} from campus, ${walk(k.mi)}. (Savor Scout's campus food map: savorscout.net)`
-    : claim ? `Out of ${count}, we're ${claim} to campus: ${mi(k.mi)}, ${walk(k.mi)}. (Savor Scout's campus food map: savorscout.net)` : null;
+    ? `We're the only ${W.one} within ${W.radius} of ${full}: ${mi(k.mi)} from campus, ${walk(k.mi)}. (Savor Scout's food map: savorscout.net)`
+    : claim ? `Out of ${count}, we're ${claim} to campus: ${mi(k.mi)}, ${walk(k.mi)}. (Savor Scout's food map: savorscout.net)` : null;
   const caps = (closest ? [
     brag,
-    `${cap(short)}, we're ${walk(k.mi)} away. The closest ${thing} to campus, on Savor Scout's campus food map.`,
+    `${cap(short)}, we're ${walk(k.mi)} away. The closest ${thing} to campus, on Savor Scout's food map.`,
     `Closest ${thing} to ${short}? That's us. Come by between classes. 📍 ${cap(mi(k.mi))} from campus, per savorscout.net`,
   ] : [
     brag,
-    `${cap(short)}, we're ${walk(k.mi)} from campus. Come by between classes. 📍 (Savor Scout's campus food map: savorscout.net)`,
-    `${cap(mi(k.mi))} from ${short}, ${walk(k.mi)}. Find us on Savor Scout's map of every place to eat near campus: savorscout.net`,
+    `${cap(short)}, we're ${walk(k.mi)} from campus. Come by between classes. 📍 (Savor Scout's food map: savorscout.net)`,
+    `${cap(mi(k.mi))} from ${short}, ${walk(k.mi)}. Find us on Savor Scout's map of places to eat near campus: savorscout.net`,
   ]).filter(Boolean);
   return {
     h1, lede, head, sub, dist, also, caps, what, away, full, short, fact,

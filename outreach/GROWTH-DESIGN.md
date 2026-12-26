@@ -22,10 +22,12 @@ fundementally work before we put it on the website, because we don't really have
 
 How it works:
 
-1. A Savor Scout page shows a restaurant as the closest of its kind to a campus. 1,912 independents qualify and
-   publish an address that is plainly their own.
-2. One email: here's something you can share on your website (the badge), and here's something you can share on
-   social media (an image, in post and story sizes). No follow-up.
+1. A Savor Scout page shows a restaurant as the closest of its kind to a campus (or near the top of its list). 1,903
+   independents qualify and publish an address that is plainly their own. The page marks each one with a small label
+   beside its name ("Closest to campus", "2nd-closest to campus"; at most 3 a page, Dec 26).
+2. One email: we've marked you on our page, and here's something you can share on your website (the badge), and
+   here's something you can share on social media (an image, in post and story sizes), both attached to the email.
+   There is no kit page on the site. No follow-up.
 3. The restaurant decides. If they post the image, their followers (often the same students) see Savor Scout. If
    they add the badge, every visitor to their site sees it, and it links to the page that proves the claim.
 
@@ -36,13 +38,13 @@ Why the badge can count as a real link (built Dec 25):
 - it says what it is ("Savor Scout · Closest coffee shop to DePaul University · 0.1 miles from campus"), not a phrase
   written for search;
 - free, no strings: we never ask for the link, never give anything for it, never say where to put it;
-- Wix, Square and GoDaddy put pasted code in a frame, which search engines don't credit to the page, so the kit tells
-  those sites to upload the badge image and link it instead.
+- the badge goes as an image to add and link, never as code to paste: Wix, Square and GoDaddy put pasted code in a
+  frame, which search engines don't credit to the page.
 
 What it can't promise: Google decides how much a badge link counts. A plainly worded link from a real local business
 is the safest kind, but it may count for little. The sure part is their customers seeing Savor Scout.
 
-- **Watch:** GA4 visits referred by restaurant sites; kit page views and downloads; Search Console's Links report.
+- **Watch:** GA4 visits referred by restaurant sites and socials; replies; Search Console's Links report.
 - **Stop:** if fewer than 3 of the first 300 restaurants use the badge or post the image, stop and rethink the offer.
 - **Needs:** a mailing address for the email footer (required for bulk email in the US), and the go-ahead to push the
   kits to main and send 20 a day.

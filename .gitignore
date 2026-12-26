@@ -52,3 +52,6 @@ outreach/*.local.json
 
 # Outreach pacing state (outreach.py pace): when the last email went out. Local only.
 outreach/.pace.json
+
+# Kit attachments (outreach/kit-files.js): rendered per send, never committed
+outreach/kit-files/

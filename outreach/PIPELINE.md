@@ -308,13 +308,25 @@ savorscout.net
 The owner, Dec 25: "pick like 3 or so restaurants from every page, and send them emails with a badge and a social
 media brag sheet, and we could play to their pride." Then, the same day: "Stick with only the badge and the social
 media sharable thing, and say, here's something you can share on your website (the badge), and here's something you
-can share on social media." A restaurant that a Savor Scout page shows as the closest of its kind to a campus gets a
-free kit at `savorscout.net/kit/<campus>/<place>` with just those two things:
+can share on social media." And on Dec 26: mark the restaurant on the page with a side label, "not taking up entire
+sections of the web page", and send the badge and the social image "on something that's not on the website itself,
+but still extremely easy for them to access and paste through gmail." So a restaurant that a Savor Scout page shows
+as the closest of its kind to a campus (or near the top of its list) is marked on that page, and its email carries
+just those two things as attachments:
 
-- something to share on its website: a badge (HTML to paste, or a PNG to upload and link) linking to the page it is on;
-- something to share on social media: one image, in post (1080x1350) and story (1080x1920) sizes, with the campus dot
-  map and the restaurant lit up on it, and captions to go with it;
-- and where the numbers come from. (There is no window sign, QR code or print version any more.)
+- something to share on its website: a badge image (PNG), to add to its site and link to the page that marks it;
+- something to share on social media: one image, in post (1080x1350) and story (1080x1920) sizes (JPEG), with the
+  campus dot map and the restaurant lit up on it.
+(There are no kit pages on the site any more, and no window sign, QR code or print version.)
+
+**The page label** (`scripts/make-kits.js`, at build time): a small pill beside the restaurant's name in the page's
+list, in the brand gradient, saying the fact the email states, short enough to sit beside a name on a phone (the
+page already says which campus and which food): "Closest to campus", "Closest independent", "2nd-closest to campus",
+"One of the 10 closest". At most 3 on a page
+(1,789 restaurants on 1,320 pages on Dec 26). Nothing else on the page changes. A kit that only states a distance gets
+no label, and its email says "Here's the page that shows it" instead of "We've marked it on our page". A label that
+can't be placed (a page format whose list the marking doesn't read) is reported by the build and stops that kit at
+the audit.
 
 **The badge is a link, so it is made the way a link should be** (the owner: "we could make the badge act as a backlink
 if done right"):
@@ -325,8 +337,8 @@ if done right"):
 - it opens in a new tab (`target="_blank" rel="noopener"`; not `noreferrer`, which would hide the referral).
 - free and unconditional: never ask a restaurant to add a link, never offer anything for one, never ask it to move the
   badge or change how the link is marked. Using the badge, the image, both or neither is the restaurant's choice.
-- Wix, Square and GoDaddy put pasted code in a frame, and a link in a frame is not a link from their page, so the kit
-  tells those sites (and any that can't take code) to upload the badge image and link it, with the alt text it gives.
+- the email asks them to add the badge image and link it to the page above, which works on any site builder (pasted
+  code lands in a frame on Wix, Square and GoDaddy, and a link in a frame is not a link from their page).
 - a page that a sent kit links to stays up: before parking or redirecting any page, check `kits-sent.jsonl` and keep
   (or 301 to its replacement) every page a sent kit points at.
 - and it keeps showing what the email said: no change to page formats ships until `node outreach/kits-audit.js`
@@ -336,9 +348,10 @@ if done right"):
   kit's restaurant below places printed at the same distance, and 90 list places in markup the audit can't read
   yet. Those formats wait for that fix; the live pages pass.
 
-Every sentence on it is made from the page it links to, by `outreach/kits.js` (`kitText`), which the kit page and the
-email share; `scripts/make-kits.js` builds the kits (noindex, no canonical, not in the sitemap) and stops the build if
-more than 25 kits link to a page that is missing or no longer lists them.
+Every sentence in the email and on the images is made from the page it links to, by `outreach/kits.js` (`kitText`);
+`scripts/make-kits.js` marks the restaurants on their pages and stops the build if more than 25 kits link to a page
+that is missing or no longer lists them; `outreach/kit-files.js` draws the attachments locally, with the code that
+drew the old kit pages (`scripts/kit/kit.js`).
 
 **Who gets one** (`node outreach/kits.js pick`, re-run whenever the page data changes):
 - independents only, never a chain or a place with other locations; never campus dining (dining halls, food courts,
@@ -381,30 +394,40 @@ with something to buy. This one is built to be the opposite:
 - a named person says who he is and what Savor Scout is, in one line;
 - one specific fact they can check, its size in the page's own count, and the public page that shows it, linked
   right after it;
-- "That's worth celebrating": the two things, named the owner's way (a badge for the website, an image for social
-  media), then the kit link;
+- "We've marked it on our page:" and the page, linked right after the fact;
+- "That's worth celebrating, so we made you two things to show it off, free. They're attached to this email:" the
+  two things, named the owner's way (a badge for the website, to add and link to the page above; an image for social
+  media, sized for a post and a story);
 - "No one pays to be on Savor Scout, and there's nothing to sign up for or buy. If anything is wrong, just reply and
   I'll fix it.";
-- the signature, the mailing address and the "reply stop" line. No deadline, attachment, image or tracking; two links,
-  both savorscout.net, each with its own address as the link text.
+- the signature, the mailing address and the "reply stop" line. No deadline, inline image or tracking; one link, the
+  page, with its own address as the link text; three attachments, about 370 KB in all (the badge PNG about 35 KB, the
+  post and story JPEGs about 170 KB each), plain image files named after the restaurant
+  (`broadway-cafe-savor-scout-badge.png`, `-post.jpg`, `-story.jpg`).
 - never "congratulations", "award", "winner", "selected", "honored", "exclusive", "limited", "best", ratings or prices.
 - after a build and before a day's sends, `node outreach/kits-audit.js` must end "no problems found": it checks every
   email against the page it links to (the count is on it, no place is printed closer than the claim allows, the
-  distance, the links, the words).
+  distance, the label beside the restaurant's name, the one link, the attachments named, the words).
 
 **Files**
 - `scripts/data/kits.json`: the kits in send order (business names and street addresses only, no email addresses).
 - `outreach/kit-contacts.local.jsonl`: the published address per place (local only).
 - `outreach/kits.local.json`: `{"postal": "..."}`, the mailing address every kit email carries (local only).
 - `outreach/kits-sent.jsonl`: what went out (kit id, date, sha256 of the address), committed.
+- `outreach/kit-files/<campus>/<place>/`: a kit's three attachments, rendered for the send (local only, gitignored).
 
 **Sending** (only once the owner approves; the gate, pacing and Gmail rules above all apply):
 0. After the day's build, `node outreach/kits-audit.js` ends "no problems found"; if not, fix it before any send.
 1. `node outreach/kits.js next 20` lists the next kits not yet sent, one per address. Read each address next to the
    restaurant's name before sending: skip (and note in kits-sent.jsonl as skipped) any that does not plainly belong
    to it.
-2. `node outreach/kits.js email <id>` gives the subject, text and HTML; send it with `htmlBody` (see Rules).
-3. `node outreach/kits.js sent <id>` records it. Then pace before the next one.
+2. `node outreach/kit-files.js <id> [<id> ...]` renders the attachments for the day's kits (after a local build) and
+   prints each file's size and its reference, `sha256:<hash>:<absolute path>`. It exits 1 on any problem (wrong size,
+   blank image, over 3 MB): send none of the kits it names until it ends clean.
+3. `node outreach/kits.js email <id>` gives the subject, text and HTML; send it with `htmlBody` (see Rules) and the
+   three files as `attachments`, each with its reference as `content`, its file name as `filename`, and `image/png`
+   or `image/jpeg` as `mimeType` (never inline).
+4. `node outreach/kits.js sent <id>` records it. Then pace before the next one.
 - One email per restaurant, no follow-up. A "stop" reply, or any complaint: record it and never write to that address
   again; tell the owner.
 - Unlike the editorial emails, every kit email carries the mailing address and a "reply stop" line (US CAN-SPAM),
@@ -413,7 +436,7 @@ with something to buy. This one is built to be the opposite:
 
 **Measuring it** (GA4 and Search Console):
 - badge clicks: GA4 referrals whose source is the restaurant's website (the badge link carries no tags, on purpose);
-- kit page events: `kit_view`, `kit_download` (post, story, badge), `kit_badge_copy`, `kit_caption_copy`;
+- the page label: visits to marked pages from the restaurant's own site or socials (GA4 referrals);
 - badges placed: Search Console's Links report (top linking sites), some weeks after they go up.
 
 ## Volume, follow-ups and the safety gate (the owner's direction, Nov 24: "add the follow-up and go to 60 a day")

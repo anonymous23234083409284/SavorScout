@@ -192,7 +192,7 @@ const mi = (m) => milesText(m).toLowerCase();                    // "0.1 miles",
 const walk = (m) => { const n = walkMin(m); return `about ${/^(8|11|18)$/.test(String(n)) ? "an" : "a"} ${n}-minute walk`; };
 
 /* What a kit's fact says, in the words its page, images and email all share
-   (scripts/make-kits.js writes these into the kit's data; email() uses them).
+   (outreach/kit-files.js draws the images from them; email() and the page label use them).
    BY: campus slug -> campus; month: the data's release month, for the source line. */
 function kitText(k, c, BY, month) {
   const names = campusNames(c), short = names.sign;
@@ -218,7 +218,7 @@ function kitText(k, c, BY, month) {
     "indie-food": "the closest independent one", near: W.rank }[k.f];
   const only = (k.of || 0) <= 1;
   const away = `${mi(k.mi)} away, ${walk(k.mi)}`;
-  /* fact: for the email ("our map"); lede: for the kit page */
+  /* fact: for the email ("our map"); lede: for the local kit page the images are drawn on */
   const [fact, lede0] = only
     ? Array(2).fill(`${k.n} is the only ${W.one} within ${W.radius} of ${full}: ${mi(k.mi)} from campus, ${walk(k.mi)}.`)
     : claim
@@ -446,8 +446,24 @@ function next(n = 20) {
 
 /* The email for one kit: {subject, text, html}. Pure, so the audit can build
    every one (outreach/PIPELINE.md, "The kit email"). */
+/* The label that marks a kit's restaurant on its page (scripts/make-kits.js). The page is
+   already about that campus and that food, so the label says only the fact, short enough to sit
+   beside a name on a phone: "Closest to campus", "Closest independent", "2nd-closest to campus",
+   "One of the 10 closest". None when the kit only states a distance: there's nothing to mark. */
+function markText(k) {
+  if (k.f === "food" || k.f === "any") return "Closest to campus";
+  if (k.f === "indie-food" || k.f === "indie-any") return "Closest independent";
+  const r = pageWords(k).rank || "";
+  if (/^the \d(?:st|nd|rd|th)-closest$/.test(r)) return `${r.slice(4)} to campus`;
+  const t = r.match(/^one of the (\d+) closest$/);
+  return t ? `One of the ${t[1]} closest` : null;
+}
+
+/* The files a kit email carries (outreach/kit-files.js renders them). */
+const kitFiles = (id) => { const p = id.split("/")[1]; return [`${p}-savor-scout-badge.png`, `${p}-savor-scout-post.jpg`, `${p}-savor-scout-story.jpg`]; };
+
 function emailFor(id, k, w, postal) {
-  const url = `${ORIGIN}/kit/${id}`, page = `${ORIGIN}${k.u}`;
+  const page = `${ORIGIN}${k.u}`, marked = !!markText(k);
   /* What makes this read as real rather than as one of the "you've won an
      award" emails restaurants get every week: a named person, one specific
      fact they can check on a public page we link, the size of it in the
@@ -457,10 +473,11 @@ function emailFor(id, k, w, postal) {
     /* "Hi Bosco Fish & Seafood that 1 and only location since 1951 team" reads badly. */
     k.n.length <= 32 && !/[(|]/.test(k.n) ? `Hi ${k.n} team,` : "Hello,",
     `I'm Charan, and I run Savor Scout (savorscout.net), a free map of places to eat in and around US cities, metros, and communities.`,
-    [`${w.fact}${w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""} Here's the page that shows it:`, page],
-    [`That's worth celebrating, so we made you two things to show it off, free:`,
-      ["a badge you can put on your website", "an image you can share on social media, sized for a post and a story"]],
-    [`They're ready to use here:`, url],
+    /* the page marks the restaurant beside its name; the badge links to the same page */
+    [`${w.fact}${w.also.length ? ` It's also ${w.also.join(" and ")}.` : ""} ${marked ? "We've marked it on our page:" : "Here's the page that shows it:"}`, page],
+    /* No kit page (owner, Dec 26): the two things travel with the email, as attachments. */
+    [`That's worth celebrating, so we made you two things to show it off, free. They're attached to this email:`,
+      ["a badge for your website (add the image and link it to the page above)", "an image for social media, sized for a post and a story"]],
     `No one pays to be on Savor Scout, and there's nothing to sign up for or buy. If anything is wrong, just reply and I'll fix it.`,
     `Charan Nukathoti\nSavor Scout founder · savorscout.net\n${postal}`,
     `If you'd rather not get emails from us, reply "stop" and we won't write again.`,
@@ -471,7 +488,7 @@ function emailFor(id, k, w, postal) {
   const html = blocks.map((b) => [].concat(b).map((x) => (Array.isArray(x)
     ? `<ul>${x.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
     : isUrl(x) ? `<p><a href="${x}">${x}</a></p>` : `<p>${esc(x).replace(/\n/g, "<br>")}</p>`)).join("\n")).join("\n");
-  return { subject: w.h1, text, html, links: [page, url] };
+  return { subject: w.h1, text, html, links: [page], files: kitFiles(id) };
 }
 
 function email(id, sample = false) {
@@ -486,8 +503,12 @@ function email(id, sample = false) {
   if (!local.postal) throw new Error(`no mailing address: add {"postal": "..."} to ${path.relative(REPO, LOCAL)} (gitignored); a commercial email needs one`);
   const BY = new Map(CAMPUSES.map((x) => [x.s, x]));
   const w = kitText(k, BY.get(k.c), BY, dataMonth(d.source));
-  const { subject, text, html } = emailFor(id, k, w, local.postal);
-  const out = { id, subject, text, html };
+  const { subject, text, html, files } = emailFor(id, k, w, local.postal);
+  /* the attachments, as outreach/kit-files.js writes them: render before sending */
+  const dir = path.join(__dirname, "kit-files", id);
+  const out = { id, subject, text, html, attach: files.map((f) => path.join(dir, f)) };
+  const absent = out.attach.filter((f) => !fs.existsSync(f));
+  if (absent.length && !sample) throw new Error(`attachments not rendered: run node outreach/kit-files.js ${id}`);
   if (sample) out.sample = "PREVIEW ONLY: placeholder mailing address";
   console.log(JSON.stringify(out, null, 2));
   return out;
@@ -511,4 +532,4 @@ if (require.main === module) {
     || (() => { console.log("usage: node outreach/kits.js pick|stats|next [N]|email <id> [--sample]|sent <id>|skip <id> <reason>"); process.exit(1); }))();
 }
 
-module.exports = { NOUN, FACTS, NOT_A_CAMPUS, headline, campusNames, shortOf, milesText, walkMin, kitText, emailFor, pageWords };
+module.exports = { NOUN, FACTS, NOT_A_CAMPUS, headline, campusNames, shortOf, milesText, walkMin, kitText, emailFor, pageWords, markText, kitFiles };

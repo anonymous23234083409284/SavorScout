@@ -76,7 +76,7 @@ function main() {
   fs.copyFileSync(path.join(__dirname, "kit", "kit.js"), path.join(OUT, "kit.js"));
 
   const title = "Your Free Savor Scout Kit";
-  const desc = "A free website badge and social media image for a restaurant on Savor Scout's campus food map.";
+  const desc = "A free website badge and social media image for a restaurant on Savor Scout's food map.";
   const body = `      <h1 id="kit-h1">Your Savor Scout kit</h1>
       <p class="lede" id="kit-lede">Loading your kit&hellip;</p>
       <noscript><p>This page draws your badge and images in the browser, so it needs JavaScript.</p></noscript>

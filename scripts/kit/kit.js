@@ -197,7 +197,7 @@
     ctx.textBaseline = "middle"; ctx.fillStyle = C.saffron; ctx.font = "600 27px " + MONO;
     spaced(ctx, "SAVOR SCOUT", X + 58, top + 29, 5);
     ctx.fillStyle = C.mid; ctx.font = "500 22px " + MONO; ctx.textAlign = "right";
-    ctx.fillText("CAMPUS FOOD MAP", W - X, top + 29); ctx.textAlign = "left";
+    ctx.fillText("LOCAL FOOD MAP", W - X, top + 29); ctx.textAlign = "left";
 
     /* headline */
     var hd = fit(ctx, k.head, 700, story ? 112 : 100, 60, W - 2 * X, 3);
@@ -228,7 +228,15 @@
     ctx.beginPath(); ctx.moveTo(X, fy - 46); ctx.lineTo(W - X, fy - 46); ctx.stroke();
     ctx.fillStyle = C.ink; ctx.font = "700 32px " + SANS; ctx.fillText("savorscout.net", X, fy);
     ctx.fillStyle = C.mid; ctx.font = "500 21px " + MONO; ctx.textAlign = "right";
-    ctx.fillText("Every place to eat near campus", W - X, fy - 2); ctx.textAlign = "left";
+    ctx.fillText("Places to eat in cities, metros, and communities", W - X, fy - 2); ctx.textAlign = "left";
+  }
+  /* centred text on a patch of the map's own colour, so the dots don't run through it */
+  function backed(ctx, text, x, y, size, top) {
+    var tw = ctx.measureText(text).width, ink = ctx.fillStyle;
+    rounded(ctx, x - tw / 2 - 10, top ? y - 5 : y - size - 5, tw + 20, size + 10, 10);
+    ctx.fillStyle = C.panel; ctx.fill(); ctx.fillStyle = ink;
+    ctx.textAlign = "center"; ctx.textBaseline = top ? "top" : "bottom"; ctx.fillText(text, x, y);
+    ctx.textAlign = "left";
   }
   function glow(ctx, x, y, r, color) {
     var g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -240,7 +248,11 @@
     rounded(ctx, x0, y0, w, h, 34); ctx.fillStyle = C.panel; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,200,87,.16)"; ctx.stroke();
     ctx.clip();
-    var R = Math.min(150, Math.max(30, k.mi * 100 * 2.4));      // view radius, hundredths of a mile
+    /* k.mi is rounded to a tenth; the offset is exact, in hundredths of a mile. The view
+       radius follows the offset, so the restaurant is always on the map (2.5-mile places
+       used to fall off it). */
+    var dist = Math.hypot(k.x, k.y);
+    var R = Math.max(30, dist * 2.4);
     var cx = x0 + w / 2, cy = y0 + h / 2, s = (Math.min(w, h) / 2 - 36) / R;
     var pts = d.campus.pts || [];
     for (var i = 0; i + 1 < pts.length; i += 2) {
@@ -250,34 +262,34 @@
       ctx.fillStyle = "rgba(255,200,87," + Math.max(0.16, 0.62 - far * 0.45).toFixed(2) + ")";
       ctx.beginPath(); ctx.arc(px, py, 3.4, 0, 7); ctx.fill();
     }
-    /* the distance, as a ring around campus, labelled on the side away from the restaurant */
-    var rr = k.mi * 100 * s, rx = cx + k.x * s, ry = cy - k.y * s;
-    if (rr > 22) {
+    /* The distance, as a ring through the restaurant. The ring's label and the campus label go
+       on the side of campus away from the restaurant and its own label on its side, so none of
+       them land on each other, even for places under a tenth of a mile away. */
+    var rr = dist * s, rx = cx + k.x * s, ry = cy - k.y * s, up = ry < cy;
+    if (rr > 60) {
       ctx.setLineDash([10, 10]); ctx.strokeStyle = "rgba(253,248,242,.3)"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = C.mid; ctx.font = "500 22px " + MONO; ctx.textAlign = "center";
-      var below = ry < cy;
-      ctx.textBaseline = below ? "top" : "bottom";
-      ctx.fillText(k.ring, cx, below ? Math.max(cy + rr + 10, cy + 58) : cy - rr - 10); ctx.textAlign = "left";
+      ctx.fillStyle = C.mid; ctx.font = "500 22px " + MONO;
+      backed(ctx, k.ring, cx, up ? Math.max(cy + rr + 10, cy + 64) : Math.min(cy - rr - 10, cy - 64), 22, up);
     }
     /* campus */
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
     ctx.fillStyle = C.ink; ctx.shadowColor = "rgba(253,248,242,.6)"; ctx.shadowBlur = 18;
     ctx.fillRect(-11, -11, 22, 22); ctx.restore();
-    ctx.fillStyle = C.ink; ctx.font = "600 24px " + SANS; ctx.textAlign = "center"; ctx.textBaseline = "top";
-    ctx.fillText("Campus", cx, cy + 22); ctx.textAlign = "left";
+    ctx.fillStyle = C.ink; ctx.font = "600 24px " + SANS;
+    backed(ctx, "Campus", cx, up ? cy + 26 : cy - 26, 24, up);
     /* the restaurant */
     var g = ctx.createRadialGradient(rx, ry, 0, rx, ry, 70);
     g.addColorStop(0, "rgba(255,95,31,.75)"); g.addColorStop(1, "rgba(255,95,31,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(rx, ry, 70, 0, 7); ctx.fill();
     ctx.fillStyle = C.ember; ctx.strokeStyle = C.ink; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(rx, ry, 14, 0, 7); ctx.fill(); ctx.stroke();
-    /* its label, on the side with room, never over the campus label */
+    /* its label: above it when it's north of campus, below it otherwise, and to the side with room */
     ctx.font = "600 27px " + SANS;
     var label = clip(ctx, k.n, w * 0.5), lw = ctx.measureText(label).width + 36, lh = 52;
     var right = rx < x0 + w * 0.55, lx = right ? rx + 30 : rx - 30 - lw;
-    var ly = ry - lh - 18;
-    if (ly < y0 + 16 || (Math.abs(lx + lw / 2 - cx) < lw && Math.abs(ly - cy) < 90)) ly = ry + 22;
+    var ly = up ? ry - lh - 18 : ry + 22;
+    if (ly < y0 + 16) ly = ry + 22; else if (ly + lh > y0 + h - 16) ly = ry - lh - 18;
     lx = Math.max(x0 + 16, Math.min(lx, x0 + w - 16 - lw));
     rounded(ctx, lx, ly, lw, lh, 26); ctx.fillStyle = "rgba(7,5,11,.9)"; ctx.fill();
     ctx.strokeStyle = C.ember; ctx.lineWidth = 2.5; ctx.stroke();

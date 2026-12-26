@@ -88,7 +88,7 @@ for (const [id, k] of Object.entries(D.kits)) {
   if (!new RegExp(`(?:^|[^0-9,])${of.replace(/,/g, ",")}(?![0-9,])[^.]{0,60}?within ${within}`).test(t)) note("count not on the page", `${id}: "${of} … within ${within.replace(/\(\?:a\|1\)/, "a")}"`);
   /* numbers in the email's fact: only the page's count, the distance, the walk, the rank */
   const W = KT.pageWords(k);
-  const allowed = new Set([of, String(k.r), String(k.mi), "0.1", String(KT.walkMin ? KT.walkMin(k.mi) : ""), "1,700", ...(W.rank ? (W.rank.match(/\d+/g) || []) : [])]);
+  const allowed = new Set([of, String(k.r), String(k.mi), "0.1", String(KT.walkMin ? KT.walkMin(k.mi) : ""), ...(W.rank ? (W.rank.match(/\d+/g) || []) : [])]);
   ran.numbers++;
   for (const num of (scrub(w.fact).match(/\d[\d,]*(?:\.\d+)?/g) || [])) if (!allowed.has(num)) note("a number in the email that isn't from the page", `${id}: ${num} in "${w.fact}"`);
   /* the rank against what the page shows: no more places printed closer than the claim allows */

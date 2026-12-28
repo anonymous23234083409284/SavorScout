@@ -473,6 +473,8 @@ CITIES.forEach((city) => {
  * "restaurants per capita in Ohio" — and gives it a reason to exist beyond
  * being a list of links.
  */
+/* Regions with a page of their own, town by town (make-region-pages.js). */
+const REGIONS = require("./data/regions.json").filter((g) => !isParked(`/eat/${g.s}`));
 function stateHub(st) {
   const list = BY_STATE[st];
   const name = STATES[st] || st;
@@ -503,6 +505,7 @@ function stateHub(st) {
       (d && d.per10k ? ` — ${d.per10k} per 10k` : "") + `</li>`;
   }).join("\n");
 
+  const regions = REGIONS.filter((g) => g.r === st);
   const statsBlock = medDens ? `
       <h2>Eating out in ${esc(name)}, by the numbers</h2>
       <p>
@@ -538,7 +541,12 @@ ${top && bottom && top.c.s !== bottom.c.s ? `      <p>
         already set.`}
       </p>
       <p><a class="cta" href="/">Find somewhere to eat &rarr;</a></p>
-${statsBlock}
+${statsBlock}${regions.length ? `
+
+      <h2>${regions.length === 1 ? "A region, town by town" : "Regions, town by town"}</h2>
+      <ul class="cards">
+        ${regions.map((g) => `<li class="card"><a href="/eat/${g.s}">Restaurants in ${esc(g.n)}, ${g.r}</a><span class="meta">${g.areas.length} towns, from ${esc(g.areas[0].n)} to ${esc(g.areas[g.areas.length - 1].n)}</span></li>`).join("\n        ")}
+      </ul>` : ""}
 
       <h2>${only ? `The ${esc(name)} city we cover` : `${esc(name)} cities`}</h2>
       <ul class="cols">

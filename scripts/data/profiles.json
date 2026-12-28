@@ -1,0 +1,22 @@
+{
+  "la-piazza": {
+    "name": "La Piazza",
+    "find": { "area": "plainview", "street": "1137 Old Country Rd" },
+    "where": "Plainview, New York",
+    "kind": "Pizzeria & Italian kitchen",
+    "story": [
+      "In Italian, the piazza is the town square, the place everyone ends up. The Branchinelli family opened the first La Piazza here in Plainview in the mid-1980s, and it did well enough to lead to one in Merrick and another in Melville.",
+      "It is still two places in one: a pizza counter for a slice on the way home, and a dining room for the night you stay."
+    ],
+    "h": "Three signature dishes",
+    "dishes": [
+      { "n": "Buffalo Chicken Pizza", "img": "buffalo-chicken-pizza.jpg", "alt": "Slices of pizza with spicy orange chicken and stripes of blue cheese sauce", "note": "The menu\u2019s \u201cOur Signature Pizza\u201d", "d": "Louisiana-style spicy chicken, blue cheese sauce and mozzarella." },
+      { "n": "Grandma Pizza", "img": "grandma-pizza.jpg", "alt": "Square slices of thin pan pizza with crushed tomato and basil", "note": "Square, and extra thin", "d": "Fresh mozzarella, garlic, crushed San Marzano tomatoes and a little olive oil." },
+      { "n": "Penne alla Vodka", "img": "penne-alla-vodka.jpg", "alt": "A bowl of penne in a pink cream sauce with prosciutto and basil", "note": "From the kitchen", "d": "Creamy pink vodka sauce with diced imported prosciutto." }
+    ],
+    "web": "https://www.lapiazzaonline.com/plainview/",
+    "phone": "5169380800",
+    "photo": { "dir": "/img/la-piazza/", "small": "table-720.jpg", "large": "table-1200.jpg", "w": 1200, "h": 1040, "alt": "A dark wood table with a Buffalo chicken pizza, a square grandma pie and a bowl of penne alla vodka" },
+    "sponsored": false
+  }
+}

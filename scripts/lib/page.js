@@ -524,7 +524,9 @@ f.onclick=function(){var cb=b.querySelector('[data-act=card]');if(cb){b.scrollIn
 if('IntersectionObserver'in window){var seen=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v)seen=true;f.classList.toggle('on',!v&&seen&&e[0].boundingClientRect.top<0)}).observe(b)}})();</script>${slug ? '\n      <script src="/card/card.js" defer></script>' : ""}`;
 }
 
-function layout(body, { url, desc, title }) {
+/* `profile`: a card for the side column in place of the menu (lib/profile.js);
+   the menu then stays a row of chips under the hero at every width. */
+function layout(body, { url, desc, title, profile }) {
   const pathname = url.replace(ORIGIN, "") || "/";
   const at = body.search(/<h2[\s>]/);
   let pre = at >= 0 ? body.slice(0, at) : body;
@@ -560,7 +562,19 @@ function layout(body, { url, desc, title }) {
     }
     return searchForm(href);
   });
-  const kicker = (KICKERS.find(([re]) => re.test(pathname)) || [])[1];
+  /* A page that opens on its own pick keeps it in the hero, and the search bar
+     follows the first two sections, for anyone it did not suit. The share box
+     goes to the end: nothing should sit between the question and the button. */
+  const picked = /class="ss-pick"/.test(pre);
+  if (picked) {
+    const href = ((pre.match(/<a class="ss-btn" href="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&");
+    near = new URLSearchParams(href.split("#")[1] || "").get("near") || "";
+    laterForm = `
+      <div class="ss-after">
+        <p class="ss-after__h">None of these? Say what you want and Savor Scout picks one${near ? ` near ${esc(near)}` : ""}.</p>${searchForm(href)}
+      </div>`;
+  }
+  const kicker = /class="ss-kicker"/.test(pre) ? "" : (KICKERS.find(([re]) => re.test(pathname)) || [])[1];
   if (kicker) pre = pre.replace("<h1>", `<p class="ss-kicker">${esc(kicker)}</p>\n      <h1>`);
   /* A campus or city page opens with no paragraph, straight into its list,
      so its description goes under the h1: the one sentence built from its
@@ -583,14 +597,16 @@ function layout(body, { url, desc, title }) {
   const ids = new Set();
   const toc = [];
   const sections = rest.split(/(?=<h2[\s>])/).filter((s) => s.trim()).map((chunk) => {
-    const m = chunk.match(/<h2[^>]*>([\s\S]*?)<\/h2>/);
-    const title = m ? textOf(m[1]) : "";
+    const m = chunk.match(/<h2([^>]*)>([\s\S]*?)<\/h2>/);
+    const title = m ? textOf(m[2]) : "";
     const base = slugify(title).slice(0, 60) || "section";
     let id = base;
     for (let k = 2; ids.has(id); k++) id = `${base}-${k}`;
     ids.add(id);
-    toc.push([id, title]);
-    return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim()}\n      </section>`;
+    /* <h2 data-toc="Hicksville">: the menu's name for a section with a long heading. */
+    const own = m && (m[1].match(/\sdata-toc="([^"]*)"/) || [])[1];
+    toc.push([id, own ? textOf(own) : title]);
+    return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim().replace(/(<h2[^>]*?)\sdata-toc="[^"]*"/, "$1")}\n      </section>`;
   });
   /* The menu names each section in a few words. The headings spell out the
      page's subject ("The food scene around Appalachian State University"), and
@@ -628,11 +644,15 @@ function layout(body, { url, desc, title }) {
   /* "Send them this page so everyone sees the same list" is for a page with a
      list on it, not for the pages about the site itself. */
   const share = url && !/\/about\//.test(url) ? shareHtml(url, title || "") : "";
-  const main = laterForm && sections.length
+  const main = picked
+    ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.slice(0, 2).join("\n")}${sections.length > 3 ? laterForm : ""}\n${sections.slice(2).join("\n")}${share}${endnav}`
+    : laterForm && sections.length
     ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
     : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;
   const side = tocHtml("ss-toc--side");
-  const aside = side ? `
+  const aside = profile ? `
+  <aside class="ss-aside ss-aside--pro">${profile}
+  </aside>` : side ? `
   <aside class="ss-aside">${side}
     <div class="ss-card">
       <p>Can't decide? Say what you're craving and Savor Scout picks one place${near ? ` near ${esc(near)}` : ""}, with the reasons.</p>
@@ -642,7 +662,8 @@ function layout(body, { url, desc, title }) {
   return { main, aside, pathname };
 }
 
-function render(shell, { title, desc, url, body, ld, who }) {
+/* `css`: styles only this page needs. */
+function render(shell, { title, desc, url, body, ld, who, profile, css }) {
   let html = shell;
   const missed = [];
   for (const [re, to] of headSwaps({ title, desc, url })) {
@@ -682,14 +703,15 @@ function render(shell, { title, desc, url, body, ld, who }) {
     console.error(`${who}: could not find <div id="root"></div> in index.html`);
     process.exit(1);
   }
-  const { main, aside, pathname } = layout(body, { url, desc, title });
+  const { main, aside, pathname } = layout(body, { url, desc, title, profile });
   html = html
     .replace(/<noscript>[\s\S]*?<\/noscript>/i, "")
     .replace(/<script defer="defer" src="\/static\/js\/main\.[^"]+\.js"><\/script>/, "")
     .replace(/<link href="\/static\/css\/main\.[^"]+\.css" rel="stylesheet">/, "")
     .replace(/<footer class="static-badge"[\s\S]*?<\/footer>/, "")
-    .replace('<div id="root"></div>', `${header(pathname)}
-<div class="ss-layout${aside ? "" : " ss-layout--single"}">
+    /* A function, not a string: in a replacement string "$$" means "$", so a price of "$$" would print as "$". */
+    .replace('<div id="root"></div>', () => `${header(pathname)}
+<div class="ss-layout${aside ? "" : " ss-layout--single"}${profile ? " ss-layout--pro" : ""}">
   <main class="ss-static" id="content">
 ${main}
   </main>${aside}
@@ -733,7 +755,7 @@ ${footer()}`);
   return html
     .replace("</head>",
       (isNoindexed(url) ? '<meta name="robots" content="noindex, follow">' : "") +
-      `<meta name="ss-static-page" content="1">${STYLE}` +
+      `<meta name="ss-static-page" content="1">${STYLE}${css ? `<style>${css}</style>` : ""}` +
       `<script type="application/ld+json">${withModified(ld, url)}</script></head>`);
 }
 

@@ -1,0 +1,167 @@
+@mexican-food ~mexican,mexicano,mexicana,cocina
+? Tortillas | corn, made there | flour only, from a bag
+? The salsa | two or more, different every place | the same mild red one
+? The menu | names a state, or a grandmother | numbered combinations
+= Oaxaca | mole, tlayudas, string cheese | mole negro | oaxaca,oaxaquena,oaxaqueno
+= Jalisco | birria, tortas ahogadas, pozole | birria | jalisco,guadalajara,tapatio,tapatia
+= Sinaloa and Baja | raw and fried seafood, chile, lime | aguachile or a fish taco | sinaloa,mazatlan,culiacan,ensenada,baja
+= Yucatan | sour orange, achiote, habanero, banana leaf | cochinita pibil | yucatan,yucateco,yucateca,maya
+! Filling up on chips. They are free because they are filling.
+! Asking for it "authentic". Ask where the cook is from, and order that.
+
+@chinese-food ~chinese
+? The menu | a region in the name, or a second menu | sweet and sour everything
+? Greens | a plate of just-cooked greens on most tables | broccoli in brown sauce
+? The other tables | sharing eight dishes | one box each
+= Sichuan >sichuan-food | chili, numbing pepper, garlic | mapo tofu | sichuan,szechuan,chengdu,chongqing
+= Cantonese >cantonese-food | steamed fish, roast meats, dim sum | beef chow fun | canton,cantonese,hong kong
+= Shanghai and the east | soup dumplings, braised pork, a little sugar | red-braised pork | shanghai
+= Xi'an and the northwest | hand-pulled noodles, cumin lamb | biang biang noodles | xi'an,xian,xi'an famous
+! One main each. Order a dish per person, plus one, for the middle.
+! Asking for the "other" menu as if it were a secret. Say what you like and ask what the kitchen does best.
+
+@indian-food ~indian,india
+? Sauces | different colors, different textures | three heat levels of the same orange
+? Bread | comes when it is ready, not with everything else | arrives first, cold
+? Vegetables | half the menu | an afterthought
+= Punjabi | cream, tandoor, wheat | butter chicken, dal makhani | punjab,punjabi,dhaba
+= Tamil and Karnataka | rice, lentils, dosa, coconut | masala dosa | madras,udupi,saravana,saravanaa,mysore
+= Hyderabadi | biryani, sour and hot gravies | goat biryani | hyderabad,hyderabadi,bawarchi,paradise
+= Gujarati | sweet, sour, vegetarian | a thali | gujarati,rajdhani
+! Ordering three creamy curries. One creamy, one dry, one lentil.
+! The lunch buffet as a verdict on the kitchen. Go once at dinner.
+
+@thai-food ~thai
+? Balance | sour and salty as strong as sweet | sweet
+? Curry | smells of herbs before coconut | coconut soup with color
+? Condiments | a caddy: chili, sugar, fish sauce, vinegar | none
+= Isan, the northeast | grilled meat, lime, toasted rice | larb and sticky rice | isan,issan,isaan,esan,e-san
+= Northern | herb sausage, curry noodles, less coconut | khao soi | chiang mai,lanna,khao soi
+= Central | the curries and noodles most menus have | green curry | bangkok
+= Southern | turmeric, seafood, very hot | sour curry, or kua kling | southern thai,phuket,krabi
+! Pad thai for everyone. One for the table.
+! Saying "Thai hot" on a first visit.
+! Skipping the vegetables with the larb. They are how you cool it down.
+
+@japanese-food ~japanese,japan
+? Focus | one thing, done all day | sushi, ramen, hibachi and pad thai
+? Rice | shiny, distinct, good on its own | dry or sticky as glue
+? Soup | miso that tastes of stock | salty water
+= Izakaya >izakaya | small plates and drinks | karaage | izakaya
+= Noodle shop | ramen, udon or soba, rarely all three | the house bowl | ramen,udon,soba
+= Teishoku | a set: rice, soup, pickles, one main | grilled fish | teishoku,shokudo
+= Kappo or counter | the cook decides, you watch | the set menu | kappo,kaiseki
+! Going to a sushi bar for tempura.
+! Judging it by the California roll.
+! Pouring soy sauce on the rice.
+
+@korean-food ~korean,korea,seoul
+? Side dishes | five or more, tasting made there | three, from a tub
+? Kimchi | sour, fizzy, crunchy | sweet and limp
+? Stews | boiling on the table | warm
+= Barbecue house >korean-bbq | grill in the table | pork belly | bbq,galbi,kalbi,gogi
+= Tofu house >sundubu | bubbling soft-tofu stew | seafood sundubu | tofu,soondubu,sundubu
+= Noodles and soup | cold noodles, knife-cut noodles, ox-bone soup | naengmyeon in summer, seolleongtang in winter | seolleongtang,naengmyun,naengmyeon,kalguksu,noodle
+= Fried chicken and beer >korean-fried-chicken | glassy crust, pickled radish | half soy, half spicy | chicken,bonchon
+! Barbecue alone. Many places have a two-order minimum.
+! Leaving the side dishes. They are refilled, and they are half the meal.
+
+@vietnamese-food ~vietnamese,vietnam,viet,saigon,hanoi
+? Herbs | a heap, several kinds | one sprig of basil
+? Fish sauce dip | light, sour, a little sweet | thick or neon
+? The specialty | a dish named on the sign | 140 numbered items
+= South | sweeter, more herbs, broken rice, pho with everything | com tam | saigon,sai gon,com tam
+= North | cleaner, less sugar, grilled pork with noodles | bun cha | hanoi,ha noi,bun cha
+= Center | spicy, small, detailed | bun bo Hue | hue,hoi an,da nang
+= Bakery | banh mi, coffee, sweets | the special | banh mi,bakery,lee's
+! Pho at night in a place that sells out of it at noon.
+! Eating the rolls plain. Lettuce, herbs, then dip.
+
+@italian-food ~italian,italiano,italiana,trattoria,ristorante,osteria
+? Length | a page | a binder
+? Pasta | made there, or good dried pasta cooked right | soft, under a ladle of sauce
+? Bread | with oil, or for the sauce | garlic bread you can smell from the car
+= Roman | pecorino, pork cheek, artichokes | carbonara | romana,trastevere,testaccio
+= Emilian | egg pasta, ragu, parmesan, ham | tagliatelle | bologna,emilia,modena,bolognese
+= Sicilian | eggplant, sardines, citrus, pistachio | pasta alla norma | sicilia,siciliana,sicilian,palermo,catania
+= Italian-American | red sauce, big plates, chicken parm | the parm | joe's,mama,nonna
+! Chicken on the pasta.
+! Oil and vinegar for the bread at a place that does neither well.
+! Skipping the antipasti for a second main.
+
+@mediterranean-food ~mediterranean
+? The sign | names a country somewhere | "Mediterranean" and a picture of an olive
+? Bread | hot, made there | pita from a bag
+? Grill | charcoal | gas
+= Lebanese >lebanese-food | mezze, garlic sauce, grills | a mezze spread | lebanese,beirut,cedars
+= Turkish >turkish-food | kebabs, flatbreads, breakfast | adana | turkish,istanbul,anatolian
+= Persian >persian-food | rice, saffron, herb stews | koobideh | persian,shiraz,tehran
+= Greek >greek-food | grilled fish, feta, pies | a whole fish | greek,athens,athena
+! A bowl from an assembly line, if what you wanted was dinner.
+! Asking what "Mediterranean" means here is not rude. The answer tells you what to order.
+
+@greek-food ~greek,greece,athens,santorini,opa
+? Fish | shown to you whole, sold by weight | a fillet with lemon butter
+? Feta | a slab, sour, a little crumbly | dry crumbs
+? Vegetables | cooked soft, in oil, on purpose | a side salad
+= Taverna | grills, dips, stews, greens | the lamb | taverna
+= Psarotaverna | a fish house | whatever is whole today | fish,ocean
+= Gyro shop | pork or chicken, fries inside | a pork gyro | gyro,gyros,souvlaki
+= Bakery | cheese pie, spinach pie, honey puffs | tiropita, in the morning | bakery
+! Greek salad with lettuce in it. The village one has none.
+! Ordering the octopus where you have not seen a grill.
+
+@peruvian-food ~peruvian,peruano,peruana,peru,inca,machu picchu
+? Ceviche | made to order; you wait ten minutes | already dressed
+? Green sauce | sharp, creamy, hot, made there | none
+? The bird | turning over charcoal | in an oven
+= Chicken house | rotisserie, fries, salad | a half chicken | pollo,brasa,chicken
+= Cevicheria | raw and fried seafood, at lunch | ceviche mixto | cevicheria,cebicheria,ceviche
+= Chifa | Peruvian-Chinese | lomo saltado, arroz chaufa | chifa
+= Nikkei | Peruvian-Japanese | tiradito | nikkei
+! Ceviche late at night.
+! A pisco sour before you have ordered food. It is stronger than it tastes.
+
+@caribbean-food ~caribbean,island,islands,west indian
+? The sign | names an island | palm trees
+? Stews | cooked to the bone, from this morning | gray
+? The hot sauce | homemade, in a reused bottle | one brand
+= Jamaican >jamaican-food | jerk, oxtail, patties | jerk chicken | jamaican,jamaica
+= Trinidadian >trinidadian-food | doubles, roti, curry | doubles | trinidad,trini,trinidadian
+= Haitian >haitian-food | fried pork, pickled slaw, black rice | griot | haitian,haiti
+= Puerto Rican and Dominican | plantains, stewed beans, roast pork | mofongo | puerto rican,dominican,boricua
+! Treating the islands as one kitchen. Ask which one.
+! Rice, plantains and macaroni pie, then wondering why you cannot stand up.
+
+@french-food ~french,brasserie,french bistro
+? Bread | crust, chew, warm | soft rolls
+? Fries | dry, dark at the tips | pale
+? Sauce | thin and strong | thick and white
+= Bistro | short menu, steak, mussels, stews | steak frites | bistro
+= Brasserie | longer hours, oysters, choucroute | onion soup | brasserie
+= Creperie | buckwheat pancakes, cider | a complete | creperie,crepe
+= Lyonnais and country | sausage, lentils, offal | whatever is braised | lyon,provence,provencal
+! Tartare if you are not sure.
+! Soup, steak and dessert for each of you. Two starters and a main between two is a normal order.
+
+@asian-fusion-food ~fusion
+? The idea | one kitchen borrowing from another | twelve flags on a menu
+? The sauce | something sour, something hot | sweet, brown
+? Size of the menu | short | sushi, burgers and pad thai
+= Korean-Mexican | short rib tacos, kimchi quesadillas | from a truck | kogi,seoul taco,seoul tacos,korean taco,korean tacos,korean burrito,korean mexican
+= Japanese-Peruvian (Nikkei) | raw fish, lime, chili | a date | nikkei
+= Viet-Cajun | crawfish with garlic and lemongrass | spring, with friends | cajun,crawfish
+= Chinese-Indian (Hakka) | chili chicken, Hakka noodles | you miss Indo-Chinese food | hakka,indo chinese,indo-chinese
+! Ordering the version of something you know from its own country.
+! Assuming it is mild.
+
+@asian-food ~asian
+? Focus | one country | five
+? Specials | on the wall, by hand | on a laminated stand
+? Rice | good by itself | an afterthought
+= Soup | pho, ramen, laksa | you are cold or tired | pho,ramen,noodle
+= Small plates | dim sum, izakaya, banchan | a group | dim sum,izakaya
+= Grill | Korean barbecue, yakitori, satay | an evening | bbq,yakitori
+= Rice and curry | Thai, Japanese, Malaysian | one plate, quickly | curry,thai
+! Choosing "Asian" as a craving. Pick soup, grill, rice or raw first, and the country follows.
+! Delivery for anything fried or in noodles. Curry travels.

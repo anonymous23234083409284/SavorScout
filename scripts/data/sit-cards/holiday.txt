@@ -1,0 +1,110 @@
+@valentines-day
+date: valentines
+pick: Everything booked? | Find one place that still has room
+h?: Which kind is it?
+? New, and you are nervous | Go the night before. Same kitchen, normal menu. |
+? Long together | Lunch that day, or dinner two nights later. |
+? You forgot | A counter that takes no bookings, at half past five. | ramen neapolitan-pizza
+? Single, with friends | Anything shared from the middle of the table. | dim-sum hot-pot
+h=: What changes that night
+= Neighborhood Italian >italian-food | Louder than usual: more tables of two | Fills first; try half past five | Ask if it is a set menu, and the price | The normal menu, if they are serving it
+= Sushi bar >sushi | Quiet | Counter seats go in pairs | By the piece | The set for two
+= Pizza that takes no bookings >neapolitan-pizza | Loud | Put your name down and walk round the block | Easy | One pizza, one salad
+= Dessert only >dessert | Moderate | Go after nine | Small | One thing, two spoons
+time: holiday 19:00 | Open at seven on an ordinary {day} | italian-food french-food steak sushi seafood tapas dessert
+go: Dinner beside a concert | Concert halls with the most inside a 10-minute walk. | near:concert w10
+
+@mothers-day
+date: mothers
+pick: Brunch full? | Find one place for her
+h?: Ask her, then plan
+? She wants brunch | The first table of the day, or two in the afternoon. | brunch
+? She wants no fuss | Go on the Saturday. Same brunch, no line. |
+? She wants to stay home | Buy the bakery part and make the eggs yourself. | bakery
+? Three generations are coming | Dim sum, or a long Italian lunch. | dim-sum italian-food
+h=: Where to take her
+= Brunch place >brunch | Loud from ten | Book early, or be there at opening | Set menus are common that day | Something she would not make at home
+= Dim sum >dim-sum | Loud, all ages | Line from half past ten | One bill | A dozen small plates
+= French or a bakery café >french-food | Low | Small rooms: book | One check | An omelet, and something with layers
+= Italian lunch >italian-food | Moderate | Easier than brunch | One bill | Platters, and stay until three
+time: holiday 10:00 | Open at ten on an ordinary {day} | breakfast bakery diner coffee italian-food french-food mexican-food
+go: Gardens with food nearby | A walk first, then a table. | near:garden n
+
+@fathers-day
+date: fathers
+pick: No idea what he wants? | Pick one place for Dad
+h?: What would he say?
+? "I'll grill" | Let him. Buy the good brisket. | brisket
+? "Barbecue" | Be there by noon. It sells out. | bbq
+? "Is the game on?" | Check the screens and the start time before the menu. | wings
+? "Nothing" | Ribs from a good place, eaten at home. | ribs
+h=: Where to take him
+= Barbecue >bbq | Loud, relaxed | A line at noon, none booked | By weight | Brisket, ribs, one side he picks
+= Steakhouse >steak | Low | Book; the early table is easier | Sides are extra | The cut he never cooks
+= Burger place or pub >burgers | Loud | Walk in | One tab | The one with too much on it
+= Seafood on the water >seafood | Wind | No bookings outside, often | One check | A platter
+time: holiday 13:00 | Open at one on an ordinary {day} | bbq steak burgers american-food seafood gastropub deli
+go: Ballparks with the most on foot | If there is a home game, eat inside a 10-minute walk. | near:ballpark+minorballpark w10
+
+@thanksgiving
+date: thanksgiving
+pick: Not cooking? | Find a place that could take us
+h?: Is it about the turkey?
+? Yes | Hotels, American grills and cafeterias put on a set dinner. Book early, and ask what time the last table is. | american-food
+? No | Many Chinese, Indian and Korean kitchens keep working. Call the day before. | chinese-food indian-food korean-food
+? You are cooking and it has gone wrong | A rotisserie chicken bought the day before saves most dinners. | rotisserie-chicken
+? You are on your own | A hotel dining room at four. Nobody will look twice. |
+h=: Who is likely to be serving
+= Hotel dining room >american-food | Low | Book early | Set price a head | Turkey, or the fish if you must
+= Steakhouse or prime rib house >prime-rib | Moderate | Many open with a short menu | Set menu | Prime rib
+= Chinese restaurant >chinese-food | Families | Walk in, or call | One bill | Roast duck instead of turkey
+= Southern cafeteria or buffet >buffet | Loud | Midday line | By the head | Everything beige, then pie
+note: The hours a place posts for an ordinary Thursday say nothing about this one. Call, and ask when the last table sits down.
+go: Hotel districts with bookable tables | Where the most places nearby say they take bookings. | near:hotel res
+
+@christmas-day
+date: christmas
+pick: Is anything open? | Find somewhere to call first
+h?: Which meal is it?
+? Breakfast | A diner or a hotel. Call on the 24th, not the 25th. | diner
+? Lunch or dinner | Chinese, dim sum, Indian. Book: it is a busy day for them. | chinese-food dim-sum indian-food
+? You are bringing something | Order by the 22nd, collect on the 24th. | bakery
+? You are on the road | Somewhere that never closes, and a full tank. |
+h=: Where the lights are on
+= Chinese restaurant >chinese-food | Loud, full of families | Book, or go at four | One bill | A whole fish, a duck, greens, noodles
+= Dim sum >dim-sum | Loud | Morning line | One bill | A dozen small plates
+= Indian >indian-food | Moderate | Usually easier | One bill | Two curries, breads, a biryani
+= Hotel dining room >american-food | Low | Weeks ahead | Set price a head | The short version of the menu
+note: Weekly hours do not cover Christmas Day. Most places post holiday hours only a few days before, on their own site or door.
+go: Cities with the most that never close | A place open around the clock all year is the best first call. | city h24
+
+@new-years-eve
+date: newyears
+pick: No plan yet? | Find one table for tonight
+h?: Is dinner the event?
+? Yes | Read the set menu and the finish time before you pay for it. |
+? No, you have tickets | Eat at six, inside a ten-minute walk of the door. |
+? You want an ordinary dinner | The early sitting at a neighborhood place, home by ten. | italian-food
+? You will be hungry at one | Tacos, diners, Korean. Check tonight's hours, not the listing. | tacos diner korean-food
+h=: What each one does on the 31st
+= Steakhouse >steak | Louder than usual | Two sittings: six and nine | Set menus, often paid ahead | The six o'clock sitting
+= Tapas bar >tapas | Loud | The bar stays open to walk-ins | One tab; watch it | Twelve grapes at midnight, if they are Spanish about it
+= Chinese or dim sum >dim-sum | Cheerful | Normal service at many | One bill | Long noodles
+= Taqueria or diner, after >tacos | Everyone else had the same idea | A line | At the counter | Whatever is quickest
+time: Fri 0:30 | Open half an hour after midnight on an ordinary Thursday night | pizza burgers diner mexican-food gastropub korean-food fried-chicken
+go: Cities that are still open after midnight | Ranked by how many places post midnight or later on at least three nights a week. | city mid
+
+@watching-the-game
+pick: Kickoff soon? | Pick one place with the game on
+h?: What matters more, the screen or the food?
+? The screen | A sports bar, an hour early, in a seat that faces it. | wings
+? The food | Barbecue or pizza with one good television. | bbq pizza
+? Ten of you | Call for a table, or watch at home with platters. |
+? Your team is from somewhere else | Search the city for that team's bar. Most have one. |
+h=: From kickoff to the last whistle
+= Sports bar or wing place >wings | Very loud | Ask about bookings for big games | One tab: name one person | Wings, two sauces, celery
+= Pizza place >pizza | Loud | Walk in | Halves easily | One large before kickoff
+= Barbecue joint >bbq | Loud | Counter line at half time | By weight | A tray for four
+= Pub kitchen >gastropub | Loud | Bar seats go first | One tab | Nachos to share, burger later
+time: Mon 23:00 | Still open when a Monday night game ends | gastropub pizza burgers wings mexican-food american-food fried-chicken
+go: Going in person | Stadiums and arenas with the most open to 11 PM or later nearby. | near:stadium+arena late

@@ -1,0 +1,90 @@
+@food-trucks ~food truck,taco truck,food trucks,tacos truck,shrimp truck,lobster truck,ice cream truck,coffee truck,food trailer,taco trailer,on wheels,-truck stop
+? Menu | five things | twenty
+? Line | people who look like they work nearby | people looking at the menu
+? Permit | inspection sticker where you can see it | none, and nobody knows
+= Taco truck | tacos by the piece, two salsas | after eight at night | taco,tacos,taqueria
+= Halal cart | chicken or lamb over rice, white sauce | lunch, or 1 AM | halal,gyro
+= Barbecue trailer | sells until it is gone | before one o'clock | bbq,barbecue
+= Chef's side project | one odd, good thing | at a brewery
+! Relying on last month's location. Check their page that day.
+! Being the first in line at opening. The griddle is not hot yet.
+! Asking for changes. There is no room in there.
+
+@food-halls ~food hall,market hall,food court,public market,-donuts
+? Tenants | names you do not know | airport names
+? Cooking | flames, steam, people chopping | reheating
+? Seats | shared, cleared quickly | owned by each stall
+= Public market | butchers and fishmongers with a few counters | morning or lunch | public market,market
+= New food hall | local chefs, a bar in the middle | a group that cannot agree | food hall
+= Asian food court | inside or beside a supermarket | cheap, fast, best on weekends | h mart,99 ranch,food court
+= Mercado | tacos, juices, sweets, a jukebox | Sunday | mercado
+! Buying before you have walked the whole room.
+! Everyone going to the same stall. Split up, meet back, share.
+! Coming at 12:15. At 1:15 there are seats.
+
+@chaat ~chaat,chat house,chaat house,chowpatty,pani puri
+? Crunch | still there when it reaches you | soft
+? Chutneys | green is fresh and sharp, brown is sour before sweet | both sweet
+? Water, for pani puri | cold, minty, makes you cough | flat
+= Pani puri | hollow shells filled one at a time | first visit; eat each in one bite
+= Bhel puri | puffed rice, onion, chutneys | you want it light
+= Samosa chaat | broken samosa, chickpeas, yogurt | it is your lunch
+= Pav bhaji | spiced mashed vegetables, buttered rolls | you want something hot
+! Taking it away. It has about five minutes.
+! One order each, all the same. Get four kinds and pass them.
+
+@tteokbokki ~tteokbokki,topokki,ddukbokki,yupdduk,bunsik,egg toast
+? Rice cakes | soft with a pull | hard in the middle, or splitting
+? Sauce | sweet, hot, sticks to the spoon | watery and red
+? Extras | fish cake, boiled egg, something fried to dip | none
+= Classic | red, sweet and spicy | first visit
+= Rabokki | with instant noodles | you want a meal
+= Rose | cream in the sauce, pinker, milder | you do not love heat
+= Gungjung | soy sauce, beef, no chili, the palace version | children
+! Leaving it to cool. The cakes go hard.
+! Ordering it as a side for one. It is a pan for two, plus gimbap.
+
+@fish-and-chips ~fish and chips,fish & chips,fish n chips,chippy,chip shop
+? Batter | shatters, stays on the fish | thick and spongy underneath
+? Fish | big white flakes, steam | gray, or watery
+? Chips | thick, soft inside | thin frozen fries
+= Cod | mild, large flakes | first visit
+= Haddock | thinner, sweeter, New England and Scotland | you want more crust
+= Halibut or lingcod | firmer | Pacific Northwest and Alaska | alaskan,pacific
+= Friday fish fry | with rye, slaw and potatoes | Wisconsin and upstate New York, in Lent and out | fish fry
+! Closing the lid. Steam ruins it before you reach the car.
+! Ketchup before malt vinegar.
+
+@rotisserie-chicken ~pollo a la brasa,rotisserie,pollo,brasa,-pollo loco,-pollo campero,-pollo tropical,-pollo regio
+? Skin | brown and tight | wet and pale
+? Fire | you can smell charcoal | an electric warmer
+? Sauces | two, one of them green, made there | ketchup and ranch
+= Peruvian | cumin, garlic, soy, charcoal, green sauce | first visit | peruvian,peru,pollo a la brasa,brasa
+= Lebanese | lemon, garlic sauce, pickles | you want bread with it | lebanese
+= Mexican, on the grill | flattened, chile and citrus, tortillas | for a crowd | pollo feliz,pollos asados,el pollo,pollo loco
+= French | thyme, potatoes in the drippings underneath | you see it at a market | french
+! A quarter, white. The leg is better.
+! Arriving at the end of the night. The last birds have been turning since six.
+
+@chinese-bbq ~chinese bbq,roast duck,siu mei,sam woo,hong kong bbq,bbq express,roast pork
+? The window | ducks and pork with drops still falling | two birds, dry
+? The board | sold by the pound, by hand | photographs
+? The cleaver | never stops | silence
+= Char siu | sweet, red-edged pork | ask for the fatty part
+= Roast duck | crisp skin, spiced juice | first visit | duck
+= Siu yuk | pork belly with a crackling lid | just before noon, when it comes out
+= Soy sauce chicken | soft, glossy, mild | children
+! Going late in the day. Most of it is roasted in the morning.
+! Asking for boneless. The bone is how it stays juicy.
+! Forgetting to ask for ginger and scallion oil.
+
+@teriyaki ~teriyaki
+? Chicken | thigh, black at the edges | breast, boiled pale
+? Sauce | thin, soy first | syrup
+? The box | rice, chicken, slaw, and it is heavy | mostly rice
+= Seattle style | grilled thighs, sliced over rice, salad with sweet dressing | first visit | seattle,toshi's
+= Spicy | the same with chili in the sauce | second visit
+= Japanese restaurant plate | glazed fish or chicken, soup, pickles | you want to sit down
+= Mall style | cooked in the sauce on a flat-top | you are at the airport | sarku
+! Extra sauce by reflex. Taste it; it is salty.
+! White meat. It costs more and dries out.

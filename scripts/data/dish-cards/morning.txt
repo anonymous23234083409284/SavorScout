@@ -1,0 +1,179 @@
+@bakery ~bakery,boulangerie,patisserie,panaderia,panadería,bakehouse
+? Croissant | shatters, and leaves layers you could count | bends like a dinner roll
+? Smell | butter and yeast at the door | sugar
+? The case at 2 PM | half empty | as full as it was at eight
+= French | croissants, baguettes, tarts | before ten | boulangerie,patisserie,french
+= Bread bakery | sourdough, rye, big dark loaves | late morning, when bread is out | bread,breads,hearth
+= Panaderia | conchas and dozens more, picked with tongs | all day; ask what is warm | panaderia,panadería
+= Chinese or Korean | milk bread, egg tarts, red bean buns | afternoon, when schools let out | paris baguette,tous les jours,85c
+! Buying a croissant in the afternoon. It is a morning food.
+! Choosing with your eyes. The plain one tells you whether the fancy ones are worth it.
+! Asking for a loaf sliced. Take it whole and it lasts two days longer.
+
+@donuts ~donut,donuts,doughnut,doughnuts
+? Weight | a raised one feels like nothing | heavy in the bag
+? Glaze | thin, cracks a little | thick, wet and sweet
+? Filled ones | filled when you order, or that hour | cold and hard in the middle
+= Raised | yeast dough, airy | first visit
+= Cake | batter, denser, crisp outside | with coffee
+= Old-fashioned | sour cream batter, craggy edges | you like it less sweet
+= Mochi | chewy rice-flour ring | you want something new | mochi,mochinut
+! Going at three in the afternoon. The fryer has been off since morning.
+! Judging a shop by the cereal-topped one. Try the plain glazed.
+
+@bagels ~bagel,bagels
+? Crust | shiny, thin, with small blisters | matte and soft like a roll
+? Chew | you have to pull | it squashes
+? The question | "everything's still warm, do you want it as is?" | toasted before you can answer
+= New York | dense, chewy, malty | first visit | new york,ny,brooklyn
+= Montreal | smaller, sweeter, wood oven, sesame or poppy | you find New York ones heavy | montreal
+= California-style | lighter, open crumb, sourdough | you eat it like bread
+= Bialy | not boiled, onion in the dent | you see one | bialy,bialys
+! Toasting a fresh one. It is an insult to nobody, but you lose the crust you came for.
+! Scooping it out. Order half.
+! Buying a dozen for the week. Slice and freeze what you will not eat today.
+
+@breakfast ~breakfast,pancake,egg,eggs,morning
+? Eggs | come as you asked | come as they come
+? Potatoes | browned on a flat-top | deep-fried cubes
+? Six-thirty | people in work boots | not open
+= Diner plate | eggs, potatoes, toast, coffee | weekday, before work | diner
+= Tacos | egg with chorizo, potato or bacon | you are in Texas, or driving | tacos,taqueria
+= Biscuits >biscuits-and-gravy | with gravy, chicken or jam | you are in the South | biscuit,biscuits
+= Congee, or jook >congee | rice porridge and fried dough | you want it savory and light
+! Going at 10 on a Sunday. The same kitchen at 8, or at 1, has no line.
+! Ordering an omelet as a test. Over-easy eggs tell you more.
+
+@brunch ~brunch
+? The egg | poached to order, whites set | rubbery, and it bounces
+? The menu | one page | four pages with a section for mimosas
+? The wait | a list you can join by phone | "about an hour," for the third time
+= Classic | Benedicts, hash, pancakes | visiting parents
+= Mexican | chilaquiles, huevos, cafe de olla | you want it cheaper and better | mexican
+= Dim sum >dim-sum | small plates, tea, a lot of people | there are six of you | dim sum
+= Middle Eastern | shakshuka, labneh, warm bread | half the table does not eat meat | mediterranean
+! Trying at 11 on Sunday with a party of six and no booking.
+! Bottomless anything, when what you came for is the food.
+! Forgetting that the same kitchen serves weekday breakfast, with no line.
+
+@coffee ~coffee,espresso,roasters,roastery,roasting,cafe,café
+? Beans | a roast date on the bag | a brand sign and no date
+? Milk | glossy, like wet paint | stiff foam you could stand a spoon in
+? The question | "for here?" and a real cup | paper by default
+= Cortado | espresso with the same amount of warm milk | judging a shop
+= Pour-over | one cup, brewed by hand | you have four minutes and drink it black | roasters,roastery,roasting
+= Cold brew | steeped overnight, smooth, strong | it is hot out | cold brew
+= Vietnamese, or cafe de olla | dark, sweet, dripped or simmered with cinnamon | you want dessert too | vietnamese,ca phe
+! Ordering the largest size. More milk, same coffee.
+! Camping at a two-top at noon. If you need four hours, buy twice.
+! Asking for it extra hot. Milk above about 160 degrees tastes burned.
+
+@pancakes ~pancake,pancakes,flapjack,flapjacks,-crepe,-creperie,-paris
+? Edges | crisp and lacy | soft and pale all round
+? Center | tender, a bit custardy | dry; needs the syrup
+? Syrup | maple, small, warm | corn syrup in a jug
+= Buttermilk | tangy, tall | first visit
+= Thin | Swedish or Dutch, with lingonberry or lemon | you do not want to nap afterward | swedish,dutch
+= Dutch baby | baked, puffed, eaten from the pan | you have 20 minutes | dutch
+= Souffle | Japanese, wobbling, an inch and a half high | you came for the photo | souffle,fluffy
+! A full stack. Two is plenty, three is a dare.
+! Butter after syrup. It slides off.
+
+@waffles ~waffle,waffles,-waffle house
+? Outside | crisp enough to hear | bends when you lift it
+? Holes | deep | shallow, like a toaster waffle
+? Arrival | straight from the iron | from a warmer
+= Belgian-style | thick, airy, deep pockets | first visit | belgian
+= Liege | dense, chewy, with sugar melted on the outside | you are walking | liege
+= Southern diner | thin, soft-centered, with pecans | it is 2 AM | waffle house
+= Hong Kong egg waffle | bubbles you pull apart | dessert | bubble waffle,egg waffle
+! Putting ice cream on it while it is hot, unless you eat fast.
+! Letting it sit under the fruit. Ask for fruit on the side.
+
+@biscuits-and-gravy ~biscuit,biscuits
+? Biscuit | tall, uneven, layers that pull apart | round, smooth and dry
+? Gravy | peppery, with sausage in it | white glue
+? Hours | they stop when they run out | any time
+= Sausage gravy | the standard | first visit
+= Red-eye | thin, from ham and coffee | you see country ham
+= Chocolate | sweet cocoa gravy, an Appalachian and Ozark thing | you are in Arkansas or east Tennessee
+= Tomato | cooked down with bacon fat | summer in the deep South
+! A full order. A half is one biscuit and enough.
+! Letting it cool. The gravy sets.
+
+@eggs-benedict ~benedict
+? Hollandaise | loose, lemony, just warm | thick, shiny, tastes of a packet
+? Eggs | yolk runs when you cut | solid
+? Muffin | toasted hard enough to hold up | wet
+= Classic | Canadian bacon | first visit
+= Florentine | spinach | no meat
+= Crab cake | instead of ham | you are near the Chesapeake
+= Smoked salmon | also called royale | you want it lighter
+! Ordering it at a place with a line out the door at noon. Hollandaise held for two hours is the most common bad plate at brunch.
+! Asking for the eggs hard. Order something else.
+
+@breakfast-burritos ~breakfast burrito,breakfast burritos
+? Eggs | soft, still a little wet | dry crumbs
+? Potatoes | crisp | steamed
+? Tortilla | griddled after it is rolled | cold outside
+= New Mexico | with roasted green chile, or smothered | you are in New Mexico | santa fe,new mexico,hatch
+= Southern California | bacon or chorizo, hash browns, cheese | you are driving to the beach
+= Colorado | smothered in pork green chile, with a fork | you are sitting down | denver
+= Breakfast taco | the smaller Texan answer | you want two kinds | breakfast tacos
+! Ketchup before you have tried the salsa.
+! Buying one at 11. The good ones were wrapped at 6 and are gone.
+
+@beignets ~beignet,beignets
+? Timing | they fry after you order | they are already in a bag
+? Inside | hollow and stretchy | bready
+? Sugar | a drift | a dusting
+= New Orleans | square, plain, three to an order | first visit | new orleans,cafe du monde
+= Filled | praline, chocolate or fruit | you have had the plain ones
+= Savory | crab or crawfish | lunch
+= French | rounder, from choux or yeast dough, often filled | you are in a French bakery
+! Breathing in on the first bite.
+! Getting them to go. They are leather in half an hour.
+
+@diner ~diner
+? The counter | people the staff know by name | empty stools, a hostess stand
+? Hash browns | dark crust, cooked on the flat-top | a frozen patty
+? The menu | long, but the specials are written by hand | long, laminated, with photographs
+= Breakfast | eggs, any time of day | first visit
+= Patty melt | burger, onions, rye, griddled | after ten at night
+= Blue plate | meatloaf, turkey, pot roast, two sides | Tuesday at noon
+= Pie | from a case that empties | if the crust looks uneven | pie
+! Ordering the fish or the pasta. Stay with what the flat-top makes.
+! Expecting every diner to be open all night. Many now close after lunch, so check the hours.
+
+@chilaquiles ~chilaquiles,chilaquil
+? Chips | half crisp, half soft | all soup, or all crunch
+? Salsa | cooked, sour, hot | from a jar
+? Top | crema, crumbled cheese, raw onion | melted yellow cheese
+= Verdes | green, tomatillo, sharp | first visit
+= Rojos | red, dried chile, deeper | with eggs
+= Divorciados | half of each | you cannot choose
+= Torta de chilaquiles | all of that, in a roll, a Mexico City breakfast | you are very hungry | torta
+! Taking them to go. The chips are mush by the time you sit down.
+! Adding chicken and eggs and steak. One of them.
+
+@shakshuka ~shakshuka
+? Sauce | thick, sweet, spiced, no water at the edge | thin tomato soup
+? Yolks | loose | gray at the rim
+? Bread | plenty, warm | one slice of toast
+= Red | tomato, pepper, cumin | first visit
+= Green | spinach, chard, herbs | you have had red
+= With merguez | lamb sausage | you want meat
+= Turkish menemen | the eggs are stirred in | you see it on a Turkish menu | turkish
+! Asking for it with egg whites.
+! Leaving sauce in the pan. That is what the bread is for.
+
+@chicken-and-waffles ~chicken and waffles,chicken & waffles,chicken n waffles,chicken 'n waffles,roscoe's
+? Chicken | bone-in, seasoned, crisp | tenders from a bag
+? Waffle | crisp enough to hold butter | soft from the steam of the chicken
+? Syrup | maple, or hot honey, in a cup | already poured
+= Soul-food | wings or thighs, butter, syrup | first visit | roscoe's,soul
+= Pennsylvania Dutch | stewed chicken and gravy over a waffle | you are in Lancaster County | dutch
+= Hot chicken | Nashville spice, sweet pickles | you want a fight | nashville,hot chicken
+= Brunch | boneless, with fruit | it is the only one on the menu
+! Pouring the syrup over the chicken. Dip, and keep the crust.
+! Ordering sides as well. The plate is already bread, butter and fried chicken.

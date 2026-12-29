@@ -1,0 +1,662 @@
+@ethiopian-food ~ethiopian,ethiopia,habesha,abyssinia,abyssinian,addis,eritrean,lalibela
+& Ethiopian, Eritrean, Habesha, Abyssinian
+? Injera | sour, spongy, gray-brown | pale and flat, like a crepe
+? Lentils | several kinds, all different | one
+? Coffee | roasted in front of you, if you ask ahead | from a pot
+= Vegetarian combination | six or seven stews on one bread | first visit, meat-eaters too
+= Doro wat | chicken and egg in a dark, slow onion sauce | you like heat
+= Tibs | beef or lamb, seared with onion and rosemary | you are cautious
+= Kitfo | minced raw beef with spiced butter | you like tartare
+! Asking for a fork first. Tear, pinch, eat; the bread is the plate.
+! One dish each. It arrives on one tray anyway.
+
+@filipino-food ~filipino,filipina,pinoy,manila,kusina,jollibee,max's
+& Filipino, Pinoy, a bakery, or a grocery with a steam table
+? Sourness | makes you squint | sweet everywhere
+? Steam table | emptying and refilled at noon | the same trays at four
+? Rice | assumed | optional
+= Sisig | chopped crisp pork, lime, chili, sizzling | with beer
+= Adobo | meat in soy, vinegar and garlic | first visit
+= Sinigang | sour tamarind soup | you are cold
+= Lechon | roast pig, skin like glass | weekends, by the pound | lechon
+! Judging it by spice. It is about sour, salty and sweet.
+! Missing breakfast. Garlic rice, egg and sausage is the best meal here.
+
+@cuban-food ~cuban,cuba,cubano,cubana,habana,havana
+& Cuban, Latin, or simply "cafeteria"
+? The press | used all day | a toaster
+? The window | people having coffee standing up | no window
+? Roast pork | smells of garlic and sour orange | gray slices
+= Cubano >cuban-sandwich | pressed ham and pork | lunch
+= Ropa vieja | shredded beef in peppers and tomato | first visit
+= Lechon asado | roast pork with garlic | you came for pork
+= Vaca frita | shredded beef, fried crisp with onion and lime | you have had ropa vieja
+! Expecting it to be hot. It is garlic and citrus, not chili.
+! Leaving without coffee and a pastelito.
+
+@turkish-food ~turkish,istanbul,anatolian,anatolia,turk,doner,ottoman
+& Turkish, Mediterranean, doner, kebab house
+? Bread | blown up like a pillow, from the oven to you | pita
+? Fire | charcoal in view | none
+? Tea | small glass, keeps coming | a bag in a mug
+= Adana | ground lamb, red pepper, on a wide skewer | first visit
+= Pide and lahmacun | boat-shaped and paper-thin flatbreads | lunch | pide,lahmacun
+= Breakfast | olives, cheese, eggs, honey, jam, for two | weekend mornings
+= Iskender | doner over bread, tomato, butter, yogurt | you are hungry | iskender,doner
+! Calling it Greek.
+! Ordering the mixed grill and no salad or yogurt.
+
+@lebanese-food ~lebanese,lebanon,beirut,cedars,cedar,byblos
+& Lebanese, Mediterranean, Middle Eastern
+? Tabbouleh | parsley with a little bulgur | bulgur with a little parsley
+? Garlic sauce | white, stiff, strong | absent
+? Bread | thin, hot, from a dome or an oven | thick, cold pita
+= Mezze | eight small plates | first visit, three people or more
+= Manakish | flatbread with thyme or cheese | breakfast | manakish,manoushe,manousheh
+= Shish taouk | lemon-garlic chicken | you want the safe one
+= Kibbeh | bulgur and lamb: fried, baked or raw | you want what the kitchen is proud of
+! Skipping the pickles.
+! Filling up before the grill comes. The hummus will still be there.
+
+@brazilian-food ~brazilian,brazil,brasil,brasileira,churrascaria,rodizio,fogo de chao
+& Brazilian, churrascaria, rodizio, steakhouse
+? The meat | salt, fire, a fat cap | marinade
+? The bakery case | cheese bread, warm | none
+? Saturday | black bean stew | the same menu
+= Rodizio | servers carve until you turn the card over | a celebration | churrascaria,rodizio,fogo de chao
+= Plate by weight | a buffet you pay for by the pound | lunch | kilo,grill
+= Feijoada | black beans, pork, orange, greens | Saturday
+= Bakery | cheese bread, chicken croquettes, coffee | morning | padaria,bakery
+! Taking the first six meats. Wait for picanha.
+! Building a salad at a place that charges for meat.
+
+@jamaican-food ~jamaican,jamaica,jerk,kingston,reggae,irie,golden krust
+& Jamaican, Caribbean, West Indian
+? Smoke | from a drum outside | from a bottle
+? Patties | orange, flaky, hot | soft, microwaved
+? What is left at 6 PM | not much | everything
+= Jerk chicken | smoked, allspice, chili | first visit | jerk
+= Oxtail | braised, sticky, butter beans | go early
+= Curry goat | on the bone | you like lamb
+= Ackee and saltfish | the national dish, for breakfast | Saturday morning
+! Asking for a small. There are two sizes and both are large.
+! Oxtail at closing time.
+
+@polish-food ~polish,polska,polski,polonia,warsaw,krakow,krakus,pierogi
+& Polish deli, European market, church hall
+? Sausage | in a smokehouse smell, by the link | in a package
+? Soup | sour rye or beet, made today | from a jar
+? Language | you hear it | you do not
+= Pierogi >pierogi | potato and cheese, or cabbage | first visit | pierogi
+= Zurek | sour rye soup, egg, sausage | it is cold
+= Schabowy | breaded pork cutlet, potatoes, cabbage | you want schnitzel
+= Paczki | jam-filled doughnuts | the week before Lent | paczki,bakery
+! Going for dinner. Many of the best are shops with four tables that close at six.
+! Leaving without something from the freezer.
+
+@german-food ~german,germany,bavarian,haus,hofbrau,bier,biergarten,schnitzel
+& German, Bavarian, beer hall
+? Schnitzel | wider than the plate, crust lifted off the meat | thick, crust stuck on
+? Mustard | more than one | yellow
+? Beer | in the right glass, with a proper head | bottles
+= Wiener schnitzel | thin, lemon, potatoes | first visit | schnitzel
+= Sausage plate | two kinds, sauerkraut, mustard | with beer | wurst,brat,sausage
+= Sauerbraten | sour-marinated beef, dark gravy, dumpling | Sunday
+= Kasespatzle | egg noodles, cheese, fried onion | no meat
+! Going only in October. The kitchen is calmer in February.
+! Gravy on the schnitzel, unless it is a Jagerschnitzel.
+
+@salvadoran-food ~salvadoran,salvadoreno,salvadorena,salvadoreño,salvadoreña,pupusa,pupusas,pupuseria,pupusería,cuscatlan,el salvador
+& Pupuseria, "Mexican and Salvadoran", Latin
+? Patting | you can hear it | silence
+? Slaw | sour, from a jar | dressed with mayonnaise
+? Horchata | tastes of seeds and spice, not only rice | powdered
+= Pupusa revuelta | pork, bean, cheese | first visit | pupusa,pupusas,pupuseria
+= Yuca con chicharron | fried cassava, pork, slaw | you want crunch
+= Panes con pollo | stewed chicken in a wet roll | you are very hungry
+= Sopa de res | beef and vegetable soup | weekend
+! Ordering tacos here.
+! Three pupusas on a first try. Two.
+
+@colombian-food ~colombian,colombia,colombiana,colombiano,bogota,medellin,antioquia,paisa
+& Colombian bakery, Latin, "restaurante paisa"
+? Soup of the day | there is one, with rice and avocado | there is not
+? Juice | from fruit you have not heard of | from concentrate
+? Bakery case | cheese breads, still warm | sealed
+= Bandeja paisa | beans, rice, pork belly, egg, plantain, more | you have not eaten today | paisa,antioquia
+= Ajiaco | chicken and three potatoes, cream, capers | first visit | bogota
+= Sancocho | big soup with yuca and corn | Sunday
+= Pandebono and coffee | cheese bread | breakfast | bakery,panaderia
+! Expecting chili heat. The hot sauce is on the side.
+! One bandeja each.
+
+@persian-food ~persian,iran,iranian,tehran,shiraz
+& Persian, Iranian, Mediterranean, kabob house
+? Rice | long, dry, saffron on top | clumped
+? Tahdig | they have it, they are proud of it | "what?"
+? Stews | dark green or brown, cooked for hours | a list with only kabobs
+= Koobideh | ground meat kabob, rice, tomato | first visit | kabob
+= Ghormeh sabzi | herbs, kidney beans, dried lime, lamb | you want what people eat at home
+= Fesenjan | walnut and pomegranate, chicken or duck | you like sweet and sour
+= Tahdig with stew on top | the crisp rice from the bottom | always, if there is any left
+! Three kabobs and no stew.
+! Butter, sumac and the raw egg yolk are for the rice. Use them.
+
+@afghan-food ~afghan,afghani,afghanistan,kabul,kabuli,khyber pass,ariana
+& Afghan, kabob house, Mediterranean, halal
+? Bread | long, ridged, from a clay oven | pita
+? Rice | brown from stock, with carrot and raisin | yellow
+? Dumplings | thin, hand-folded, yogurt and mint | thick
+= Kabuli pulao | lamb under spiced rice, carrots, raisins | first visit | kabul
+= Mantu | beef dumplings, yogurt, split peas | to share
+= Aushak | leek dumplings, meat sauce | you like mantu
+= Bolani | stuffed flatbread, fried | to start
+! Expecting it to taste like Indian or Persian food. It sits between, and is gentler than either.
+! Kabobs for everyone. One rice dish, one dumpling, one kabob.
+
+@malaysian-food ~malaysian,malaysia,penang,kuala lumpur,laksa,singapore
+& Malaysian, Singaporean, "Asian"
+? Roti | thrown and folded when you order | from a freezer
+? Shrimp paste | you can smell it | they apologize for it
+? Noodles | charred | soft
+= Nasi lemak | coconut rice, anchovies, egg, sambal | first visit | nasi lemak
+= Laksa | curry noodle soup, or the sour Penang one | it is cold | laksa
+= Char kway teow | flat noodles, shrimp, sausage, smoke | you like fried noodles
+= Hainanese chicken rice | poached chicken, rice cooked in its stock | someone does not eat spicy | hainan,hainanese,chicken rice
+! Asking for the sambal on the side and then not using it.
+! Rice and noodles each. Share.
+
+@west-african-food ~west african,senegalese,senegal,ghana,ghanaian,ivorian,teranga,dakar,accra,african
+& African, Senegalese, Ghanaian, Nigerian
+? The sign | names a country | "African cuisine"
+? Fufu | smooth, just made | lumpy
+? The wait | long, cooked for you | none
+= Jollof | red rice, tomato, smoke | first visit | jollof
+= Thieboudienne | Senegal: fish, broken rice, vegetables | lunch | senegalese,dakar,teranga
+= Peanut stew (maafe) | with lamb or chicken | you like satay
+= Suya | grilled beef, ground peanut and chili | late | suya
+! Chewing the fufu. Dip and swallow.
+! Being in a hurry.
+! Asking for it "not too spicy" after it arrives.
+
+@spanish-food ~spanish,spain,espana,españa,iberico,barcelona,madrid,tapas,paella
+& Spanish, tapas, or wrongly, Latin
+? Ham | cut by hand | in a fan, cold
+? Rice | thin layer, dark crust | yellow and deep
+? Wait for paella | they say 30 minutes | "right away"
+= Jamon and tomato bread | with sherry or cava | first
+= Tortilla | potato omelet, loose inside | first visit
+= Paella | saffron rice for two or more | you have the time | paella,valencia
+= Octopus, Galician style | paprika, oil, potato | you want seafood | galicia,gallego
+! Paella for one.
+! Dinner at six. The kitchen is better at eight.
+
+@sichuan-food ~sichuan,szechuan,chengdu,chongqing,chong qing,ma la,mala
+& Sichuan, Szechuan, Chengdu, hot pot
+? Tingle | numbs your lips | only burns
+? Oil | red, with sediment, fragrant | clear and orange
+? Dry-fried beans | blistered, no sauce | wet
+= Mapo tofu | soft tofu, chili bean paste, pork | first visit
+= Water-boiled fish | in a bowl of chilies, meant to be fished out | a group
+= Dan dan noodles | a small bowl to start | alone
+= Tea-smoked duck, or twice-cooked pork | not hot | someone who does not eat spicy
+! Everything red. Order two dishes with no chili.
+! Eating the whole dried chilies. Move them aside.
+! Drinking the oil.
+
+@taiwanese-food ~taiwanese,taiwan,taipei,formosa
+& Taiwanese, "Chinese", boba cafe
+? Beef noodle soup | cooked long, dark, pickled greens on top | plain
+? Fried chicken | big, thin, five-spice, basil | nuggets
+? Breakfast | they do it at weekends: soy milk, egg crepes | they do not
+= Beef noodle soup | shank, thick noodles | first visit | beef noodle
+= Braised pork rice | over rice, with egg | you want something small
+= Three-cup chicken | soy, sesame oil, rice wine, basil | dinner for a few
+= Popcorn chicken and boba | snacks | the afternoon | boba,tea
+! Coming at 11 AM for the breakfast. It is sold out by ten.
+! Skipping the pickles. They are free, and they belong in the soup.
+
+@cantonese-food ~cantonese,hong kong style,hong kong cafe,hk cafe,dim sum
+& Chinese, Hong Kong style, seafood restaurant, BBQ
+? Tanks | live fish and crab | decoration
+? Greens | bright, garlic, two minutes | dull
+? Windows | roast ducks | posters
+= Steamed fish | ginger, scallion, soy, whole | dinner for four | seafood
+= Roast meats >chinese-bbq | duck, pork, on rice | lunch alone | bbq
+= Beef chow fun | wide noodles, smoke | first visit
+= Clay pot rice | a crust at the bottom, sausage | winter | clay pot,claypot
+! Expecting big flavors. It is about freshness; sauces are quiet.
+! Asking for fish without asking the price. It is by weight.
+
+@nepali-food ~nepali,nepal,nepalese,himalayan,everest,kathmandu,sherpa,momo,gurkha
+& Nepali, Himalayan, "Indian and Nepali"
+? Momo | folded there | frozen
+? The second page | dal bhat, timur, dried meat | only Indian curries
+? Pickle | several, strong | one, red
+= Momo >momos | steamed dumplings, sesame-tomato dip | first visit | momo
+= Dal bhat | lentils, rice, greens, pickle, refilled | dinner | thakali
+= Thukpa | noodle soup | it is cold
+= Sekuwa | grilled spiced meat | with a drink | sekuwa
+! Ordering the tikka masala. It is there for people who did not read the other page.
+! Eating the momo with a knife.
+
+@pakistani-food ~pakistani,pakistan,lahore,lahori,karachi,karahi,nihari
+& Pakistani, "Indian-Pakistani", halal grill
+? Midnight | full | closed
+? Karahi | made in the pan you order it in, 30 minutes | scooped
+? Tandoor | flames | a warmer
+= Karahi | chicken or goat, tomato, ginger, green chili | two or more people | karahi
+= Nihari | beef shank, overnight, bone marrow | weekend morning | nihari
+= Seekh kebab | ground beef, coals | first visit | kabob,kebab
+= Haleem | lentils, wheat and meat, pounded smooth | winter, or Ramadan | haleem
+! Mild. Ask for less, not none.
+! Forks. Bread.
+
+@bangladeshi-food ~bangladeshi,bangladesh,bengali,dhaka,bangla
+& Bangladeshi, Bengali, "Indian"
+? Fish | four or five kinds, bones in | salmon tikka
+? Mustard oil | sharp in the nose | none
+? The steam table | busy with taxi drivers | quiet
+= Bhorta | mashed vegetables or fish, chili, mustard oil | with rice, first
+= Hilsa | rich, bony, prized | you are patient
+= Kacchi biryani | goat and rice cooked together | weekend | kacchi
+= Mishti doi | sweet baked yogurt | after
+! Rushing the fish. It has many fine bones.
+! Asking for naan. This is rice food.
+
+@sri-lankan-food ~sri lankan,sri lanka,ceylon,lanka,colombo
+& Sri Lankan, "Indian and Sri Lankan"
+? Coconut | fresh, grated, in the sambol | dried
+? Curry | black, from roasted spice | yellow, only
+? Kottu | you hear the blades | it arrives in silence
+= Hoppers | bowl-shaped rice pancakes, egg inside | first visit, evening
+= Rice and curry | five or six small curries | lunch
+= Kottu | chopped flatbread, egg, vegetables, gravy | late
+= Lamprais | rice and curries baked in banana leaf | you find it, usually at weekends
+! Saying "medium". Say you are new.
+! Hoppers at lunch. Most kitchens only make them at night or on set days.
+
+@burmese-food ~burmese,burma,myanmar,mandalay,yangon,rangoon
+& Burmese, Myanmar, "Asian"
+? Tea leaf salad | mixed in front of you, crunchy | already wet
+? Fish soup | thick, lemongrass, crisp things on top | thin
+? The menu | says Burma more than China or Thailand | the reverse
+= Tea leaf salad | fermented leaves, nuts, seeds, garlic | first visit
+= Mohinga | fish and rice noodle soup | breakfast or lunch
+= Coconut chicken noodles (ohn no khao swe) | milder | you like khao soi
+= Pork curry with pickled mango or bean | oily on purpose | with rice
+! Eating it as a green salad. It is a snack to share.
+! Missing the flatbread with curry.
+
+@cambodian-food ~cambodian,cambodia,khmer,phnom penh,angkor
+& Cambodian, Khmer, "Chinese, Thai and Khmer", doughnut shops run by Khmer families
+? Lemongrass paste | fresh, green | dried
+? Noodle soup | clear, garlic oil, many toppings | like pho
+? Fermented fish | on the menu, by name | "we took it off"
+= Kuy teav | pork and seafood rice noodle soup | breakfast, first visit
+= Amok | fish steamed in coconut curry | dinner | amok
+= Lok lak | seared beef, lime and pepper dip | you are cautious
+= Bai sach chrouk | grilled pork, broken rice, pickles | morning
+! Asking how it differs from Thai food. Order the soup and you will know.
+! Leaving out the lime-and-pepper dip.
+
+@laotian-food ~laos,laotian,vientiane,lao thai,thai lao,lao food,lao kitchen,lao cuisine
+& Lao, or "Thai", with a Lao page
+? Sticky rice | in a basket, eaten by hand | jasmine, on a plate
+? Papaya salad | dark, funky, with fermented fish | sweet with peanuts
+? Bitter | there, on purpose | none
+= Larb | chopped meat, lime, toasted rice, herbs | first visit
+= Lao papaya salad | say "Lao style" | you like strong flavors
+= Khao piak sen | thick rice noodles, chicken broth | you want comfort
+= Sausage | sour or herbal, grilled | with beer
+! Pouring curry on the sticky rice. Roll, dip, eat.
+! Asking for pad thai.
+
+@indonesian-food ~indonesian,indonesia,jakarta,padang,warung
+& Indonesian, Dutch-Indonesian, "Asian"
+? Rendang | dark, dry, oil separated | a wet curry
+? Chili paste | more than one, made there | a bottle
+? Weekend | a special, by message or on a board | none
+= Nasi padang | rice with many small dishes | first visit | padang
+= Rendang | beef cooked until the coconut turns to oil | always
+= Gado-gado | vegetables, tofu, peanut sauce | no meat
+= Soto ayam | turmeric chicken soup | you are unwell
+! Nasi goreng and nothing else. It is the fried rice.
+! Going without checking the hours. Many are small and close on odd days.
+
+@mongolian-food ~mongolian,mongolia,buuz
+& "Mongolian barbecue" is a Taiwanese invention; for the real thing look for Mongolian, or buuz
+? Dumplings | mutton, steamed, juicy | beef and broccoli
+? Milk tea | salty | no
+? Griddle, for the barbecue kind | huge, scraped clean between bowls | sticky
+= Buuz | steamed mutton dumplings | first visit | buuz
+= Khuushuur | the same, flat and fried | with beer
+= Tsuivan | hand-cut noodles with meat, steamed then fried | lunch
+= Barbecue bowl | pick, sauce, watch | children, a group | bbq,grill
+! Ten sauces in one bowl.
+! Expecting vegetables in the real one.
+
+@uzbek-food ~uzbek,uzbekistan,tashkent,samarkand,bukhara,plov,silk road
+& Uzbek, Bukharian (kosher), Central Asian, halal
+? Plov | from one big pot; when it is gone it is gone | reheated
+? Bread | round, stamped, shiny | sliced
+? Noodles | pulled there | spaghetti
+= Plov | rice, lamb, carrot, cumin | first visit, at lunch | plov
+= Lagman | pulled noodles, soup or fried | it is cold
+= Samsa | meat pies from the wall of a clay oven | to start
+= Shashlik | lamb, a piece of fat, a piece of meat | in a group
+! Coming for plov at eight at night.
+! One skewer. They are ordered by the piece; get two or three each.
+
+@georgian-food ~georgian,tbilisi,khachapuri,khinkali,batumi,caucasus
+& Georgian (the country), Russian, "Eastern European"
+? Cheese bread | blistered, egg still loose | cold in the middle
+? Dumplings | broth inside, twisted top | dry
+? Wine | from Georgia, some of it amber | none
+= Adjaruli khachapuri | bread boat, cheese, egg, butter | first visit, for two | khachapuri
+= Khinkali | soup dumplings you hold by the knot | five each | khinkali
+= Eggplant with walnut | cold rolls, pomegranate | to start
+= Mtsvadi | grilled pork or veal | after the bread
+! Eating the knot of the khinkali. It is a handle.
+! A khachapuri each.
+
+@russian-food ~russian,russia,moscow,matryoshka,pelmeni,traktir
+& Russian, Eastern European, Ukrainian, deli
+? Dumplings | small, uneven, sour cream | round and rubbery
+? Deli counter | smoked fish, ten salads | canned goods
+? Dill | on everything | parsley
+= Pelmeni | meat dumplings, butter, vinegar | first visit | pelmeni
+= Borscht | beet soup, sour cream, dark bread | it is cold
+= Herring under a fur coat | layered beets, potato, fish | you are brave, or grew up with it
+= Blini | with caviar, or jam | breakfast | blini
+! Treating the salads as sides. They are the first course.
+! Beef stroganoff as the test. The soup is.
+
+@ukrainian-food ~ukrainian,ukraine,kyiv,kiev,lviv,odesa,odessa,veselka
+& Ukrainian, Eastern European, church kitchen
+? Borscht | sweet, sour, thick with vegetables | beet water
+? Varenyky | pinched by hand | machine crimp
+? Garlic rolls | with the borscht | sliced bread
+= Borscht with garlic rolls | with cream | first visit
+= Varenyky | potato, cabbage or cherry | with fried onion
+= Holubtsi | cabbage rolls, tomato sauce | dinner
+= Deruny | potato pancakes | with mushrooms
+! Missing the church sales. Before Easter and Christmas many parishes sell varenyky by the dozen.
+! Calling borscht Russian here.
+
+@hungarian-food ~hungarian,hungary,budapest
+& Hungarian, "Central European", strudel shop
+? Paprika | sweet, deep red, in the fat | dusted on top
+? Goulash | a soup | a stew on egg noodles
+? Dumplings | small, uneven, dropped by hand | from a box
+= Chicken paprikash | cream, paprika, nokedli | first visit
+= Goulash | beef and potato soup | it is cold
+= Langos | fried bread, garlic, sour cream, cheese | outdoors | langos
+= Chimney cake | dough baked on a spit, sugar crust | walking | chimney
+! Ordering goulash and expecting gravy.
+! Leaving out the pickles. Everything else is rich.
+
+@portuguese-food ~portuguese,portugal,lisbon,lisboa,porto,nando's,churrasqueira
+& Portuguese, churrasqueira, bakery
+? Custard tarts | blistered nearly black, warm | pale, cold
+? Fish | whole, over coals, oil and salt | fillets in sauce
+? Salt cod | at least three ways | one
+= Grilled sardines | bread, peppers, olive oil | summer
+= Bacalhau a Bras | salt cod, egg, thin fried potatoes | first visit
+= Churrasco chicken | flat, charcoal, chili | to take home | churrasqueira,churrasco,piri piri
+= Pasteis de nata | with espresso | any time | bakery,padaria,natas
+! One main each at an old-school Portuguese dining room. They often feed two.
+! Skipping the bread. The oil is the sauce.
+
+@irish-food ~irish,ireland,dubliner,-pizza
+& Irish pub, tavern
+? Brown bread | made there, with butter | white rolls
+? Stout | poured, left, topped | in one go
+? Lunch | stew, sandwiches, quiet | wings and televisions
+= Fish and chips >fish-and-chips | the usual test | first visit
+= Shepherd's pie | lamb, mashed potato | it is raining
+= Full Irish | eggs, bacon, sausage, pudding, beans | weekend morning
+= Stew | lamb, potato, onion | a cold afternoon
+! Going on March 17 for the food.
+! Asking for corned beef as the national dish. It is an American one.
+
+@moroccan-food ~moroccan,morocco,marrakesh,marrakech,casablanca,tagine,fez
+& Moroccan, North African, Mediterranean
+? Tagine | sauce reduced to a glaze | soup
+? Couscous | steamed, light, Friday | from a box
+? Tea | mint, sweet, from a height | a bag
+= Chicken, lemon, olive | the classic tagine | first visit | tagine
+= Lamb with prunes | sweet, almonds | you like it rich
+= Pastilla | flaky pie, chicken, cinnamon, sugar | to share
+= Couscous | seven vegetables | Friday | couscous
+! Lifting the lid and eating at once. It is boiling.
+! Expecting harissa with everything. It is Tunisian; Moroccan food is gentler.
+
+@egyptian-food ~egyptian,egypt,cairo,nile,koshary,koshari
+& Egyptian, Middle Eastern, Mediterranean
+? Koshari | crisp onions on top, vinegar, chili on the side | soft
+? Falafel | green, flat, fava beans | round and brown
+? Bread | baladi, whole wheat, puffed | white pita
+= Koshari | rice, lentils, pasta, tomato, onion | first visit, very cheap to make and to eat | koshari,koshary
+= Ful | slow fava beans, oil, cumin | breakfast
+= Hawawshi | spiced meat baked in bread | lunch
+= Molokhia | green, garlicky, a little slippery | you want home cooking
+! Mixing koshari before tasting the sauces.
+! Judging molokhia by its texture alone.
+
+@israeli-food ~israeli,israel,tel aviv,sabich
+& Israeli, Mediterranean, kosher
+? Hummus | the main dish, warm | a dip
+? Small salads | cover the table before you order | extra
+? Pita | thick, soft, steaming | thin
+= Hummus plate | with chickpeas, mushrooms or lamb | first visit | hummus
+= Sabich | fried eggplant, egg, amba | lunch | sabich
+= Schnitzel in pita | thin chicken, salad, pickles | children
+= Mixed grill, Jerusalem style | chicken parts, onion, spice | late
+! Asking for bacon. Many are kosher and closed on Friday night and Saturday.
+! Filling the pita yourself before the tahini.
+
+@syrian-food ~syrian,syria,damascus,aleppo,sham,halab
+& Syrian, Middle Eastern, Mediterranean, sweets shop
+? Red pepper dip | walnut, pomegranate, a little heat | ketchup
+? Kibbeh | many shapes | one
+? Sweets | made behind the counter | imported tins
+= Muhammara and bread | red pepper, walnut, pomegranate | first visit, to start
+= Kibbeh | fried, grilled or in yogurt | first visit
+= Kebab with cherries, or with eggplant | Aleppo | you see it | aleppo,halab
+= Cheese pastry (halawet el jibn, knafeh) | rose water, cream | after | sweets,knafeh
+! Leaving without a box of sweets.
+! Chicken shawarma only.
+
+@armenian-food ~armenian,armenia,yerevan,ararat,khorovats,lahmajun
+& Armenian, Mediterranean, "Lebanese-Armenian", deli
+? Fire | grapevine or charcoal | gas
+? Flatbread with meat | thin, baked now | from a freezer
+? Cured beef | sliced to order, red pepper crust | sealed
+= Khorovats | grilled pork, lamb or chicken on the bone | a group | khorovats,bbq
+= Lahmajun | thin, meat, lemon, rolled up | first visit | lahmajun,lahmajoun
+= Manti | tiny baked dumplings, yogurt | you like crisp
+= Basturma and eggs | cured beef | breakfast | basturma
+! Calling lahmajun a pizza.
+! Ordering kebab for one. It comes for a table.
+
+@iraqi-food ~iraqi,iraq,baghdad,mesopotamia,mesopotamian,kurdish
+& Iraqi, Kurdish, Middle Eastern
+? Bread | diamond-shaped, crisp, hollow | pita
+? Rice | with vermicelli, almonds, raisins | plain
+? Fish | carp, split, by the fire | none
+= Quzi | slow lamb on rice | first visit, for two
+= Dolma | onions, grape leaves, peppers, all stuffed, one pot | you want home cooking
+= Kebab and samoon | ground lamb, sumac, onion | lunch | kebab,kabab,kabob
+= Masgouf | river fish, opened flat, wood smoke | you called ahead
+! Going without calling, if you want the fish. It takes an hour or more.
+! Skipping the dried-lime tea.
+
+@yemeni-food ~yemeni,yemen,sana'a,sanaa,mandi,hadramout,hadhramout
+& Yemeni, Arabian, mandi house, coffee house
+? Bread | as wide as the table, blistered | pita
+? Stew | boiling in stone | still
+? Lamb | falls apart, smoke in the rice | dry
+= Mandi | rice and lamb from a pit | first visit, a group | mandi
+= Saltah or fahsa | bubbling stew, whipped fenugreek | lunch, eaten with bread
+= Honey bread | layers, black seed | after
+= Coffee | light roast, ginger, or with milk and cardamom | late evening | coffee,qahwah,qamaria
+! Individual orders of mandi. Ask for a half or a whole for the table.
+! Waiting for the stew to cool. It is eaten hot, quickly, with bread.
+
+@somali-food ~somali,somalia,mogadishu
+& Somali, East African, halal
+? Rice | cinnamon, cardamom, three colors | plain
+? Goat | off the bone | tough
+? Banana | on the plate, no explanation | missing
+= Goat and rice | roast or stewed | first visit
+= Suqaar | small cubes of beef, peppers | quick
+= Canjeero | sour pancake, with tea or stew | breakfast
+= Sambusa | fried triangles, beef or fish | to start
+! Leaving the banana for the end. Eat it with the rice.
+! Declining the soup that comes first.
+
+@haitian-food ~haitian,haiti,kreyol,port-au-prince,lakay
+& Haitian, Creole, Caribbean
+? Pork | sour orange, crisp, moist | dry
+? Slaw | will make you cough | sweet
+? Black rice | mushrooms, dark, earthy | brown from soy
+= Griot | fried pork shoulder | first visit
+= Tassot | the same idea, goat or beef | you want chewier
+= Legume | eggplant and vegetables, mashed, with beef | over rice
+= Soup joumou | squash soup, New Year's Day and Sundays | it is Sunday
+! Taking all the pikliz at once.
+! Missing the pumpkin soup on January 1. It marks independence.
+
+@puerto-rican-food ~puerto rican,puerto rico,boricua,borinquen,lechonera,mofongo,san juan
+& Puerto Rican, lechonera, Latin, Spanish
+? Mofongo | pounded now, garlic, crackling | dry ball
+? Pork | skin like glass, cut with a machete | pulled, no skin
+? Fritters | in a lit case, turned over fast | cold
+= Mofongo | fried plantain, garlic, broth | first visit | mofongo
+= Pernil | roast shoulder, pigeon-pea rice | weekend | lechonera,lechon,pernil
+= Alcapurrias and bacalaitos | fritters | standing up | cuchifritos,frituras
+= Tripleta | three-meat sandwich, fried potato sticks | late | tripleta
+! Mofongo dry. Ask for broth.
+! Pernil without the skin. Ask for cuerito.
+
+@dominican-food ~dominican,dominicana,dominicano,quisqueya,santo domingo,cibao
+& Dominican, Latin, Spanish, "comida criolla"
+? Lunch | rice, beans, meat, salad, on one plate | separate prices
+? Plantain mash | smooth, pink pickled onion | gray
+? Fried cheese | squeaks | melts
+= La bandera | rice, beans, stewed chicken | first visit, noon
+= Mangu | mashed plantain, salami, cheese, egg | breakfast
+= Chicharron de pollo | small pieces, lime, crisp | to share
+= Sancocho | seven-meat soup, on special days | Sunday, or a rainy day
+! Coming for lunch at three.
+! Skipping the milk-and-orange drink, morir sonando.
+
+@venezuelan-food ~venezuelan,venezuela,venezolano,venezolana,caracas,arepa,arepas,maracaibo
+& Venezuelan, arepa bar, Latin
+? Arepas | crisp, split, stuffed in front of you | reheated
+? Cheese | soft, white, salty, several kinds | mozzarella
+? Green sauce | avocado, vinegar, herbs | none
+= Arepa reina pepiada | chicken and avocado | first visit | arepa,arepas
+= Pabellon | shredded beef, black beans, rice, plantain | dinner
+= Cachapa | sweet corn pancake, white cheese | breakfast | cachapa,cachapas
+= Tequenos | fried cheese sticks | to share | tequenos,teque
+! Looking for it only under Venezuelan. Many are listed as Latin American.
+! One arepa and a main. The arepa is the main.
+
+@argentinian-food ~argentine,argentinian,argentina,argentino,parrilla argentina,buenos aires
+& Argentine, parrilla, steakhouse
+? Fire | wood or charcoal, meat at the side, slow | gas flames
+? Cuts | short rib across the bone, flap, sweetbreads | filet, New York, ribeye
+? Chimichurri | oil, vinegar, dry herbs, sharp | green puree
+= Mixed grill | for two | first visit | parrilla,grill
+= Entrana | skirt, salt | you want one cut
+= Empanadas | baked, hand-cut beef | to start | empanada,empanadas
+= Milanesa napolitana | cutlet, ham, tomato, cheese | with children | milanesa
+! Rare, for short ribs. Medium is how the fat melts.
+! Dinner before eight. The fire takes a while.
+
+@ecuadorian-food ~ecuadorian,ecuador,ecuatoriano,ecuatoriana,quito,guayaquil
+& Ecuadorian, Latin, seafood
+? Ceviche | loose, orange, with popcorn and plantain chips | dry
+? Fish soup | tuna, yuca, pickled onion | none
+? Weekend | roast pig | weekday menu
+= Encebollado | tuna and yuca soup | the morning after; first visit
+= Shrimp ceviche | in tomato and orange juice | lunch
+= Hornado | roast pork, potato cakes | Sunday
+= Bolon | plantain ball with cheese or pork | breakfast
+! Expecting Peruvian ceviche.
+! Popcorn as a snack. It goes in the bowl.
+
+@guatemalan-food ~guatemalan,guatemala,guatemalteco,guatemalteca,chapin,chapina,quetzal,antigua,pollo campero
+& Guatemalan, "Mexican", bakery, Pollo Campero
+? Sauce | toasted seeds, brown-red, thick | tomato
+? Tortillas | small, thick, patted | thin
+? Black beans | smooth, fried, from a tube shape | refried pinto
+= Pepian | chicken in roasted-seed sauce | first visit
+= Chuchitos | small firm tamales | a snack
+= Breakfast plate | eggs, beans, plantain, cream, cheese | morning
+= Hilachas | shredded beef, tomato, potato | dinner
+! Asking for tacos.
+! Walking past the bakery shelf.
+
+@honduran-food ~honduran,honduras,hondureno,hondurena,hondureño,hondureña,baleada,baleadas,catracho,catracha,catrachos
+& Honduran, "Mexican and Honduran", Latin
+? Flour tortillas | thick, soft, made as you order | from a bag
+? Beans | smooth, red | whole, from a can
+? Fried fish | whole, plantain slices, pickled cabbage | fillet
+= Baleada | folded tortilla, beans, cream, cheese | first visit | baleada,baleadas
+= Pollo con tajadas | fried chicken on green plantain, cabbage, sauce | lunch
+= Conch soup | coconut milk | you see it at the weekend
+= Plato tipico | beef, beans, plantain, sausage | you are hungry
+! Baleada "with everything" first. The plain one is the test.
+! Expecting it to be corn. It is flour.
+
+@oaxacan-food ~oaxaca,oaxaquena,oaxaqueno,oaxaqueño,oaxaqueña,tlayuda,tlayudas,guelaguetza
+& Oaxacan, "Mexican", a tamale stand, a bakery
+? Mole | more than one, by name | "mole"
+? Tlayuda | crisp, folded or open, smoky | a soft quesadilla
+? Chocolate | in water or milk, frothed | none
+= Mole negro | black, thirty-odd ingredients, chicken | first visit | mole
+= Tlayuda | big tortilla, bean paste, cheese, meat | to share | tlayuda,tlayudas
+= Memelas | thick, lard, beans, cheese | breakfast
+= Tamal in banana leaf | mole inside | take-home
+! Grasshoppers as a dare. They are a salty snack; put them on guacamole.
+! Mezcal as a shot. Sip.
+
+@tibetan-food ~tibetan,tibet,lhasa
+& Tibetan, Himalayan, "Nepali and Tibetan"
+? Dumplings | beef, juicy, thick skin | vegetable, frozen
+? Noodles | torn by hand into the soup | dried
+? Chili | roasted, in a small jar | sriracha
+= Beef momo | steamed | first visit | momo
+= Thenthuk | hand-torn noodle soup | it is cold
+= Laphing | slippery cold starch noodles, chili, vinegar | a snack | laphing
+= Shabaley | fried meat bread | lunch
+! Butter tea expecting tea. It is closer to soup.
+! Ordering the Indian page.
+
+@trinidadian-food ~trinidadian,trinidad,trini,tobago,roti shop,west indian
+& Trinidadian, West Indian, Guyanese, roti shop
+? Doubles | soft, folded in paper, gone by noon | made to look at
+? Roti | the size of a pillow | a wrap
+? Pepper | "slight, medium, plenty?" | a bottle
+= Doubles | curried chickpeas between two fried breads | first visit, before eleven | doubles
+= Goat roti | dhalpuri skin | lunch | roti
+= Bake and shark (or fish) | fried bread, fried fish, ten sauces | weekend
+= Pelau | browned rice, pigeon peas, chicken | home cooking
+! One double.
+! "Plenty" pepper.
+! Going in the afternoon.
+
+@nigerian-food ~nigerian,nigeria,lagos,naija,suya,abuja,buka
+& Nigerian, African, "Afro-Caribbean"
+? Jollof | smoky, separate grains, red | wet
+? Suya | sold at night, ground peanut spice, onion, tomato | sweet
+? Soup and swallow | the menu is built around them | jollof only
+= Jollof rice | with fried plantain, chicken or goat | first visit | jollof
+= Egusi and pounded yam | melon seed, greens, meat | with your right hand
+= Suya | beef skewers | late | suya
+= Pepper soup | goat or fish, very hot | you have a cold
+! Asking for a fork with the pounded yam. You can have one, but wash your hands and try.
+! Water for the pepper. Rice.

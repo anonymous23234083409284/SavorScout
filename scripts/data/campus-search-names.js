@@ -11,7 +11,8 @@
 module.exports = {
   /* Dec 9: full names too long for a title with its count, so these pages fell back to "Food Near <name>".
      Each is the name the school uses for itself. */
-  "university-of-colorado-denver-anschutz-medical-campus": { title: "CU Denver", short: "CU Denver" },
+  /* Dec 28: the survey's one record covers two campuses, and its point is the medical one in Aurora. CU Denver is downtown. */
+  "university-of-colorado-denver-anschutz-medical-campus": { name: "University of Colorado Anschutz Medical Campus", title: "CU Anschutz Medical Campus", short: "CU Anschutz" },
   "embry-riddle-aeronautical-university-daytona-beach": { title: "Embry-Riddle Daytona Beach", short: "Embry-Riddle" },
   "city-colleges-of-chicago-harold-washington-college": { title: "Harold Washington College", short: "Harold Washington" },
   "george-c-wallace-state-community-college-hanceville": { title: "Wallace State Community College", short: "Wallace State" },

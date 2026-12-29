@@ -1,9 +1,9 @@
-/* /embed/ — the SavorScout map that anyone can put on their own site.
+/* /embed/ — the Savor Scout map that anyone can put on their own site.
  *
  * WHY IT EXISTS
  * A student paper, a campus club, a hotel near a stadium or a conference page
  * all want "where to eat nearby" on their own page. The map gives them that
- * in one paste, and the snippet carries a plain "Map by SavorScout" line
+ * in one paste, and the snippet carries a plain "Map by Savor Scout" line
  * outside the frame, linking to the place's page. A site owner may delete the
  * line; it is a credit, not a condition.
  *
@@ -26,26 +26,29 @@ const { CAMPUSES } = require("./lib/campuses");
 const WHO = "make-embed";
 const DATA = path.join(__dirname, "data");
 const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
-const SCENE = read("food-scene.json").pages;
-const DS = read("dataset.json").pages;
-const CAMPUS_DIR = read("campus-places.json").pages;
-const NEAR = read("near-places.json").pages;
-const CITY_DIR = read("city-places.json").pages;
+const CITY = read("city-stats.json").cities;
+const { AROUND, aroundFor } = require("./lib/around");
 const VENUES = read("near-points.json");
 const CITIES = read("us-cities.json");
 
-const KIND = {};
-for (const m of fs.readFileSync(path.join(__dirname, "make-near-pages.js"), "utf8")
-  .matchAll(/^ {2}(\w+): \{ hub: "([^"]+)", crumb: "[^"]*", one: "[^"]*", label: "([^"]+)"/gm)) {
-  KIND[m[1]] = m[3];
-}
+/* What a venue is called under its name: "Stadium", "Airport". */
+const { KINDS } = require("./lib/kinds");
+const KIND = Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, v.label]));
 
 const shell = shellOrDie(WHO);
 const OUT = path.join(BUILD, "embed");
 for (const k of ["campus", "near", "eat"]) fs.mkdirSync(path.join(OUT, "d", k), { recursive: true });
 fs.copyFileSync(path.join(__dirname, "embed", "frame.html"), path.join(OUT, "frame.html"));
 
-const rowsOf = (dir) => (dir ? dir.rows.map((r) => [r[0], r[1], r[2], r[6], r[7], r[8]]) : []);
+/* The places the page itself lists, fewest minutes on foot first: [name, kind, street, lat, lng, miles, minutes on foot]. A mile around,
+   or three where a mile holds next to nothing. The minutes follow streets and paths; -1 is no way through on foot. */
+function around(key) {
+  const A = aroundFor(key);
+  if (!A) return null;
+  const within = (r) => A.list.filter((p) => p.mi <= r).sort((a, b) => a.mi - b.mi), r = within(1).length >= 5 ? 1 : 3, first = within(99)[0];
+  const foot = (p) => (p.w === null ? 999 : p.w), shown = within(r).slice(0, 60).sort((a, b) => foot(a) - foot(b) || a.mi - b.mi);
+  return { w: A.w[1], r, c: A.m[r === 1 ? 1 : 2], near: first ? Math.round(first.mi * 100) / 100 : -1, p: shown.map((p) => [p.n, p.c || "", p.st, p.lat, p.lng, Math.round(p.mi * 100) / 100, p.w === null ? -1 : p.w]) };
+}
 const index = [];
 /* Index row: [kind, slug, name, where, weight, other names]. Weight puts the
    place most people mean first: "texas a&m" is College Station. */
@@ -58,30 +61,27 @@ function put(kind, slug, rec, label, weight, aka) {
 }
 
 for (const c of CAMPUSES) {
-  const dir = CAMPUS_DIR[c.s];
-  const d = DS.campus[c.s];
-  if (!d) continue;
+  const a = around(`campus/${c.s}`);
+  if (!a) continue;
   put("campus", c.s, {
     n: c.n, s: `${c.c}, ${c.r}`, u: `/campus/${c.s}`, lat: c.lat, lng: c.lng,
-    w: d.h, r: dir ? dir.r : 1, c: dir ? dir.n : d.m, near: d.near, p: rowsOf(dir),
-  }, `${c.c}, ${c.r}`, c.sz || 1, [c.a, ...(c.al || [])].filter(Boolean).join(" "));
+    w: a.w, r: a.r, c: a.c, near: a.near, p: a.p,
+  }, `${c.c}, ${c.r}`, c.sz || 1, [c.a, c.ipeds, ...(c.al || [])].filter(Boolean).join(" "));
 }
 for (const v of VENUES) {
-  const pg = NEAR[v.s];
-  const d = DS.venue[v.s];
-  if (!pg || !d) continue;
+  const a = around(`near/${v.s}`);
+  if (!a) continue;
   put("near", v.s, {
     n: v.n, s: `${KIND[v.k] || "Venue"} · ${v.c}, ${v.r}`, u: `/near/${v.s}`, lat: v.lat, lng: v.lng,
-    w: d.h, r: pg.dir.r, c: pg.dir.n, near: d.near, p: rowsOf(pg.dir),
+    w: a.w, r: a.r, c: a.c, near: a.near, p: a.p,
   }, `${KIND[v.k] || "Venue"} · ${v.c}, ${v.r}`, 3, [...(v.short || []), v.code, v.teams].filter(Boolean).join(" "));
 }
 for (const c of CITIES) {
-  const dir = CITY_DIR[c.s];
-  const sc = SCENE[`eat/${c.s}`];
-  if (!dir || !sc) continue;
+  const a = around(`eat/${c.s}`), C = CITY[c.s];
+  if (!a || !C) continue;
   put("eat", c.s, {
     n: `Downtown ${c.c}`, s: `City center · ${c.c}, ${c.r}`, u: `/eat/${c.s}`, lat: c.lat, lng: c.lng,
-    w: sc.w, r: dir.r, c: dir.n, near: dir.rows.length ? dir.rows[0][8] : -1, p: rowsOf(dir),
+    w: a.w, r: a.r, c: C.n, all: 1, near: a.near, p: a.p,
   }, `City center · ${c.c}, ${c.r}`, c.p > 1e6 ? 6 : c.p > 3e5 ? 4 : 2, c.c);
 }
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
@@ -214,7 +214,7 @@ const body = `      ${crumbHtml(trail)}
           prev.style.width = pw.value ? pw.value + "px" : "100%";
           code.value = '<iframe src="' + src + '" title="Places to eat near ' + esc(cur.name) + '" width="100%" height="' + hh.value +
             '" style="border:0;border-radius:16px;max-width:900px" loading="lazy"></iframe>\\n' +
-            '<p style="margin:6px 0 0;font-size:13px">Map by <a href="' + ORIGIN + cur.page + '">SavorScout</a></p>';
+            '<p style="margin:6px 0 0;font-size:13px">Map by <a href="' + ORIGIN + cur.page + '" rel="nofollow">Savor Scout</a></p>';
         }
         document.getElementById("emb-copy").addEventListener("click", function () {
           var ok = document.getElementById("emb-ok");
@@ -237,15 +237,15 @@ const body = `      ${crumbHtml(trail)}
       </ul>
 
       <h2>What's on the map</h2>
-      <p>The 50 closest places to eat, with the walk to each, grouped into coffee and sweets, quick bites, world food, and American and grill spots, which readers can filter. Tap a place to open it in Google Maps. The rings mark a 5-, 10- and 20-minute walk. The places come from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> open data, the same counts as our <a href="/data/">open dataset</a>, and the map updates when we refresh the data.</p>
-      <p>The map loads only from savorscout.net: no ads, no cookies, no tracking scripts, nothing from other companies. The code includes a short credit line under the map, linking to the place's page on SavorScout. It's appreciated, not required.</p>
+      <p>Up to 60 of the closest places to eat, with the minutes on foot to each along real streets, grouped into coffee and sweets, quick bites, world food, and American and grill spots, which readers can filter. Tap a place to open it in Google Maps. The rings are miles in a straight line. Only places <a href="/about/data">something shows to be open</a> are on it, the same ones our pages list, and the map updates when we refresh the data. Places are from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a>, streets &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.</p>
+      <p>The map loads only from savorscout.net: no ads, no cookies, no tracking scripts, nothing from other companies. The code includes a short credit line under the map, linking to the place's page on Savor Scout. It's appreciated, not required.</p>
 
       <h2>Questions</h2>
       <div class="faq">
         <h3>Is it free?</h3>
         <p>Yes, for any site, personal or commercial. There's no key and no limit.</p>
         <h3>My place isn't listed. Can I add it?</h3>
-        <p>The map covers every US college campus on SavorScout, ${VENUES.length.toLocaleString("en-US")} venues and the 1,000 largest cities. Where the numbers come from: <a href="/about/data">our sources</a>.</p>
+        <p>The map covers every US college campus on Savor Scout, ${index.filter((r) => r[0] === "near").length.toLocaleString("en-US")} venues and ${index.filter((r) => r[0] === "eat").length.toLocaleString("en-US")} cities. A place we could not confirm is open is left off. Where the numbers come from: <a href="/about/data">our sources</a>.</p>
         <h3>Can I change the colors?</h3>
         <p>Add <code>&amp;accent=</code> and a hex color to the map link (for example <code>?accent=00539b</code> for your school blue), <code>?theme=light</code> or <code>?theme=dark</code> to fix the theme, or <code>?bg=transparent</code> to let your page show through.</p>
       </div>
@@ -258,14 +258,14 @@ const ld = JSON.stringify({
   "@graph": [
     {
       "@type": "WebApplication",
-      name: "SavorScout embeddable food map",
+      name: "Savor Scout embeddable food map",
       url,
       description: desc,
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Any",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      publisher: { "@type": "Organization", name: "SavorScout", url: `${ORIGIN}/` },
+      publisher: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
     },
     breadcrumb(trail),
   ],

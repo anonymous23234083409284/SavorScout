@@ -131,6 +131,307 @@
       }
     },
     {
+      "src": "^/campus/northeastern-university-professional-programs$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/northeastern-university"
+      }
+    },
+    {
+      "src": "^/campus/embry-riddle-aeronautical-university-worldwide$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/embry-riddle-aeronautical-university-daytona-beach"
+      }
+    },
+    {
+      "src": "^/campus/northcentral-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/national-university"
+      }
+    },
+    {
+      "src": "^/campus/indiana-wesleyan-university-national-and-global$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/indiana-wesleyan-university-marion"
+      }
+    },
+    {
+      "src": "^/campus/purdue-university-global$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/purdue-university-main-campus"
+      }
+    },
+    {
+      "src": "^/campus/central-ohio-technical-college$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ohio-state-university-newark-campus"
+      }
+    },
+    {
+      "src": "^/campus/zane-state-college$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ohio-university-zanesville-campus"
+      }
+    },
+    {
+      "src": "^/campus/university-of-the-people$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/pasadena-ca"
+      }
+    },
+    {
+      "src": "^/campus/western-governors-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/salt-lake-city-ut"
+      }
+    },
+    {
+      "src": "^/campus/excelsior-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/albany-ny"
+      }
+    },
+    {
+      "src": "^/campus/thomas-edison-state-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/trenton-nj"
+      }
+    },
+    {
+      "src": "^/campus/university-of-massachusetts-global$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/irvine-ca"
+      }
+    },
+    {
+      "src": "^/campus/colorado-state-university-global$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/co"
+      }
+    },
+    {
+      "src": "^/campus/empire-state-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ny"
+      }
+    },
+    {
+      "src": "^/campus/northeastern-university-professional-programs/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/northeastern-university"
+      }
+    },
+    {
+      "src": "^/campus/embry-riddle-aeronautical-university-worldwide/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/embry-riddle-aeronautical-university-daytona-beach"
+      }
+    },
+    {
+      "src": "^/campus/northcentral-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/national-university"
+      }
+    },
+    {
+      "src": "^/campus/indiana-wesleyan-university-national-and-global/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/indiana-wesleyan-university-marion"
+      }
+    },
+    {
+      "src": "^/campus/purdue-university-global/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/purdue-university-main-campus"
+      }
+    },
+    {
+      "src": "^/campus/central-ohio-technical-college/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ohio-state-university-newark-campus"
+      }
+    },
+    {
+      "src": "^/campus/zane-state-college/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ohio-university-zanesville-campus"
+      }
+    },
+    {
+      "src": "^/campus/university-of-the-people/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/pasadena-ca"
+      }
+    },
+    {
+      "src": "^/campus/western-governors-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/salt-lake-city-ut"
+      }
+    },
+    {
+      "src": "^/campus/excelsior-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/albany-ny"
+      }
+    },
+    {
+      "src": "^/campus/thomas-edison-state-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/trenton-nj"
+      }
+    },
+    {
+      "src": "^/campus/university-of-massachusetts-global/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/irvine-ca"
+      }
+    },
+    {
+      "src": "^/campus/colorado-state-university-global/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/co"
+      }
+    },
+    {
+      "src": "^/campus/empire-state-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/ny"
+      }
+    },
+    {
+      "src": "^/near/fox-run-mall$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/psm-airport"
+      }
+    },
+    {
+      "src": "^/near/beech-ridge-motor-speedway$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/the-maine-mall"
+      }
+    },
+    {
+      "src": "^/near/gulf-world-marine-park$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/panama-city-fl"
+      }
+    },
+    {
+      "src": "^/near/wild-waves-theme-and-water-park$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/federal-way-wa"
+      }
+    },
+    {
+      "src": "^/near/lloyd-center$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/oregon-convention-center"
+      }
+    },
+    {
+      "src": "^/near/hawthorne-race-course$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/cicero-il"
+      }
+    },
+    {
+      "src": "^/near/ruidoso-downs-race-track$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/inn-of-the-mountain-gods"
+      }
+    },
+    {
+      "src": "^/near/butterfly-house-and-marine-cove$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/great-plains-zoo"
+      }
+    },
+    {
+      "src": "^/near/mount-roberts-tramway$",
+      "status": 308,
+      "headers": {
+        "Location": "/near/alaska-state-capitol"
+      }
+    },
+    {
+      "src": "^/campus/siena-heights-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/mi"
+      }
+    },
+    {
+      "src": "^/campus/siena-heights-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/mi"
+      }
+    },
+    {
+      "src": "^/campus/limestone-university$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/sc"
+      }
+    },
+    {
+      "src": "^/campus/limestone-university/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/sc"
+      }
+    },
+    {
+      "src": "^/campus/eastern-gateway-community-college$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/oh"
+      }
+    },
+    {
+      "src": "^/campus/eastern-gateway-community-college/[^/]+$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/oh"
+      }
+    },
+    {
       "src": "^/campus/bradley-university/fried-chicken$",
       "status": 308,
       "headers": {
@@ -240,6 +541,167 @@
       "status": 308,
       "headers": {
         "Location": "/$1"
+      }
+    },
+    {
+      "src": "^/eat/coconut-creek-fl$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/margate-fl"
+      }
+    },
+    {
+      "src": "^/eat/rancho-palos-verdes-ca$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/torrance-ca"
+      }
+    },
+    {
+      "src": "^/eat/lawrence-in$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/indianapolis-in"
+      }
+    },
+    {
+      "src": "^/eat/carpentersville-il$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/elgin-il"
+      }
+    },
+    {
+      "src": "^/eat/sayreville-nj$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/new-brunswick-nj"
+      }
+    },
+    {
+      "src": "^/eat/missouri-city-tx$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/sugar-land-tx"
+      }
+    },
+    {
+      "src": "^/eat/lancaster-tx$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/desoto-tx"
+      }
+    },
+    {
+      "src": "^/eat/deltona-fl$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/sanford-fl"
+      }
+    },
+    {
+      "src": "^/eat/roy-ut$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/ogden-ut"
+      }
+    },
+    {
+      "src": "^/eat/riverton-ut$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/south-jordan-ut"
+      }
+    },
+    {
+      "src": "^/eat/la-quinta-ca$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/palm-desert-ca"
+      }
+    },
+    {
+      "src": "^/eat/shelton-ct$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/milford-ct"
+      }
+    },
+    {
+      "src": "^/eat/lakeville-mn$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/apple-valley-mn"
+      }
+    },
+    {
+      "src": "^/eat/oakley-ca$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/brentwood-ca"
+      }
+    },
+    {
+      "src": "^/eat/phenix-city-al$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/columbus-ga"
+      }
+    },
+    {
+      "src": "^/eat/sammamish-wa$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/redmond-wa"
+      }
+    },
+    {
+      "src": "^/eat/prescott-valley-az$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/prescott-az"
+      }
+    },
+    {
+      "src": "^/eat/hanover-park-il$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/schaumburg-il"
+      }
+    },
+    {
+      "src": "^/eat/diamond-bar-ca$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/pomona-ca"
+      }
+    },
+    {
+      "src": "^/eat/calexico-ca$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/el-centro-ca"
+      }
+    },
+    {
+      "src": "^/eat/lorain-oh$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/elyria-oh"
+      }
+    },
+    {
+      "src": "^/eat/jeffersonville-in$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/louisville-ky"
+      }
+    },
+    {
+      "src": "^/eat/new-berlin-wi$",
+      "status": 308,
+      "headers": {
+        "Location": "/eat/west-allis-wi"
       }
     },
     {
@@ -429,6 +891,13 @@
       "src": "^/near/([^/]+)$",
       "dest": "/near/$1.html",
       "check": true
+    },
+    {
+      "src": "^/campus/([^/]+)/([^/]+)$",
+      "status": 308,
+      "headers": {
+        "Location": "/campus/$1"
+      }
     },
     {
       "src": "^/.*$",

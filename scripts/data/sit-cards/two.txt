@@ -1,0 +1,119 @@
+@first-date
+pick: Stuck on the choice? | Pick one good place for two
+h?: What do you want the place to do?
+? Give you an easy exit | A bar with small plates. One drink can turn into dinner, or not. | tapas izakaya
+? Give your hands something to do | Dumplings, tacos, a pizza in the middle. | dumplings neapolitan-pizza
+? Let you hear each other | Book for half past six. The same room is much louder at eight. |
+? Not look like a statement about money | Good food at a counter, then stay at the table. | ramen tacos
+h=: Four rooms that make it easier
+= Tapas or wine bar >tapas | Lively, but you can talk early | Bar seats without a booking | Shared plates, one bill, halves easily | Three plates, then decide
+= Neapolitan pizza >neapolitan-pizza | Warm and busy | Book, or eat before seven | Two pizzas, one bill | One margherita, one with something on it
+= Izakaya >izakaya | Lively | Two at the counter is the good seat | One running tab | Skewers, pickles, one fried thing
+= Neighborhood Italian >italian-food | Moderate | Book for a Friday or Saturday | One check | Short pasta; long pasta splashes
+time: Fri 22:00 | If it goes well: open at ten on a Friday | ice-cream gelato dessert gastropub tapas coffee pizza
+go: Streets with somewhere to go next | Cities with the most places packed into one small pocket of streets. | city pocket
+
+@second-date
+pick: Know them a little better now? | Pick somewhere for the two of us
+h?: How did the first one go?
+? They mentioned a food | Go and eat it. |
+? You talked for hours | Sit side by side, at a counter. | sushi yakitori
+? There were gaps | Choose something you cook or build together. | hot-pot korean-bbq
+? You only have the afternoon | Dim sum, or a walk between two bakeries. | dim-sum bakery
+h=: Something to share, something to do
+= Yakitori counter >yakitori | Lively, smoky | Small rooms: book | One tab | Chicken thigh, shishito peppers, one thing you cannot name
+= Dim sum >dim-sum | Loud and cheerful | Weekend lines from eleven | One bill | Har gow, siu mai, rice rolls
+= Korean barbecue >korean-bbq | Loud | Two orders of meat is a common minimum | One bill | Short rib for two
+= Gelato afterwards >gelato | A sidewalk | A line is fine: it is time to talk | Buy both | Two flavors, two spoons
+time: Sun 14:00 | Open on a Sunday afternoon | dim-sum bakery coffee gelato korean-food tapas dessert
+go: Something to look at first | Aquariums and gardens with the most inside a 20-minute walk. | near:aquarium+garden w20
+
+@date-night
+pick: Your usual place again? | Pick us somewhere new
+h?: How long have you got?
+? A sitter until ten | Take the early table, and put the walk or the show after it. |
+? All night | Two places: small plates at one, a main or dessert at the next. | tapas dessert
+? You always end up at the same spot | Same street, different door. |
+? You want to hear each other | A weeknight, before seven. | french-food
+h=: What each one is like at eight on a Friday
+= Pasta place >pasta | Moderate | Book for the weekend | One check | A pasta each and one plate to share
+= Sushi bar >sushi | Quiet | Two seats at the counter, booked | It climbs by the piece | Ask what is good tonight
+= Tapas >tapas | Lively | Bar seats for walk-ins | One bill | Four plates, two at a time
+= French bistro >french-food | Low | Small rooms: book | One check | Steak frites and a salad
+book: Kitchens that say they take bookings | french-food tapas italian-food steak indian-food sushi thai-food pizza
+go: Shows with dinner next door | Theaters with the most inside a 10-minute walk. | near:theater w10
+
+@catching-up
+pick: Who is choosing? | Pick somewhere easy for us
+h?: How long is it going to take?
+? An hour | Coffee and something baked, mid-afternoon. | coffee bakery
+? A whole evening | Small plates, ordered slowly, at a table nobody needs back. | tapas mezze
+? With children along | Somewhere loud with space, at five. | pizza
+? You live an hour apart | Meet at a station or a shopping street in the middle, not at one end. |
+h=: Places that let you stay
+= Café >coffee | Low to moderate | Walk in | Each buys their own | Coffee, and one thing to split
+= Mezze >mezze | Moderate | Book for four or more | Shared, one bill | Hummus, two hot plates, bread
+= Brunch place >brunch | Loud by eleven | Go when the door opens | One check | One savory and one sweet, halved
+= Izakaya >izakaya | Lively | Walk in early | One running tab | A few plates at a time
+time: Wed 15:30 | Open in the middle of the afternoon | coffee bakery mediterranean-food tapas diner italian-food sushi
+go: Meet by the tracks | Train stations with the most inside a 10-minute walk. | near:station w10
+
+@eating-alone
+pick: Table for one? | Pick me one good place
+h?: What kind of alone?
+? You want to read | Daylight, a wide counter and free refills. | coffee diner
+? You want something to watch | The seat facing an open kitchen. | sushi ramen
+? You feel looked at | Go when it opens and take the bar. |
+? You want a proper dinner | The full menu, eaten at the bar. | steak italian-food
+h=: Where one seat is the easy one
+= Sushi bar >sushi | Quiet | One seat is the easiest booking there is | Yours only | The chef's set
+= Ramen counter >ramen | Busy | Singles get pulled out of the line | Per seat | House bowl, one egg
+= Restaurant bar >gastropub | Moderate | No booking for a stool | One tab | The main you would normally share
+= Pho shop >pho | Low | Walk in | At the register | Small bowl and a summer roll
+seats: How big these rooms are | sushi vietnamese-food thai-food coffee pizza sandwiches steak
+go: Hotel districts for a party of one | The most to eat inside a 10-minute walk of the hotels. | near:hotel w10
+
+@somewhere-quiet
+pick: Tired of shouting? | Find me somewhere quiet
+h?: What can you change?
+? The hour | Before six or after nine. It matters more than the restaurant. |
+? The day | Monday to Wednesday, if they open then. |
+? Neither | Carpet, curtains and booths. Call and ask how loud Friday is. |
+? One of you hears badly | A corner, back to the wall, with light on everyone's face. |
+h=: Quiet by habit
+= Soba or small Japanese place >soba | Quiet | Few tables: book | One check | Cold soba, tempura on the side
+= French, on a weeknight >french-food | Low | Easy early in the week | One check | The set menu, if there is one
+= Indian at lunch >indian-food | Low | Walk in | One check | The thali
+= Omakase counter >omakase | Hushed | Book well ahead | Fixed price, per seat | Nothing to order
+time: Tue 17:30 | The quiet hour: open at half past five | french-food italian-food japanese-food indian-food steak tapas seafood
+go: Cancer centers with food nearby | For days when quiet is not a preference. | near:cancer n
+
+@anniversary
+pick: Forgot to book? | Find us one good table
+h?: Which kind of year is it?
+? It falls on a weeknight | Take the better restaurant at the quieter hour. |
+? You want the place you first went | Check it is still open, then tell them why when you book. |
+? You want something neither of you has tried | A tasting menu: nothing to order, all evening. | omakase
+? No sitter | Go at lunch. Same kitchen, and often a shorter bill. |
+h=: Four ways to mark it
+= French >french-food | Low | Book ahead for a Saturday | One check | What they are known for, and two spoons
+= Steakhouse >steak | Low to moderate; booths | Big rooms, so easier to get into than they look | One check; sides are extra | One large cut, shared
+= Omakase >omakase | Hushed | Book this first, then pick the outfit | Fixed, per person, often paid ahead | Nothing to order
+= Tapas >tapas | Lively | Ask for a corner | One bill | Start with three plates
+price: What "special" costs, in dollar signs | high | french-food steak seafood italian-food tapas sushi
+go: Go back to where people get married | Wedding towns where the most places say they take bookings. | near:wed res
+
+@proposal
+pick: Need the right room? | Find a place for the question
+h?: Decide who gets to know
+? Nobody | A corner table at the early sitting, and nothing arranged. |
+? The staff | Call a day or two before, mid-afternoon, and agree on one signal. |
+? You want a view | Ask on the walk. Have the table for afterwards. |
+? Your partner hates attention | Not in a restaurant. Dinner comes second. |
+h=: What each room would mean
+= Small Italian or French place >french-food | Low | Ask for a particular table by its place in the room | Leave a card when you arrive | Something you have both had before
+= Restaurant with a private room >steak | Private | Ask about the minimum spend | Agreed in advance | The set menu
+= Omakase counter >omakase | Everyone will hear | Eight strangers, one counter: think twice | Often paid ahead | Nothing to order
+= The place you always go >pizza | As ever | They already know you | As ever | The usual
+book: Kitchens that say they take bookings | french-food tapas italian-food steak seafood american-food
+go: Somewhere to walk first | Parks and monuments with the most to eat nearby. | near:natpark n

@@ -1,0 +1,333 @@
+@bbq ~bbq,barbecue,barbeque,bar-b-q,bar-b-que,smokehouse,smoked
+? Smoke | in the meat, and on your clothes afterward | in the sauce
+? The board | things crossed off by two o'clock | everything, always
+? Sauce | on the table | already on the meat
+= Central Texas | brisket, salt and pepper, post oak, butcher paper | you came for beef | texas,tx
+= Carolina | pork, chopped, with vinegar (or mustard, in the middle of South Carolina) | you like it sharp | carolina,carolinas
+= Memphis | ribs, dry-rubbed or wet, and pulled pork | you want ribs | memphis
+= Kansas City | everything, thick sweet sauce, burnt ends | you cannot decide | kansas city,kc
+! Arriving at six for the brisket. The best of it was cut at noon.
+! Ordering by the plate. Ask for a quarter pound of two or three things.
+! Sauce first. Taste a piece bare.
+
+@brisket ~brisket
+? Bark | nearly black, stuck to the meat | wet, or gone
+? The pull | holds together when you lift it, gives with a tug | crumbles, or stretches
+? Fat | soft and clear, like jelly | white and firm
+= Moist, or point | fatty end, more bark | first visit
+= Lean, or flat | cleaner slices | you will put it in a sandwich
+= Burnt ends | cubes of the point, smoked again | they still have them; they are gone early | burnt ends
+= Deli brisket | braised, not smoked, with gravy | you are in a Jewish deli
+! Asking for extra lean. That is how you get dry.
+! Buying a pound sliced to take home. Ask for it in one piece and slice it warm.
+
+@ribs ~rib,ribs,ribhouse
+? Bite | leaves a clean mark; meat stays on the bone | falls off when you look at it
+? Surface | dry crust or a thin glaze | boiled gray under sauce
+? Bone | dry and pale where you bit | pink and wet
+= Spare or St. Louis cut | bigger, fattier, more flavor | first visit | st louis,saint louis
+= Baby back | leaner, shorter, curved | you want them tender
+= Dry | rub only, Memphis | you want to taste smoke | memphis
+= Beef | one bone is a meal | the kitchen is Texan, usually at weekends | dino
+! Taking "falls off the bone" as praise. It means overcooked.
+! A full rack for one. A half is six or so, and sides are coming.
+
+@pulled-pork ~pulled pork
+? Texture | strands and chunks, dark bits mixed in | mush
+? Moisture | from fat | from sauce
+? Smoke | hickory or oak, faint but there | a bottle
+= Eastern North Carolina | whole hog, chopped, thin vinegar and pepper | you like it sharp
+= Lexington | shoulder, vinegar with a little ketchup, red slaw | you want it in between | lexington
+= South Carolina | mustard sauce | you see yellow
+= Memphis or Kansas City | sweeter, thicker, on a bun with slaw | first visit | memphis,kansas city
+! Leaving off the slaw. It is the acid and the crunch.
+! Asking for it "without the burnt parts". Ask for more of them.
+
+@fried-chicken ~fried chicken,chicken shack,hot chicken
+? Crust | stays on the meat, breaks loudly | slides off in one piece
+? Seasoning | goes down to the bone | stops at the skin
+? The wait | fifteen minutes, because they drop it when you order | it is under a lamp
+= Southern | brined, floured, cast iron or pressure fryer | first visit | southern
+= Nashville hot >hot-chicken | dipped in cayenne oil, on white bread | you like pain | nashville,hot chicken
+= Korean >korean-fried-chicken | thin crust, fried twice | you want sauce and crunch | korean,bonchon
+= Maryland | with cream gravy, or steamed under a lid | you are near the Bay | maryland,royal farms
+! All breasts. Thighs stay juicy; a mixed box is the honest test.
+! Closing the box on the drive home.
+
+@hot-chicken ~hot chicken,nashville hot,nashville style,hattie b's
+? Color | dark brick red, and it is oil, not sauce | orange and wet
+? Crust | still crunchy under the heat | soggy
+? Bread | white, soaked underneath | a brioche bun and a story
+= Mild or medium | real heat already | first visit
+= Hot | you will remember it tomorrow | second visit
+= Sandwich | thigh, slaw, pickles | lunch
+= Quarter, dark | leg and thigh on the bone | you want it the old way
+! Choosing the top level because it is a dare. You will not taste anything for the rest of the meal.
+! Drinking water. Milk, bread or banana pudding work.
+! Touching your face.
+
+@wings ~wing,wings,wingstop
+? Skin | crisp under the sauce | rubbery
+? Sauce | tossed when they come out | poured from a bottle, cold
+? Size | medium; cooked through and still juicy | huge, and pink at the joint
+= Buffalo | fried, hot sauce and butter, blue cheese | first visit | buffalo
+= Dry rub or lemon pepper | no sauce, more crunch | Atlanta-style | atlanta,atl
+= Smoked | then fried or grilled | at a barbecue place | smoked,smokehouse
+= Korean or Thai | sticky, sweet, fish sauce or gochujang | you want something else | korean,thai
+! Boneless. Those are chicken nuggets.
+! Ordering 20 of one flavor. Two flavors, sauce on the side for one of them.
+
+@cheesesteak ~cheesesteak,cheesesteaks,cheese steak,cheese steaks,philly,-pretzel
+? Beef | ribeye, sliced thin, a little browned | gray strips from a box
+? Cheese | melted through the meat | a cold slice on top
+? Roll | long, soft, thin crust | a sub roll that splits
+= Whiz | the sharp, salty, processed one | first visit, in Philadelphia
+= American | melts best, mildest | you want the beef in front
+= Provolone, sharp | stronger, with greens or peppers | with roast pork too
+= Chicken | same idea, with hot sauce | you do not eat beef
+! Adding lettuce, tomato and mayonnaise, unless you ask for a hoagie-style one on purpose.
+! Holding up the line. Say the cheese, then "wit" or "witout" onions.
+
+@italian-beef ~italian beef,portillo's,al's beef,mr beef,johnnie's beef,beef stand
+? Beef | sliced so thin it folds | thick, dry
+? Jus | tastes of garlic and oregano | canned gravy
+? Roll | holds after a dip | gone by the third bite
+= Dry | a little jus from the meat | you are wearing something nice
+= Wet | jus spooned over | first visit
+= Dipped | the whole thing goes under | you are standing up, elbows on the counter
+= Combo | with a grilled Italian sausage inside | you skipped breakfast
+! Leaving out the giardiniera. The vinegar is the balance.
+! Eating it over your lap. Lean forward; there is a stance.
+
+@soul-food ~soul food,soulfood,soul
+? Greens | soft, smoky, with liquid worth drinking | bright green and squeaky
+? Mac and cheese | baked, browned, cut in squares | loose and orange
+? The day | the board changes | the same list since spring
+= Fried chicken or catfish | with two sides and cornbread | first visit
+= Smothered | pork chops or chicken in onion gravy, over rice | it is cold out
+= Oxtails | braised, sold by weight or as a special | they still have them; go early
+= Sunday plate | turkey wings, dressing, yams | Sunday after church
+! Passing on the vegetables. Cabbage, yams and greens are the cooking here.
+! Showing up at 7 PM on Sunday. Pans are empty by then in many kitchens.
+
+@southern-food ~southern,dixie,biscuit,cracker barrel
+? Biscuits | made there, several times a day | the same round one as the freezer aisle
+? Grits | taste of corn, a little rough | glue
+? Vegetables | in season, named, more than two | green beans from a can
+= Lowcountry | shrimp, rice, okra, crab | you are near Charleston or Savannah | lowcountry,low country,charleston,savannah
+= Appalachian | beans, cornbread, country ham, apple | you are in the mountains | appalachian,appalachia,smoky mountain,blue ridge
+= Delta | tamales, catfish, hot sauce | you are along the river | mississippi delta,delta kitchen
+= New Southern | the same pantry, small plates | it is a date
+! Unsweet tea by accident. Ask, because the default is very sweet.
+! Skipping the vegetable plate. Four sides can be the best order in the house.
+
+@cajun-food ~cajun,creole,louisiana,bayou,new orleans,nola
+? Roux | brown to black, nutty | pale and floury
+? Sausage | smoky andouille or boudin, coarse | a hot dog in slices
+? Heat | builds, with flavor behind it | cayenne on top
+= Cajun | country: dark roux, rice cooked in, no tomato | first visit | cajun,bayou
+= Creole | city: tomato, butter, seafood | you like it brighter | creole
+= Boil house | crawfish, crab and shrimp in a bag | it is spring | boil,crab,crawfish
+= Viet-Cajun | the same boil with garlic butter and lemongrass | you are in Houston | viet
+! Asking which dish is hottest. Ask which one they are known for.
+! Ordering gumbo thick like stew. It is a soup, served over rice.
+
+@gumbo ~gumbo
+? Color | milk chocolate or darker | tan
+? Body | loose, coats the rice | gravy
+? Sausage | browned first | boiled
+= Chicken and andouille | dark, smoky | first visit
+= Seafood | lighter, okra, crab, shrimp | near the water | seafood gumbo,gumbo
+= Z'herbes | greens, sometimes without meat, for Holy Thursday | in Lent
+= With tomato | Creole; some people will argue | in New Orleans | creole
+! Expecting rice to be cooked in it. That is jambalaya.
+! Passing up the potato salad. People put a scoop in the bowl.
+
+@jambalaya ~jambalaya
+? Rice | separate, each grain stained | mush, or rice with sauce on top
+? Bottom | bits scraped up, brown | none
+? Meat | browned hard, then cooked with the rice | added at the end
+= Brown | Cajun: no tomato, dark from the meat | first visit | cajun
+= Red | Creole: tomato, shrimp | in New Orleans | creole
+= Pastalaya | the same with spaghetti | a party
+= Etouffee | not the same: a gravy over rice | you want sauce
+! Ordering it as a side with gumbo. Two bowls of rice.
+! Hot sauce before you taste.
+
+@po-boys ~po-boy,po boy,poboy,po'boy,po-boys,po boys,poboys,po'boys
+? Bread | crackly shell, almost hollow inside | a hoagie roll
+? Seafood | fried when you order | from a warmer
+? Debris | falls out, by design | neat slices
+= Shrimp | fried, dressed | first visit
+= Oyster | same, richer | it is a cool month
+= Roast beef | gravy, debris, many napkins | you can sit down
+= Half and half | shrimp and oyster | you cannot choose
+! Saying "with everything". The word is "dressed".
+! A whole one. Halves are lunch.
+
+@shrimp-and-grits ~shrimp and grits,shrimp & grits,grits
+? Grits | creamy, with texture | instant and gluey
+? Shrimp | curled into a C | curled into an O, which means overcooked
+? Sauce | bacon, stock, lemon | cream and paprika
+= Lowcountry | brown gravy, bacon, a little lemon | first visit | lowcountry,charleston
+= New Orleans | butter, Worcestershire, pepper, like barbecue shrimp | you want bread too | new orleans,nola
+= With cheese grits | richer; needs no cream | brunch
+= Plain fisherman's | shrimp, butter, salt | you see it at breakfast
+! Ordering it 400 miles inland on a Monday, unless you know they get shrimp in.
+! Adding hot sauce first. Add lemon.
+
+@crab ~crab,crabs,crab house,crabshack
+? Smell | sweet, salty | ammonia
+? Crab cake | lumps held together by almost nothing | a bread patty
+? Pricing | per dozen or per pound, by size, changes | the same all year
+= Blue, steamed | under seasoning, with a mallet | Maryland, late summer and fall | maryland,chesapeake,blue
+= Dungeness | sweet, big claws, one per person | West Coast, winter | dungeness,san francisco
+= Snow or king | legs, almost always sold frozen | anywhere, any time | alaskan,king
+= Soft-shell | the whole crab, fried | late spring and summer
+! Ordering a dozen blue crabs for a quick dinner. It takes two hours and is meant to.
+! Butter on a steamed Maryland crab before tasting. The meat is sweet; many people there use vinegar.
+
+@lobster ~lobster,lobsters,-red lobster
+? The tank | clear, lively claws | still, crowded, cloudy
+? The tail | curls when it is cooked, white and firm | straight, mushy
+? The answer | they know hard-shell from new-shell | "it's lobster"
+= Whole, steamed | bib, butter, a cracker | first visit
+= Roll >lobster-rolls | someone else did the work | lunch
+= New-shell | sweeter, easier to open, less meat | summer
+= Hard-shell | more meat, more work | late fall through spring
+! Buying the biggest. Two small ones cook more evenly than one large.
+! Ordering lobster mac first. You will not taste the lobster.
+
+@lobster-rolls ~lobster roll,lobster rolls,luke's lobster,cousins maine lobster,lobster shack,lobster pound,lobster co
+? Meat | claw and knuckle, in pieces you can name | shredded
+? Bun | split on top, sides browned in butter | a hot dog bun from the bag
+? Dressing | just enough to hold | mayonnaise with lobster in it
+= Maine | cold, a little mayonnaise | first visit | maine
+= Connecticut | warm, butter | it is cool out | connecticut
+= Bisque | the soup made from the shells | you want a second lobster thing
+= Crab roll | the same roll with crab, usually cheaper where both are sold | you like crab as much
+! Going inland for it in winter.
+! Asking for extra celery.
+
+@clam-chowder ~chowder,clam
+? Clams | in every spoonful | two
+? Body | cream that moves | stands up on the spoon
+? Potatoes | hold their edges | dissolved
+= New England | milk or cream, salt pork | first visit | boston,new england,legal
+= Manhattan | tomato, no cream | you want it light | manhattan
+= Rhode Island | clear broth | you want to taste clam | rhode island
+= Hatteras | clear, peppery, from the Outer Banks | you are on the Carolina coast
+! The bread bowl. It drinks the soup.
+! Ordering it as a starter with fried clams. Pick one.
+
+@fried-catfish ~catfish
+? Crust | cornmeal, gritty, golden | flour batter, thick
+? Fish | white, sweet | muddy
+? Oil | none on the paper | a stain
+= Fillets | thin, crisp, no bones | first visit
+= Whole | on the bone, more flavor | you have patience
+= Nuggets | belly pieces, rich | a snack
+= Blackened | in a hot pan, no crust | you are skipping fried
+! Tartar before hot sauce. Try it the local way first.
+! Skipping the hushpuppies.
+
+@meat-and-three ~meat and three,meat & three,meat n three,luby's,piccadilly,-piccadilly pub,-piccadilly grace,-piccadilly at,k & w cafeteria,s & s cafeteria,southern cafeteria
+? The line | moving, with a tray | empty at 11:45
+? The list | "today's vegetables," and macaroni counts as one | the same as last week
+? Tea | sweet, bottomless | from a machine
+= Meat and three | one main, three sides | first visit
+= Vegetable plate | four sides, no meat | the best thing here, often
+= Meat and two | smaller | you have to work after
+= Cafeteria | the same food, you point | a big family | luby's,piccadilly,k & w cafeteria,s & s cafeteria,southern cafeteria
+! Coming for dinner. Many of these kitchens stop in the middle of the afternoon, so check the hours.
+! Choosing three beige sides. Get greens.
+
+@new-mexican-food ~new mexican,new mexico
+? Chile | roasted, hot, tastes of itself | thickened with flour
+? The question | "red or green?" | no question
+? Sopaipillas | come with it, hollow, with honey | extra, and flat
+= Green | roasted and sharp | first visit | green chile,hatch
+= Red | dried pods, earthy | with eggs or pork
+= Christmas | both | you cannot choose
+= Adovada | pork marinated in red | dinner | adovada
+! Spelling it chili. That is the Texas one.
+! Assuming red is hotter. Ask which one is hotter today.
+
+@tex-mex-food ~tex mex,tex-mex,texmex,fajitas,chuy's
+? Tortillas | flour, made there, puffed | cold
+? Queso | smooth, hot, poured | a skin on top
+? Chili gravy | cumin, dried chile, on the enchiladas | red sauce from a can
+= Combination plate | enchilada, taco, rice, beans | first visit
+= Fajitas | skirt steak, charred | two people
+= Breakfast tacos | egg, potato, bacon, chorizo | before ten
+= Puffy tacos | the shell balloons in the fryer | you are in San Antonio | puffy
+! Calling it inauthentic. It is a Texas cuisine more than a century old.
+! Filling up on chips. They bring more every time.
+
+@hawaiian-food ~hawaiian,hawaii,aloha,l&l,ono
+? The plate | two scoops of rice, one of macaroni salad | brown rice and a garnish
+? Pork | smoky, wet, shredded | dry
+? Spam musubi | wrapped today, by the register | cold and hard
+= Kalua pig | with cabbage | first visit | kalua
+= Loco moco | rice, burger, egg, gravy | after surfing, or the idea of it | loco moco
+= Chicken katsu | crisp cutlet, dark sauce | the safe one | katsu
+= Mixed plate | two or three meats | you are sharing | l&l,mixed plate
+! Expecting pineapple on it.
+! Confusing teriyaki on the mainland with a plate lunch. Look for macaroni salad.
+
+@poke ~poke
+? Fish | translucent, cold, cut in cubes the same size | dull, wet, or bright pink
+? Dressing | light, added when you order | swimming since morning
+? Choices | a few finished mixes in a case | a line of 30 toppings
+= Shoyu ahi | tuna, soy, onion, sesame oil | first visit
+= Limu | with seaweed and candlenut, the oldest style | you see it
+= Spicy | with mayonnaise and chili | you want it richer
+= Salmon or tofu | milder | you avoid tuna
+! Building your own with six sauces. Two at most.
+! Going for the big one. It is raw fish; buy what you will eat now.
+! Poke at 8 PM, unless they cut it to order.
+
+@chili ~chili,-thai,-asian,-chinese,-szechuan
+? Meat | chunks or a coarse grind | fine gray crumbs
+? Flavor | dried chiles, cumin, time | tomato paste and powder
+? Body | thick from cooking | thick from flour
+= Texas red | beef and chiles, no beans | first visit | texas,tx
+= Cincinnati | thin, cinnamon and clove, over spaghetti with cheese | you are in Cincinnati | skyline,gold star,cincinnati
+= New Mexico green | pork, green chile, potatoes | you want it bright | green chile
+= Coney sauce | fine, no beans, for hot dogs | on a hot dog | coney
+! Asking for beans in Texas. You can, but it will be discussed.
+! Ordering Cincinnati chili as a bowl. It is a sauce; get a three-way.
+
+@american-food
+? The menu | one page | a book
+? The burger | they ask how you want it | they do not
+? Salad | cut there | from a bag, with a cucumber wheel
+= Burger | the standing test | first visit
+= Roast chicken | hard to rush | you have half an hour
+= Steak frites | simple, exposed | there are cuts other than filet
+= The vegetable dish | shows who is cooking | someone else orders the burger
+! Ordering the one foreign dish on the menu.
+! Going at eight on a Friday if you want a conversation.
+
+@deli ~deli,delicatessen,delikatessen
+? Pastrami | cut by hand, thick, steaming | thin, cold, from a package
+? Rye | seeds, a crust that fights back | soft and brown
+? Pickles | on the table before you order | a chip on the side
+= Jewish | pastrami, corned beef, matzo ball soup | first visit | jewish,kosher
+= Italian | cured meats, mozzarella made there, heroes | lunch to carry | italian,salumeria
+= German or Polish | sausages, salads, dark bread | shopping | german,polish,polski
+= Bodega or corner | egg and cheese, chopped cheese | it is seven, or two, in the morning | gourmet deli,grocery
+! Mayonnaise on pastrami. Mustard.
+! Asking for it lean. Ask for "juicy", or medium.
+! One sandwich each at a big one. Split it and add soup.
+
+@mac-and-cheese ~mac and cheese,mac & cheese,mac n cheese,mac 'n' cheese
+? Top | browned, crisp | none
+? Sauce | clings, tastes sharp | grainy, or oily at the edge
+? Pasta | still has a bite | soft all through
+= Baked | egg or white sauce, cut in squares | as a side, at a soul food place | soul
+= Stovetop | loose and creamy | on its own, now
+= Loaded | brisket, lobster, chili | as a main
+= Fried bites | leftovers, breaded | with a beer
+! Lobster mac anywhere without lobster on the rest of the menu.
+! Eating it cold in the middle. Send it back; that one is fair.

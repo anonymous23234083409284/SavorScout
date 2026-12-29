@@ -1,0 +1,102 @@
+@hungover
+pick: Can't face a menu? | Find me something hot and salty
+h?: Start with your stomach
+? It is shaky | Broth, and nothing fried: pho, congee, plain noodles. | pho congee
+? It is fine and you are starving | Eggs, potatoes and toast, with something salty on the side. | diner breakfast
+? Light and noise hurt | Have soup brought to the door, with two drinks that are not coffee. | soup
+? It is already past two | Breakfast kitchens are shutting. Go to tacos, ramen or a burger instead. | tacos ramen burgers
+h=: Four rooms that can handle you
+= Pho shop >pho | Low: families and single bowls | Walk in | Pay at the register | Pho tai, small, extra lime
+= Diner >diner | Plates and chatter | A weekend wait from ten; the counter moves faster | One check, and they will split it | Two eggs, hash browns, toast
+= Weekend menudo or pozole >menudo | Cheerful, lots of families | Before noon, while the pot lasts | At the counter | Small bowl with lime, onion and oregano
+= Ramen counter >ramen | Music and a kitchen | Opens at lunch, with a line soon after | Per seat | Shio or shoyu, not the rich one
+time: Sat 9:00 | Who is open at nine on a Saturday | breakfast diner bagels mexican-food vietnamese-food ramen burgers
+go: Campuses with breakfast in reach | The most places open by 7 AM inside a 20-minute walk. | campus early
+
+@nothing-sounds-good
+pick: Don't want to choose? | Give me one light thing
+h?: Pick a temperature, not a cuisine
+? Cold sounds possible | Sushi, cold noodles, or a salad with a lot of acid in it. | sushi soba salad
+? Warm sounds possible | Clear broth. You can leave the noodles. | udon pho soup
+? You only want to pick at something | Dumplings or small plates, a few at a time. | dumplings mezze
+? Not even that | Something cold and sweet is still calories. | smoothies gelato
+h=: Small, sharp or cold
+= Sushi bar >sushi | Quiet to moderate | A seat at the bar on most weeknights | By the piece, so you can stop | Cucumber roll and two pieces of salmon
+= Udon or soba shop >udon | Low | Walk in | At the register | Kake udon: broth, noodles, scallion
+= Dumpling shop >dumplings | Busy | Walk in | By the basket | One order of six with black vinegar
+= Mezze counter >mezze | Moderate | Walk in | Per plate | Yogurt, cucumbers, warm bread
+go: When you are stuck at a hospital | These have the most to choose from inside a 10-minute walk. | near:hospital+kids w10
+
+@cant-decide
+pick: This is the whole point of Savor Scout | Decide for me
+h?: Questions that end it
+? Nobody has said no to anything yet | Ask each person for one veto, not one idea. Whatever is left is the answer. |
+? You keep circling the same five places | Pick by texture: crisp, soft, cold or soup. | pizza dumplings sushi ramen
+? It has been ten minutes | Take the closest place that is open, from the table below. |
+? One person cares and the rest do not | That person picks, and nobody is allowed to complain about it. |
+h=: Four answers few people argue with
+= Taqueria >tacos | Music and kitchen noise | Walk in | Everyone pays at the counter | Three tacos, three fillings
+= Pizza place >pizza | Loud is normal | Walk in, or take it away | One bill, easy to halve | One large, half of it plain
+= Thai restaurant >thai-food | Moderate | No trouble on a weeknight | One check for shared dishes | A curry, a noodle, a stir-fry and rice
+= Burger counter >burgers | Loud | Walk in | Everyone pays at the counter | The single, as it comes
+time: Tue 20:30 | What is still open at half past eight on a weeknight | pizza burgers mexican-food thai-food chinese-food sushi indian-food
+go: Outlet malls with the most around them | Where nobody can decide and everybody is carrying bags. | near:outlet n
+
+@sad
+pick: Nothing to decide | Bring me comfort food nearby
+h?: How much company do you want?
+? None | Take it home. Soup, curry and fried chicken all survive the trip. | soup curry fried-chicken
+? People around, nobody talking to you | A counter at a busy hour. | ramen diner
+? One friend | Something shared, eaten with your hands. | pizza dumplings
+h=: Places that ask nothing of you
+= Ramen counter >ramen | The kitchen covers any silence | No booking; go before six or after eight | Per seat | The house bowl with an egg
+= Diner booth >diner | Steady | Walk in | One check | Grilled cheese and soup
+= Neighborhood pizza place >pizza | Loud enough to disappear in | Walk in | At the counter | Two slices, eaten there
+= Fried chicken to go >fried-chicken | None, once you are home | Order ahead | Paid before you arrive | Dark meat and mashed potatoes
+time: Mon 21:00 | Open at nine on a Monday night | pizza ramen diner fried-chicken chinese-food vietnamese-food burgers
+go: Cities where it is only a walk away | The most places inside a 10-minute walk of the center. | city walk
+
+@stressed
+pick: One less decision | Choose for me, close by
+h?: What kind of stressed?
+? Racing, with no time | Counter food you have had before, but eat it sitting down. | sandwiches banh-mi
+? Worn out, with an hour | A short menu and a table by the wall. Soup or curry. | pho curry
+? Waiting on news | Stay close enough to leave in the middle, and pay when you order. |
+? Everyone wants an answer from you | Let somebody else order for the table. |
+h=: Short menus, no waiting
+= Pho or noodle shop >pho | Low | Walk in | At the register | The first number on the list
+= Sandwich counter >sandwiches | Brief | A line that moves | Paid when you order | The house special, unchanged
+= Indian place at lunch >indian-food | Soft | Walk in at lunch | One check | Dal, rice and one bread
+= Breakfast place, any hour it is open >breakfast | Clatter | No wait on a weekday | One check | Eggs the way you like them
+go: When the stress has an address | Courthouses and passport agencies with the most to eat inside a 10-minute walk. | near:court+pass w10
+
+@sick-with-a-cold
+pick: Stay on the couch | Find hot soup near me
+h?: Go by the symptom
+? Blocked nose | Hot, sour and peppery: tom yum, hot and sour, kimchi stew. | thai-food soup sundubu
+? Sore throat | Soft and mild: congee, egg drop, chicken noodle. | congee soup
+? No appetite | Just the broth. Keep the noodles for later. | pho
+? Fever, or it is not easing | That is a question for a doctor or pharmacist, not a restaurant. |
+h=: Soups that survive the trip
+cols: Kitchen | How it travels | What to ask for | Order in seconds
+= Vietnamese >pho | Well, when broth and noodles are packed apart | Extra ginger and lime | Pho ga, the chicken one
+= Thai >thai-food | Very well | Medium heat at most | Tom yum and plain rice
+= Chinese >chinese-food | Very well | White pepper on the side | Hot and sour soup and plain rice
+= Jewish deli >deli | Well, in a quart tub | The matzo ball packed separately | Chicken soup and rye toast
+time: Sun 19:00 | Open on a Sunday evening | chinese-food vietnamese-food thai-food korean-food ramen deli
+go: Cities with the most pho shops | Broth is easiest to find where there are plenty of places making it all day. | dish:pho
+
+@too-tired-to-cook
+pick: Shoes still on? | Pick one place close by
+h?: How much energy is left?
+? Enough to stop on the way home | A rotisserie chicken and two sides: dinner, and lunch tomorrow. | rotisserie-chicken
+? Enough to open the door | Curry or stir-fried noodles, which travel. | curry noodles
+? None, and there are children | Pizza, ordered before anyone is hungry. | pizza
+? You would rather be served | A place with tables and no line, before half past six. |
+h=: Dinner without a pan
+cols: Kitchen | How it travels | How long it takes | Order in seconds
+= Rotisserie chicken >rotisserie-chicken | Stays hot, and is good cold | None: it is already cooked | Whole bird, rice, one green thing
+= Indian >indian-food | Better than anything else here | Short; most of it was made this morning | One curry, dal, two naan
+= Thai or Chinese >thai-food | Rice well, crisp things badly | Short; a wok is fast | One curry, one vegetable, rice
+= Pizza >pizza | Fairly, and worse by the minute | Longest on a Friday | One large, the usual
+time: Wed 20:30 | Still open at half past eight midweek | pizza indian-food thai-food chinese-food fried-chicken mexican-food

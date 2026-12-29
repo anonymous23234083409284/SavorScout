@@ -1,0 +1,187 @@
+@dim-sum ~dim sum,dimsum,yum cha
+? Shrimp dumplings | clear skin, whole shrimp, pleats | thick, sticky, torn
+? The room | loud by 11 AM, three generations at a table | quiet at Sunday noon
+? Service | carts, or tickets that arrive in small waves | everything at once, half of it cold
+= Steamed | har gow, siu mai, chicken feet, ribs | start here, while it is hottest
+= Rice rolls | slippery sheets around shrimp or beef, sweet soy | you like it soft | cheung fun
+= Fried and baked | turnip cake, taro puffs, pork buns | in the middle of the meal
+= Egg tarts | warm custard, flaky shell | last, but order them early; they run out
+! Going with two people. Four to six is right, at two or three plates each.
+! Arriving after one o'clock on a weekend. The kitchen is winding down and the good things are gone.
+! Letting the teapot run dry quietly. Tilt the lid open and someone will refill it.
+
+@hot-pot ~hot pot,hotpot,shabu,shabu-shabu,haidilao
+? Broth | tastes finished on its own | needs the packet of sauce
+? Meat | sliced thin, bright, with visible fat | gray and frozen in a brick
+? Sauce bar | sesame paste, garlic, cilantro, vinegar, chili | soy sauce and ketchup-red chili
+= Sichuan | red, oily, numbing | everyone eats spicy | sichuan,chongqing,chengdu,haidilao,little sheep
+= Shabu-shabu | light Japanese kelp broth, ponzu and sesame | you want it gentle | shabu,shabu-shabu
+= Sukiyaki | sweet soy in a shallow pan, raw egg to dip | it is cold | sukiyaki
+= Split pot | half red, half clear | you do not agree | yin yang
+! Putting everything in at once. The pot stops boiling, and the thin beef is overcooked in 15 seconds.
+! Drinking the red broth. It is a cooking medium; the clear side is for drinking.
+! Coming with two hours to spare and leaving after one. Allow 90 minutes.
+
+@korean-bbq ~korean bbq,kbbq,k-bbq,korean barbecue,gogi,galbi
+? Fire | charcoal carried to the table | a gas ring
+? The grill | changed when it blackens, without asking | the same black grate all night
+? Banchan | six or more, refilled | three, once
+= Samgyeopsal | thick pork belly, no marinade | first visit; start here
+= Galbi | short rib, sweet soy marinade | second, because it burns the grate | galbi,kalbi
+= Chadol | paper-thin brisket, done in seconds | while the pork cooks
+= All-you-can-eat | set price, set time | there are four hungry people | all you can eat,ayce
+! Starting with the marinated meat. The sugar burns and everything after it tastes of it.
+! Turning the pork belly every few seconds. Twice is enough.
+! Leaving out the stew and the cold noodles. They are how the meal ends.
+
+@peking-duck ~peking duck,beijing duck,roast duck,duck house
+? Skin | crackles, the color of varnish | soft, or peeling away in a sheet
+? Carving | done in front of you | arrives in pieces
+? Pancakes | thin enough to read through, warm | thick, dry at the edge
+= Whole, two courses | skin and meat in pancakes, then the rest stir-fried or in soup | there are four of you
+= Half | the same, for two | you want to try other things
+= Cantonese roast duck | juicier, spiced inside, chopped on the bone | you did not call ahead | roast duck
+! Turning up without ordering it. Many kitchens want a day's notice.
+! Letting the skin wait. Eat it first, some of it just with sugar.
+
+@omakase ~omakase
+? Rice | body temperature, falls apart on your tongue | cold and tight
+? Pace | a piece at a time, as you finish | three at once on a board
+? Price | on the booking page | "market" when you ask
+= Counter omakase | 12 to 20 pieces, chef in front of you | you have two hours and want to watch
+= Express | 10 to 12 pieces in under an hour | it is your first one
+= Chirashi | the same fish over rice, at lunch | you want the quality without the ceremony
+! Wearing perfume. The counter is small and the food is mostly aroma.
+! Mentioning the allergy when you sit down. Say it when you book.
+! Dipping. If the piece is glossy, the chef already brushed it.
+
+@izakaya ~izakaya,sakaba,robata
+? The menu | long, small plates, a handwritten page | sushi rolls and teriyaki dinners
+? The grill | smoke, skewers, someone fanning | everything from the fryer
+? The room | loud, drinks first | quiet, water first
+= Skewers | chicken in parts, salt or sauce | the first round | yakitori,kushiyaki,robata
+= Fried | karaage, croquettes, agedashi tofu | the second
+= Raw and cold | sashimi, tofu, pickles | between the two
+= Rice or noodles | onigiri, ochazuke, yakisoba | last, to finish
+! Ordering it like dinner, one main each. Everything is for the middle of the table.
+! Stopping after one round. Two or three plates at a time, then look at the menu again.
+
+@tapas ~tapas,pintxos,pinchos,taberna,bodega
+? Tortilla | made there, soft in the middle | a cold wedge from a tray
+? Ham | sliced to order, at room temperature | fridge-cold and shiny
+? Size | small enough that five make a meal for two | an entree with a new name
+= Cold | ham, manchego, anchovies, tomato bread | with the first drink
+= Fried | croquetas, patatas bravas, squid | next, while hot
+= From the pan | garlic shrimp, mushrooms, chorizo | with bread for the oil
+= Pintxos | Basque bites on bread, held with a stick | you are standing at a bar | pintxos,pinchos
+! Ordering everything at the start. Two or three at a time is the point.
+! Letting the bread go back. The oil in the garlic shrimp dish is the best thing on the table.
+
+@mezze ~mezze,meze,mezza
+? Bread | puffed, hot, replaced without asking | cold triangles
+? Hummus | smooth, slightly warm, oil in the middle | grainy and stiff
+? Herbs | tabbouleh that is green | tabbouleh that is mostly bulgur
+= Cold | hummus, muhammara, labneh, tabbouleh | first
+= Hot | kibbeh, halloumi, sausages, cheese rolls | second
+= Grills | one mixed plate for the table | only if you are still hungry
+! Ordering a main each. Six small plates feed four people.
+! Filling up on the first basket of bread. A new one is coming, hotter.
+
+@seafood-boil ~boil,boils,boiling,cajun seafood,crab boil,-boiling springs
+? Shell | peels easily, meat still springs | sticks, or turns to paste
+? Sauce | garlic you can see, butter that is butter | orange grease
+? Price board | by the pound, with today's price | no price until the bill
+= Shrimp, head on | sweet, quick to eat | first visit
+= Snow or king crab | the most meat for the least work | someone hates peeling
+= Crawfish >crawfish | in season, late winter to early summer | it is season | crawfish
+= Combination bag | two or three kinds with corn, potatoes and sausage | you cannot agree
+! Ordering by the pound without asking what a pound is. Most of a crawfish is shell, so two or three pounds each is normal; a pound of shrimp is plenty.
+! Choosing the hottest level for the table. Get it medium with hot sauce on the side.
+
+@crawfish ~crawfish,crawdad
+? Tails | curled, which means they went in alive | straight
+? Shells | clean, no grit in the vein | muddy
+? Spice | in the meat | only on your fingers
+= Boiled, by the pound | with corn, potatoes, garlic | in season, roughly February to May
+= Etouffee | tails in a buttery brown gravy over rice | out of season
+= Fried tails | in a basket or on a roll | you do not want to peel
+! Going in October. Out of season they are frozen, and mostly imported.
+! Planning on one pound each. People who like them eat three or more.
+! Rubbing your eyes before you have washed your hands twice.
+
+@thali ~thali
+? Bread | arrives hot, one at a time | stacked at the edge of the tray
+? Refills | someone comes round with dal and vegetables | you have to ask, or pay
+? The set | changes daily | the same six bowls all year
+= Gujarati or Rajasthani | sweet, sour and salty together, vegetarian | you want variety | gujarati,rajasthani
+= South Indian meals | rice first, sambar, rasam, curd | you want it light and sour | south indian,udupi
+= Punjabi | richer, with paneer and black dal | you are used to restaurant curry | punjabi
+! Finishing the first round of everything. Refills are coming; leave room.
+! Eating it course by course. Mix the bowls with bread or rice as you go.
+
+@all-you-can-eat ~all you can eat,ayce
+? The rules | time limit and leftover charge on the menu | explained with the bill
+? The food | cooked when you order it | waiting under a lamp
+? The first plate | good enough to order again | mostly rice
+= Sushi | order rounds of nigiri, not rolls | two or more people
+= Korean barbecue >korean-bbq | pork belly and brisket, rounds of raw meat | four people | bbq
+= Hot pot >hot-pot | you cook it, so it is always fresh | you want vegetables too | hot pot,hotpot
+= Churrasco | servers carve at the table | you eat mostly meat | churrascaria,brazilian
+! Ordering ten things in round one. Leftovers are often charged.
+! Going if you eat lightly. Work out what you would order from the menu; that is the comparison.
+
+@buffet ~buffet
+? Turnover | small trays, replaced often | crusted edges and a dry sauce ring
+? Heat | steam from the hot side, ice under the cold | everything room temperature
+? The crowd | full at noon | empty at noon
+= Indian lunch | curries hold heat well, bread comes from the oven | a weekday noon | indian
+= Chinese-American | best at the grill or noodle station | a family with four opinions | chinese,china
+= Southern | fried chicken, greens, cobbler | Sunday after church | southern,country cooking,country cookin,home cooking,home cookin,country buffet
+= Casino or hotel | carving station and seafood | you came for the crab legs | casino
+! Starting at the salad bar because it is first. Walk the whole line once with no plate.
+! Arriving in the last hour. Trays stop being refilled well before the doors close.
+
+@yakitori ~yakitori,torishin,kushiyaki
+? Charcoal | white-hot, no flame, a fan in someone's hand | gas
+? The list | parts of the bird: thigh, skin, heart, tail, cartilage | "chicken skewer"
+? Timing | two at a time, straight off the grill | a plate of ten
+= Salt (shio) | lets you taste the chicken | tender or unusual cuts
+= Sauce (tare) | sweet soy, brushed and re-grilled | thigh, meatball, liver
+= Tsukune | minced chicken, often with egg yolk | first visit
+= Set or omakase | five to ten, the cook's order | you do not know what to pick | omakase
+! Sliding the meat off to share. It goes cold; order one each.
+! Leaving after five skewers. Finish with rice or a small bowl of chicken soup.
+
+@nachos ~nachos
+? Chips | thick, fried there, still crisp at the bottom | thin, and limp by the third
+? Cheese | on every chip | in a puddle in the middle
+? Layers | flat and wide, or built in two | a tower with bare chips underneath
+= Original | single chips, each with cheese and a slice of jalapeno | you see them made one by one
+= Loaded | beans, meat, pico, crema | there are four of you
+= Queso | melted sauce poured over | you will eat fast
+= Fries instead | carne asada fries | you are in San Diego | carne asada fries
+! Ordering them as an appetizer for two. That was dinner.
+! Letting the guacamole be spread on top. Ask for it on the side, or the chips go soft.
+
+@korean-fried-chicken ~korean fried chicken,bb.q chicken,bonchon,kyochon,pelicana,chimaek
+? Skin | thin, glassy, loud even under sauce | thick and bready
+? Sauce | coats, does not pool | drips
+? The wait | 25 minutes, fried twice | five
+= Soy garlic | salty, sticky, no heat | first visit
+= Yangnyeom | red, sweet, spicy | with beer
+= Plain | no sauce, salt on the side | judging the frying
+= Half and half | two of the above | always a good idea
+! Skipping the pickled radish. It is what lets you keep eating.
+! Ordering one box for four. It disappears.
+
+@oysters ~oyster,oysters,raw bar
+? The list | place names, and a server who can compare two of them | "East Coast" and "West Coast"
+? The shell | full of clear liquid, no grit | dry
+? Smell | cold seawater | anything else
+= East Coast | firm, salty, clean | first dozen
+= West Coast | smaller, deeper cup, sweeter, cucumber or melon | you find the others too briny
+= Gulf | big, mild, soft | grilled with butter and cheese, or fried | gulf
+= Grilled | hot, with garlic butter | you are not sure about raw
+! Burying them in cocktail sauce. Try the first one plain.
+! Ordering a dozen of one kind. Six of two kinds tells you what you like.
+! Eating them raw if you are pregnant or your immune system or liver is not at its best. Have them cooked.

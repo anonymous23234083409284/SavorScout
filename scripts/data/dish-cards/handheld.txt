@@ -1,0 +1,347 @@
+@tacos ~taco,tacos,taqueria,taquería,-taco bell,-del taco,-taco john's,-taco bueno,-taco cabana,-taco mayo,-taco time
+? Tortilla | corn, pressed there, warm and a little blistered | cold, and it cracks when you fold it
+? Fillings | five or six, with names like suadero and lengua | beef, chicken or shrimp, on a list with burgers
+? Salsa | made there, in more than one color | one squeeze bottle
+= Al pastor >al-pastor | pork shaved off a vertical spit, with pineapple | there is a spit in view and it is busy | pastor,trompo
+= Carnitas >carnitas | pork cooked in its own fat, then crisped | it is the weekend | carnitas
+= Birria >birria | chile-braised beef or goat with a cup of broth | you want one rich thing | birria,birrieria
+= Baja fish >fish-tacos | battered fish, cabbage, crema | it was fried while you waited | fish taco,fish tacos,ensenada
+! Ordering six of one kind. Get three different ones, then go back for the best.
+! Asking for everything on it. Onion, cilantro, salsa and lime are the full set at a taqueria.
+! Going for al pastor at 3 PM. The spit is best when people are lined up for it.
+
+@burgers ~burger,burgers
+? Crust | dark brown, edge to edge | gray
+? Bun | toasted, soft, and gone at the same time as the meat | still half a bun left at the end
+? The question | a thick one comes with "how would you like it cooked?" | a thick one that nobody asks about
+= Smash >smash-burgers | thin, pressed hard, lacy edges, American cheese | you want crust | smash,smashed,smashburger
+= Pub | half a pound, pink in the middle | you want to taste beef, and to sit down | tavern,pub
+= Butter or steamed | regional: Wisconsin puts butter on it, Connecticut steams it | you are there
+= Green chile | roasted New Mexico chile under the cheese | you are anywhere near New Mexico | green chile,hatch
+! Ordering the tall one with six toppings on a first visit. The plain cheeseburger shows you the kitchen.
+! Asking for a smash burger medium. It is too thin, and the crust is the point.
+
+@sandwiches ~sandwich,sandwiches,sub,subs,hoagie,hoagies
+? Bread | baked that day; you hear it | squeaks, or tastes of the bag
+? Meat | sliced when you order | fanned out in a tray, dry at the edges
+? Something sour | pickles, giardiniera, peppers, vinegar | only mayonnaise
+= Italian sub | cured meats, provolone, oil and vinegar | cold lunch, eaten soon | italian sub,italian subs,italian hoagie,hoagies,grinders
+= Cheesesteak >cheesesteak | shaved ribeye and melted cheese on a long roll | hot, and right there | cheesesteak,cheesesteaks
+= Banh mi >banh-mi | pickled carrot, chili, pate and pork in a crackling roll | it is hot out and you want it bright | banh mi
+= Cuban >cuban-sandwich | roast pork, ham, Swiss and pickles, pressed flat | you want it to survive the drive | cuban,cubano
+! Getting a hot sandwich wrapped for later. Steam turns a good roll to sponge in ten minutes.
+! Building your own from a list. The ones with names on the board are the ones the kitchen has practiced.
+
+@banh-mi ~banh mi,bánh mì,banhmi
+? Roll | thin crust that throws crumbs everywhere | a soft sub roll
+? Pickles | carrot and daikon, sour and cold | raw carrot
+? Spread | pate and a little butter or mayonnaise, right to the edges | mayonnaise only
+= Dac biet | the cold-cut special with pate | first visit
+= Thit nuong | grilled lemongrass pork | you want it warm
+= Xiu mai | soft pork meatballs in tomato | you want it messy
+= Chay | tofu or mushroom, same pickles and herbs | you do not eat meat | chay,vegan
+! Buying lunch at 4 PM. The bread is baked in the morning and goes stale by afternoon.
+! Asking for no chili and no cilantro. What is left is a ham sandwich.
+
+@birria ~birria,birrieria,birriería
+? The cup | dark red broth with fat floating on top | thin and orange, or no cup at all
+? Meat | falls into strands, tastes of dried chile and clove | dry strands under melted cheese
+? The sign | one animal, one dish, a queue on Sunday | birria pizza, birria ramen, birria everything
+= Quesabirria tacos | tortilla dipped in the fat, griddled with cheese | first visit | quesabirria
+= Birria de chivo | goat, in a bowl, the older Jalisco way | you want the original | chivo,chivito,jalisco
+= Birria de res | beef, Tijuana style | you do not like goat | res,tijuana
+= Mulita | two tortillas with meat and cheese between | you would rather not drip
+! Dipping the whole taco and letting it sit. Dip each bite.
+! Ordering five quesabirria tacos. They are fried in fat; three is dinner.
+
+@pupusas ~pupusa,pupusas,pupuseria,pupusería
+? Hands | someone is patting them, and you hear it | a stack under foil
+? Curtido | cabbage that tastes fermented, in a jar on the table | plain slaw
+? Cheese | leaks out and browns on the griddle | sealed and pale
+= Revuelta | pork, beans and cheese | first visit | revuelta
+= Queso con loroco | cheese with a green, faintly artichoke-like flower bud | you do not eat meat | loroco
+= Arroz | rice flour instead of corn, crisper | you want crunch, or the Olocuilta style | olocuilta
+! Reaching for a fork. You tear them and use the pieces to pick up the curtido.
+! Being in a hurry. Each one is made when you ask, which takes fifteen minutes and is the point.
+
+@arepas ~arepa,arepas,areperia,arepería
+? Shell | crisp outside, steam when it opens | hard all through, or soft all through
+? Filling | made there and hot, or properly cold in the chicken salad one | deli meat
+? Timing | they tell you it will be a few minutes | it comes out in one
+= Venezuelan | thick, split and stuffed | you want a sandwich | venezolana,venezuelan,venezolano
+= Colombian | thinner, with cheese on top or inside | you want breakfast or a side | colombiana,colombian,paisa
+= Arepa de choclo | sweet corn, griddled, with white cheese | you like sweet and salty | choclo
+= Arepa de huevo | fried, with an egg sealed inside | you are on the Caribbean coast of Colombia, or in a kitchen from there | huevo
+! Assuming all arepas are stuffed. Ask which country the kitchen is from, and you will know what is coming.
+! Leaving out the sauce. Garlic or avocado guasacaca is not optional on the dry ones.
+
+@shawarma ~shawarma,shawerma,shwarma
+? The spit | stacks of real slices, browning at the edge | a smooth cone of pressed meat
+? The knife | shaves only the crisp outside | cuts deep into the pale part
+? Garlic sauce | white, sharp, airy | mayonnaise with garlic powder
+= Chicken with toum | garlic sauce, pickles, sometimes fries inside | first visit
+= Beef or lamb with tahini | darker, with onion, parsley and sumac | you want it meaty
+= Plate | the same meat over rice, with salad | you are sitting down
+= Doner | the Turkish cousin, in bread or over rice | you like it with yogurt | doner,döner
+! Going at 3 PM. The meat that was cut at lunch is reheated; go when the line is moving.
+! Asking for it on a plate with sauce on the side and then eating it with a fork. The bread is a third of the dish.
+
+@gyros ~gyro,gyros,souvlaki
+? Meat | slices of pork or chicken stacked on the spit | strips off a frozen cone, all the same width
+? Pita | brushed with oil and grilled, soft enough to fold | dry, and it splits
+? Tzatziki | thick, garlicky, cold | runny and sweet
+= Pork gyro | what most of Greece means by the word | it is on the menu
+= Beef-and-lamb cone | the American version, salty and soft | it is late and you want exactly that
+= Chicken | lighter, good with extra lemon | you want it less rich
+= Souvlaki | cubes on a skewer, not a spit | you see charcoal | souvlaki
+! Skipping the fries inside, if they offer. That is how it is served in Athens.
+! Eating it with a knife and fork. Fold the paper down as you go.
+
+@falafel ~falafel
+? Inside | green with herbs, steaming | brown and dense
+? Shell | rough and crunchy | smooth, and it bends
+? The fryer | they go in when you order | a warm bin
+= In pita, with tahini and pickles | the standard | first visit
+= Plate | with hummus and salad | you are staying a while
+= Ta'amiya | Egyptian, made with fava beans, flatter and greener | you see it on a menu | egyptian,taameya
+= Sabich >israeli-food | fried eggplant and egg in the same pita | they are out of fresh falafel | sabich
+! Accepting the ones already sitting there. Say you will wait for a new batch.
+! Putting the tahini on last. Ask for it inside, under the salad, so it does not run down your arm.
+
+@empanadas ~empanada,empanadas
+? Edge | crimped by hand; different folds for different fillings | pressed flat with a fork, all alike
+? Shell | flaky if baked, crackling if fried | leathery
+? Filling | juicy, seasoned, chopped | ground beef and nothing else
+= Argentine | baked wheat dough with beef, egg and olive | you want a few for lunch | argentina,argentine,argentinas
+= Colombian | small, fried, corn dough, with green aji | you want a snack | colombiana,colombian,colombianas
+= Chilean | big and baked, with beef, onion, raisin and egg | one is lunch | chilena,chile,chilean
+= Venezuelan | fried corn dough, often with cheese or shredded beef | breakfast | venezolana,venezuelan
+! Reheating them in a microwave. A few minutes in a hot oven brings the crust back.
+! Buying from the glass case late in the day. Ask what came out last.
+
+@tamales ~tamale,tamales,tamaleria,tamalería
+? Masa | light, almost fluffy, tastes of corn | a dense paste, thicker than the filling
+? Steam | rises when you open the husk | none
+? The count | sold by the dozen, and they run out | always there, any hour
+= Red pork or green chicken | the two standards | first visit
+= Rajas | roasted pepper strips and cheese | you do not eat meat
+= Oaxacan | big, wrapped in banana leaf, often with mole | you see banana leaf | oaxaca,oaxaquenos,oaxaqueno
+= Delta or hot tamales | small, simmered, spicy, from Mississippi | you are in the Delta or Memphis | delta tamales,delta tamale,delta hot tamales,mississippi tamales
+! Eating the husk. It is a wrapper.
+! Leaving holiday orders until the week of. Kitchens close their lists in early December.
+
+@fish-tacos ~fish taco,fish tacos,baja fish,ensenada
+? Batter | shatters | peels off in a sheet
+? Fish | flakes and steams | gray, or tastes of the fryer
+? Cabbage | cold and just cut | iceberg lettuce
+= Baja, fried | battered white fish, cabbage, crema, lime | the fryer is busy | baja,ensenada
+= Grilled | the same without batter; needs good salsa | you want it light
+= Shrimp | battered or grilled | the fish of the day is frozen
+! Ordering them to go. Batter lasts five minutes in a box.
+! Going on the slow night. Fried fish is only as fresh as the turnover.
+
+@hot-dogs ~hot dog,hot dogs,hotdog,hotdogs,frank,franks,wiener,wieners
+? Snap | the casing pops when you bite | soft all the way through
+? Bun | steamed or toasted, warm | cold from the bag
+? Toppings | a set list the place believes in | a free-for-all bar
+= Chicago | poppy seed bun, mustard, relish, onion, tomato, pickle, sport peppers, celery salt | you want it dragged through the garden | chicago,vienna
+= Coney | beanless meat sauce, mustard, onion | you are in Michigan or Ohio | coney,coneys
+= Sonoran | wrapped in bacon, with beans, tomato, onion and mayonnaise | you are in Arizona | sonora,sonoran,dogos,dogo
+= New York | onions in red sauce, or sauerkraut, brown mustard | you are standing up | papaya,nathan's famous,-chicago
+! Asking for ketchup in Chicago. They will remember you.
+! Ordering one. Two plain ones tell you more than one loaded one.
+
+@chicken-sandwich ~chicken sandwich,chicken sandwiches,chick'n
+? Crust | craggy, and louder than the bun | smooth and thin
+? Meat | thigh, or breast that was brined | dry at the thin end
+? Pickles | under the chicken, sour | one, as decoration
+= Classic | fried, pickles, butter or mayonnaise | first visit
+= Hot >hot-chicken | dipped or brushed with chili oil | you have tried the classic | hot chicken,nashville
+= Korean-style | thin crisp crust, sweet and spicy glaze | you want sauce | korean
+= Grilled | the same sandwich without the reason for it | you mean it
+! Adding bacon and cheese. If the chicken needs them, it is the wrong place.
+! Letting it ride home closed. Open the box so the crust can breathe.
+
+@burritos ~burrito,burritos
+? Tortilla | steamed or griddled until it stretches | cold and floury
+? The mix | something of everything in each bite | a layer of rice, then a layer of beans
+? Meat | from the grill or the pot | from a steam table since noon
+= Mission | huge, foil-wrapped, rice and beans inside | you want one meal for the day | mission
+= California | steak, cheese and french fries, no rice | you are in San Diego, or wish you were | california,san diego
+= Sonoran | thin, giant flour tortilla, meat and little else | you came for the tortilla | sonora,sonoran
+= Wet | covered in sauce and cheese, eaten with a fork | you are sitting down
+! Unwrapping all the foil at once. It is holding the thing together.
+! Asking for every topping. Wet ones at the bottom end the burrito early.
+
+@quesadillas ~quesadilla,quesadillas
+? Tortilla | fresh masa, with uneven edges | a perfect flour circle from a bag
+? Cheese | pulls in strings: Oaxaca or Chihuahua | shredded yellow
+? Fillings | squash blossom, mushroom, huitlacoche | only chicken or steak
+= Street style | folded fresh corn tortilla, griddled or fried | you see a comal
+= Northern | flour tortilla and cheese, with grilled meat | you want it soft
+= Gringa | flour tortilla, al pastor pork, cheese, pineapple | there is a spit
+! Assuming cheese. In Mexico City you may have to ask for it.
+! Cutting it into triangles and waiting. Eat it while the cheese still moves.
+
+@tortas ~torta,tortas
+? Roll | telera or bolillo, griddled until the cut side is brown | a hamburger bun
+? Spread | beans on one side, avocado on the other | mayonnaise alone
+? Weight | needs two hands and holds together | falls apart, or is mostly bread
+= Milanesa | breaded steak or chicken | first visit | milanesa
+= Ahogada | drowned in chile sauce, from Guadalajara | you have napkins | ahogada,ahogadas
+= Cubana | everything the kitchen has, at once | you skipped breakfast | cubana
+= Cemita | from Puebla: sesame roll, string cheese, papalo | you see the word | cemita,cemitas
+! Ordering a taco or two alongside. A torta is the meal.
+! Taking the drowned one to go. It is soup by the time you are home.
+
+@carnitas ~carnitas
+? Edges | brown and crisp next to soft meat | all one texture
+? Smell | clean pork and orange or milk | old fryer oil
+? How it sells | by the pound, from copper or a steel cauldron | a scoop from a warming pan
+= Surtido | a mix of cuts, fat and lean | first visit
+= Maciza | lean shoulder | you do not like fat
+= Cueritos | soft skin | you like it rich | cueritos
+= Costilla | rib meat, on the bone | they still have it
+! Asking for it lean. The best bites are the ones with fat on them; ask for surtido.
+! Coming on a weekday evening for a weekend dish. Ask what day they cook it.
+
+@al-pastor ~pastor,trompo
+? The spit | upright, red, with a pineapple on top | nowhere to be seen, so it is griddled pork
+? The cut | thin shavings with dark edges | cubes
+? Size | two bites on a small corn tortilla | a six-inch flour one
+= Taco | the plain test of the place | first visit
+= Gringa | flour tortilla with cheese | you want it richer
+= Volcan | crisp tostada with melted cheese and pork | you like crunch
+= Arabe | the older Puebla version, in pita-like bread | you find one | arabe,arabes
+! Ordering it in the slow part of the afternoon. When the spit is not turning over, the outside dries out.
+! Drowning it in salsa. Pineapple, onion and lime were already thought about.
+
+@carne-asada ~carne asada,asada,asadero
+? Smoke | mesquite or charcoal in the air | a flat griddle and steam
+? Chop | rough pieces with burnt ends, cut as you order | gray cubes
+? Salt | on the meat, not only in the salsa | tastes of marinade
+= Tacos | corn or flour, guacamole, salsa | first visit
+= By the pound | with tortillas, onions and beans | there are three of you
+= Vampiro | crisp tortilla with melted cheese and steak | you are in a Sonoran or Tijuana kitchen | vampiro,vampiros
+= Fries | a San Diego invention that needs sharing | it is after midnight
+! Asking for it well done. It already is, in the good way, at the edges.
+! Leaving without the grilled green onions.
+
+@wraps ~wrap,wraps
+? Bread | soft, warm, and strong enough | cold tortilla that cracks at the fold
+? Filling | cooked for this | last night's salad
+? Sauce | in every layer | at one end
+= Shawarma >shawarma | spit-roasted chicken, garlic, pickles | you want it hot | shawarma
+= Kathi roll | egg-coated paratha with kebab and onion | you want spice | kathi,kati,frankie
+= Durum | thin Turkish flatbread with doner | you like yogurt and chili | durum,dürüm
+= Chicken Caesar | cold, salty, fine | you are at a deli and out of time
+! Choosing it because it sounds lighter. The tortilla alone is often as many calories as two slices of bread.
+! Keeping it in the car. Sauce goes through the bottom in about twenty minutes.
+
+@cuban-sandwich ~cuban,cubano,cubanos,cubana
+? Press | flat, hot, crackling, cheese at the edges | warm bread, cold middle
+? Pork | roast, with garlic and sour orange | deli ham twice
+? Bread | long Cuban loaf with a thin shell | a ciabatta or hoagie roll
+= Miami | pork, ham, Swiss, pickles, mustard | first visit | miami,habana,havana
+= Tampa | the same with Genoa salami | you are in Tampa or Ybor City | tampa,ybor
+= Medianoche | sweet egg bread, smaller | it is late | medianoche
+= Pan con lechon | pork and onions, no ham, no cheese | you came for the roast | lechon,lechonera
+! Adding lettuce and tomato. They steam in the press.
+! Skipping the coffee. A cafecito, small and sweet, belongs with it.
+
+@smash-burgers ~smash,smashed,smashburger,smashburgers
+? Edges | thin, brown, crisp like lace | the same thickness all over
+? Speed | cooked in about two minutes, handed over at once | under a lamp
+? Bun | soft, and it squashes | a brioche dome
+= Double with American | two patties, more crust, melted cheese | first visit
+= Oklahoma onion | shaved onions pressed into the beef | you see it on the board | oklahoma,onion burger
+= Single | the snack | you want fries too
+! Asking for it rare or medium. It is cooked through on purpose, and it is still juicy.
+! Taking it home. The crust is gone before you reach the car.
+
+@spring-rolls ~spring roll,spring rolls,egg roll,egg rolls,summer rolls
+? Fresh ones | tight, damp and cold, herbs showing through | dry rice paper, rolled hours ago
+? Fried ones | bubbled skin, too hot to hold | smooth, thick, all cabbage
+? Dip | peanut and hoisin for fresh, fish sauce and lime for fried | one sweet red sauce for everything
+= Goi cuon | fresh: shrimp, pork, noodles, herbs | it is hot out
+= Cha gio | fried, Vietnamese style, pork and mushroom | you will wrap them in lettuce
+= Lumpia | Filipino: thin, long, very crisp | there is a crowd | lumpia
+= Chinese spring rolls | wheat wrapper, vegetables | dim sum | dim sum
+! Skipping the lettuce and herbs with the fried ones. You wrap each roll in them.
+! Ordering fresh rolls for later. The wrapper hardens in the fridge.
+
+@roti ~roti
+? Skin | soft, layered, still warm | cracks when it folds
+? Curry | thick, bone-in, with potato that has soaked it up | boneless and watery
+? The line | long at noon on Saturday | nobody, and a full steam table
+= Dhalpuri | filled with ground split peas, wrapped around curry | first visit | dhalpuri
+= Buss-up-shut | flaky, torn into rags, curry on the side | you want to use your hands
+= Doubles | two small fried breads with curried chickpeas | breakfast, standing up | doubles
+= Roti canai | the Malaysian one: crisp, stretched, with a bowl of dal | you see someone flipping dough | canai
+! Asking for hot pepper sauce before you have tasted it. Say "slight" the first time.
+! Being surprised by bones. Goat and chicken rotis usually have them; ask for boneless if you need it.
+
+@kebabs ~kebab,kebabs,kabob,kabobs,kabab,kababs
+? Fire | charcoal you can smell from the door | a gas grill or a flat-top
+? Meat | hand-shaped, uneven, fat dripping | a smooth, even tube
+? The plate | grilled tomato and pepper, raw onion with sumac | lettuce leaf and a lemon
+= Koobideh | ground beef or lamb, long and flat, with rice | first visit | koobideh,persian
+= Adana | Turkish, ground lamb with chili | you want heat | adana,turkish
+= Seekh | South Asian, ground, spiced with ginger and green chili | you want bread, not rice | seekh,pakistani,afghan
+= Shish | cubes of lamb or chicken | you want to know exactly what you are eating | shish
+! Ordering only one kind. A mixed plate settles which one you like best.
+! Letting the bread go cold. The bread under the meat is the best part.
+
+@dumplings ~dumpling,dumplings,gyoza,jiaozi
+? Wrapper | uneven, a little thick, made by a person | thin, square, identical
+? Filling | juicy enough to be careful with | dry, and it falls out
+? The window | someone folding | a freezer hum
+= Potstickers | pan-fried on one side, steamed on top | first visit | potsticker,potstickers
+= Boiled jiaozi | plain, by the dozen, with vinegar | you want a meal | jiaozi
+= Soup dumplings >soup-dumplings | thin skin around hot broth | you have five minutes to eat them properly | xiao long bao,soup dumpling
+= Gyoza | thinner, garlicky, Japanese | alongside ramen | gyoza
+! Dipping before you have tasted. A good filling is already seasoned.
+! Leaving the crisp side down in the sauce. It goes soft in seconds.
+
+@momos ~momo,momos,-ramen,-sushi,-tea
+? Pleats | a neat spiral, a bit uneven | machine crescent
+? Juice | runs when you bite | none
+? Achar | tomato, sesame, Sichuan-like timur pepper | ketchup with chili
+= Steamed | the plain one | first visit
+= Jhol | in a warm, sour, nutty broth | it is cold out | jhol
+= Kothey | pan-fried on one side | you want crunch
+= C-momo | tossed in hot, sour chili sauce | you like it loud
+! Calling them potstickers and dipping them in soy. The achar is half the dish.
+! Expecting them fast. Good ones are steamed after you order, about fifteen minutes.
+
+@pierogi ~pierogi,pierogies,pierogarnia
+? Dough | soft, thin, sealed by hand | thick and gummy at the seam
+? Finish | butter, brown edges, fried onion | boiled and bare
+? Where | a church hall, a deli counter, somebody's aunt | a bar menu, next to mozzarella sticks
+= Ruskie | potato, farmer's cheese, onion | first visit
+= Cabbage and mushroom | sour and earthy | you do not eat meat, or it is Christmas Eve
+= Meat | leftover roast, ground | you want dinner
+= Sweet | plum, blueberry or cheese, with cream | instead of dessert
+! Ordering them only boiled. Ask for them pan-fried in butter.
+! Skipping the frozen case. The same kitchen usually sells them by the dozen.
+
+@soup-dumplings ~soup dumpling,soup dumplings,xiao long bao,xlb,din tai fung
+? Skin | thin enough to see the soup move | tears when you lift it, or is thick on top
+? Soup | a real spoonful, hot and clean | a damp spot
+? Arrival | in the basket it was steamed in, minutes ago | lukewarm, stuck to the paper
+= Pork | the original | first visit
+= Crab and pork | sweeter and richer | you have had the plain ones
+= Shengjian bao | thicker, pan-fried bottom, sesame | you want crunch | shengjian,sheng jian
+! Biting straight in. Lift, set it in the spoon, nip a hole, sip, then eat.
+! Waiting for the rest of the table. Six dumplings have about four good minutes.
+
+@dosa ~dosa,dosas,dosai,udupi,saravana,saravanaa
+? Color | even brown lace | pale, or burnt in one spot
+? Smell | faintly sour, from fermentation | none
+? Sides | sambar and at least two chutneys, refilled | one little cup
+= Masala | potato filling | first visit
+= Mysore | red chili-garlic paste spread inside | you want heat | mysore
+= Rava | semolina, lacy, no fermentation, takes longer | you have fifteen minutes
+= Paper | two feet long, very thin | children are watching
+! Rolling it up in the box to take home. It is limp before you are out of the parking lot.
+! Filling up on the potato. The crisp edges with coconut chutney are what you came for.

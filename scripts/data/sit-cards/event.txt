@@ -1,0 +1,44 @@
+@celebrating
+pick: Good news today? | Pick somewhere worth it tonight
+h?: Who is it with?
+? Nobody told yet, just you | Same rules. Order the good one. | omakase steak
+? One other person | Counter seats, and something cooked in front of you. | sushi yakitori
+? Ten people | A grill in the table, or one long table. | korean-bbq
+? It happened an hour ago | The best place that will take you at the bar tonight. |
+h=: Rooms that feel like an occasion
+= Steakhouse >steak | Moderate | Try the bar if the book is full | Sides are extra | One big cut and three sides
+= Seafood and a raw bar >oysters | Lively | Walk in for oysters, book for dinner | They charge by the piece | A dozen, mixed
+= Korean barbecue >korean-bbq | Loud | Book for six or more | One bill | The premium set, once
+= Somewhere none of you has been >georgian-food | Unknown, which is the point | Easy midweek | One bill | Ask what people come back for
+time: Sat 22:30 | Still open at half past ten on a Saturday | steak seafood korean-food gastropub tapas pizza dessert
+go: If the night is young | Casino resorts with the most open past midnight nearby. | near:casino mid
+
+@after-a-funeral
+pick: Need one place that can take everyone? | Find a quiet room nearby
+h?: What to settle first
+? You are arranging it | One phone call: a number, a time, a plain menu and one bill. |
+? It is at the house | Trays that hold: baked pasta, roast chicken, salads. | italian-food rotisserie-chicken
+? People are travelling | Near the service, with parking. Tell them when it ends. |
+? You don't know how many | A buffet, or a set menu for the lower number. | buffet
+h=: Kitchens that know how to do this
+= Family Italian >italian-food | Moderate; ask for the back room | A day or two is often enough on a weekday | A price a head | Baked pasta, chicken, salad
+= Southern or soul food >soul-food | Warm | Call; many cater | By the tray | Chicken, greens, macaroni
+= Hotel or club function room >american-food | Private | Ask for the events desk | One invoice | The plain buffet
+= Buffet restaurant >buffet | Moderate | Large rooms | By the head | Nothing to order
+seats: How many people a room holds | buffet american-food steak seafood italian-food southern-food soul-food
+
+@moving-day
+pick: Crew getting hungry? | Find food that needs no plates
+h?: What time is it?
+? Before ten | Pastries and coffee, while the van is late. | donuts coffee
+? Noon | One order, handheld and wrapped. | burritos sandwiches banh-mi
+? After dark | Pizza on a box, or the nearest place that will seat you dusty. | pizza
+? The kitchen is packed | So are the plates, the napkins and the bottle opener. Ask for all three. |
+h=: What survives a move
+cols: Food | Left on a box for twenty minutes | Ordering for eight | Who pays | Order in seconds
+= Burritos >burritos | Fine, in foil | Names on the foil | You do; they lifted | Half chicken, half bean
+= Sandwiches or banh mi >banh-mi | Good | A mixed box, cut in halves | You do | Two vegetarian for every eight
+= Pizza >pizza | Fair, even cold | The easiest of all | You do | Two plain, one vegetable, one meat
+= Fried chicken >fried-chicken | Loses its crunch | A bucket and biscuits | You do | Mixed pieces, slaw
+time: Sat 11:30 | Open before noon on a Saturday | pizza sandwiches mexican-food fried-chicken vietnamese-food burgers deli
+go: Move-in day | Campuses with the most to eat inside a 20-minute walk. | campus w20

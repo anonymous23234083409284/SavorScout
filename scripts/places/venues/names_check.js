@@ -1,0 +1,8 @@
+/* Other names that lead somewhere else: an article about a place over a mile and a half away, or about something with no position.
+ *   node names_check.js WORK */
+const S=process.argv[2],fs=require("fs"),DATA=require("path").join(__dirname,"..","..","data"); const A=JSON.parse(fs.readFileSync(S+"/aka.json","utf8")),V=JSON.parse(fs.readFileSync(DATA+"/near-points.json","utf8")),J=JSON.parse(fs.readFileSync(S+"/join.json","utf8")); const Q={}; J.forEach(r=>Q[r.s]=r.wq||[]);
+const held=new Set(JSON.parse(fs.readFileSync(DATA+"/parked.json","utf8")).held.pages);
+const mi=(a,b)=>Math.hypot((a[0]-b[0])*69.05,(a[1]-b[1])*69.17*Math.cos(a[0]*Math.PI/180)); const out={far:[],other:[],dis:0,none:0,ok:0,title:[]}; const bare=t=>t.toLowerCase().replace(/&/g,"and").replace(/\s*\(.*?\)|[^a-z0-9]/g,"").replace(/^the/,"");
+for(const v of V) for(const [t,w] of [[v.n,"name"],...(v.aka||[]).map(a=>[a,"aka"]),...(v.short||[]).map(a=>[a,"short"])]){ const r=A[t]; if(!r){out.none++;continue;} if(r[1]){out.dis++;continue;} const d=r[3]?mi([v.lat,v.lng],r[3]):null; const h=held.has("/near/"+v.s)?" HELD":"";
+  if(d!==null&&d>1.5) out.far.push([d,`${v.s}${h} ${w} "${t}" -> ${r[0]} ${d.toFixed(1)}mi`]); else if(d===null&&!Q[v.s].includes(r[2])) out.other.push(`${v.s}${h} ${w} "${t}" -> ${r[0]}`); else { out.ok++; if(w==="name"&&bare(r[0])!==bare(t)) out.title.push(`${v.s}${h}: ${t} -> ${r[0]}`); } }
+out.far.sort((a,b)=>a[0]-b[0]); console.log("fine",out.ok,"no article",out.none,"ambiguous",out.dis,"far",out.far.length,"no place",out.other.length,"title differs",out.title.length); console.log("\nFAR\n"+out.far.map(x=>x[1]).join("\n")); console.log("\nLEADS TO SOMETHING WITH NO POSITION\n"+out.other.join("\n")); fs.writeFileSync(S+"/akatitles.txt",out.title.join("\n"));

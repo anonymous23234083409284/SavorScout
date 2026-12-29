@@ -138,7 +138,7 @@ module.exports = [
       ["Sonoran hot dog", "Bacon-wrapped, in a bolillo-style bun, with pinto beans, tomato, onion, mayonnaise and jalapeño salsa. A genuine regional dish."],
       ["Carne asada and flour tortillas", "Sonoran beef country. The tortillas are the tell — thin, large, and made that day."],
       ["Chimichanga", "Claimed by Arizona, and defensible as a local invention."],
-      ["Green corn tamales", "Seasonal, sweet, and a Sonoran speciality you will not easily find elsewhere."],
+      ["Green corn tamales", "Seasonal, sweet, and a Sonoran specialty you will not easily find elsewhere."],
       ["Navajo and Diné frybread tacos", "Indigenous food traditions are present here in a way they are not in most US cities."],
     ],
     areas: [
@@ -501,7 +501,7 @@ module.exports = [
       ["Whole-belly fried clams", "Not strips. The bellies are the whole point and the difference is substantial."],
       ["New England clam chowder", "Cream-based, never tomato, and it should not be thick enough to stand a spoon in."],
       ["North End Italian-American", "Red sauce cooking with a century behind it, plus the pastry shops."],
-      ["Roast beef sandwiches", "A North Shore speciality — thin-sliced rare beef on an onion roll — barely known outside the region."],
+      ["Roast beef sandwiches", "A North Shore specialty — thin-sliced rare beef on an onion roll — barely known outside the region."],
     ],
     areas: [
       ["The North End", "Italian-American, dense, walkable, and worth the crowds."],
@@ -679,7 +679,7 @@ module.exports = [
     ],
     dishes: [
       ["Sonoran hot dog", "Bacon-wrapped, beans, tomato, onion, mayonnaise, jalapeño salsa. Tucson's best-known street food."],
-      ["Carne seca", "Beef dried in the desert air, then shredded and cooked. A Tucson speciality that barely exists elsewhere."],
+      ["Carne seca", "Beef dried in the desert air, then shredded and cooked. A Tucson specialty that barely exists elsewhere."],
       ["Flour tortillas", "Large, thin to the point of translucency, made by hand. Genuinely exceptional here."],
       ["Chimichanga", "Claimed by Tucson, and the claim is taken seriously."],
       ["Heritage grain and desert ingredients", "White Sonora wheat, tepary beans, mesquite flour, prickly pear."],
@@ -935,7 +935,7 @@ module.exports = [
   {
     s: "minneapolis-mn",
     identity: [
-      "Minneapolis has the largest Somali population in North America, and East African food here is everyday food rather than a speciality. It also has large Hmong, Oromo, Ethiopian, Mexican and Vietnamese communities, which together make it far more varied than its Scandinavian reputation suggests.",
+      "Minneapolis has the largest Somali population in North America, and East African food here is everyday food rather than a specialty. It also has large Hmong, Oromo, Ethiopian, Mexican and Vietnamese communities, which together make it far more varied than its Scandinavian reputation suggests.",
       "Its own contribution to the American canon is the Juicy Lucy: a burger with the cheese sealed inside the patty, so it melts into a molten core. Two neighboring bars have claimed the invention for decades and neither is backing down.",
     ],
     dishes: [
@@ -1024,7 +1024,7 @@ module.exports = [
       ["Tex-Mex", "Enchiladas, fajitas and queso, and a long-established Mexican-American community."],
       ["Vietnamese", "A substantial community, with pho and banh mi across the city's east side."],
       ["Nigerian and West African", "Jollof, egusi and suya. One of the larger communities in Texas."],
-      ["Pre-game group food", "A genuine local speciality: places built to feed twelve people quickly."],
+      ["Pre-game group food", "A genuine local specialty: places built to feed twelve people quickly."],
     ],
     areas: [
       ["East Arlington", "Vietnamese, Mexican and West African restaurants."],

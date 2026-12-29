@@ -1,0 +1,117 @@
+@on-a-budget
+pick: Payday is far away? | Find me something cheap and good
+h?: What do you have more of, time or money?
+? Time | Lunch instead of dinner. The same kitchen usually charges less. |
+? Neither | Rice, beans, noodles or bread, from a counter. | tacos banh-mi noodles
+? Friends | Big dishes, shared, and tap water. | chinese-food pizza
+? An app open | Close it. Fees and marked-up menus are where the money goes. |
+h=: Filling, for the least
+= Taqueria >tacos | Music | Walk in | Pay per taco | Two tacos and beans
+= Vietnamese >banh-mi | Low | Walk in | At the register | A banh mi is a whole lunch
+= Slice shop >pizza | Brief | None | Per slice | Two slices
+= Indian or Chinese lunch special >indian-food | Moderate | Easy | One number, one price | The special, with rice included
+price: Which kitchens call themselves cheap | low | donuts tacos banh-mi hot-dogs sandwiches pizza pho chinese-food mexican-food burgers
+go: Bus stations with the most on foot | Counted inside a 10-minute walk. | near:bus w10
+
+@finals-week
+pick: Library closing? | Find food that is still open
+h?: What does tonight look like?
+? Three more hours of work | Something with protein and not much oil. | pho grain-bowls
+? You have not left the building | Walk to it. The walk is half the point. |
+? You are splitting it | Noodles or curry, two dishes for three people. | noodles curry
+? It is one in the morning | Tacos, pizza, a diner. Then sleep. | tacos pizza diner
+h=: Cheap, close and open late
+= Pho shop >pho | Low; you can read | Walk in | At the register | Small bowl, extra herbs
+= Pizza by the slice >pizza | Loud | None | Per slice | Two, and a salad if they have one
+= Banh mi or sandwiches >banh-mi | Brief | A line at noon | At the counter | Two: one now, one at midnight
+= Noodles or curry >noodles | Moderate | Walk in | One bill, easy thirds | Two dishes and extra rice
+time: Tue 23:30 | Open at half past eleven on a weeknight | pizza burgers diner sandwiches chinese-food mexican-food fried-chicken korean-food
+go: Campuses with the most open late | Open to 11 PM or later most nights, inside a 20-minute walk. | campus late
+
+@eating-healthy
+pick: Want it to be easy? | Pick one lighter place near me
+h?: What are you cutting down on?
+? Oil | Steamed, grilled, or raw. Vietnamese and Japanese kitchens do all three. | vietnamese-food japanese-food
+? Salt | Ask for the sauce separately. It is mostly in there. | diet:low-sodium
+? Portions | Half in a box before you start. |
+? Decisions | A set lunch: someone balanced it already. | japanese-food thali
+h=: Menus where the light thing is also the good thing
+= Vietnamese >vietnamese-food | Low | Walk in | At the register | Summer rolls, or bún with grilled pork
+= Greek or Mediterranean >greek-food | Moderate | Easy | One check | Grilled fish or chicken, greens, beans
+= Japanese >japanese-food | Low | Easy at lunch | One check | Sashimi set
+= Salad or grain bowl counter >grain-bowls | Loud at noon | Order ahead | On your phone | Dressing on the side
+go: Cities with the most salad places | Counted from places listed for salad. | dish:salad
+
+@after-a-workout
+pick: Hungry right now? | Pick grilled protein and rice
+h?: How hard was it?
+? A light one | Eat what you would have eaten anyway. |
+? A long one, in the heat | Something salty, and water before the food. | pho
+? Heavy lifting | Protein and rice, a big plate, soon. | teriyaki kebabs
+? You are not hungry yet | Take something away. You will be in an hour. | rotisserie-chicken burritos
+h=: Plates with enough on them
+= Teriyaki or donburi counter >teriyaki | Brief | Walk in | At the counter | Double chicken, rice, salad
+= Kebab or gyro shop >kebabs | Brief | Walk in | At the counter | A plate, not a wrap
+= Barbecue >bbq | Loud | Avoid noon | By weight | Lean brisket or turkey, beans
+= Burrito line >burritos | Loud | Quick off-peak | At the counter | A bowl, double meat, beans
+time: Sat 10:30 | Open after a Saturday morning session | mexican-food bbq mediterranean-food vietnamese-food korean-food breakfast burgers
+go: Trailheads and sports complexes with the most nearby | For the meal straight afterwards. | near:trail+youth n
+
+@pregnant
+pick: Want something simple? | Pick a cooked-to-order place
+h?: How is today going?
+? Nauseous | Plain, cool, small. Smell matters more than taste. | udon
+? Ravenous | Cooked to order, and eaten sitting down. | italian-food
+? You miss sushi | Cooked rolls, udon, tempura. The list of what to avoid comes from your doctor or midwife. | tempura udon
+? The appointment ran long | Something close, at once. | sandwiches
+h=: Kitchens that cook it through
+= Italian >pasta | Moderate | Book a real chair, not a stool | One check | Baked pasta, or fish cooked through
+= Rotisserie or roast chicken >rotisserie-chicken | Brief | Walk in | At the counter | Quarter chicken, vegetables
+= Noodle shop >noodles | Low | Walk in | At the register | Broth with cooked meat, no raw herbs if that is your advice
+= Breakfast place >breakfast | Clatter | Off-peak | One check | Eggs, cooked firm
+go: Hospitals with food closest to the door | For before and after appointments: the most inside a 5-minute walk. | near:hospital w5
+
+@wheelchair-access
+pick: Want a short list to call? | Find one place to call first
+h?: Ask these on the phone
+? "Is there a step at the door?" | "One small one" means no. Ask about a ramp, and which door it is at. |
+? "Is the restroom on the same floor?" | And whether a chair can turn in it. |
+? "Can we have a standard table?" | Not a booth, not a high top, and with a clear way to it. |
+? "Where do people park?" | Ask for the nearest accessible space, not the nearest lot. |
+h=: What the building is usually like
+cols: Place | The door | The table | Restrooms | Order in seconds
+= Chain in a shopping center >american-food | Usually level, wide | Movable chairs | Usually on the same floor | Whatever they are quick with
+= Food hall >food-halls | Level, automatic doors at many | Shared tables: check the height | Shared, usually accessible | One stall each, one table
+= Buffet >buffet | Usually level | Space between tables | Same floor | Ask staff to carry; they do
+= Old building, small room >french-food | Steps are common | Tight | Often downstairs | Call before you fall for the menu
+note: We have no reliable data on steps, doors or restrooms, so no page here says a place is accessible. What we can show is where the distances are short.
+go: Venues with the shortest distance to food | Theaters, museums and arenas with the most inside a 5-minute walk. | near:theater+museum+arena w5
+
+@with-a-dog
+pick: Leash in hand? | Find somewhere to ask about a patio
+h?: What kind of dog is it today?
+? Calm | A corner table, dog on the inside, away from the path. |
+? Not calm | Take it away, and eat on a bench. | tacos sandwiches
+? Hot | Not at midday. Pavement burns paws before you notice. |
+? You don't know the rule here | Ask by phone: "Dogs on the patio, tonight?" It changes by city and by owner. |
+h=: Where asking usually goes well
+= Coffee shop with tables outside >coffee | Low | Walk in | At the counter | Something you can carry in one hand
+= Taqueria or truck >food-trucks | Street | None | At the window | Tacos, no onion within reach of the dog
+= Burger place with a yard >burgers | Loud | Off-peak | At the counter | Plain patty, for you to share or not
+= Barbecue yard >bbq | Loud | Off-peak | By weight | Keep the bones off the ground
+note: Our listings do not say who welcomes dogs, so no page here claims it. Ask before you go.
+go: Trailheads with the most nearby | Where you are likely to have the dog with you. | near:trail n
+
+@cheat-day
+pick: Only one meal? | Pick the best one near me
+h?: What have you actually missed?
+? Crunch | Fried chicken, eaten there, not from a bag. | fried-chicken hot-chicken
+? Cheese | Detroit pizza, or a smash burger. | detroit-style-pizza smash-burgers
+? Sugar | Donuts before ten, or cheesecake after dinner. | donuts cheesecake
+? All of it | Chicken and waffles covers most of the list. | chicken-and-waffles
+h=: Worth it, if you eat it there
+= Smash burger counter >smash-burgers | Loud | Walk in | At the counter | Double with cheese
+= Hot chicken >hot-chicken | Loud | A line at noon | At the counter | Medium. You came to enjoy it
+= Detroit-style pizza >detroit-style-pizza | Moderate | Order ahead; it bakes slowly | One bill | A corner piece
+= Donut shop >donuts | Morning | Before the case empties | At the counter | One glazed, one you would not admit to
+go: Cities with the most smash burger places | Counted from places with it in their name. | dish:smash-burgers

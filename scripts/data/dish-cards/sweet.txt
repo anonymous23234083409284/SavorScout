@@ -1,0 +1,132 @@
+@ice-cream ~ice cream,creamery,icecream,scoop,scoops,nieves,paleteria,paletería,helado,helados
+? Melt | slow, creamy | foams, or turns to water
+? Vanilla | tastes of vanilla and milk | tastes of cold sugar
+? Flavors | a dozen, and one you have not seen | forty, all neon
+= Scoop shop | dense, made there | first visit | creamery,scoop,scoops
+= Frozen custard | egg yolks, denser, served softer | you are in Wisconsin or St. Louis | custard
+= Soft serve | light, cold, one or two flavors | a hot walk | soft serve,softserve,softee
+= Paletas or nieves | fruit bars and water ices | you want fruit, not cream | paleteria,paletería,nieves,la michoacana
+! Three flavors in a small cup. They become one.
+! A waffle cone made this morning. Ask if they are making them now.
+! Skipping the sample. Everyone behind you is going to ask too.
+
+@gelato ~gelato,gelateria
+? Pistachio | grayish brown | bright green
+? How it is kept | flat in the tin, or under a lid | piled high in waves with fruit on top
+? Texture | dense, stretches off the spatula | fluffy, or icy
+= Nut | pistachio, hazelnut | first visit
+= Milk | fior di latte, stracciatella | you want to test the milk
+= Sorbetto | fruit and water, no dairy | someone is vegan; ask to be sure
+= Granita | coarse ice, almond or coffee, from Sicily | breakfast, with brioche | siciliana,sicilian
+! Asking for the biggest one. Two flavors in a small cup, and come back.
+! Picking the tallest pile in the window. Height means air and stabilizer.
+
+@cheesecake ~cheesecake,cheesecakes,-cheesecake factory
+? Cut | clean, a bit sticky on the knife | crumbles, or wobbles like jelly
+? Taste | sour behind the sweet | only sweet
+? Top | plain | three sauces and a cookie
+= New York | dense, cream cheese, graham crust | first visit | new york,junior's
+= Basque | no crust, nearly black top, soft middle | you like it less sweet | basque
+= Japanese | light as a sponge, jiggles | after a big meal | japanese,uncle tetsu
+= Italian | ricotta, lemon, grainier | you find cream cheese heavy | italian
+! Ordering it warm. It should be cold, or cool for Basque.
+! One each. One for two is right.
+
+@crepes ~crepe,crepes,crêpe,crêpes,creperie,crêperie
+? Pan | batter spread when you order | a stack under a cloth
+? Edge | brown, thin enough to break | rubbery
+? Savory ones | gray-brown, made with buckwheat | the same sweet batter with ham in it
+= Butter and sugar | the plain test | first visit
+= Galette | buckwheat, ham, egg, cheese | lunch | galette,breton,bretagne
+= Nutella and banana | what the line is for | with children
+= Mille crepes | twenty thin layers with cream, by the slice | you are not in a hurry | mille
+! Putting ice cream inside. It turns to soup and tears the crepe.
+! Asking for five fillings. Two is the limit before it tears.
+
+@mochi ~mochi,mochinut,wagashi
+? Bite | soft, stretches, then gives | tough at the edge
+? Skin | thin, dusted, a little uneven | thick
+? When | made today | stacked in plastic since last week
+= Daifuku | filled with red bean | first visit
+= Ichigo daifuku | a whole strawberry inside | winter and spring
+= Butter mochi | baked, chewy, coconut | you are in Hawaii, or a Hawaiian bakery | hawaii,hawaiian
+= Mochi ice cream | the frozen one | a hot day
+! Keeping it for tomorrow. Rice goes hard overnight, and the fridge makes it worse.
+! Swallowing big pieces. It is sticky; small bites, especially for children and older people.
+
+@shaved-ice ~shave ice,shaved ice,snow,snowball,snoball,sno,bingsu,raspado,raspados,snow cone,sno-balls
+? Ice | falls apart like snow | crunches like gravel
+? Syrup | all the way to the bottom | a colored puddle under white ice
+? Fruit | fruit | red number 40
+= Hawaiian | fine ice over ice cream or beans | first visit | hawaiian,shave ice
+= New Orleans snoball | fluffy, with condensed milk | you are in Louisiana, spring to early fall | snoball,snowball,sno-balls
+= Bingsu | Korean, frozen milk, red bean or mango | two people, one spoon each | bingsu,sulbing
+= Raspado | Mexican, fruit syrup, sometimes chamoy and lime | you like it sour | raspado,raspados
+! Mixing it all at once. Eat down one side.
+! Ordering three flavors. They run together and turn brown.
+
+@dessert ~dessert,desserts,sweets,cake,cakes
+? The list | four things, one of them seasonal | a tray wheeled over
+? Sweetness | stops before you do | you need water
+? Who made it | somebody here | a supplier; ask
+= Plated | from a restaurant's own pastry cook | late, at the bar
+= By the slice | cakes and pies from a case | you want it now | cake,cakes,pie
+= Asian dessert cafe | shaved ice, sago, toast, less sugar | you are full but want something | meet fresh,asian dessert,taiwanese dessert,hong kong dessert,sweethoney,mango mango
+= Baklava and friends | nuts, syrup, filo, sold by weight | you want to take some home | baklava,baklawa,kunafa,knafeh,arabic sweets,syrian sweets,middle eastern sweets
+! Sitting down for dessert at the place where you had dinner, when there is a better one across the street.
+! Going after ten without checking. Dessert shops post later hours at weekends than on weekdays.
+
+@churros ~churro,churros,churreria,churrería
+? Ridges | sharp, crisp | soft
+? Inside | a little moist, almost custard | hollow and dry, or raw
+? Chocolate | thick enough to coat | cocoa
+= Spanish | thin, plain, dipped in thick chocolate | first visit | churreria,churrería
+= Mexican | thicker, rolled in cinnamon sugar | walking
+= Filled | cajeta, chocolate, vanilla | made when you order
+= Porras | fat and airy, Madrid | you see them at breakfast
+! Buying one that has been under a lamp. Wait five minutes for the next batch.
+! Sharing a single cup of chocolate among four.
+
+@boba ~boba,bubble tea,milk tea,tea,teas,gong cha,kung fu tea,tiger sugar,sharetea
+? Pearls | soft outside, chewy middle, warm | hard center, or mush
+? Tea | you can taste which tea | you can taste powder
+? Sugar | they ask how much | they do not
+= Milk tea | black tea, milk, pearls | first visit; ask for half sugar | milk tea
+= Brown sugar | caramel syrup, fresh milk, no tea | dessert | tiger sugar,brown sugar
+= Fruit tea | green tea, real fruit | it is hot out
+= Cheese foam | salty cream on plain tea | you like contrast
+! Full sugar on a first visit. Half is the usual starting point.
+! Saving some for later. The pearls harden in a couple of hours.
+
+@matcha ~matcha
+? Color | bright, like new grass | army green or yellow
+? Foam | fine bubbles, whisked | lumps
+? Sweetness | none until you ask | sweet before you ask
+= Usucha | thin, whisked with water | judging the powder
+= Latte | with milk | first visit
+= Hojicha | roasted green tea, brown, very little caffeine | evening | hojicha
+= Soft serve | the easy way in | you are walking
+! Asking for the ceremonial grade in a latte. You will not taste the difference through milk.
+! Drinking a large at 6 PM. It has real caffeine.
+
+@smoothies ~smoothie,smoothies,juice,juicery,juices
+? The base | fruit and ice | syrup from a pump, or sherbet
+? Sugar | they can tell you | "it's all natural"
+? Thickness | from frozen banana or avocado | from ice
+= Green | spinach or kale under pineapple | you want the vegetables hidden | green
+= Protein | with yogurt or powder | after a workout
+= Berry | tart, purple | you want less sugar
+= Pressed juice | no fiber, more sugar per sip | you just want to drink something | juice,juicery,juices,pressed
+! Calling a large a snack. Many are a meal's worth of sugar.
+! Adding five boosts. Pick one.
+
+@acai-bowls ~acai,açaí,acai bowls,superfood
+? Base | thick, dark purple, holds a spoon up | pink and runny
+? Taste | earthy, a bit like dark chocolate | like grape candy
+? Granola | crisp, added last | already soft
+= Classic | acai, banana, granola | first visit
+= Pitaya | pink, milder, from dragon fruit | you find acai earthy
+= Peanut butter | heavier | it is lunch
+= Brazilian | thicker, with guarana, less fruit | you see tapioca on the menu | brazil,brazilian
+! Honey on top before tasting. The base is usually sweetened already.
+! Treating it as light. A large one is often more sugar than a dessert.

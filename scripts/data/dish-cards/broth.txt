@@ -1,0 +1,141 @@
+@ramen ~ramen,menya,ramenya
+? Broth | coats the spoon and tastes of bones before salt | thin, with a salty edge and nothing under it
+? Noodles | springy when they land, still springy halfway down | soft in the first bite
+? Egg | jammy yolk, seasoned right through the white | gray, cold, plain hard-boiled
+? Pork | holds its shape, with a seared or torched edge | falls into threads, or tastes of the fridge
+= Tonkotsu | pork bones boiled until the soup turns white; thin, firm noodles | you want the rich, heavy one | tonkotsu,hakata,kyushu
+= Shoyu | clear brown chicken or pork broth seasoned with soy; wavy noodles | you want a bowl you can finish | shoyu
+= Miso | fermented bean paste stirred into the soup; thicker noodles, often corn and butter | it is cold out | miso,sapporo,hokkaido
+= Shio | seasoned with salt alone; the palest and lightest | you want to judge the kitchen | shio
+! Taking it to go in one container. Hot broth keeps cooking the noodles; if you must, ask for them packed apart.
+! Adding chili oil and garlic before the first sip. Try the broth plain, because it is what you paid for.
+! Ordering extra noodles after the soup has gone cold. Ask for kaedama while there is still a third of a bowl left.
+
+@pho ~pho
+? Broth | clear enough to see the bottom, with beef, star anise and charred ginger | cloudy, sweet, or flat until you add sauce
+? Herb plate | arrives separately, cold and dry: basil, sprouts, lime, chili | limp sprouts and a single lemon wedge
+? Noodles | separate strands with a little chew | a clump at the bottom of the bowl
+? Menu | a page of pho and not much else | pho next to sushi and pad thai
+= Pho tai | rare beef sliced thin and cooked by the broth | first visit
+= Pho dac biet | the works: brisket, flank, tendon, tripe, meatballs | you want every texture at once | dac biet
+= Pho ga | chicken broth and chicken, lighter and cleaner | you are sick, or it is hot out | pho ga
+= Pho Hanoi, or bac | northern style: wider noodles, fewer herbs, little sugar | you find most pho too sweet | hanoi,ha noi,pho bac
+! Squeezing hoisin into the bowl. It turns a broth that took all night into sauce; put it in the side dish and dip the beef.
+! Dropping every sprout in at once. They cool the soup; add a handful at a time.
+
+@noodles ~noodle,noodles,mian,lamian,-noodles & company
+? Texture | the right one for the dish: springy, slippery or chewy, on purpose | the same soft strand in every bowl
+? Sauce | clings, so the last bite tastes like the first | pools at the bottom
+? The kitchen | somebody is pulling, cutting or tossing where you can see | a microwave beep
+= Hand-pulled >hand-pulled-noodles | dough stretched to order, in beef broth or with cumin lamb | you want chew | lanzhou,hand pulled,hand-pulled,lamian
+= Dan dan | chili oil, ground pork, preserved greens and sesame, almost no soup | you want it hot and small | dan dan
+= Udon >udon | thick Japanese wheat noodles in a clear broth | you want plain and soothing | udon
+= Pho >pho | rice noodles in spiced beef broth | you want soup more than noodles | pho
+! Letting a stir-fried noodle sit while everyone waits for their plate. The heat of the wok is gone in about four minutes.
+! Ordering noodles for delivery from more than ten minutes away, unless the soup comes in its own container.
+
+@soup ~soup,soups
+? Heat | too hot to eat for the first minute | lukewarm by the third spoon
+? Body | from bones, beans or time | from cornstarch
+? The board | changes with the day | the same four soups in the same four warmers
+= Chicken noodle or matzo ball | clear chicken broth, noodles or dumplings | you are sick | matzo,noodle soup
+= Pozole >pozole | hominy and pork, dressed at the table with cabbage and lime | you need a meal, not a starter | pozole
+= Tom yum | hot, sour, lemongrass and lime leaf | your head is stuffed up | tom yum
+= Beef noodle soup | dark, spiced broth with shank and thick noodles | you want soup and dinner in one | beef noodle
+! Ordering the cream soup because it sounds filling. The brothy one with beans, noodles or hominy keeps you full longer.
+! Paying for a bowl where soup is the side dish. Look for the places where it is the reason people come.
+
+@congee ~congee,porridge,jook
+? Grain | rice that has given up its shape | grains floating in water
+? Seasoning | tastes of stock and ginger before you add anything | plain until the soy sauce arrives
+? Toppings | added on top, still crisp or cold | stirred in an hour ago
+= Century egg and lean pork | the standard: salty, creamy, a little sulfurous | first visit
+= Fish or seafood | slices cooked by the porridge itself | you want it light
+= Plain, with side dishes | the bowl is the bread, the pickles and peanuts are the meal | you are sick
+= Arroz caldo or dakjuk | the Filipino and Korean versions, with ginger, garlic or ginseng and chicken | you want more flavor in the rice
+! Skipping the youtiao. The fried dough is the crunch, and it costs almost nothing.
+! Ordering it as a side. It is a whole breakfast, and it fills up more than it looks.
+
+@udon ~udon
+? Noodle | bounces back when you bite | swollen and soft all the way through
+? Broth | clear, pale and smoky from bonito | dark, sweet and only soy
+? Tempura | on its own plate, or added as it is served | already soaked when it reaches you
+= Kake | hot broth, scallion, nothing to hide behind | judging the place
+= Kitsune | hot broth with a sweet slab of fried tofu | you want comfort | kitsune
+= Curry | thick Japanese curry over the noodles | it is cold, and you wore a dark shirt
+= Zaru or bukkake | cold noodles, dipped or lightly sauced | it is hot, or you came for the noodle itself
+! Ordering it for delivery. Udon goes from chewy to swollen in about fifteen minutes.
+! Filling the tray with tempura first at a cafeteria-style shop. Get the noodles, then one or two pieces, hot.
+
+@soba ~soba
+? Color | gray-brown with darker flecks | smooth and beige, which means mostly wheat
+? Bite | firm and a little rough | slick and soft
+? Finish | a pot of cloudy cooking water arrives for the leftover sauce | the bowl is cleared and that is that
+= Zaru | cold, on a bamboo tray, dipped in a strong sauce | judging the noodle
+= Tempura soba | hot or cold, with shrimp and vegetables fried to order | you want a full lunch
+= Kamo nanban | hot broth with duck and charred leek | it is cold out
+= Tororo | cold, with grated mountain yam | you like slippery textures
+! Drowning the noodles in the sauce. Dip the lower third; the sauce is made strong on purpose.
+! Assuming it is gluten-free. Most soba has wheat in it, so ask for juwari, and ask about the shared water.
+
+@sundubu ~sundubu,soondubu,soon tofu,soontofu,tofu house,tofu village
+? Arrival | still boiling when it hits the table | steaming politely
+? Tofu | curds that barely hold together | cubes with corners
+? Rice | in its own hot stone pot, with water poured in after for scorched-rice tea | a scoop in a cold metal bowl
+= Seafood | clams, shrimp and squid in a red broth | first visit
+= Beef or pork | deeper and saltier | you want it as dinner
+= Kimchi | sour and hot | you already like it spicy | kimchi
+= White, or mild | no chili at all | a child, or a bad stomach
+! Forgetting the egg. Crack it in while the pot is still boiling, or it will not cook.
+! Ordering the top heat level first. Medium at a Korean tofu house is hotter than hot at most places.
+
+@bun-bo-hue ~hue,bun bo hue
+? First smell | lemongrass, then shrimp paste | plain beef, like pho with chili oil
+? Noodles | round and thick, like soft spaghetti | flat pho noodles
+? In the bowl | beef shank, pork knuckle and a cube of blood cake | only sliced beef
+= Dac biet | everything, knuckle and blood cake included | you want it as it is eaten in Hue
+= Khong huyet | the same bowl without the blood cake | first visit, if you are unsure
+= Pho >pho | the milder, clearer cousin | someone at the table does not eat spicy | pho
+! Judging it as a spicy pho. It is a different broth, built on lemongrass and fermented shrimp.
+! Leaving the shrimp paste off without tasting. A quarter teaspoon changes the whole bowl.
+
+@khao-soi ~khao soi
+? Curry | coconut-rich but tasting of turmeric, dried chili and black cardamom | yellow, sweet and thin
+? Noodles | soft egg noodles below, a crisp fried nest on top | one kind only
+? The side plate | pickled mustard greens, raw shallot, lime, chili oil | a lime wedge
+= Chicken | a whole drumstick, cooked in the curry | first visit
+= Beef | longer-cooked, darker | you want it richer
+= Boat noodles | the other great Thai noodle soup: dark, spiced, sour | you do not want coconut | boat noodle
+! Eating it without the pickles and lime. The bowl is built to need them.
+! Expecting it at every Thai place. It is a northern dish; look for a menu that also has sai oua or nam prik.
+
+@hand-pulled-noodles ~hand pulled,hand-pulled,lanzhou,xi'an,xian,la mian,lamian,biang
+? Sound | dough slapping the counter behind the glass | no sound at all
+? Shape | you are asked how thick you want them | one thickness, no question
+? Chew | uneven, elastic, alive | uniform and soft
+= Lanzhou beef | clear beef broth, white radish, chili oil, cilantro | first visit | lanzhou
+= Biang biang | belt-wide noodles with chili, vinegar and hot oil | you want sauce, not soup | biang,xi'an,xian
+= Knife-cut | shaved off a block into the pot; thick in the middle, thin at the edge | you like it chewy | knife cut,knife-cut,dao xiao
+= Cumin lamb | wide noodles tossed with lamb, cumin and chili | you want the loud one
+! Letting the bowl sit for the photo. Fresh noodles are at their best for about five minutes.
+! Ordering them spicy without asking which kind: dry chili, chili oil and numbing pepper are three different things.
+
+@pozole ~pozole,pozoleria
+? Hominy | swollen, split open like a flower | small and hard, straight from the can
+? Pork | from the bone, more than one cut | lean cubes
+? The plate beside it | cabbage or lettuce, radish, onion, oregano, lime, tostadas | nothing
+= Rojo | red, from guajillo and ancho chiles | first visit
+= Verde | green, from tomatillo, pumpkin seed and herbs; often chicken | you want it brighter
+= Blanco | no chile in the pot, all of it at the table | someone does not eat spicy
+! Eating it bare. It is served unfinished on purpose, and the cabbage and lime are half the dish.
+! Looking for it on a Tuesday. In many kitchens it is a Thursday, weekend or holiday soup, so call.
+
+@menudo ~menudo,menuderia,menudería
+? Smell | chile, oregano and beef | the barnyard, which means the tripe was not cleaned well
+? Tripe | soft, with a little resistance | rubber
+? Hours | weekend mornings, until it runs out | all day, every day, from a steam table
+= Rojo | red chile broth, the most common north of the border | first visit
+= Blanco | clear broth, Sonora style, chile added at the table | you want to taste the beef
+= Con pata | with cow's foot, which thickens the broth | you like it rich
+! Arriving at noon on a Sunday. Most pots are started overnight and are gone before lunch.
+! Skipping the oregano and raw onion. They cut the fat.

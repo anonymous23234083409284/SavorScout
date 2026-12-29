@@ -21,7 +21,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, PARKED, isParked } = require("./lib/page");
+const { BUILD, ORIGIN, PARKED, MERGED, isParked } = require("./lib/page");
 
 const WHO = "make-park";
 const stats = { deleted: 0, files: 0, removed: 0, unwrapped: 0, ld: 0, emptied: 0, sections: 0 };
@@ -32,6 +32,18 @@ for (const p of PARKED) {
   if (fs.existsSync(f)) { fs.unlinkSync(f); stats.deleted++; }
   const dir = path.join(BUILD, p);   // a campus whose food pages are all parked leaves an empty folder
   if (fs.existsSync(dir) && fs.statSync(dir).isDirectory() && !fs.readdirSync(dir).length) fs.rmdirSync(dir);
+}
+
+/* A merged page has to land somewhere: its redirect is in vercel.json, and the page it goes to was built. */
+{
+  const routes = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "vercel.json"), "utf8")).routes;
+  const bad = Object.entries(MERGED.pages).filter(([from, to]) =>
+    !routes.some((r) => r.src === `^${from}$` && r.status === 308 && r.headers.Location === to) || !fs.existsSync(path.join(BUILD, `${to}.html`)));
+  if (bad.length) {
+    console.error(`${WHO}: ${bad.length} merged pages have no redirect in vercel.json, or no page to land on:`);
+    bad.forEach(([from, to]) => console.error(`  ${from} -> ${to}`));
+    process.exit(1);
+  }
 }
 
 const internal = (href) => href.startsWith("/") || href.startsWith(ORIGIN);

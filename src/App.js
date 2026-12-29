@@ -1995,10 +1995,14 @@ function App() {
   const deepLinkGo = useRef(false);
   useEffect(() => {
     if (deepLinkApplied.current) return;
-    let near = null, craving = null, go = false;
+    let near = null, craving = null, go = false, spot = null;
     try {
       const sp = appParams();
       near = sp.get("near");
+      /* A campus or venue page sends the point it measures from (&ll=lat,lng):
+         more exact than looking its name up, and one request fewer. */
+      const m = /^(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/.exec(sp.get("ll") || "");
+      if (near && m && Math.abs(+m[1]) <= 90 && Math.abs(+m[2]) <= 180) spot = { lat: +m[1], lng: +m[2] };
       craving = sp.get("craving");
       go = sp.get("go") === "1";
       /* Dropped from the address bar at once, so a reload or a shared link
@@ -2018,6 +2022,7 @@ function App() {
     if (go && craving && craving.trim()) deepLinkGo.current = true;
     if (craving) { setQuery(craving); setRoomCraving(craving); }
     if (!near || resolvedLocation) return;
+    if (spot) { setResolvedLocation({ name: near, short: near.split(",")[0].trim(), ...spot, zip: "" }); return; }
     (async () => {
       setResolvingLocation(true);
       try {

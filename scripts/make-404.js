@@ -36,7 +36,7 @@ const body = `      <h1>Page not found</h1>
         <li><a href="/what-to-eat/">What to eat when&hellip;</a> — for a date, a group, a budget or a late night.</li>
       </ul>
       <hr>
-      <p><a href="/">Savor Scout home</a> &middot; <a href="/rankings/">College food rankings</a> &middot;
+      <p><a href="/">Savor Scout home</a> &middot; <a href="/rankings/">Food rankings</a> &middot;
          <a href="/diet/">Dietary guides</a></p>`;
 
 const ld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description: desc });

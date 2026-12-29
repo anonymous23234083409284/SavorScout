@@ -2,8 +2,9 @@
  *
  * Each card is drawn in the visitor's browser (scripts/card/card.js) from a
  * small JSON file: the campus name, how many places to eat are within a
- * 10-minute walk (half a mile), its national rank among the campuses in the
- * open dataset, the closest spot for a few common cravings, and the dot art:
+ * 10-minute walk (the number on its page), its national rank in the open
+ * dataset (on the counts that hold every campus to the same proof), the
+ * closest spot for a few common cravings, and the dot art:
  * every place to eat within 1.5 miles, so no two campuses look alike.
  *
  * WRITES
@@ -35,14 +36,14 @@ function csv(text) {
 const rows = csv(fs.readFileSync(path.join(BUILD, "data", "campuses.csv"), "utf8"));
 const head = rows.shift();
 const col = (n) => head.indexOf(n);
-const iRank = col("rank"), iHalf = col("places_half_mile"), iUrl = col("savorscout_url");
+const iRank = col("rank"), iWalk = col("places_10_min_walk"), iUrl = col("savorscout_url");
 const N = rows.length;
-const halfs = rows.map((r) => +r[iHalf]);
+const walks = rows.map((r) => +r[iWalk]);
 const RANK = {};
 for (const r of rows) {
   const slug = r[iUrl].split("/campus/")[1];
-  const h = +r[iHalf];
-  RANK[slug] = { rank: +r[iRank], below: Math.floor((100 * halfs.filter((x) => x < h).length) / N) };
+  const h = +r[iWalk];
+  RANK[slug] = { rank: +r[iRank], below: Math.floor((100 * walks.filter((x) => x < h).length) / N) };
 }
 
 /* The closest spot for each craving, by label first, then by name. */
@@ -61,8 +62,8 @@ const CRAVE = [
 function cravings(p) {
   const got = [];
   for (const [name, re] of CRAVE) {
-    const hit = p.find(([n, label]) => re.test(label || "") || re.test(n));
-    if (hit) got.push([name, Math.max(1, Math.round(hit[5] * 20)), hit[0], hit[5]]);
+    const hit = p.filter((r) => r[6] >= 0).sort((a, b) => a[6] - b[6]).find(([n, label]) => re.test(label || "") || re.test(n));
+    if (hit) got.push([name, Math.max(1, hit[6]), hit[0], hit[6]]);
   }
   return got.sort((a, b) => a[3] - b[3]).slice(0, 4).map(([a, b, c]) => [a, b, c]);
 }

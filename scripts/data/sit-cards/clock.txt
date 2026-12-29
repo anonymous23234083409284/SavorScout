@@ -1,0 +1,59 @@
+@late-night
+pick: Need it now? | Find one place open near me
+h?: What time is it, really?
+? Before eleven | You have most of the menu. Go somewhere good while you can. |
+? Eleven to one | Look for places that are late by design: tacos, Korean, diners. | tacos korean-food diner
+? After one | Fast food, diners and trucks. Check that the lobby is open, not only the window. | burgers food-trucks
+? The listing says open | It says when the door closes. Call and ask when the kitchen does. |
+h=: Late by design
+= Taqueria or truck >tacos | Music, street | None | At the window | Al pastor, two
+= Korean restaurant >korean-food | Loud | Easy after ten | One bill | A stew and fried chicken
+= Diner >diner | Low at that hour | Walk in | One check | Breakfast, whatever the time
+= Slice shop >pizza | Loud | A line when the bars close | Per slice | Two slices, folded
+time: Sat 0:30 | Open at half past midnight on a Friday night | pizza burgers diner mexican-food korean-food gastropub fried-chicken chinese-food
+go: Cities that stay open | Ranked by how many places posting 11 PM or later sit within a third of a mile of each other. | city late
+
+@after-a-shift
+pick: Just clocked off? | Find one place open near me
+h?: When did you finish?
+? Around eleven | Kitchens are closing as you read this. Order now, then drive. |
+? Two or three in the morning | Diners, trucks, a 24-hour place where people sit down. | diner
+? Seven in the morning | It is your evening. Have dinner at a breakfast place. | breakfast
+? You have to sleep soon | Soup or eggs, not a platter. | pho
+h=: Where nobody minds your shoes
+= 24-hour diner >diner | Low | A stool, always | One check | Eggs, toast, soup of the day
+= Pho shop, early >pho | Low | Some open by nine | At the register | Small bowl
+= Taqueria or truck >tacos | Street | None | At the window | Two tacos and a drink
+= Korean stew house >korean-food | Low, late | Easy | One bill | Sundubu, or seolleongtang
+time: Wed 2:00 | Open at two on a weeknight | diner burgers pizza mexican-food fried-chicken donuts korean-food
+go: Hospitals with the most open past midnight | Counted around each hospital, on nights when places post their hours. | near:hospital+kids mid
+
+@early-morning
+pick: Up before everyone? | Find one place open now
+h?: What is waiting for you?
+? A bus or a train | Something you can hold: a burrito, a bagel, a donut. | breakfast-burritos bagels donuts
+? A long drive | Sit down first. Eggs hold you until noon. | diner
+? A line at the bakery | Be there at opening; the first tray is the one you want. | bakery
+? Nothing | A counter, a coffee and the paper. | coffee
+h=: Who gets up first
+= Donut shop >donuts | Low | None | At the counter | One glazed, while it is warm
+= Bagel shop >bagels | Brisk | Moves fast before eight | At the counter | Egg and cheese
+= Diner >diner | Low | Any booth | One check | The two-egg plate
+= Taqueria, breakfast side >breakfast-burritos | Low | None | At the window | Egg and chorizo
+time: Tue 6:00 | Open at six on a weekday | donuts bagels coffee breakfast diner bakery mexican-food burgers
+go: Stations and ferries with an early kitchen | The most places nearby open by 7 AM. | near:station+ferry early
+
+@sunday-night
+pick: Everything looks closed? | Find one place open tonight
+h?: What went wrong?
+? Your usual place is shut | Many independents take Sunday night or Monday off. Try a family-run kitchen. | chinese-food indian-food
+? It is already eight | Go now. Sunday kitchens stop early. |
+? You want a slow meal | Late lunch is the better Sunday dinner. | dim-sum brunch
+? Tomorrow is the problem | Pizza, and be home by nine. | pizza
+h=: Sunday's reliable kitchens
+= Chinese >chinese-food | Families | Easy after seven | One bill | Roast meat, greens, rice
+= Indian >indian-food | Moderate | Easy | One bill | A curry each, one bread each
+= Pizza >pizza | Loud | Walk in | Easy | One large
+= Diner >diner | Low | Walk in | One check | Breakfast again
+time: Sun 20:30 | Open at half past eight on a Sunday | chinese-food indian-food pizza thai-food mexican-food italian-food diner greek-food french-food
+go: Cities where Sunday is a normal day | Ranked by the share of places open on Sundays. | city sun

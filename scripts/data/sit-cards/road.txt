@@ -1,0 +1,44 @@
+@road-trip
+pick: Next exit soon? | Pick one place near me
+h?: How long can you stop?
+? Ten minutes | Fuel and food at the same exit. Eat it parked, not driving. |
+? Thirty | One to three miles off the ramp, on the main street. | diner sandwiches
+? An hour | The town's own dish. Call ahead if it is after two. | bbq
+? Not hungry yet | Decide now, forty minutes out, while there is still a choice. |
+h=: What to look for off the ramp
+= Main street diner >diner | Low | None outside noon | One check | The plate of the day
+= Barbecue joint >bbq | Loud | Sells out: go early | By weight | Half a pound, two sides, bread
+= Sandwich or po' boy shop >sandwiches | Brief | None | At the counter | One to eat there, one for later
+= Taqueria by the gas station >tacos | Radio | None | At the window | Three, no cheese
+time: Wed 15:00 | Open in the gap between lunch and dinner | diner bbq sandwiches mexican-food burgers seafood pizza
+go: Highway exits with the most to eat | The most places within a 10-minute drive of the ramp. | near:exit n
+go: Charging stops with food on foot | Superchargers with the most inside a 10-minute walk. | near:ev w10
+
+@before-a-flight
+pick: Time before security? | Pick one place on the way
+h?: Count back from boarding
+? Three hours or more | Eat in town, near the train or the highway, then go. |
+? Two hours | Ten or fifteen minutes from the terminal. Return the car first. |
+? Under two | Go through. Eat airside. |
+? You land at midnight | Eat now. Arrivals halls close early. |
+h=: Light, and quick to leave
+= Vietnamese >vietnamese-food | Low | Walk in | At the register | Bún, or a banh mi for the plane
+= Japanese >japanese-food | Low | Easy off-peak | One check | A set with rice
+= Sandwich shop >sandwiches | Brief | None | At the counter | One now, one wrapped
+= Breakfast place >breakfast | Clatter | Easy on a weekday | Ask for the check with the food | Eggs and toast
+time: Tue 5:30 | Open at half past five in the morning | donuts bagels coffee breakfast diner burgers bakery sandwiches
+go: Airports with the most in reach | Outside the terminal, before you go in. | near:airport n
+
+@new-in-town
+pick: Don't know anyone yet? | Pick my first local place
+h?: What do you need first?
+? Coffee within a walk | Try three in a week, then keep one. | coffee
+? A weeknight dinner | Somewhere under ten minutes away that you would go to tired. | thai-food pizza
+? A place to bring people | Find it before anyone visits. |
+? To understand the city | Ask three people what they miss when they leave. |
+h=: The first four places to find
+= A coffee shop >coffee | Low to moderate | Walk in | At the counter | The same thing twice; they will remember
+= A cheap regular >tacos | Loud | Walk in | At the counter | What the person ahead orders
+= A sit-down place for guests >italian-food | Moderate | Book once, to learn how hard it is | One check | The dish on every other table
+= A bakery >bakery | Morning | Saturday, early | At the counter | The bread, not the cake
+go: Cities by the share of independents | The more there are, the more there is to find. | city ind

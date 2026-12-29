@@ -40,13 +40,21 @@ const isNoindexed = (url) => NOINDEX.has(String(url).replace(ORIGIN, "").replace
    bring one back). The generators may still build them; make-park.js runs
    last, deletes them from the build and takes every link to them out of the
    rest of the site. Code that lists pages should ask isParked() first, so a
-   list never offers a page that is not there. */
-const PARKED = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "parked.json"), "utf8")).pages);
+   list never offers a page that is not there. Pages that are finished but not
+   released yet (held.pages in the same file) are treated the same way. */
+/* A merged page (data/merged.json) is treated the same way, with one difference: its address redirects to the page that
+   took it in, rather than to the 404 page. */
+const MERGED = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "merged.json"), "utf8"));
+const OFF = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "parked.json"), "utf8"));
+const PARKED = new Set([...OFF.pages, ...((OFF.held && OFF.held.pages) || []), ...Object.keys(MERGED.pages)]);
 const pathOf = (href) => {
   const p = String(href).replace(ORIGIN, "").split(/[?#]/)[0];
   return p === "/" ? p : p.replace(/\/$/, "");
 };
 const isParked = (href) => PARKED.has(pathOf(href));
+/* Where a state's campuses are listed: its own page, or its part of the campus
+   index while that page is off the site. */
+const campusList = (r) => (isParked(`/campus/${r.toLowerCase()}`) ? `/campus/#${r.toLowerCase()}` : `/campus/${r.toLowerCase()}`);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -154,7 +162,7 @@ const STYLE = `
   .ss-toc li{margin:0}
   .ss-toc a{text-decoration:none;border:0}
   .ss-toc--side{padding:18px 18px 12px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid var(--line);
-    max-height:calc(100vh - 260px);overflow:auto}
+    max-height:calc(100vh - 260px);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
   .ss-toc--side a{display:block;padding:6px 10px;margin:0 -10px;border-radius:8px;color:var(--soft);font-size:14px;line-height:1.35}
   .ss-toc--side a:hover{background:rgba(255,255,255,.05);color:var(--ink)}
   .ss-toc--inline{display:none}
@@ -203,6 +211,18 @@ const STYLE = `
   .ss-static .map figcaption{text-align:center;font-size:13.5px;line-height:1.7;color:var(--soft);margin-top:8px}
   .ss-static .map .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 5px 0 10px;vertical-align:baseline}
   .ss-static .map .k1{background:#ffc857}.ss-static .map .k2{background:#ff5f1f}.ss-static .map .k3{background:#ff2e88}
+  /* The city map: one square per block, brighter where there are more places. One hue, dark to light, each step
+     checked against the section surface (#13101c). */
+  .ss-static .gm svg{max-width:440px;background:rgba(255,255,255,.012)}
+  .gm .g1,.gm .q1{fill:#84441a;background:#84441a}.gm .g2,.gm .q2{fill:#b65c1c;background:#b65c1c}
+  .gm .g3,.gm .q3{fill:#ea8530;background:#ea8530}.gm .g4,.gm .q4{fill:#ffc587;background:#ffc587}
+  .gm .gn{fill:#07050b;stroke:var(--ink);stroke-width:2}
+  .gm .gt{fill:var(--ink);font:700 16px 'Space Grotesk',system-ui,sans-serif;text-anchor:middle}
+  .gm .gc{fill:var(--ink);stroke:#07050b;stroke-width:1.5}
+  .gm .gb{stroke:var(--soft);stroke-width:2;fill:none}
+  .gm .gl{fill:var(--soft);font:500 13px 'IBM Plex Mono',ui-monospace,monospace;text-anchor:end}
+  .gm .gl--n{text-anchor:start}
+  .ss-static .gm .q{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px;vertical-align:-1px}
   .ss-static .spots{list-style:none;padding:0;margin:0 0 14px}
   .ss-static .spots li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
   .ss-static .spots li:first-child{padding-top:2px}
@@ -246,6 +266,24 @@ const STYLE = `
   .ss-static .rank-tbl .bar i{display:block;flex:none;height:10px;min-width:2px;background:#e0701a;border-radius:0 4px 4px 0}
   .ss-static .rank-tbl .bar b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
   .ss-static .rank-tbl tbody tr:last-child>*{border-bottom:0}
+  /* A few blocks drawn from the street map (lib/rank-city.js). One accent and one gray: the dots the page is about, and
+     the rest. Each dot has a ring in the surface color, so two next door to each other still read as two. */
+  .bm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px 22px;margin:14px 0 18px}
+  .ss-static .bm{margin:0;min-width:0}
+  .ss-static .bm h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+  .bm svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#0d0a14}
+  .bm .r1,.bm .r2{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .bm .r1{stroke:#3b3350;stroke-width:4}.bm .r2{stroke:#262036;stroke-width:2}
+  .bm .ring{fill:none;stroke:rgba(253,248,242,.2);stroke-dasharray:3 5}
+  .bm .c,.bm .u,.bm .o,.bm .k{fill:none;stroke-linecap:round}
+  .bm .u,.bm .k{stroke:#0d0a14;stroke-width:10.5}.bm .c{stroke:#7d7590;stroke-width:7}.bm .o{stroke:#e0701a;stroke-width:8}
+  .bm .n{fill:var(--ink);font:600 13px 'Space Grotesk',system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#0d0a14;stroke-width:4px;stroke-linejoin:round}
+  .ss-static .bm figcaption{font-size:14.5px;line-height:1.55;color:var(--soft);margin:9px 0 2px}
+  .ss-static .bm .spots li{padding:8px 0;font-size:14.5px}
+  .ss-static .bm-key{font-size:14px;color:var(--soft);margin:0}
+  .bk{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 7px 0 0;vertical-align:-.5px}
+  .bk+.bk,.bm-key .bk:not(:first-child){margin-left:14px}
+  .bk--o{background:#e0701a}.bk--c{background:#7d7590}.bk--r{background:none;border:1px dashed rgba(253,248,242,.5)}
   .ss-static .ranks{list-style:none;padding-left:0}
   .ss-static .ranks li{margin:0 0 8px;display:grid;grid-template-columns:58px 1fr;column-gap:8px}
   .ss-static .ranks b{color:var(--link);font-variant-numeric:tabular-nums}
@@ -289,6 +327,43 @@ const STYLE = `
   .ss-fab.on{transform:none;opacity:1}
   .ss-fab svg{width:18px;height:18px}
   @media (prefers-reduced-motion:reduce){.ss-share__go{animation:none}.ss-fab{transition:none}}
+  /* ---- the pick: the visitor's question, one answer, one button ---- */
+  .ss-pick{margin:4px 0 22px;padding:18px 20px 16px;border-radius:22px;border:1px solid var(--line-warm);
+    background:linear-gradient(160deg,rgba(255,95,31,.13),rgba(255,46,136,.05));box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .ss-static .ss-pick p{margin:0}
+  .ss-static .ss-pick .ss-pick__q{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:0 0 6px}
+  .ss-static .ss-pick .ss-pick__a{font-size:16.5px;line-height:1.45}
+  .ss-static .ss-pick .ss-pick__a a{border:0}
+  .ss-static .ss-pick .ss-pick__a a strong{color:var(--link)}
+  .ss-static .ss-pick .ss-pick__a b{color:var(--saffron);font-weight:600;white-space:nowrap}
+  .ss-pick__s{color:var(--soft)}
+  .ss-static .ss-pick .ss-pick__w{font-size:14px;line-height:1.45;color:var(--soft);margin-top:3px}
+  .ss-static .ss-pick .ss-pick__go{margin:13px 0 0}
+  .ss-static .ss-pick__go .ss-btn{padding:13px 24px;font-size:16px;line-height:1.25;color:var(--void);border:0;text-align:center;flex-shrink:1}
+  .ss-static .ss-pick .ss-pick__or{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;font-size:14px;color:var(--soft)}
+  .ss-static .ss-pick__or a.pill{padding:5px 12px;font-size:14px}
+  /* ---- three moments of the visit, side by side ---- */
+  .ss-when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:2px 0 18px}
+  .ss-when__c{border:1px solid var(--line);border-top:2px solid var(--ember);border-radius:14px;padding:13px 15px 6px;background:rgba(255,255,255,.025)}
+  .ss-static .ss-when .ss-when__t{margin:0 0 2px;font-weight:700;color:var(--ink);font-size:16px;line-height:1.3}
+  .ss-static .ss-when .ss-when__s{margin:0 0 9px;font-size:13.5px;line-height:1.4;color:var(--mid)}
+  .ss-static .ss-when ul{list-style:none;padding:0;margin:0}
+  .ss-static .ss-when li{margin:0 0 10px;font-size:15px;line-height:1.4}
+  .ss-static .ss-when a,.ss-static .ss-short a{border:0}
+  .ss-static .ss-when a strong,.ss-static .ss-short a strong{color:var(--link)}
+  .ss-static .go{color:var(--saffron);font-size:14px;white-space:nowrap}
+  .ss-static .ss-if{margin:0 0 18px}
+  .ss-static .ss-if dt{color:var(--ink);font-weight:600;margin:0;padding-top:12px}
+  .ss-static .ss-if dd{margin:2px 0 0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+  .ss-static .ss-if dd:last-child{border-bottom:0}
+  .ss-static .ss-if .go{display:block;white-space:normal;margin-top:3px}
+  .ss-static .hrs{font-size:14px;line-height:1.45;color:var(--text)}
+  .ss-static .tg{font-size:13.5px;line-height:1.45;color:var(--mid)}
+  .ss-static .ss-short{list-style:none;padding:0;margin:0 0 16px}
+  .ss-static .ss-short li{margin:0;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.45;font-size:16px}
+  .ss-static .ss-short li:last-child{border-bottom:0}
+  .ss-static .ss-short .tg{display:block}
+
   .ss-endnav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
   .ss-static .ss-endnav a{padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--soft);font-size:14px}
   .ss-static .ss-endnav a:hover{color:var(--ink);border-color:rgba(253,248,242,.2)}
@@ -325,9 +400,21 @@ const STYLE = `
     .ss-nav a{flex:1 0 auto;text-align:center}
   }
   @media(max-width:620px){
+    /* the suggestion and its button on the first screen, right under the headline; the explanation after them */
+    .ss-hero:has(.ss-pick__a){display:flex;flex-direction:column}
+    .ss-hero:has(.ss-pick__a)>*{order:3}
+    .ss-hero:has(.ss-pick__a)>:is(.crumb,.ss-kicker,h1){order:0}
+    .ss-hero:has(.ss-pick__a)>.ss-pick{order:1;margin:14px 0 0}
+    .ss-hero:has(.ss-pick__a)>.lede{order:2;margin:20px 0 0}
     .ss-static{font-size:16.5px}
     .ss-sec{padding:20px 18px 6px;border-radius:18px}
     .ss-find__row{flex-direction:column}
+    .ss-static .lede{font-size:16.5px;line-height:1.5;margin-bottom:16px}
+    .ss-static .crumb{margin:0 0 12px}
+    .ss-pick{padding:15px 16px 14px}
+    .ss-pick__s{display:none}
+    .ss-static .ss-pick__go .ss-btn{width:100%}
+    .ss-when{grid-template-columns:minmax(0,1fr)}
     .ss-find .ss-btn{padding:14px}
     .ss-static .stats{gap:8px}
     .ss-static .stat{padding:12px 10px 10px}
@@ -344,7 +431,8 @@ const STYLE = `
     .ss-static .vf-tbl td::before{content:attr(data-label) ": ";color:var(--mid)}
     .ss-static .rank-tbl .ct{width:40%}
     .ss-static .rank-tbl .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-    .ss-static .rank-tbl thead .sch-h::after{content:" · food street"}
+    .ss-static .rank-tbl thead .sch-h[data-sub]::after{content:" · " attr(data-sub)}
+    .bm-grid{grid-template-columns:1fr}
     .ss-foot__in{grid-template-columns:1fr;gap:28px;padding:34px 16px 18px}
     .ss-foot__nav{grid-template-columns:1fr 1fr}
     .ss-foot__base{padding:16px 16px 30px}
@@ -360,22 +448,24 @@ const STYLE = `
 function fitDesc(d) {
   if (!d || d.length <= 160) return d;
   const cut = d.slice(0, 160);
-  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  /* "U.S. cities" is not the end of a sentence. */
+  const ends = [...cut.matchAll(/(?<!\b[A-Z])[.?!] /g)], end = ends.length ? ends[ends.length - 1].index : -1;
   if (end >= 70) return cut.slice(0, end + 1);
   return `${cut.slice(0, cut.lastIndexOf(" ", 158)).replace(/[,;:—–-]+$/, "")}…`;
 }
 
 function headSwaps({ title, desc: raw, url }) {
   const desc = fitDesc(raw);
+  /* Functions, not strings: in a replacement string "$$" means "$", which turned every "$$" on a page into "$". */
   return [
-    [/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`],
-    [/(<meta name="description" content=")[^"]*(")/i, `$1${esc(desc)}$2`],
-    [/(<meta property="og:title" content=")[^"]*(")/i, `$1${esc(title)}$2`],
-    [/(<meta property="og:description" content=")[^"]*(")/i, `$1${esc(desc)}$2`],
-    [/(<meta property="og:url" content=")[^"]*(")/i, `$1${url}$2`],
-    [/(<meta name="twitter:title" content=")[^"]*(")/i, `$1${esc(title)}$2`],
-    [/(<meta name="twitter:description" content=")[^"]*(")/i, `$1${esc(desc)}$2`],
-    [/(<link rel="canonical" href=")[^"]*(")/i, `$1${url}$2`],
+    [/<title>[^<]*<\/title>/i, () => `<title>${esc(title)}</title>`],
+    [/(<meta name="description" content=")[^"]*(")/i, (a, b) => a + esc(desc) + b],
+    [/(<meta property="og:title" content=")[^"]*(")/i, (a, b) => a + esc(title) + b],
+    [/(<meta property="og:description" content=")[^"]*(")/i, (a, b) => a + esc(desc) + b],
+    [/(<meta property="og:url" content=")[^"]*(")/i, (a, b) => a + url + b],
+    [/(<meta name="twitter:title" content=")[^"]*(")/i, (a, b) => a + esc(title) + b],
+    [/(<meta name="twitter:description" content=")[^"]*(")/i, (a, b) => a + esc(desc) + b],
+    [/(<link rel="canonical" href=")[^"]*(")/i, (a, b) => a + url + b],
   ];
 }
 
@@ -398,14 +488,14 @@ const KICKERS = [
   [/^\/campus\/$/, "Near campus"],
   [/^\/campus\//, "Restaurants near campus"],
   [/^\/near\/$/, "Near a venue"],
-  [/^\/near\/(stadiums|ballparks|arenas|airports|hospitals|theme-parks|convention-centers|landmarks|zoos|aquariums|malls|museums|national-parks|train-stations|cruise-ports|casinos|college-stadiums|concert-venues|college-arenas|race-tracks|ski-resorts|fairgrounds)$/, "Near a venue"],
+  [new RegExp(`^/near/(${Object.values(require("./kinds").KINDS).map((k) => k.hub).join("|")})$`), "Near a venue"],
   [/^\/near\//, "Restaurants nearby"],
   [/^\/eat\/[a-z]{2}$/, "Cities by state"],
   [/^\/eat\/$/, "Where to eat"],
   [/^\/eat\//, "City guide"],
   [/^\/data\//, "Open data"],
-  [/^\/rankings\/$/, "College food rankings"],
-  [/^\/rankings\//, "College food ranking"],
+  [/^\/rankings\/$/, "Food rankings"],
+  [/^\/rankings\//, "Food ranking"],
   [/^\/food\/$/, "Food guides"],
   [/^\/food\//, "Food guide"],
   [/^\/what-to-eat\/$/, "What to eat when…"],
@@ -417,7 +507,7 @@ const KICKERS = [
   [/^\/about\/$/, "About"],
   [/^\/about\//, "About the data"],
 ];
-const NAV = [["/campus/", "Campuses"], ["/rankings/", "Rankings"], ["/eat/", "Cities"], ["/food/", "Food"], ["/what-to-eat/", "What to eat"], ["/diet/", "Diets"]];
+const NAV = [["/campus/", "Campuses"], ["/near/", "Venues"], ["/rankings/", "Rankings"], ["/eat/", "Cities"], ["/food/", "Food"], ["/what-to-eat/", "What to eat"], ["/diet/", "Diets"]];
 
 const textOf = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'")
   .replace(/&hellip;/g, "…").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
@@ -446,7 +536,7 @@ function footer() {
       <p>One pick, not a list. Say what you're craving and Savor Scout finds one place nearby and shows you why.</p>
     </div>
     <nav class="ss-foot__nav" aria-label="Site">
-      <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">College food rankings</a><a href="/eat/">Cities</a><a href="/near/">Stadiums, theme parks &amp; more</a><a href="/food/">Food guides</a></div>
+      <div><p>Explore</p><a href="/campus/">Near campus</a><a href="/rankings/">Food rankings</a><a href="/eat/">Cities</a><a href="/near/">Stadiums, theme parks &amp; more</a><a href="/food/">Food guides</a></div>
       <div><p>Decide</p><a href="/what-to-eat/">What to eat when&hellip;</a><a href="/diet/">Dietary guides</a><a href="/type/">Food personalities</a></div>
       <div><p>Savor Scout</p><a href="/">Find a place to eat</a><a href="/about/">About Savor Scout</a><a href="/about/data">Where our data comes from</a><a href="/data/">Open dataset</a></div>
     </nav>
@@ -464,13 +554,14 @@ function footer() {
 function searchForm(href) {
   const q = new URLSearchParams(href.split(/[?#]/)[1] || "");
   const near = q.get("near") || "";
+  const ll = q.get("ll") || "";
   const craving = q.get("craving") || "";
   return `
       <form class="ss-find" action="/" method="get" role="search" aria-label="Find somewhere to eat">
         <div class="ss-find__row">
           <input class="ss-find__q" type="search" name="craving" value="${esc(craving)}" maxlength="300" autocomplete="off"
             enterkeyhint="search" placeholder="What are you craving? Cheap sushi, spicy ramen&hellip;" aria-label="What are you craving?">
-${near ? `          <input type="hidden" name="near" value="${esc(near)}">\n` : ""}          <input type="hidden" name="go" value="1">
+${near ? `          <input type="hidden" name="near" value="${esc(near)}">\n` : ""}${near && ll ? `          <input type="hidden" name="ll" value="${esc(ll)}">\n` : ""}          <input type="hidden" name="go" value="1">
           <button class="ss-btn" type="submit">Find my one</button>
         </div>
         <p class="ss-find__meta">${near ? `Searching near <b>${esc(near)}</b>` : "Set your location on the next screen"} &middot; one pick, with the reasons</p>
@@ -524,7 +615,9 @@ f.onclick=function(){var cb=b.querySelector('[data-act=card]');if(cb){b.scrollIn
 if('IntersectionObserver'in window){var seen=false;new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v)seen=true;f.classList.toggle('on',!v&&seen&&e[0].boundingClientRect.top<0)}).observe(b)}})();</script>${slug ? '\n      <script src="/card/card.js" defer></script>' : ""}`;
 }
 
-function layout(body, { url, desc, title }) {
+/* `profile`: a card for the side column in place of the menu (lib/profile.js);
+   the menu then stays a row of chips under the hero at every width. */
+function layout(body, { url, desc, title, profile }) {
   const pathname = url.replace(ORIGIN, "") || "/";
   const at = body.search(/<h2[\s>]/);
   let pre = at >= 0 ? body.slice(0, at) : body;
@@ -560,14 +653,29 @@ function layout(body, { url, desc, title }) {
     }
     return searchForm(href);
   });
-  const kicker = (KICKERS.find(([re]) => re.test(pathname)) || [])[1];
+  /* A page that opens on its own pick (lib/compose.js) keeps it in the hero, and
+     the search bar follows the first two sections, for anyone it did not suit.
+     The share box goes to the end: nothing should sit between the question and
+     the button. */
+  const picked = /class="ss-pick"/.test(pre);
+  let point = "";
+  if (picked) {
+    const href = (pre.match(/<a class="ss-btn" href="([^"]*)"/) || [])[1] || "";
+    const q = new URLSearchParams((href.split("#")[1] || "").replace(/&amp;/g, "&"));
+    near = q.get("near") || ""; point = q.get("ll") || "";
+    laterForm = `
+      <div class="ss-after">
+        <p class="ss-after__h">None of these? Say what you want and Savor Scout picks one${near ? ` near ${esc(near)}` : ""}.</p>${searchForm(`/#near=${encodeURIComponent(near)}${point ? `&ll=${point}` : ""}`)}
+      </div>`;
+  }
+  const kicker = /class="ss-kicker"/.test(pre) ? "" : (KICKERS.find(([re]) => re.test(pathname)) || [])[1];
   if (kicker) pre = pre.replace("<h1>", `<p class="ss-kicker">${esc(kicker)}</p>\n      <h1>`);
   /* A campus or city page opens with no paragraph, straight into its list,
      so its description goes under the h1: the one sentence built from its
      own numbers that says what is on it. Written guides already open with
      their own. */
   if (/^\/(campus|eat|near)\/[^/]{3,}$/.test(pathname) && !/class="lede"/.test(pre) && desc) {
-    pre = pre.replace("</h1>", `</h1>\n      <p class="ss-sub">${esc(desc)}</p>`);
+    pre = pre.replace("</h1>", () => `</h1>\n      <p class="ss-sub">${esc(desc)}</p>`);
   }
 
   /* A list that is nothing but links ("Guides worth reading", "Common
@@ -583,14 +691,16 @@ function layout(body, { url, desc, title }) {
   const ids = new Set();
   const toc = [];
   const sections = rest.split(/(?=<h2[\s>])/).filter((s) => s.trim()).map((chunk) => {
-    const m = chunk.match(/<h2[^>]*>([\s\S]*?)<\/h2>/);
-    const title = m ? textOf(m[1]) : "";
+    const m = chunk.match(/<h2([^>]*)>([\s\S]*?)<\/h2>/);
+    const title = m ? textOf(m[2]) : "";
     const base = slugify(title).slice(0, 60) || "section";
     let id = base;
     for (let k = 2; ids.has(id); k++) id = `${base}-${k}`;
     ids.add(id);
-    toc.push([id, title]);
-    return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim()}\n      </section>`;
+    /* <h2 data-toc="Hicksville">: the menu's name for a section with a long heading. */
+    const own = m && (m[1].match(/\sdata-toc="([^"]*)"/) || [])[1];
+    toc.push([id, own ? textOf(own) : title]);
+    return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim().replace(/(<h2[^>]*?)\sdata-toc="[^"]*"/, "$1")}\n      </section>`;
   });
   /* The menu names each section in a few words. The headings spell out the
      page's subject ("The food scene around Appalachian State University"), and
@@ -628,26 +738,40 @@ function layout(body, { url, desc, title }) {
   /* "Send them this page so everyone sees the same list" is for a page with a
      list on it, not for the pages about the site itself. */
   const share = url && !/\/about\//.test(url) ? shareHtml(url, title || "") : "";
-  const main = laterForm && sections.length
+  const main = picked
+    ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.slice(0, 2).join("\n")}${sections.length > 3 ? laterForm : ""}\n${sections.slice(2).join("\n")}${share}${endnav}`
+    : laterForm && sections.length
     ? `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>\n${sections[0]}${laterForm}${tocHtml("ss-toc--inline")}\n${sections.slice(1).join("\n")}${endnav}`
     : `      <div class="ss-hero">\n${pre.trim().replace(/^/, "      ")}${share}\n      </div>${tocHtml("ss-toc--inline")}\n${sections.join("\n")}${endnav}`;
   const side = tocHtml("ss-toc--side");
-  const aside = side ? `
+  const aside = profile ? `
+  <aside class="ss-aside ss-aside--pro">${profile}
+  </aside>` : side ? `
   <aside class="ss-aside">${side}
     <div class="ss-card">
       <p>Can't decide? Say what you're craving and Savor Scout picks one place${near ? ` near ${esc(near)}` : ""}, with the reasons.</p>
-      <a class="ss-btn" href="${near ? `/#near=${encodeURIComponent(near)}` : "/"}">Find my one</a>
+      <a class="ss-btn" href="${near ? `/#near=${encodeURIComponent(near)}${point ? `&amp;ll=${point}` : ""}` : "/"}">Find my one</a>
     </div>
   </aside>` : "";
   return { main, aside, pathname };
 }
 
-function render(shell, { title, desc, url, body, ld, who }) {
+/* A name that ends in a full stop ("Bubba Gump Shrimp Co.") at the end of a sentence brings one too many. */
+const oneStop = (s) => (typeof s === "string" ? s.replace(/([A-Za-z])\.\.(?=[\s<"&\\]|$)/g, "$1.") : s);
+function render(shell, { title, desc: said, url, body: written, ld: data, who, profile, css }) {
+  const desc = oneStop(said), body = oneStop(written), ld = oneStop(data);
+  /* A line of code, or a value that was never filled in, printed as if it were a sentence stops the build. */
+  const seen = `${title}\n${desc}\n${String(body).replace(/<(script|style|textarea|pre|code)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")}`;
+  const code = /.{0,60}(?:=(?:&gt;|>)|\$\{|\bundefined\b|\bNaN\b|\[object ).{0,60}/.exec(seen);
+  if (code) {
+    console.error(`${who}: ${url} shows code or an empty value: ${code[0].trim()}`);
+    process.exit(1);
+  }
   let html = shell;
   const missed = [];
   for (const [re, to] of headSwaps({ title, desc, url })) {
     if (!re.test(html)) { missed.push(String(re)); continue; }
-    html = html.replace(re, to);
+    html = html.replace(re, (m, a, b) => to(a || "", b || ""));
   }
   if (missed.length) {
     console.error(`${who}: tags missing from index.html:`);
@@ -682,14 +806,14 @@ function render(shell, { title, desc, url, body, ld, who }) {
     console.error(`${who}: could not find <div id="root"></div> in index.html`);
     process.exit(1);
   }
-  const { main, aside, pathname } = layout(body, { url, desc, title });
+  const { main, aside, pathname } = layout(body, { url, desc, title, profile });
   html = html
     .replace(/<noscript>[\s\S]*?<\/noscript>/i, "")
     .replace(/<script defer="defer" src="\/static\/js\/main\.[^"]+\.js"><\/script>/, "")
     .replace(/<link href="\/static\/css\/main\.[^"]+\.css" rel="stylesheet">/, "")
     .replace(/<footer class="static-badge"[\s\S]*?<\/footer>/, "")
-    .replace('<div id="root"></div>', `${header(pathname)}
-<div class="ss-layout${aside ? "" : " ss-layout--single"}">
+    .replace('<div id="root"></div>', () => `${header(pathname)}
+<div class="ss-layout${aside ? "" : " ss-layout--single"}${profile ? " ss-layout--pro" : ""}">
   <main class="ss-static" id="content">
 ${main}
   </main>${aside}
@@ -731,9 +855,9 @@ ${footer()}`);
      gets its own value instead of a second, conflicting tag. */
   if (isNoindexed(url)) html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, "");
   return html
-    .replace("</head>",
+    .replace("</head>", () =>
       (isNoindexed(url) ? '<meta name="robots" content="noindex, follow">' : "") +
-      `<meta name="ss-static-page" content="1">${STYLE}` +
+      `<meta name="ss-static-page" content="1">${STYLE}${css ? `<style>${css}</style>` : ""}` +
       `<script type="application/ld+json">${withModified(ld, url)}</script></head>`);
 }
 
@@ -825,7 +949,13 @@ function dataMonth(source) {
   return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : "2026";
 }
 
+/* A town and state, spelled one way, to look its city page up by. New York's boroughs are New York: by distance alone LaGuardia's
+   city page was West New York, New Jersey (Dec 29, 2026). */
+const IN_NEW_YORK = /^(?:queens|brooklyn|(?:the )?bronx|staten island|manhattan|jamaica|flushing|long island city|astoria|bayside|riverdale|forest hills|elmhurst|corona|rockaway park|far rockaway)$/i;
+const townKey = (name, st) => (st === "NY" && IN_NEW_YORK.test(name) ? "new york|NY" : `${name.toLowerCase().replace(/\./g, "").replace(/^saint /, "st ").replace(/^sainte /, "ste ")}|${st}`);
+
 module.exports = {
-  BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed, PARKED, isParked,
+  townKey,
+  BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed, PARKED, MERGED, isParked, campusList,
   esc, slugify, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, dataMonth,
 };

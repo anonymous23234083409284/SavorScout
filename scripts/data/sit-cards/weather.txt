@@ -1,0 +1,44 @@
+@hot-day
+pick: Too hot to think? | Find something cold near me
+h?: Cool down, or sweat it out
+? You want cold | Cold noodles, poke, ceviche. | soba poke ceviche
+? You want sharp | Thai and Vietnamese salads: lime, herbs, fish sauce. | thai-food vietnamese-food
+? You want to sweat | Chili and broth, somewhere with air conditioning. | ramen sichuan-food
+? You want dinner to be dessert | Shaved ice. Nobody is checking. | shaved-ice ice-cream
+h=: What works above ninety degrees
+= Poke counter >poke | Low | Walk in | Per bowl | Salmon, cucumber, seaweed, half rice
+= Vietnamese >vietnamese-food | Low to moderate | Walk in | At the register | Bún with grilled pork, or summer rolls
+= Ceviche or raw bar >ceviche | Lively | Bar seats go first | One check | Ceviche, tostadas, something cold
+= Shaved ice stand >shaved-ice | Children | A line in the late afternoon | Per cup | One flavor, two spoons
+time: Sat 21:30 | Cold and sweet after dark | ice-cream gelato dessert shaved-ice poke sushi
+go: Beaches and boardwalks with the most on foot | Counted inside a 20-minute walk. | near:board w20
+
+@cold-rainy-night
+pick: Already wet? | Find somewhere warm and close
+h?: Who is out in it with you?
+? A table of friends | Hot pot or Korean barbecue. The stove in the table is also the heater. | hot-pot korean-bbq
+? One other person | A braise or a bowl of ramen, away from the door. | ramen gastropub
+? Nobody | Udon or pho at a counter. | udon pho
+? You are not leaving the house | Curry and soup travel. Fried food does not. | curry soup
+h=: Steam, stew and somewhere to hang a coat
+= Hot pot >hot-pot | Loud and steamy | Tables are often timed, and fill by seven | One bill for the pot, split evenly | House broth, sliced beef, greens, noodles
+= Ramen >ramen | Close and noisy | The line may be outside: go early | Per seat | Tonkotsu, if you want it rich
+= Korean stew house >sundubu | Moderate | Walk in | One check | Sundubu, medium heat
+= Pub kitchen >gastropub | Chatter | Walk in | One tab | Stew or a pie, and chips
+time: Thu 21:30 | Warm rooms open at half past nine | korean-food ramen vietnamese-food chinese-food gastropub indian-food italian-food
+go: Ski towns with the most in reach | Snow makes the drive longer than the number says. | near:ski n
+
+@outdoor-dining
+pick: Nice out? | Find somewhere to eat outside
+h?: Check the sky and the street
+? It is midday and bright | Shade before view. Ask if the umbrellas are up. |
+? It is spring or fall | Ask whether the heaters are on tonight, not whether they have them. |
+? The tables are on a main road | One street back is quieter. |
+? It might rain | Ask if they would move you inside. Some patios have no backup table. |
+h=: Four kinds of outside
+= Seafood place on the water >seafood | Wind, music | Often no bookings outside: go at five | One check | Whatever is local, with fries
+= Taqueria with tables outside >tacos | Traffic and music | Walk in | At the counter | Two al pastor and an agua fresca
+= Barbecue yard >bbq | Loud and roomy | A line at noon, space by three | By weight, at the counter | Half a pound of brisket and slaw
+= Tapas or wine bar terrace >tapas | Conversation | Book the terrace by name or you may get a table indoors | One bill, easy to split | Three plates to start
+time: Sun 15:00 | Open in the middle of a Sunday afternoon | seafood mexican-food bbq tapas mediterranean-food italian-food gastropub
+go: Marinas with the most to eat on foot | Counted inside a 10-minute walk of the docks. | near:marina w10

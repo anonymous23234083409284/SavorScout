@@ -49,6 +49,8 @@ const POPULAR = [
   ["/what-to-eat/eating-alone", "Eating alone at a restaurant"],
   ["/diet/gluten-free", "Eating out gluten-free"],
   ["/what-to-eat/cant-decide", "Can't decide where to eat"],
+  /* The rankings are what other sites are most likely to link to, and nothing on the homepage led there (Dec 28, 2026). */
+  ["/rankings/", "College food rankings"],
 ];
 
 /* And the campus pages Google shows most: the site's clicks have always come

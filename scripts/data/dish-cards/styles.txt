@@ -1,0 +1,54 @@
+@pizza ~pizza,pizzeria,apizza
+? Edge | puffed, blistered, a few dark spots | flat, pale and even
+? Underside | dry and browned when you lift it | shiny with oil
+? Cheese | melted in patches, sauce showing through | one thick sheet that slides off
+= Neapolitan >neapolitan-pizza | soft, wet center, charred rim, 90 seconds in a very hot oven | knife, fork, one each | napoletana,neapolitan
+= New York >new-york-pizza | thin, wide, folds; low-moisture mozzarella | you are walking | new york,ny,brooklyn
+= Detroit >detroit-style-pizza | thick and airy in a steel pan, cheese burned onto the sides | you like corners | detroit,detroit-style
+= Deep dish >deep-dish-pizza | a buttery pie, cheese below, chunky tomato on top | you have 45 minutes to wait | chicago,deep dish
+! Judging a place by its specialty pie. The plain cheese or the margherita has nothing to hide behind.
+! Letting a Neapolitan pizza ride home in a box. It steams itself soft in ten minutes; New York, Detroit and tavern styles travel better.
+
+@neapolitan-pizza ~napoletana,neapolitan,vera pizza,pizza napoletana
+? Rim | tall, airy, spotted black like a leopard | uniform brown, with the crunch of a cracker
+? Center | wet; you need a fork | dry enough to hold flat
+? Oven | wood or gas, roaring, pizzas out in about 90 seconds | a conveyor belt
+= Margherita | tomato, fresh mozzarella, basil | first visit | margherita
+= Marinara | tomato, garlic, oregano, no cheese | you want to taste the dough
+= Diavola | with spicy salami | you want heat
+= New York >new-york-pizza | what you probably want, if a soft center annoys you | you were going to fold it | new york,ny
+! Sending it back because the middle is soupy. That is the style.
+! Sharing one between three. They are made for one person.
+
+@new-york-pizza ~new york pizza,ny pizza,new york style,brooklyn pizza,nyc pizza
+? Fold | holds a crease, and the tip stays up | flops, or cracks along the fold
+? Underside | dry, freckled brown | white
+? Slices | a few pies, going quickly | a dozen kinds drying behind glass
+= Plain slice | the test | first visit
+= Grandma | thin square, sauce over the cheese, garlic | you like crisp edges | grandma style,grandma pizza,grandma pie
+= Sicilian | thick square, soft inside | you want bread
+= Tavern or bar pie | thinner and crackery, cut small | you are sitting down with a beer | bar pie,tavern
+! Buying the slice with ziti on it. It is there because it looks good in the case.
+! Dabbing off the oil. If there is that much of it, get a different slice.
+
+@deep-dish-pizza ~deep dish,deep-dish,chicago style,chicago pizza,giordano's,lou malnati's
+? Crust | crisp, buttery, holds its wall | soggy at the base
+? Order | cheese, then filling, then chunky tomato on top | sauce under a lid of cheese
+? The wait | they warn you: 35 to 45 minutes | it is out in ten
+= Deep dish | one crust, tall sides | first visit
+= Stuffed | a second thin crust under the sauce, much more cheese | you are very hungry
+= Pan | thicker, breadier, caramelized edge | you like the edge best
+= Tavern thin | what most Chicagoans eat: thin, cut in squares | someone wants something lighter | tavern
+! Ordering a large. A medium feeds more people than you think.
+! Sitting down first and ordering later. Call ahead, or order the moment you are seated.
+
+@detroit-style-pizza ~detroit,detroit-style,detroit style
+? Edge | a dark, crisp wall of cheese | pale bread at the sides
+? Crumb | open and airy, like focaccia | dense and doughy
+? Sauce | in stripes, on top, added late | buried
+= Pepperoni | small cups that curl and crisp | first visit
+= Plain | brick cheese and sauce | you want to taste the edge
+= Grandma | thinner, no cheese wall | you find Detroit heavy | grandma style,grandma pizza,grandma pie
+= Roman al taglio | airy, sold by weight, cut with scissors | you see it by the slice | al taglio,taglio,roman pizza,roman style
+! Letting someone else take the corners. An eight-square pie has four; agree on them first.
+! Reheating it in a microwave. A dry pan on low brings the bottom back.

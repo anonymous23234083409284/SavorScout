@@ -1,0 +1,256 @@
+@steak ~steakhouse,steak house,steak,steaks,chophouse,chop house
+? Crust | dark all over | gray with stripes
+? Temperature | the same pink from edge to edge | a gray ring around a red dot
+? The list | cut, weight, days aged, where from | "prime steak"
+= Ribeye | the most fat, the most flavor | first visit
+= Strip | firmer, less fat | you like to chew
+= Filet | soft, mild; needs the sauce | you order for tenderness
+= Hanger or skirt | loose, beefy, cheap cut, great | a bistro or a parrilla
+! Well done for an expensive cut. Order the short rib.
+! A tomahawk. You are paying for a foot of bone.
+! Four sides for two people.
+
+@prime-rib ~prime rib,house of prime rib,lawry's
+? Color | pink from one side to the other | brown rim, red eye
+? Jus | tastes of beef | tastes of salt and cornstarch
+? Day | they do it on certain nights, and run out | always available
+= English cut | thin slices | you eat with horseradish
+= King cut | bone in, two inches thick | you came hungry
+= End cut | the crust | you like it salty and browned; ask early
+= French dip | the same meat tomorrow, on a roll | lunch | french dip
+! Asking for it charred. That cooks it twice.
+! Well done. Take the end cut instead.
+
+@seafood ~seafood,fish market,oyster,fish house
+? The list | changes, names the boat, bay or state | "catch of the day," unnamed
+? Smell | none at the door | fish
+? Fryer | a small part of the menu | most of it
+= Raw bar | oysters, clams, crudo | the place is full | raw bar,oyster
+= Fish market with tables | point at one, they grill it | lunch | fish market,market
+= Fry house | baskets, slaw | near the water | fry
+= Boil | bags of shellfish and butter | four people and bibs | boil,crab
+! Salmon, at the shore. Ask what was landed near there.
+! Raw fish on a slow Monday.
+! Assuming fresh beats frozen. Fish frozen on the boat is often better than fish that spent a week "fresh".
+
+@pasta ~pasta,trattoria,osteria,pastificio
+? Bite | a thin firm core | soft all through
+? Plate | sauce holds on; nothing left in the bowl | a puddle
+? The list | six, one from the season | twenty-two, build your own
+= Roman | carbonara, cacio e pepe, amatriciana, gricia | first visit | roma,roman,romana
+= Bolognese | egg pasta: tagliatelle, lasagne, tortellini | you want it rich | bologna,emilia
+= Southern | orecchiette, clams, tomato, chili | it is warm out | puglia,napoli,sicilia
+= Italian-American | red sauce, meatballs, vodka | you want comfort and leftovers
+! Asking for chicken on it.
+! Cheese on seafood pasta before you taste.
+! Ordering it well done. It is that firm on purpose.
+
+@katsu ~katsu,tonkatsu,katsuya
+? Panko | tall, dry, golden | flat, brown, oily
+? Meat | juicy, faintly pink is fine for pork | gray and stringy
+? Rack | set on wire so the bottom stays crisp | flat on a plate, sweating
+= Rosu | loin with a strip of fat | first visit
+= Hire | tenderloin, lean | you do not eat fat
+= Curry | with thick brown curry | it is cold | curry
+= Sando | between white bread, no crusts | you are walking | sando
+! Covering it in sauce. Dip a slice at a time, or try salt and mustard.
+! Leaving the cabbage. It is refilled free at most katsu shops.
+
+@tempura ~tempura,tendon,tempura counter
+? Batter | pale, thin, see-through | thick and golden, like fish and chips
+? Oil | you leave without smelling of it | on your lips
+? Order | piece by piece | a pile
+= Mixed plate | two shrimp and vegetables | first visit
+= Tendon | over rice, with sweet soy | you want lunch | tendon,kohaku
+= Kakiage | shredded vegetables and shrimp in a tangle | with cold soba
+= Counter | the chef fries each piece in front of you | a special night | matsui
+! Soaking it. Touch it to the sauce; use salt for the vegetables.
+! Ordering it with the sushi so both arrive together. One will wait.
+
+@okonomiyaki ~okonomiyaki,okonomi,takoyaki,hiroshima
+? Inside | soft, mostly cabbage | batter
+? The griddle | at your table, or in front of the cook | a kitchen you cannot see
+? Bonito flakes | moving in the heat | flat
+= Osaka style | everything mixed, one thick pancake | first visit
+= Hiroshima style | layers, with noodles and an egg | you are hungry | hiroshima
+= Modanyaki | Osaka style on a bed of noodles | you are very hungry
+= Takoyaki | octopus balls, from the same family | while you wait | takoyaki
+! Pressing it down with the spatula. It pushes the air out.
+! One each and nothing else. It is heavy; share and add pickles.
+
+@fried-rice ~fried rice
+? Grains | separate, dry, tasting of the pan | clumps, dark brown
+? Color | pale, with bits of egg | all soy sauce
+? Smoke | a little | none
+= Yangzhou | shrimp, roast pork, egg | first visit | yangzhou
+= Salted fish and chicken | funky, strong | you like anchovies
+= Thai crab | jasmine rice, lime, fish sauce | it comes with cucumber
+= Kimchi | sour, red, fried egg on top | Korean kitchens | kimchi
+! Getting it as the rice for saucy dishes. It is a dish; order plain rice for the others.
+! Extra soy.
+
+@pad-thai ~pad thai
+? Color | light brown | orange or red
+? Taste | sour, salty, then sweet | sweet
+? On the side | lime, chili flakes, sugar, raw sprouts | nothing
+= With shrimp | the standard | first visit
+= Wrapped in egg | in a thin omelet | you see it offered
+= Pad see ew | wide noodles, dark soy, no tamarind | you want it savory
+= Pad kee mao | wide noodles, basil, chili | you want it hot | drunken
+! Asking for it spicy in the kitchen. Add the chili flakes yourself.
+! Letting it be the only thing on the table. Order a papaya salad or a curry with it.
+
+@butter-chicken ~butter chicken,makhani
+? Chicken | charred edges, from the oven | boiled cubes
+? Sauce | smooth, tomato first, then butter | orange cream, like soup from a can
+? Finish | a bitter green note, from fenugreek | sugar
+= Butter chicken | tomato, butter, cream | first visit
+= Tikka masala | more onion and spice, invented in Britain by most accounts | you want it louder
+= Paneer makhani | the same with cheese | no meat
+= Dal makhani | black lentils, the same butter, cooked overnight | instead of a second meat
+! Extra sweet, extra mild, and naan. That is dessert.
+! One curry each. Two curries and a dry dish for three people.
+
+@tandoori ~tandoori,tandoor,tikka
+? Edge | black in spots | evenly red
+? Meat | juicy at the bone | chalk
+? Bread | blistered, brushed, hot | cold and stacked
+= Chicken, on the bone | yogurt, chili, overnight | first visit
+= Seekh kebab | ground lamb on a skewer | you like it spiced | seekh
+= Paneer or vegetables | peppers, onion, char | no meat
+= Fish | whole or in chunks | you see it as a special
+! Bright red as a good sign. That is food coloring.
+! Letting it go cold while you eat the curry. Eat the grill first.
+
+@biryani ~biryani,biriyani,briyani
+? Rice | long, separate, white and yellow in the same spoon | one color, sticky
+? Lid | opened at the table, or just before | scooped from a tray
+? Meat | on the bone, cooked in the rice | cubes stirred in
+= Hyderabadi | layered, sealed, strong | first visit | hyderabad,hyderabadi,hyderabadhi,bawarchi,paradise
+= Lucknowi | gentler, perfumed | you want it subtle | lucknow,lucknowi
+= Kolkata | with a potato and an egg | you see it on a menu | kolkata,calcutta
+= Bangladeshi kacchi | raw marinated goat under rice, for celebrations | weekends | kacchi
+! Asking for it mild. The spice is in the rice already; get extra raita.
+! Eating the whole cardamom. Push it aside.
+
+@curry ~curry
+? Oil | a little at the rim, colored by spice | none, or an inch
+? Taste | several spices, one after another | one powder
+? The other dishes | look different from each other | all the same orange
+= South Indian | coconut, curry leaf, sour | with dosa or rice | kerala,chettinad,madras
+= North Indian | cream, tomato, garam masala | with bread | punjab,punjabi
+= Thai | wet paste, coconut milk, basil | you want it fragrant | thai
+= Japanese | thick, mild, brown, over rice | children, or a hangover | coco ichibanya,go go curry,japanese curry,katsu curry
+! Ordering by heat number. Ask which one the kitchen eats.
+! Three creamy curries. One creamy, one dry, one sour.
+
+@enchiladas ~enchilada,enchiladas
+? Tortilla | corn, dipped in sauce, still there when you cut | dissolved
+? Sauce | toasted chile, or bright tomatillo | tomato sauce with cumin
+? Cheese | a crumble | a blanket
+= Verdes | green, chicken, crema | first visit
+= Rojas | red, cheese and onion | with a fried egg
+= Suizas | creamy green, melted cheese | you want it mild
+= Chili gravy | the Tex-Mex plate, with yellow cheese | Texas
+! Adding rice, beans, chips and a margarita, then blaming the enchiladas.
+! Flour tortillas. That is a wet burrito.
+
+@mole ~mole,oaxaca,oaxaqueno,oaxaquena
+? Texture | smooth, with a shine | gritty or floury
+? Taste | fruit, chile, nuts, something burnt, in turn | chocolate sauce
+? The menu | says which mole | says mole
+= Poblano | dark, sesame, a little chocolate | first visit | puebla,poblano
+= Negro | Oaxaca: blacker, smokier | you have had poblano | oaxaca,oaxaqueno,oaxaquena
+= Verde | herbs and pumpkin seed, light | lunch
+= Amarillo or coloradito | thinner, brighter, often in empanadas | you see it on a special
+! Expecting it to be sweet. It is barely.
+! Ordering it on chicken breast. Ask for leg.
+
+@jerk-chicken ~jerk,jamaican
+? Skin | black in places, sticky | brown from sauce
+? Smell | allspice and wood smoke | barbecue sauce
+? Heat | arrives late, stays | none, "we can make it spicy"
+= Chicken | quarter, chopped through the bone | first visit | chicken
+= Pork | fattier, more smoke | the older version
+= Shrimp or fish | quicker, less smoke | you do not eat meat
+= Pan chicken | from a drum at the roadside | weekend nights | pan
+! Asking for it off the bone.
+! Leaving out the festival. Fried sweet dough is the fire extinguisher.
+
+@oxtail ~oxtail,oxtails
+? Meat | lets go of the bone when you push it | clings
+? Gravy | sticky on your lips | thin, or thickened with flour
+? The board | "oxtail: market price", and sometimes a line through it | always there
+= Jamaican | browned hard, allspice, butter beans | first visit | jamaican
+= Soul food | smothered, onion gravy, rice | with greens | soul
+= Korean soup | clear or milky, radish, long-cooked | you are unwell | korean
+= Filipino kare-kare | peanut sauce, vegetables, shrimp paste | you see it on a weekend | filipino
+! Complaining about the bone. You are buying the bone.
+! Coming after 6 PM without calling. It is the first thing to sell out.
+
+@hummus ~hummus
+? Texture | like whipped butter | like wet sand
+? Temperature | just warm, or cool, never cold | from the fridge
+? Oil | a pool in the middle | a drizzle for the photograph
+= Plain | tahini, lemon | first visit
+= Masabacha | whole warm chickpeas on top | you want texture
+= With meat | spiced lamb or beef, pine nuts | it is your dinner
+= With ful | fava beans, egg | breakfast
+! Eating it with cucumber sticks. Tear bread; scoop.
+! Flavored ones: beet, chocolate, everything bagel.
+
+@ceviche ~ceviche,cevicheria,cebiche,cebicheria,cevichería
+? Fish | opaque outside, raw at the center | white all through, crumbly
+? Juice | cold, cloudy, you drink it | just lime
+? Time | made in the ten minutes after you order | in a tub
+= Peruvian | big cubes, chili, onion, sweet potato, corn | first visit | peruvian,peruano,peru,cebiche,cebicheria
+= Mexican | small dice, tomato, cilantro, on a tostada | with a beer | mexican,mariscos
+= Ecuadorian | shrimp, in a soupy tomato-orange juice, with popcorn | you like it as soup | ecuadorian,ecuatoriano
+= Tiradito | sliced like sashimi, sauce on top | you like sushi
+! Ordering it for dinner on Sunday. In Lima it is lunch.
+! Thinking lime makes it safe. It is still raw fish.
+
+@mariscos ~mariscos,marisqueria,marisquería
+? Shrimp | raw in the green one, cooked in the red one, and fresh in both | rubber
+? The table | hot sauces, limes, saltines | ketchup
+? Sunday afternoon | full, loud, a band | empty
+= Aguachile | raw shrimp in lime and chile | you like heat | sinaloa,culiacan
+= Coctel | shrimp in cold tomato broth, avocado | you are tired
+= Whole fried fish | mojarra or red snapper, garlic | first visit | nayarit
+= Tower | everything, stacked | four friends | torre
+! Aguachile as a first ceviche. Start with a tostada.
+! A michelada and a coctel. Same flavors twice.
+
+@bibimbap ~bibimbap,bibim,bibibop
+? Bowl | stone, crackling when it lands | metal, silent
+? Vegetables | each seasoned on its own, in stripes | salad mix
+? Rice | a brown crust at the bottom | white all through
+= Dolsot | hot stone, crust | first visit | dolsot,stone
+= Plain | room temperature, lighter | it is summer
+= Yukhoe | raw seasoned beef | you like tartare
+= Fast-casual | pick your grains and toppings | you have ten minutes | bibibop,bowl
+! Eating it in sections. Mix until it is all one color.
+! All the red sauce at once. Half, then taste.
+
+@sushi ~sushi
+? Rice | warm, loose, holds until you bite | cold and packed
+? Case | small, dry, half of it gone by nine | full, with a puddle
+? List | what came in today, in marker | forty rolls named after cities
+= Nigiri | fish on rice | judging the place
+= Omakase >omakase | the chef chooses | you have the time | omakase
+= Chirashi | fish over a bowl of rice | lunch
+= Hand rolls | crisp seaweed, eaten at once | a quick counter | hand roll,handroll,temaki,kazunori
+! Spicy tuna to find out how good they are. It is where the ends go.
+! Rubbing chopsticks together at a counter.
+! Leaving a hand roll for a photograph. The seaweed lasts about a minute.
+
+@gastropub ~gastropub,public house,ale house,alehouse,taphouse,tap house
+? Taps | a list with dates or a chalkboard | the same eight lagers as the airport
+? Food | cooked to order; a real kitchen | fryer smells only
+? After ten | still serving food | bar snacks
+= Burger | the test | first visit
+= Pie or stew | British or Irish roots | it is raining | irish,british
+= Beer-hall plates | sausage, pretzel, mustard | a group | bier,beer garden,biergarten
+= Small plates | seasonal, chef in the kitchen | a date
+! Assuming the kitchen closes when the bar does. Ask.
+! Ordering the strongest beer first.

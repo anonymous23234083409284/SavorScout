@@ -159,7 +159,8 @@ function chainName(n, town) {
   const s = head.length >= 3 ? head : n;
   const t = (town || "").trim().toLowerCase();
   for (const c of [s, s.replace(/\s+(?:[A-Z]{2}|[A-Z]\.[A-Z]\.)$/, "")]) {
-    if (t && c.length > t.length + 3 && c.toLowerCase().endsWith(" " + t)) return c.slice(0, -t.length).replace(/[\s\-–—,]+$/, "");
+    /* "PJ's Coffee of New Orleans" loses "of" too: a name does not end on it. */
+    if (t && c.length > t.length + 3 && c.toLowerCase().endsWith(" " + t)) { const k = c.slice(0, -t.length).replace(/(?:[\s\-–—,]+(?:of|at|in|on|by|the|&|and))*[\s\-–—,]+$/i, ""); return k.length >= 3 && (k.includes(" ") || !/\s(?:of|at|in|on|by|the|&|and)\s*$/i.test(c.slice(0, -t.length))) ? k : c; }
   }
   return s;
 }

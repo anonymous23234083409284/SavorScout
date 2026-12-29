@@ -1,7 +1,7 @@
 /* Generates the three written page classes and their hubs:
  *
  *   /what-to-eat/<situation>   60 pages — the decision, by circumstance
- *   /food/<dish>              228 pages — how to judge a dish, and what to order
+ *   /food/<dish>              229 pages — how to judge a dish, and what to order
  *   /diet/<restriction>        22 pages — eating out with a restriction
  *
  * WHY THESE AND NOT MORE CITY PAGES
@@ -33,11 +33,12 @@ const WHO = "make-guide-pages";
    from Search Console data — see the header of each *-more / dishes-* file.
    The generator sees one array per class and nothing downstream knows. */
 const { GROUP_ENABLED } = require("./lib/features");
-const { guideFor, whereHtml, whereLd } = require("./lib/scene");
+const { guideFor } = require("./lib/scene");
 const { guideLinksHtml } = require("./lib/niche");
-/* Diet guides whose restriction is also a kind of restaurant in the data. */
-const DIET_DATA = { vegetarian: "diet:vegetarian", vegan: "diet:vegan", "gluten-free": "diet:gluten-free",
-  kosher: "diet:kosher", halal: "halal-food" };
+const DISH = require("./lib/dish");
+const { LAYOUTS, titles } = require("./lib/dish-archetypes");
+const SIT = require("./lib/sit");
+const { LAYOUTS: SIT_LAYOUTS } = require("./lib/sit-archetypes");
 /* Group advice that is really a pitch for the parked rooms feature. Shown only
    while rooms are switched on; plain advice about eating as a group stays. */
 const ROOM_PITCH = /\broom\b|\brooms\b|veto|share (a|the) link/i;
@@ -82,6 +83,7 @@ const DIETS = backlinks([...require("./data/diets"), ...require("./data/diets-mo
 const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
 
 const shell = shellOrDie(WHO);
+const RANKED_CITIES = require("./lib/city-ranks").LIVE_CITIES.length;
 const app = (craving) => `/#craving=${encodeURIComponent(craving)}`;   // a fragment, not a new URL (see lib/page.js)
 const sitMap = new Map(SITUATIONS.map((x) => [x.s, x]));
 const dishMap = new Map(DISHES.map((x) => [x.s, x]));
@@ -267,7 +269,7 @@ const SEARCH_COPY = {
 /* A dish name in the middle of a sentence: "Find chicken sandwich near you",
    not "Find Chicken sandwich". Names that start with a place or people keep
    their capital (Korean BBQ, Nashville hot chicken, Pad Thai, Eggs Benedict). */
-const KEEPS_CAPITAL = /^(Korean|Nashville|Peking|Chinese|Pad|Bún|Neapolitan|New|Detroit|Italian|Eggs|Cuban|Tacos al|Po')/;
+const KEEPS_CAPITAL = /^(Korean|Nashville|Peking|Chinese|Pad|Bún|Neapolitan|New|Detroit|Italian|Eggs|Cuban|Tacos al)/;
 function inSentence(n) {
   if (/ food$/.test(n) && !/^(Soul|Halal|Southern) /.test(n)) return n;   // Mexican food, Korean food
   return KEEPS_CAPITAL.test(n) ? n : n[0].toLowerCase() + n.slice(1);
@@ -304,24 +306,9 @@ const SEARCH_COPY_DIET = {
   },
 };
 
-function dishTitle(x) {
+function dishTitle(x, g) {
   if (x.seoTitle) return fitTitle(x.seoTitle);
-  if (/-food$/.test(x.s)) {
-    const base = titleCase(x.near || x.n.replace(/ food$/i, ""));
-    return fitTitle([
-      `${base} Restaurants Near You — How to Pick a Good One | Savor Scout`,
-      `${base} Restaurants Near You — How to Pick a Good One`,
-      `${base} Restaurants Near You | Savor Scout`,
-      `${base} Restaurants Near You`,
-    ]);
-  }
-  const dish = titleCase(x.near || x.n);
-  return fitTitle([
-    `Good ${dish} Near You — Where to Find It | Savor Scout`,
-    `Good ${dish} Near You — Where to Find It`,
-    `Good ${dish} Near You | Savor Scout`,
-    `Good ${dish} Near You`,
-  ]);
+  return fitTitle(titles(g, (x.near || x.n).replace(/ food$/i, (m) => (/-food$/.test(x.s) ? "" : m))));
 }
 
 const write = (dir, slug, html) => {
@@ -334,41 +321,39 @@ const write = (dir, slug, html) => {
 const SIT_HUB = { name: "What to eat", url: `${ORIGIN}/what-to-eat/` };
 
 function situationPage(x) {
+  const g = SIT.situation(x, { nameOf: (d) => (d.startsWith("diet:") ? dietMap.get(d.slice(5)).n : dishName(d)) });
+  if (!g) { console.error(`${WHO}: /what-to-eat/${x.s} has no card in data/sit-cards`); process.exit(1); }
   const url = `${ORIGIN}/what-to-eat/${x.s}`;
   const trail = [HOME, SIT_HUB, { name: x.h1, url }];
 
   const dishLinks = (x.dishes || []).map((d) =>
-    `<a href="/food/${d}">${esc(dishMap.get(d).n)}</a>`).join(", ");
-  const relLinks = (x.related || []).map((r) =>
-    `<li><a href="/what-to-eat/${r}">${esc(sitMap.get(r).h1)}</a></li>`);
+    `<a href="/food/${d}">${esc(dishMap.get(d).n.replace(/^[a-z]/, (m) => m.toUpperCase()))}</a>`).join(", ");
+  const relLinks = (x.related || []).map((r) => `<a href="/what-to-eat/${r}">${esc(sitMap.get(r).h1)}</a>`);
+
+  /* The older hand-written parts, under the headings the layout gives them. */
+  const part = (h, html) => (html ? `
+      <h2>${esc(h)}</h2>
+${html}` : "");
+  const e = {
+    look: (h) => part(h || x.look.intro.replace(/:$/, ""), `      ${defs(x.look.items)}`),
+    why: (h) => part(h, paras(x.why)),
+    avoid: (h) => part(h, `      <p>${esc(x.avoid)}</p>`),
+    group: (h) => (x.group && (GROUP_ENABLED || !ROOM_PITCH.test(x.group)) ? part(h, `      <p>${esc(x.group)}</p>`) : ""),
+  };
 
   const body = `      ${crumbHtml(trail)}
       <h1>${esc(x.h1)}</h1>
-      <p class="lede">${esc(x.lede)}</p>
-      <p><a class="cta" href="${app(x.query)}">Search &ldquo;${esc(x.query)}&rdquo; &rarr;</a></p>${qaHtml(x.qa)}
-${paras(x.why)}
-
-      <h2>${esc(x.look.intro)}</h2>
-      ${defs(x.look.items)}
-
-      <h2>Try this search</h2>
-      <p>For this one, try <strong>&ldquo;${esc(x.query)}&rdquo;</strong>: Savor Scout reads menus and reviews for those words and comes back with one place and its reasons.</p>
-      <p><a class="cta" href="${app(x.query)}">Search &ldquo;${esc(x.query)}&rdquo; &rarr;</a></p>
-
-      <h2>What usually goes wrong</h2>
-      <p>${esc(x.avoid)}</p>
-${x.group && (GROUP_ENABLED || !ROOM_PITCH.test(x.group)) ? `
-      <h2>If you're deciding as a group</h2>
-      <p>${esc(x.group)}</p>` : ""}
-
-      <h2>What to eat</h2>
-      <p>Worth considering here: ${dishLinks}.</p>
+      <p class="lede">${esc(x.lede)}</p>${SIT.pickHtml(g)}${qaHtml(x.qa)}
+${SIT_LAYOUTS[g.card.layout](g, e).filter(Boolean).join("\n")}
 
       <h2>Related</h2>
-      ${list(relLinks.map((l) => l.replace(/^<li>|<\/li>$/g, "")))}
+      <p>Food guides that fit: ${dishLinks}.</p>
+      ${list(relLinks)}${g.counted ? `
+      <p class="note">Counted from open listings, ${DISH.MONTH} (<a href="/about/data">how we check and count</a>). The tables of kinds of place are our own advice, not data.</p>` : ""}
       <hr>
       <p><a href="/what-to-eat/">All ${SITUATIONS.length} situations</a> &middot;
          <a href="/food/">Food guides</a> &middot;
+         <a href="/eat/">Cities</a> &middot;
          <a href="/">Savor Scout home</a></p>`;
 
   const ld = JSON.stringify({
@@ -390,86 +375,90 @@ ${x.group && (GROUP_ENABLED || !ROOM_PITCH.test(x.group)) ? `
 
 const FOOD_HUB = { name: "Food guides", url: `${ORIGIN}/food/` };
 
-/* A short description, finished with the page's own national count: "Plus
-   where the US's 273 Polish restaurants are, led by Chicago." Most dish
-   descriptions were written as one line of 70 to 100 characters, which
-   leaves half of what Google shows unused; the count is the part a reader
-   cannot get from the title. Only where it fits, and only for a guide counted
-   from a single kind of place, so the sentence names exactly what was counted. */
+/* A short description, finished with the page's own national count: "Plus where the US's 273 Polish restaurants are,
+   led by Chicago." Only where it fits, and only for a guide counted from its own kind of place, so the sentence names
+   exactly what was counted. */
 const CITY_NAME = new Map(CITIES.map((c) => [c.s, c.c]));
 function withCount(desc, g) {
-  if (!g || g.natl < 50 || g.kinds.length !== 1 || desc.length >= 110) return desc;
-  const top = g.cities.find(([s]) => CITY_NAME.has(s));
-  const n = g.natl.toLocaleString("en-US");
+  if (!g || !g.S || g.S.by !== "type" || g.S.n < 50 || g.S.kinds.length !== 1 || desc.length >= 110) return desc;
+  const top = g.S.top.find(([s]) => CITY_NAME.has(s));
+  const n = `${g.S.n.toLocaleString("en-US")} ${DISH.kinds(g)}`;
   return [
-    ...(top ? [`${desc} Plus where the US's ${n} ${g.kinds[0]} are, led by ${CITY_NAME.get(top[0])}.`] : []),
-    `${desc} Plus where the US's ${n} ${g.kinds[0]} are.`,
+    ...(top ? [`${desc} Plus where the US's ${n} are, led by ${CITY_NAME.get(top[0])}.`] : []),
+    `${desc} Plus where the US's ${n} are.`,
   ].find((d) => d.length <= 160) || desc;
 }
 
+const hasDish = (s) => dishMap.has(s);
+const dishName = (s) => inSentence(dishMap.get(s).n);
+/* The schema type for a guide's places: a coffee shop is not a Restaurant. */
+const PLACE_TYPE = { coffee: "CafeOrCoffeeShop", matcha: "CafeOrCoffeeShop", bakery: "Bakery", donuts: "Bakery", bagels: "Bakery", "ice-cream": "IceCreamShop", gelato: "IceCreamShop", "shaved-ice": "IceCreamShop" };
+
 function dishPage(x) {
   const deep = DEEP[x.s];
+  const g = DISH.guide(x, { name: inSentence(x.n), has: hasDish, nameOf: dishName });
+  if (!g) { console.error(`${WHO}: /food/${x.s} has no card in data/dish-cards`); process.exit(1); }
   if (SEARCH_COPY[x.s]) {
     x = { ...x, ...SEARCH_COPY[x.s] };
-    const g = guideFor(x.s);
-    if (g) x.desc = x.desc.replace("{natl}", g.natl.toLocaleString("en-US"));
+    if (g.S) x.desc = x.desc.replace("{natl}", g.S.n.toLocaleString("en-US"));
     if (deep) {
       const n = deepCount(deep);
       x.desc = fillCount(x.desc, n);
       if (x.seoTitle) x.seoTitle = x.seoTitle.map((t) => fillCount(t, n));
     }
   } else {
-    x = { ...x, desc: withCount(x.desc, guideFor(x.s)) };
+    x = { ...x, desc: withCount(x.desc, g) };
   }
   const url = `${ORIGIN}/food/${x.s}`;
   const trail = [HOME, FOOD_HUB, { name: x.n, url }];
+  const layout = LAYOUTS[g.card.layout];
 
+  /* The older hand-written parts, under the headings this layout gives them. */
+  const e = {
+    good: (h) => `
+      <h2>${esc(x.goodH || h)}</h2>
+      ${defs(x.good)}`,
+    order: (h) => (deep && deep.order === false ? "" : `
+      <h2>${esc(x.orderH || h)}</h2>
+      ${defs(x.order)}`),
+    hub: x.hub ? hubHtml(x) : "",
+    deep: deep ? [
+      deep.quick && quickHtml(deep.quick, deep.links),
+      deep.menu && menuHtml(deep.menu, deep.links),
+      deep.table && drinksHtml(deep.table, deep.links),
+      deep.more && moreHtml(deep.more),
+    ].filter(Boolean).join("") : "",
+  };
+  const sections = layout.body(g, e).filter(Boolean).join("\n");
   const relDish = (x.related || []).map((d) =>
-    `<a href="/food/${d}">${esc(dishMap.get(d).n)}</a>`).join(", ");
+    `<a href="/food/${d}">${esc(dishMap.get(d).n.replace(/^[a-z]/, (m) => m.toUpperCase()))}</a>`).join(", ");
   const relSit = (x.situations || []).map((s) =>
     `<li><a href="/what-to-eat/${s}">${esc(sitMap.get(s).h1)}</a></li>`).join("\n        ");
 
   const body = `      ${crumbHtml(trail)}
       <h1>${esc(x.h1)}</h1>
-      <p class="lede">${esc(x.lede)}</p>
-      <p><a class="cta" href="${app(x.n)}">Find ${esc(inSentence(x.n))} near you &rarr;</a></p>${qaHtml(x.qa)}${deep ? [
-    deep.quick && quickHtml(deep.quick, deep.links),
-    deep.menu && menuHtml(deep.menu, deep.links),
-    deep.table && drinksHtml(deep.table, deep.links),
-    deep.more && moreHtml(deep.more),
-  ].filter(Boolean).join("") : ""}
-
-      <h2>${esc(x.goodH || "What separates a good one from a bad one")}</h2>
-      ${defs(x.good)}
-${deep && deep.order === false ? "" : `
-      <h2>${esc(x.orderH || "What to order")}</h2>
-      ${defs(x.order)}`}
-${x.hub ? hubHtml(x) : ""}
-${whereHtml(guideFor(x.s), inSentence(x.n))}
+      <p class="lede">${esc(x.lede)}</p>${DISH.pickHtml(g, layout.pick(g))}${qaHtml(x.qa)}
+${sections}
 ${guideLinksHtml(x.s)}
 
       <h2>How Savor Scout looks for it</h2>
       <p>${esc(x.signals)}</p>
-      <p><a class="cta" href="${app(x.n)}">Find ${esc(inSentence(x.n))} near you &rarr;</a></p>
-${deep && deep.faq ? faqHtml(deep.faq) : ""}
-
-      <p>Looking in one city? <a href="/eat/">Every city we cover</a>, by state.</p>
-
-${SHELLFISH.has(x.s) ? `
-      <p class="note">Shellfish allergy at the table? <a href="/diet/shellfish-allergy">Where shellfish hides on a menu, and what to ask before you order</a>.</p>
-` : ""}
+${deep && deep.faq ? faqHtml(deep.faq) : ""}${SHELLFISH.has(x.s) ? `
+      <p class="note">Shellfish allergy at the table? <a href="/diet/shellfish-allergy">Where shellfish hides on a menu, and what to ask before you order</a>.</p>` : ""}
       <h2>Related food guides</h2>
       <p>${relDish}</p>
 
       <h2>When you might want this</h2>
       <ul>
         ${relSit}
-      </ul>
+      </ul>${DISH.countNote(g)}
       <hr>
       <p><a href="/food/">All food guides</a> &middot;
          <a href="/what-to-eat/">What to eat when&hellip;</a> &middot;
+         <a href="/eat/">Cities</a> &middot;
          <a href="/">Savor Scout home</a></p>`;
 
+  const places = DISH.placesLd(g, PLACE_TYPE[x.s]);
   const article = {
     "@type": "Article",
     headline: x.h1,
@@ -478,7 +467,7 @@ ${SHELLFISH.has(x.s) ? `
     author: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
     publisher: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
     mainEntityOfPage: url,
-    ...(whereLd(guideFor(x.s), x.n, x.s) ? { mentions: whereLd(guideFor(x.s), x.n, x.s) } : {}),
+    ...(places ? { mentions: places } : {}),
   };
   /* With a FAQ on the page, the page's facts sit side by side: the article,
      its trail as a BreadcrumbList of its own, and the questions as a FAQPage
@@ -487,59 +476,116 @@ ${SHELLFISH.has(x.s) ? `
     ? { "@context": "https://schema.org", "@graph": [article, breadcrumb(trail), faqLd(deep.faq)] }
     : { "@context": "https://schema.org", ...article, breadcrumb: breadcrumb(trail) });
 
-  return { url, html: render(shell, { title: dishTitle(x), desc: x.desc, url, body, ld, who: WHO }) };
+  return { url, html: render(shell, { title: dishTitle(x, g), desc: x.desc, url, body, ld, who: WHO }), layout: g.card.layout };
 }
 
 /* ---- diets ---------------------------------------------------------------- */
 
 const DIET_HUB = { name: "Eating out with a restriction", url: `${ORIGIN}/diet/` };
 
+/* Four kinds of guide: an allergy starts with what to ask, a religious rule with how to check, a choice with the
+   kitchens built around it, a health diet with what to change on the plate. */
+const DIET_KIND = {
+  allergy: ["gluten-free", "peanut-and-tree-nut-allergy", "shellfish-allergy", "fish-allergy", "dairy-free", "egg-allergy", "sesame-allergy", "soy-allergy", "alpha-gal"],
+  rule: ["halal", "kosher", "jain"],
+  choice: ["vegan", "vegetarian", "pescatarian"],
+  health: ["low-fodmap", "keto-and-low-carb", "paleo", "high-protein", "heart-healthy", "low-sodium", "diabetes-friendly"],
+};
+const dietKind = (s) => Object.keys(DIET_KIND).find((k) => DIET_KIND[k].includes(s));
+/* Only where the words make a sensible search on their own: never for an allergy, where a search is not a safety check. */
+const DIET_CHIP = { vegan: "Vegan", vegetarian: "Vegetarian", pescatarian: "Pescatarian", halal: "Halal", kosher: "Kosher", jain: "Jain", "keto-and-low-carb": "Low-carb", paleo: "Paleo", "high-protein": "High-protein" };
+
 function dietPage(x) {
   if (SEARCH_COPY_DIET[x.s]) x = { ...x, ...SEARCH_COPY_DIET[x.s] };
+  const kind = dietKind(x.s);
+  const g = DISH.guide(x, { name: x.n, key: `diet:${x.s}`, has: hasDish, nameOf: dishName, what: `${x.n} food`, chip: DIET_CHIP[x.s] });
+  if (!g || !kind) { console.error(`${WHO}: /diet/${x.s} has no card in data/dish-cards/diet.txt, or no kind`); process.exit(1); }
   const url = `${ORIGIN}/diet/${x.s}`;
   const trail = [HOME, DIET_HUB, { name: x.n, url }];
 
   const relDiet = (x.related || []).map((d) =>
     `<li><a href="/diet/${d}">${esc(dietMap.get(d).h1)}</a></li>`).join("\n        ");
   const relDish = (x.dishes || []).map((d) =>
-    `<a href="/food/${d}">${esc(dishMap.get(d).n)}</a>`).join(", ");
+    `<a href="/food/${d}">${esc(dishMap.get(d).n.replace(/^[a-z]/, (m) => m.toUpperCase()))}</a>`).join(", ");
   const relSit = (x.situations || []).map((s) =>
     `<a href="/what-to-eat/${s}">${esc(sitMap.get(s).h1.toLowerCase())}</a>`).join(", ");
 
+  const say = (h, html) => `
+      <h2>${esc(h)}</h2>
+${html}`;
+  const { rubric, matrix, wrong, cities, price, hours } = DISH;
+  const limit = `
+      <p class="note"><strong>What this does not do.</strong> ${esc(x.limit)}</p>`;
+  const named = `${x.n} restaurants`;
+  const BODY = {
+    allergy: () => [
+      rubric(g, { h: "Three questions, and the answers that count", cols: ["Ask", "An answer you can work with", "Leave if you hear"] }),
+      say("Where it hides", paras(x.wrong)),
+      matrix(g, { h: "Easier kitchens, and what can still catch you", cols: ["Kitchen", "Start with", "Still ask about"] }),
+      wrong(g, { h: "Mistakes people make once" }),
+      say("What to say, and to whom", `      ${defs(x.ask)}`),
+      say("Cuisine by cuisine", `      ${defs(x.cuisines)}`),
+      cities(g, { h: `Where to find ${named}` }),
+    ],
+    rule: () => [
+      rubric(g, { h: "How to check a place in three questions", cols: ["Ask or look for", "Good answer", "Not enough"] }),
+      cities(g, { h: `Where to find ${named}` }),
+      matrix(g, { h: "Where to start looking", cols: ["Kitchen", "What you can expect", "Still check"] }),
+      say("What the sign does not tell you", paras(x.wrong)),
+      say("What to ask when you call", `      ${defs(x.ask)}`),
+      wrong(g, { h: "Easy to get wrong" }),
+      hours(g, { h: "Hours" }),
+      say("Which cuisines fit, and which do not", `      ${defs(x.cuisines)}`),
+    ],
+    choice: () => [
+      matrix(g, { h: "Kitchens where this is dinner, not a substitute", cols: ["Kitchen", "What to eat there", "Ask about"] }),
+      rubric(g, { h: "Before you order", cols: ["Ask or look for", "Good sign", "Bad sign"] }),
+      cities(g, { h: `Where to find ${named}` }),
+      say("What gets in without being on the menu", paras(x.wrong)),
+      say("Questions that get a real answer", `      ${defs(x.ask)}`),
+      wrong(g, { h: "What not to settle for" }),
+      say("Cuisine by cuisine", `      ${defs(x.cuisines)}`),
+      price(g, { h: "What it costs" }),
+      hours(g, { h: "When they are open" }),
+    ],
+    health: () => [
+      rubric(g, { h: "Three questions that change the plate", cols: ["Ask or look for", "Good answer", "Pick something else if"] }),
+      matrix(g, { h: "Easier places to start", cols: ["Kitchen", "Order", "Watch for"] }),
+      wrong(g, { h: "What undoes a careful order" }),
+      say("How to ask for it", `      ${defs(x.ask)}`),
+      say("Why restaurants make this hard", paras(x.wrong)),
+      say("Cuisines that help, and ones that do not", `      ${defs(x.cuisines)}`),
+    ],
+  };
+  const PICK = {
+    allergy: { ask: "Need a short list to call?", btn: "Find a place to call first" },
+    rule: { ask: "Want one to start with?", btn: `Find ${x.n} food near me` },
+    choice: { ask: "Rather not read menus?", btn: `Pick one ${x.n} place near me` },
+    health: { ask: "Want one that makes it easy?", btn: `Find ${x.n} food near me` },
+  };
+
   const body = `      ${crumbHtml(trail)}
       <h1>${esc(x.h1)}</h1>
-      <p class="lede">${esc(x.lede)}</p>
-      <p><a class="cta" href="${app(x.n)}">Search ${esc(x.n)} options near you &rarr;</a></p>${qaHtml(x.qa)}
-
-      <h2>What actually goes wrong</h2>
-${paras(x.wrong)}
-
-      <h2>What to ask, and how</h2>
-      ${defs(x.ask)}
-
-      <h2>Which cuisines make this easier</h2>
-      ${defs(x.cuisines)}
-
-${whereHtml(guideFor(DIET_DATA[x.s]), `${x.n} restaurants`)}
+      <p class="lede">${esc(x.lede)}</p>${DISH.pickHtml(g, PICK[kind])}${kind === "allergy" ? limit : ""}${qaHtml(x.qa)}
+${BODY[kind]().filter(Boolean).join("\n")}
 
       <h2>How Savor Scout helps</h2>
-      <p>${esc(x.tool)}</p>
-      <p class="note"><strong>What this does not do.</strong> ${esc(x.limit)}</p>
-      <p><a class="cta" href="${app(x.n)}">Search ${esc(x.n)} options near you &rarr;</a></p>
+      <p>${esc(x.tool)}</p>${kind === "allergy" ? "" : limit}
 
-      <h2>Cuisines worth reading up on</h2>
+      <h2>Food guides that go with this</h2>
       <p>${relDish}</p>
-      <p>Situations where this comes up: ${relSit}.</p>
+      <p>Situations where it comes up: ${relSit}.</p>
 
       <h2>Related guides</h2>
       <ul>
         ${relDiet}
-      </ul>
+      </ul>${DISH.countNote(g)}
       <hr>
       <p><a href="/diet/">All dietary guides</a> &middot;
          <a href="/food/">Food guides</a> &middot;
          <a href="/">Savor Scout home</a></p>`;
 
+  const places = DISH.placesLd(g);
   const ld = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
@@ -549,8 +595,7 @@ ${whereHtml(guideFor(DIET_DATA[x.s]), `${x.n} restaurants`)}
     author: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
     publisher: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
     mainEntityOfPage: url,
-    ...(whereLd(guideFor(DIET_DATA[x.s]), `${x.n} restaurants`)
-      ? { mentions: whereLd(guideFor(DIET_DATA[x.s]), `${x.n} restaurants`) } : {}),
+    ...(places ? { mentions: places } : {}),
     breadcrumb: breadcrumb(trail),
   });
 
@@ -657,29 +702,58 @@ hub({
     }).join("\n") + "\n      </ul>").join("\n"),
 });
 
+/* The food hub follows the layouts: guides that are judged the same way sit together, each with the styles it compares. */
+const FOOD_GROUPS = [
+  ["broth", "Broth and noodles", "Judged by the bowl: what is in the broth, and how the noodles hold up in it."],
+  ["handheld", "Eaten with your hands", "Judged in ten seconds at the counter: bread, tortilla or wrapper first."],
+  ["styles", "Pizza, by style", "Same word, five different foods. Start with the crust."],
+  ["shared", "For the whole table", "How many people, who orders, and how the table works."],
+  ["morning", "Before noon", "When to get there matters as much as where."],
+  ["sweet", "Sweet things", "Look in the case before you read the menu."],
+  ["region", "American, region by region", "The versions you will meet, and where each is a habit."],
+  ["counter", "Counters, trucks and halls", "What the line tells you."],
+  ["plate", "Sit-down plates", "How to tell from the plate, and what it is likely to cost."],
+  ["bowl", "Bowls and salads", "Build your own, without building a bad one."],
+  ["kitchen", "Big cuisines, kitchen by kitchen", "Each of these is several cuisines under one sign."],
+  ["rare", "Harder to find", "Where there is one at all, what the sign may say instead, and what to order the first time."],
+];
+const byLayout = new Map(FOOD_GROUPS.map(([k]) => [k, []]));
+DISHES.forEach((d) => {
+  const card = DISH.CARDS.get(d.s);
+  if (!card || !byLayout.has(card.layout)) { console.error(`${WHO}: no hub group for /food/${d.s}`); process.exit(1); }
+  byLayout.get(card.layout).push(d);
+});
+const styleLine = (s) => {
+  const names = DISH.CARDS.get(s).styles.map((r) => r.name.split(/\s*[,(:]/)[0]).filter((n) => n.length <= 24).slice(0, 3);
+  return names.length > 1 ? names.join(", ") : "";
+};
 hub({
   dir: "food",
   hubNode: FOOD_HUB,
   title: "Food Guides: How to Find the Good Version of Anything",
-  desc: `${DISHES.length} guides to finding good food: what separates a great taco, ramen, pizza or barbecue from an average one, and what to order.`,
+  desc: `${DISHES.length} food guides, grouped by how you judge them: what separates a great taco, ramen, pizza or barbecue from an average one, and what to order.`,
   h1: "How to find the good version of anything",
   intro:
-    "What makes a taco good has nothing in common with what makes a bowl of ramen good. These are guides to the specific things worth looking for, dish by dish — and to what to order once you are there.",
-  groups: `      <h2>Dishes and formats</h2>\n      <ul class="cols">\n` +
-    DISHES.filter((d) => !isCuisine(d)).slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) =>
-      `        <li><a href="/food/${d.s}">${esc(d.n)}</a></li>`).join("\n") +
-    `\n      </ul>\n      <h2>Cuisines</h2>\n      <ul class="cols">\n` +
-    DISHES.filter(isCuisine).slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) =>
-      `        <li><a href="/food/${d.s}">${esc(d.n)}</a></li>`).join("\n") +
-    "\n      </ul>",
+    "What makes a taco good has nothing in common with what makes a bowl of ramen good. These guides are grouped by how you judge the food: at the counter, in the bowl, from the plate, or by how the table works.",
+  groups: FOOD_GROUPS.map(([k, h, line]) => `      <h2>${esc(h)}</h2>\n      <p>${esc(line)}</p>\n      <ul class="cols">\n` +
+    byLayout.get(k).slice().sort((a, b) => a.n.localeCompare(b.n)).map((d) => {
+      const st = styleLine(d.s);
+      return `        <li><a href="/food/${d.s}">${esc(d.n.charAt(0).toUpperCase() + d.n.slice(1))}</a>${st ? `<br><span class="addr">${esc(st)}</span>` : ""}</li>`;
+    }).join("\n") + "\n      </ul>").join("\n"),
   extra: `      <h2>Or start from where you are</h2>
       <p>
-        Savor Scout covers ${CITIES.length.toLocaleString("en-US")} US cities. Pick yours and
-        it opens with the location already set.
+        Pick one of ${RANKED_CITIES.toLocaleString("en-US")} US cities and Savor Scout opens with the location already set.
       </p>
       <p><a href="/eat/">Browse cities &rarr;</a></p>`,
 });
 
+/* The diet hub gives each guide's first question, since that is what most people came for. */
+const DIET_GROUPS = [
+  ["allergy", "Allergies: ask first", "The first question to ask, for each."],
+  ["rule", "Religious rules: check first", "What to look for before you sit down."],
+  ["choice", "Choices: pick the kitchen first", "Start with a cuisine where it is dinner, not a substitute."],
+  ["health", "Health: change the plate", "What to ask before you order."],
+];
 hub({
   dir: "diet",
   hubNode: DIET_HUB,
@@ -688,18 +762,9 @@ hub({
   h1: "Eating out with a restriction",
   intro:
     "These cover what actually goes wrong in a restaurant kitchen, the questions that get a useful answer, and which cuisines are structurally easier — which differs enormously depending on what you are avoiding.",
-  groups: `      <h2>Allergies</h2>\n      <ul>\n` +
-    ["gluten-free", "peanut-and-tree-nut-allergy", "shellfish-allergy", "fish-allergy", "dairy-free", "egg-allergy",
-      "sesame-allergy", "soy-allergy", "alpha-gal"]
-      .map((s) => `        <li><a href="/diet/${s}">${esc(dietMap.get(s).h1)}</a></li>`).join("\n") +
-    `\n      </ul>\n      <h2>Diets and observance</h2>\n      <ul>\n` +
-    ["vegan", "vegetarian", "pescatarian", "jain", "halal", "kosher", "low-fodmap", "keto-and-low-carb", "paleo",
-      "high-protein"]
-      .map((s) => `        <li><a href="/diet/${s}">${esc(dietMap.get(s).h1)}</a></li>`).join("\n") +
-    `\n      </ul>\n      <h2>Health</h2>\n      <ul>\n` +
-    ["heart-healthy", "low-sodium", "diabetes-friendly"]
-      .map((s) => `        <li><a href="/diet/${s}">${esc(dietMap.get(s).h1)}</a></li>`).join("\n") +
-    "\n      </ul>",
+  groups: DIET_GROUPS.map(([k, h, line]) => `      <h2>${esc(h)}</h2>\n      <p>${esc(line)}</p>\n      <ul>\n` +
+    DIET_KIND[k].map((s) => `        <li><a href="/diet/${s}">${esc(dietMap.get(s).h1)}</a> — ${esc(SIT.typo(DISH.CARDS.get(`diet:${s}`).checks[0][0]))}</li>`).join("\n") +
+    "\n      </ul>").join("\n"),
   extra: `      <p class="note">
         <strong>These are discovery guides, not safety checks.</strong> Savor Scout reads what
         restaurants and reviewers have written. It has not visited any kitchen and cannot see a

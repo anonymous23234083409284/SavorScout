@@ -1,0 +1,22 @@
+[
+{"s": "oyster-bay-ny", "n": "Oyster Bay", "r": "NY", "lat": 40.8753, "lng": -73.5340, "areas": [
+{"s": "oyster-bay", "n": "Oyster Bay", "zips": ["11771"], "lat": 40.87531, "lng": -73.53403, "at": "Oyster Bay station", "rail": 1},
+{"s": "east-norwich", "n": "East Norwich", "zips": ["11732"], "lat": 40.8426, "lng": -73.5349, "at": "Northern Blvd at Route 106"},
+{"s": "bayville", "n": "Bayville", "zips": ["11709"], "lat": 40.9085, "lng": -73.5811, "at": "the middle of Bayville Ave"},
+{"s": "locust-valley", "n": "Locust Valley", "zips": ["11560", "11765"], "lat": 40.87453, "lng": -73.59838, "at": "Locust Valley station", "rail": 1},
+{"s": "glen-cove", "n": "Glen Cove", "zips": ["11542"], "lat": 40.8655, "lng": -73.6311, "at": "School St downtown"},
+{"s": "sea-cliff", "n": "Sea Cliff", "zips": ["11579"], "lat": 40.8491, "lng": -73.6453, "at": "Sea Cliff Ave"},
+{"s": "glen-head", "n": "Glen Head", "zips": ["11545", "11547"], "lat": 40.83218, "lng": -73.6261, "at": "Glen Head station", "rail": 1},
+{"s": "greenvale", "n": "Greenvale", "zips": ["11548"], "lat": 40.81578, "lng": -73.6269, "at": "Greenvale station", "rail": 1},
+{"s": "syosset", "n": "Syosset", "zips": ["11791"], "lat": 40.82493, "lng": -73.50019, "at": "Syosset station", "rail": 1},
+{"s": "woodbury", "n": "Woodbury", "zips": ["11797"], "lat": 40.8159, "lng": -73.4753, "at": "the middle of Jericho Tpke"},
+{"s": "jericho", "n": "Jericho", "zips": ["11753"], "lat": 40.781, "lng": -73.5338, "at": "N Broadway"},
+{"s": "hicksville", "n": "Hicksville", "zips": ["11801"], "lat": 40.76713, "lng": -73.52869, "at": "Hicksville station", "rail": 1},
+{"s": "plainview", "n": "Plainview", "zips": ["11803"], "lat": 40.7765, "lng": -73.472, "at": "the middle of Old Country Rd"},
+{"s": "old-bethpage", "n": "Old Bethpage", "zips": ["11804"], "lat": 40.7646, "lng": -73.4538, "at": "Old Bethpage Rd"},
+{"s": "bethpage", "n": "Bethpage", "zips": ["11714"], "lat": 40.74328, "lng": -73.48381, "at": "Bethpage station", "rail": 1},
+{"s": "farmingdale", "n": "Farmingdale", "zips": ["11735"], "lat": 40.73567, "lng": -73.44175, "at": "Farmingdale station", "rail": 1},
+{"s": "massapequa", "n": "Massapequa", "zips": ["11758"], "lat": 40.67696, "lng": -73.46834, "at": "Massapequa station", "rail": 1},
+{"s": "massapequa-park", "n": "Massapequa Park", "zips": ["11762"], "lat": 40.67787, "lng": -73.4545, "at": "Massapequa Park station", "rail": 1}
+]}
+]

@@ -462,7 +462,7 @@ module.exports = [
 
   {
     s: "vegetarians-and-meat-eaters",
-    qa: ["Where should you eat when half the group is vegetarian?", "Pick a cuisine with real vegetable traditions — Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai or southern Italian — where the vegetarian dishes are specialities, not substitutes. Shared plates like mezze, thali or injera make the division disappear. Look for more than three vegetarian mains, and skip steakhouses, barbecue joints and anywhere built around one animal."],
+    qa: ["Where should you eat when half the group is vegetarian?", "Pick a cuisine with real vegetable traditions — Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai or southern Italian — where the vegetarian dishes are specialties, not substitutes. Shared plates like mezze, thali or injera make the division disappear. Look for more than three vegetarian mains, and skip steakhouses, barbecue joints and anywhere built around one animal."],
     h1: "Where to eat when half the group is vegetarian",
     title: "Where to Eat With Vegetarians and Meat Eaters in One Group",
     desc:
@@ -470,14 +470,14 @@ module.exports = [
     lede:
       "The usual compromise is a restaurant that is good for the meat eaters and survivable for everyone else, with one vegetarian main that has been on the menu unchanged for six years. Everyone notices. Nobody says anything.",
     why: [
-      "The fix is to stop looking for restaurants with vegetarian options and start looking for cuisines where vegetables were never the afterthought. Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai and southern Italian cooking all have deep vegetable traditions that exist independently of anyone's dietary politics — which means the vegetarian dishes are not accommodations, they are the house specialities.",
+      "The fix is to stop looking for restaurants with vegetarian options and start looking for cuisines where vegetables were never the afterthought. Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai and southern Italian cooking all have deep vegetable traditions that exist independently of anyone's dietary politics — which means the vegetarian dishes are not accommodations, they are the house specialties.",
       "This also solves the quieter problem. The awkwardness at a mixed table is rarely about food availability; it is about one person's meal being visibly a lesser version of everyone else's. At a mezze place or a South Indian restaurant, nobody's plate is the compromise plate, because the menu was not built around a central piece of meat.",
       "The one thing worth checking, which people routinely miss: plenty of nominally vegetarian dishes are cooked in chicken stock, finished with fish sauce, or fried in shared oil. If the vegetarian at the table is vegetarian for ethical or religious reasons rather than preference, that distinction matters and is worth asking about rather than assuming.",
     ],
     look: {
       intro: "How to pick:",
       items: [
-        ["Cuisines with real vegetable traditions", "Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai, southern Italian. The vegetarian dishes are the specialities, not the substitutes."],
+        ["Cuisines with real vegetable traditions", "Indian, Lebanese, Turkish, Ethiopian, Sichuan, Thai, southern Italian. The vegetarian dishes are the specialties, not the substitutes."],
         ["Shared plates", "Mezze, dim sum, tapas, thali, injera. Everyone eats from the same table and the division disappears."],
         ["More than three vegetarian mains", "Below that it is an accommodation. Above it, somebody in the kitchen actually cares."],
         ["Vegan options as a proxy", "A menu with real vegan dishes is a menu somebody thought about. Useful signal even if nobody at the table is vegan."],
@@ -734,7 +734,7 @@ module.exports = [
         ["Ask what they cannot get at home", "Frequently produces a better answer than anything you would have suggested."],
       ],
     },
-    query: "local speciality, somewhere locals actually go",
+    query: "local specialty, somewhere locals actually go",
     avoid:
       "The rooftop place with the view and the mediocre food. Anywhere with a line made mostly of visitors. And do not over-schedule — three planned meals across a weekend is plenty, and the unplanned one is usually the best.",
     dishes: ["bbq", "pizza", "tacos", "seafood", "sandwiches"],
@@ -760,12 +760,12 @@ module.exports = [
       items: [
         ["Look one to three miles off the ramp", "Toward the town, not the retail strip. This is nearly always where it is."],
         ["Main street, not frontage road", "Repeat local customers versus one-time through traffic. It shows in the cooking."],
-        ["Somewhere with a regional dish", "A drive is the one time you are eating across regions. A local speciality is the point of stopping."],
+        ["Somewhere with a regional dish", "A drive is the one time you are eating across regions. A local specialty is the point of stopping."],
         ["Open at odd hours, busy with locals", "A parking lot full of local plates at 2:30pm is the strongest signal on the road."],
         ["Decide forty minutes before you are hungry", "The only way to avoid defaulting to the next exit."],
       ],
     },
-    query: "local diner off the highway, regional speciality",
+    query: "local diner off the highway, regional specialty",
     avoid:
       "Eating at the fuel stop because you are already there. Anywhere advertised on a billboard forty miles out. And avoid the enormous heavy meal at lunch if you have four hours left to drive.",
     dishes: ["bbq", "burgers", "breakfast", "sandwiches", "fried-chicken"],

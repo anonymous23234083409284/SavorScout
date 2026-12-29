@@ -34,7 +34,7 @@ module.exports = [
       ["Bread worth eating on its own", "Crusty outside, open crumb, served with real butter. French restaurants that buy in bland rolls are telling you how much attention the rest of the kitchen pays."],
       ["Sauces that taste reduced, not thickened", "A proper pan sauce or jus has depth from stock and time. Glossy, floury sauces mean shortcuts, and in French cooking the sauce is most of the point."],
       ["Frites that are actually crisp", "Steak frites is the test dish of a bistro. Twice-fried, salted, hot. Soft fries next to a good steak is a kitchen that has stopped checking."],
-      ["A menu that changes", "A seasonal board — ramps in spring, game in autumn — means someone is shopping rather than reordering the same case every week."],
+      ["A menu that changes", "A seasonal board — ramps in spring, game in fall — means someone is shopping rather than reordering the same case every week."],
       ["A wine list you can navigate", "Good French places pour wine by the glass from regions you have heard of and some you have not, and the staff can tell you which one goes with what you ordered."],
     ],
     order: [
@@ -855,7 +855,7 @@ module.exports = [
       "Somali food blends East African, Arabian, Indian and Italian influences — spiced rice, tender goat, pasta — and the restaurants, concentrated in Minneapolis, Columbus and Seattle, are cheap, generous and halal.",
     good: [
       ["Bariis that is aromatic", "Spiced basmati rice with cardamom, cumin and cinnamon, often with raisins and onions. It is the base of most meals."],
-      ["Goat that falls apart", "Slow-cooked or roasted goat is the house speciality at many Somali restaurants."],
+      ["Goat that falls apart", "Slow-cooked or roasted goat is the house specialty at many Somali restaurants."],
       ["A banana with the plate", "Served on the side and eaten with the rice. Its presence means the plate is being served the Somali way."],
       ["Suqaar", "Small pieces of meat sautéed with vegetables and spices. A quick, everyday dish that shows the kitchen's spicing."],
       ["Basbaas", "Green chili sauce. Should be fresh and sharp."],
@@ -1157,7 +1157,7 @@ module.exports = [
       ["Cheese enchiladas with chili gravy", "The benchmark."],
       ["Beef fajitas", "Skirt steak, not flank."],
       ["Queso", "With chips, for the table."],
-      ["Puffy tacos", "A San Antonio speciality, if available."],
+      ["Puffy tacos", "A San Antonio specialty, if available."],
       ["Breakfast tacos", "In the morning, on flour tortillas."],
     ],
     signals:

@@ -1,0 +1,275 @@
+@salad ~salad,salads,greens,saladworks,sweetgreen
+? Leaves | cold, dry, cut today | wet, brown at the edges
+? Dressing | made there; tastes of vinegar or lemon first | thick, sweet, from a pump
+? Weight | something you have to chew: beans, grains, chicken, egg | croutons
+= Composed | Nicoise, Cobb: arranged, each part seasoned | lunch you will remember
+= Chopped | everything small, dressing in every bite | at your desk | chopped,chopt,chop
+= Bread salads | fattoush, panzanella | tomatoes are good
+= Southeast Asian | papaya, larb, herbs, lime, chili | you are bored of lettuce | thai,vietnamese
+! Dressing on the side, then none of it mixed in. Ask for it lightly dressed.
+! Assuming it is the light option. Cheese, nuts and creamy dressing pass a burger quickly.
+
+@grain-bowls
+? Grain | seasoned, separate, warm | cold, clumped
+? Vegetables | some roasted, some raw, some pickled | shredded carrot twice
+? Sauce | sharp: tahini and lemon, chili, herbs | sweet
+= Mediterranean | rice or lentils, falafel, tahini, pickles | you want it filling | mediterranean,cava
+= Korean-style | rice, seasoned vegetables, chili paste, egg | you want heat | korean,bibimbap
+= Poke-style | rice, raw fish, seaweed | it is hot out | poke
+= Harvest | farro or quinoa, squash, kale, nuts | autumn, or a vegetarian
+! Three bases, three sauces, eight toppings. One grain, one sauce, one crunchy thing, one sour thing.
+! Sauce on everything before it goes in a bag. Carry it apart.
+
+@halal-food ~halal,zabiha
+? The claim | names who certifies the meat, or shows the certificate | a sticker and a shrug
+? Rice | seasoned, long grain | plain
+? The line at 1 AM | long | none
+= Cart | chicken over rice, white sauce, hot sauce | late, standing up | guys,halal guys,cart
+= South Asian | karahi, nihari, biryani | dinner with others | pakistani,indian,lahore,karachi
+= Middle Eastern | shawarma, grills, mandi | lunch | shawarma,yemeni,lebanese
+= American | burgers, fried chicken, barbecue, smash everything | someone wants a burger | burger,burgers,chicken,bbq
+! Assuming a Middle Eastern or Indian restaurant is halal. Ask.
+! White sauce without tasting the red one first. Some of it is fierce.
+
+@gluten-free ~gluten free,gluten-free
+? "Is there a separate fryer?" | yes, and nothing breaded goes in it | "it gets really hot"
+? "Is the pasta boiled in its own water?" | a separate pot | "it's gluten-free pasta"
+? "What thickens the sauce?" | they go and ask, or name the starch | "it's just sauce"
+= Mexican, corn-based | corn tortillas, grilled meat, salsa | shared fryers, flour in mole or red sauce | mexican,taqueria
+= Vietnamese | rice noodles, rice paper, grilled pork | soy and hoisin sauce, fried shallots | vietnamese,pho
+= Steakhouse | plain grilled meat, baked potato | flour in the jus, croutons, seasoning mixes | steakhouse
+= Indian | rice, lentils, tandoori meat, chickpea flour | asafoetida cut with wheat, shared fryers | indian
+! Saying "I don't do gluten" when it is celiac disease. Say celiac, and say cross-contact.
+! Trusting the menu symbol. It usually describes the recipe, not the kitchen.
+
+@peanut-and-tree-nut-allergy
+? "Can you make this without contact with nuts?" | a plan, or an honest no | "we'll pick them off"
+? "What oil is in the fryer?" | they name it | "vegetable, I think"
+? "Are the desserts made here?" | they read you the label or the recipe | "should be fine"
+= Greek or steakhouse grill | grilled meat or fish, potatoes, vegetables | pesto, romesco, desserts
+= Japanese | grilled fish, rice, noodles | dressings, some sauces, mochi | japanese
+= Burger place | burger, fries | shared fryers and milkshake blenders | burger,burgers
+= Thai, Chinese, Indian, West African, bakery | few things, in many kitchens | nuts are in the sauces, the woks and the air of the place
+! Telling them after the food is ordered. Say it first, to the person who will write it down.
+! Dessert. It is where most of the surprises are.
+! Leaving your epinephrine in the car. Heat spoils it, and you may need it within minutes.
+
+@shellfish-allergy
+? "Is the fryer used for shrimp?" | no, or a second one | "only sometimes"
+? "Is there oyster sauce, shrimp paste or fish sauce in it?" | they check the bottle | "it's vegetarian"
+? "What is the stock made from?" | they know | "seafood base, maybe"
+= Barbecue | smoked meat, plain sides | shared fryers, sauces with Worcestershire (anchovy, a fish) | bbq,barbecue
+= Italian, away from the coast | tomato and meat sauces | seafood stock, a shared pasta pot | italian
+= Mexican | grilled meats, beans, corn | shrimp on the same griddle | mexican,taqueria
+= Indian, vegetarian | nearly everything | ask about shared fryers | indian
+! A steakhouse with a raw bar, on the assumption that steak is steak.
+! Forgetting imitation crab. It is fish, often with crab extract.
+
+@fish-allergy
+? "Is there fish sauce or anchovy in it?" | they check | "a little, you won't taste it"
+? "Is the Caesar made with anchovy?" | yes, and here is another | "I don't think so"
+? "Do you fry fish in that oil?" | separate fryers | "it's hot oil"
+= Mexican | grilled meats, beans, rice | fish tacos on the griddle or in the fryer | mexican,taqueria
+= Indian | lentils, vegetables, chicken | Bengali and Goan menus | indian
+= Barbecue | smoked meats | Worcestershire in sauce and rub | bbq,barbecue
+= Italian | tomato, cheese, meat | anchovy in puttanesca, dressings and green sauces | italian
+! Assuming broth is chicken. In Japanese cooking it is usually fish.
+! Assuming a shellfish-free kitchen is a fish-free one. They are different allergies.
+
+@dairy-free ~dairy free,dairy-free
+? "Is there butter on it at the end?" | they will leave it off, and tell the grill | "just a touch"
+? "Can you use oil instead?" | yes | "it comes like that"
+? "Is there milk in the bread?" | they know | "it's bread"
+= Chinese | nearly everything | milk bread, custard, mayonnaise shrimp | chinese
+= Vietnamese or Thai | soups, noodles, curries with coconut | condensed milk in drinks and desserts | vietnamese,thai,pho
+= Kosher meat restaurant | the whole menu, by rule | dairy is not allowed in the kitchen, but tell them it is an allergy anyway | kosher
+= Ethiopian, fasting dishes | lentils, greens, injera | spiced butter in the others | ethiopian
+! Assuming "non-dairy" creamer has no milk protein. Some contain casein.
+! Forgetting mashed potatoes, and vegetables with a shine.
+
+@egg-allergy
+? "Is there egg in the breading?" | a different batter, or no | "it's just flour"
+? "Is the pasta fresh?" | dried, no egg | "homemade!"
+? "What is on the bun?" | they check for an egg wash | "sesame"
+= Vegan restaurant | the whole menu | shared lines in mixed kitchens | vegan
+= Mexican | corn tortillas, meats, beans | mayonnaise, some batters | mexican,taqueria
+= Indian | most curries, lentils, rice | some naan, some desserts, egg wash on kebabs | indian
+= Ethiopian | stews, injera | the egg in doro wat | ethiopian
+! Creamy dressings, unless they can tell you what is in them.
+! Meatballs, crab cakes and veggie burgers. Egg holds them together.
+
+@sesame-allergy
+? "Is there tahini in any sauce on this?" | they go through them | "it's garlic sauce"
+? "Do you finish with sesame oil?" | they can leave it off, in a clean pan | "only a drop"
+? "Do the buns have seeds, or share a tray with some that do?" | a plain bun from its own bag | they brush them off
+= Mexican | tacos, grilled meats | mole, some seeded rolls | mexican,taqueria
+= Italian | pasta, pizza | breadsticks and seeded bread | italian
+= Barbecue | meat, sides | the bun | bbq,barbecue
+= Chinese, Korean, Middle Eastern | little, without a careful kitchen | sesame oil and tahini are basic ingredients
+! Assuming the label law covers restaurants. Packaged food must list sesame; menus mostly do not have to.
+! Hummus from somewhere else. It is nearly all tahini.
+
+@soy-allergy
+? "Is there soy sauce in the marinade?" | they know which ones | "everything has a little"
+? "What oil do you fry in?" | they name it, and you know what you tolerate | "vegetable"
+? "Is the bread made here?" | yes, without soy | it comes in, and nobody has the bag
+= Italian | pasta, tomato, olive oil | breads, sausages, soybean oil blends | italian
+= Mexican | corn, grilled meats, beans | marinades, fryer oil | mexican,taqueria
+= Greek | grilled meat and fish, oil and lemon | bought-in pita and sauces | greek
+= Steakhouse | plain grilled meat | seasoned butter, Worcestershire and soy in marinades | steakhouse
+! A vegan restaurant, assuming it is easier. Soy is often the main protein.
+! Not asking about mayonnaise. Most of it is soybean oil.
+
+@alpha-gal
+? "What is the broth made from?" | vegetable, seafood or chicken, with no beef or pork base | "it's just stock"
+? "Is there lard or bacon in the beans or greens?" | no, or they have a pot without | "it's for flavor"
+? "Is this cooked where the burgers are?" | a clean pan | "we scrape it"
+= Seafood | fish, shellfish, potatoes in oil | butter, bacon, beef tallow in the fryer | seafood
+= Vietnamese or Japanese, seafood dishes | fish, rice, vegetables | beef and pork broths | japanese
+= Chicken places | grilled or fried chicken | lard or tallow in the fryer, gravy | chicken
+= Vegan | the whole menu, if you also avoid dairy | shared grills | vegan
+! Assuming a reaction will come right away. It is often two to six hours later.
+! Gelatin. It is in marshmallows, gummies and some desserts.
+
+@vegan ~vegan,plant based,plant-based
+? "Is there fish sauce or stock in it?" | they can make it without | "you can't taste it"
+? "Lard in the beans?" | no, or a second pot | a pause
+? The mains | written as dishes | the usual plate with the meat removed
+= Ethiopian | the fasting platter, six stews | ask that they use oil, not spiced butter | ethiopian
+= South Indian | dosa, idli, sambar | ghee on top, yogurt | udupi,south indian
+= Chinese Buddhist | tofu, gluten, mushrooms | egg in some noodles | buddha,vegetarian
+= Middle Eastern | falafel, hummus, beans, tabbouleh | yogurt sauces | falafel,mediterranean
+! Asking only "is it vegan?" Ask about the stock.
+! The one vegan burger, at a steakhouse, out of duty.
+
+@vegetarian ~vegetarian,veggie,veg
+? "Is the soup made with vegetable stock?" | yes, and they say how | "there's no meat in it"
+? How many mains | four or more | one, and it is a portobello
+? What the staff eat | they have a favorite | "people like the salad"
+= Indian | half the menu | nothing much; ask about ghee if you also avoid dairy | indian
+= Ethiopian | the vegetable combination | spiced butter, if that matters | ethiopian
+= Italian | pasta, vegetables, cheese | rennet in parmesan, anchovy, meat stock in risotto | italian
+= Mexican | rajas, squash blossom, beans, cheese | lard, chicken stock in rice | mexican
+! Asking whether there are "options". Ask what the kitchen likes to cook without meat.
+! Caesar salad. Anchovies.
+
+@pescatarian
+? "What came in today?" | a name and a place | "salmon"
+? "Is there bacon or ham in the chowder, greens or beans?" | they know | "just for flavor"
+? The fish section | cooked four ways | fried, or grilled with a sauce
+= Japanese | sashimi, grilled fish, seafood noodles | pork broth in ramen | japanese,sushi
+= Portuguese or Greek | whole grilled fish | ham in the beans or greens | greek,portuguese
+= Peruvian | ceviche, seafood rice, stews | chicken stock | peruvian,ceviche
+= Vietnamese or Thai | seafood curries, noodles | beef and pork broths | vietnamese,thai
+! Clam chowder without asking. Most New England versions start with pork.
+! Risotto without asking. Most start with chicken stock.
+
+@halal ~halal,zabiha
+? "Is all of the meat halal, or some of it?" | all, and who supplies it | "the chicken is"
+? "Is there pork or alcohol in the kitchen?" | a straight answer, either way | "not in your dish"
+? "Shared grill or fryer?" | separate | "we clean it"
+= Pakistani and Afghan | grills, stews, rice | ask anyway; most are, not all | pakistani,afghan
+= Turkish and Yemeni | doner, kebabs, mandi | wine and beer on some menus | turkish,yemeni
+= Seafood | fish, in most views | wine in sauces, batter with beer | seafood
+= Vegetarian Indian | everything on the menu | alcohol in extracts, if you count it | vegetarian,udupi
+! Relying on an old review. Suppliers change; call.
+! Forgetting mirin, wine sauces, gelatin and lard in pastry.
+
+@kosher ~kosher,glatt
+? The certificate | on the wall, current, with an agency's name | "kosher-style"
+? The label | meat, dairy or pareve, stated | both on one menu
+? Friday | closes in the afternoon | open that night
+= Delis and grills (meat) | pastrami, burgers, schnitzel, shawarma | no cheese and no real milk in your coffee | deli,grill,shawarma
+= Pizza and cafes (dairy) | pizza, fish, pasta, pastries | no meat | pizza,cafe,dairy
+= Chinese and sushi, supervised | what you would expect, without pork or shellfish | check which agency | chinese,sushi
+= Bukharian and Israeli | kebabs, plov, salads | which kind of supervision | bukharian,israeli
+! Going between Friday afternoon and Saturday night, or on a festival, without checking.
+! Reading "Jewish deli" as kosher. Many are not.
+
+@low-fodmap
+? "Can you cook this without garlic or onion?" | a grilled piece of meat or fish, with oil and salt | "there's only a bit"
+? "Is it marinated already?" | no | since yesterday
+? "What is in the rice?" | water and salt | stock
+= Japanese | sashimi, rice, grilled fish, plain soba only if it suits you | garlic in ramen and marinades; wheat in soy sauce | japanese,sushi
+= Steakhouse | plain steak or fish, baked potato, green beans | seasoned salt, garlic butter | steakhouse
+= Breakfast place | eggs, bacon, potatoes without onion | sausage seasoning | breakfast
+= Vietnamese | grilled meat, rice, herbs, fish sauce | shallots, garlic in the marinade | vietnamese
+! Asking for "low-FODMAP". Hardly any kitchen knows the word. Ask for no garlic and no onion.
+! Stacking small amounts. Three small portions of the wrong things are one large one.
+
+@keto-and-low-carb
+? "Is there sugar in the marinade or rub?" | they know which | "a little"
+? "Can I have vegetables instead of rice?" | yes, no charge or a small one | "it comes with rice"
+? The word on the menu | grilled, roasted, seared | glazed, sticky, crispy
+= Steakhouse | meat, salad, greens | sweet sauces, breaded sides | steakhouse,steak
+= Brazilian | carved meat, salad bar | farofa and cheese bread arriving anyway | churrascaria,brazilian
+= Greek or Lebanese | grills, salads, yogurt | pita, rice, fries inside | greek,lebanese
+= Barbecue | brisket, sausage, slaw without sugar | sauce, beans | bbq,barbecue
+! Barbecue sauce, teriyaki and ketchup. All mostly sugar.
+! The bread basket. Ask them not to bring it.
+
+@low-sodium
+? "Can this be cooked without salt?" | yes, for things made to order | "it's already marinated"
+? "Is the chicken brined?" | they know | "it's really juicy"
+? The sauce | on the side | under the food
+= Steak or fish grill | plain, lemon, oil, baked potato | seasoned salt, butter, brine | steakhouse,seafood
+= Sushi bar | sashimi, plain rice, cucumber | soy sauce, miso soup, pickles, eel sauce | sushi
+= Vegetable-forward kitchens | roasted and raw vegetables, beans | stock, cheese, olives
+= Breakfast place | eggs, oatmeal, fruit | bacon, sausage, ham, hash browns with salt | breakfast
+! Soup. It is usually the saltiest thing on the menu, even the healthy ones.
+! Looking for it at a chain and not reading the numbers. Chains with 20 or more locations must provide sodium figures if you ask.
+
+@diabetes-friendly
+? "Can I swap the rice or fries?" | for vegetables or salad | "it's on the plate already"
+? "Is there sugar in the sauce?" | they know | "it's not a sweet dish"
+? The wait | they can say how long | "soon"
+= Greek or Lebanese | grills, salads, beans, yogurt | rice and pita together | greek,lebanese,mediterranean
+= Japanese | sashimi, grilled fish, soup, edamame | sweet glazes, rice under everything | japanese,sushi
+= Mexican, plates | grilled meat, beans, salsa, two tortillas | rice, chips, sweet drinks | mexican
+= Steak or fish house | protein, two vegetables | potatoes, glazes | steakhouse,seafood
+! Dosing for a meal that has not arrived. Kitchens run late, so follow your care team's advice on timing.
+! A sweet drink with the meal by default.
+
+@paleo
+? "What do you cook in?" | olive oil, or they can use it | "a blend"
+? "Is there flour or sugar in the sauce?" | they know | "it's a reduction"
+? "Vegetables for the potatoes and bread?" | yes | "it comes with"
+= Steakhouse | meat, vegetables, salad | butter, seed oils, glazes | steakhouse
+= Greek | grilled meat and fish, greens, olives | beans, pita, feta | greek
+= Seafood grill | whole fish, lemon, oil | breading, rice | seafood
+= Burger place | burger on lettuce, with egg or avocado | sauce, seasoning mixes | burger,burgers
+! The salad with dressing on it. Oil and lemon.
+! Spending the meal asking questions. Choose a grill and it takes one sentence.
+
+@high-protein
+? "How big is the chicken?" | they can tell you the ounces | "it's a good size"
+? "Can I add another portion of meat or eggs?" | yes, with a price | "it's a set dish"
+? The plate | half of it is meat, fish, beans or eggs | half of it is rice
+= Rotisserie or grilled chicken | half a chicken, beans | sweet sauces | pollo,chicken,rotisserie
+= Greek | chicken or pork skewers, yogurt, lentils | pita and fries | greek,souvlaki
+= Korean barbecue | grilled meat, egg, tofu stew | sweet marinades | korean
+= Barbecue | brisket by weight, turkey | sauce, mac and cheese | bbq,barbecue
+! A protein smoothie with lunch. The lunch had it.
+! Double meat on a burrito, and calling the burrito protein.
+
+@heart-healthy
+? "Is that finished with butter?" | they can use oil | "it's how we do vegetables"
+? "Grilled, not fried?" | yes | "it only comes fried"
+? "Dressing on the side?" | yes | it is tossed already
+= Greek | grilled fish, beans, greens, oil | feta, salt, fried starters | greek,mediterranean
+= Japanese | sashimi, grilled fish, tofu, vegetables | soy sauce, tempura | japanese,sushi
+= Vietnamese | fresh rolls, noodle salads, herbs, broth | sodium in the broth | vietnamese,pho
+= Indian, home-style | lentils, vegetables, tandoori | cream, ghee, fried bread | indian
+! The turkey burger, by reflex. Ask what is in it and how it is cooked.
+! Soup as the light choice, if salt is what you are watching.
+
+@jain
+? "Can you make this Jain?" | "yes, which dish?" | "it's vegetarian"
+? "Is there onion or garlic in the base gravy?" | they cook it fresh without | "only in the base"
+? "Potato in the filling?" | raw banana or peas instead | "a little"
+= Gujarati and Rajasthani | thali, dal, breads, many made Jain on request | potato, onion | gujarati,rajasthani,rajdhani
+= South Indian vegetarian | idli, plain dosa, coconut chutney | sambar with onion, potato filling | udupi,saravana,saravanaa
+= Chaat and sweets shops | many offer Jain chaat | chutneys made with garlic | chaat,sweets
+= Italian | plain pasta, tomato made fresh without garlic, cheese pizza | most sauces, and rennet in the cheese | italian,pizza
+! Asking after sunset at a place where you have not checked how late they cook, if you do not eat after dark.
+! Assuming ginger is out along with garlic, or in. Say which you avoid.

@@ -90,7 +90,10 @@ function wide(c, d) {
   const g = ctx.createLinearGradient(x, 0, x + 360, 0); g.addColorStop(0, "#ffc857"); g.addColorStop(.6, "#ff5f1f"); g.addColorStop(1, "#ff2e88");
   ctx.font = `700 150px ${F}`; ctx.fillStyle = g; ctx.fillText(fmt(d.h), x - 6, y);
   const nw = ctx.measureText(fmt(d.h)).width;
-  ctx.font = `500 26px ${F}`; ctx.fillStyle = "#f7f2ec"; ctx.fillText("places to eat", x + nw + 14, y - 70); ctx.fillText("within a 10-min walk", x + nw + 14, y - 36);
+  ctx.font = `500 26px ${F}`; ctx.fillStyle = "#f7f2ec";
+  /* a four-digit number leaves no room beside it: the words go under it */
+  if (x + nw + 14 + ctx.measureText("within a 10-min walk").width > W - 12) { y += 40; ctx.fillText("places to eat within a 10-min walk", x, y); }
+  else { ctx.fillText("places to eat", x + nw + 14, y - 70); ctx.fillText("within a 10-min walk", x + nw + 14, y - 36); }
   ctx.font = `600 28px ${F}`; ctx.fillStyle = "#ffc857"; ctx.fillText(line(d), x, y + 52);
   chips(ctx, d, x, y + 86, W - x - 40, 50, 22);
 }

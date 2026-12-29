@@ -1,35 +1,31 @@
-/* /about/data — where every number on this site comes from.
+/* /about/ and /about/data: what Savor Scout is, how it knows a place is open,
+ * and where every number on the site comes from.
  *
- * WHY THIS PAGE EXISTS
- * Two reasons, and the second is the real one.
+ * WHY THESE PAGES EXIST
+ * A site that names places and publishes counts should say how it checked
+ * them and what they do not cover, in a place a skeptical reader can find.
+ * Thousands of pages here do both; /about/data is the page that says how, and
+ * the one to point at when somebody asks whether any of it is made up. It also
+ * keeps the method out of every other page, which can then say what it has to
+ * say and link here.
  *
- * The practical reason: the Census methodology note was being repeated in forty
- * words on all 1,000 city pages. That is boilerplate, it counts against every
- * page carrying it, and it belongs in one place that the others link to.
+ * /about/ says what Savor Scout is: the app, the guides around it and how they
+ * are made. It has no personal details in it, only what the site does.
  *
- * The substantive reason: a site that publishes figures should say where they
- * came from and what they do not cover, in a place a skeptical reader can find.
- * Thousands of pages here name and count places to eat; this is the page that
- * says how, and the one to point at when somebody asks whether any of it is
- * made up.
- *
- * /about/ (Dec 20, 2026) says what Savor Scout is: the app, the guides around
- * it and how they are made. A site with thousands of data pages and no page
- * saying who made them or how reads as anonymous; this one has no personal
- * details in it, only what the site does.
+ * Every figure on both pages is counted at build time from the same files the
+ * other generators read, so none can go stale on its own.
  */
 const fs = require("fs");
 const path = require("path");
 const {
-  BUILD, ORIGIN, MANIFEST_DIR, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, isParked, isNoindexed, dataMonth,
+  BUILD, ORIGIN, MANIFEST_DIR, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, isParked, isNoindexed,
 } = require("./lib/page");
+const { PLACES, MONTH } = require("./lib/around");
 
 const WHO = "make-about-pages";
-const CITIES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "us-cities.json"), "utf8"));
-const DINING = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "city-dining.json"), "utf8"));
+const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "data", f), "utf8"));
+const CITIES = read("us-cities.json"), DINING = read("city-dining.json"), VENUES = read("near-points.json");
 const { CAMPUSES } = require("./lib/campuses");
-
-const VENUES = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "near-points.json"), "utf8"));
 
 const shell = shellOrDie(WHO);
 const HOME = { name: "Savor Scout", url: `${ORIGIN}/` };
@@ -38,147 +34,98 @@ const url = `${ORIGIN}/about/data`;
 const trail = [HOME, ABOUT, { name: "Where the data comes from", url }];
 const fmt = (n) => n.toLocaleString("en-US");
 
+/* Columns of data/places.json (places/travel-times.py): 10 is what shows the place open, 12 its hours, 13 its $ sign. */
+const ROWS = PLACES.rows, total = ROWS.length, with_ = (bit) => ROWS.filter((p) => p[10] & bit).length, share = (n) => `${Math.round((100 * n) / total)}%`;
+const PROOF = { insp: with_(1), brand: with_(2), own: with_(4), owner: with_(8), hours: ROWS.filter((p) => p[12]).length, price: ROWS.filter((p) => p[13]).length };
+const cluster = CITIES.filter((c) => c.by === "cluster").length;
+
 const body = `      ${crumbHtml(trail)}
-      <h1>Where the data comes from</h1>
-      <p class="lede">
-        Savor Scout publishes figures about ${fmt(CITIES.length)} US cities and ${CAMPUSES.length}
-        university campuses. Every one of them comes from a public dataset, and this page says which,
-        for which year, and what they do not tell you.
-      </p>
+      <h1>How we check that a place is open, and where the data comes from</h1>
+      <p class="lede">The pages here name ${fmt(total)} places to eat. Each is there because something shows it is still open. This page says what counts as proof, how the numbers are made, and what they do not tell you.</p>
 
-      <h2>Restaurant counts</h2>
-      <p>
-        The counts on the city pages come from <strong>County Business Patterns</strong>, an annual
-        US Census Bureau series that counts business establishments by industry code. We use the
-        ${DINING.year} release and four NAICS codes:
-      </p>
+      <h2>What it takes to be listed</h2>
+      <p>We start from open map data, which is good at knowing a restaurant was there and poor at noticing it has gone. So being on the map is not enough. A place is listed only if at least one of these says it is open:</p>
       <ul>
-        <li><strong>722511</strong> — full-service restaurants, where you sit down and someone takes
-            an order.</li>
-        <li><strong>722513</strong> — limited-service: counter service, fast food, takeout.</li>
-        <li><strong>722515</strong> — snack and non-alcoholic beverage bars: coffee shops, juice
-            counters, ice cream.</li>
-        <li><strong>722410</strong> — drinking places, many of which serve food.</li>
+        <li><strong>A health inspection or food license</strong> from July 2025 or later, in the files that Florida, Delaware, New York State, New York City, Chicago, Boston, Austin, King County (Seattle) and Prince George's County publish: ${fmt(PROOF.insp)} places.</li>
+        <li><strong>The brand's own store list.</strong> A chain that has closed a branch takes it off its store finder: ${fmt(PROOF.brand)} places.</li>
+        <li><strong>Its own website</strong>, up now, showing this address or phone number and not saying the place has closed: ${fmt(PROOF.own)} places. A page somebody else made about it, such as a directory or a menu collection, does not count, and we do not use the hours on one.</li>
+        <li><strong>A map record its owner keeps up</strong>, with a website or phone number on it and close to the highest confidence the map gives: ${fmt(PROOF.owner)} places.</li>
       </ul>
-      <p>
-        County Business Patterns is published at county level, which is the finest geography the
-        Census releases it for. So when a page says a number, it is describing the <em>county</em>
-        the city sits in, and it says so. We do not present a county figure as a city figure, because
-        that would be untrue and because anybody who lives there would know it.
-      </p>
-      <p>
-        Cities are matched to counties with the Census Geocoder, using the city's own coordinates.
-        Where the Census suppresses a figure for disclosure reasons the category is left out rather
-        than recorded as zero — reporting no restaurants in a county that has some would be worse
-        than saying nothing.
-      </p>
+      <p>A place can have more than one, so these add up to more than the total. Coffee shops, juice and bubble tea shops, bakeries and ice cream shops go through the same check. A bar is listed only if it serves food. Food trucks and stands that move around are left out, because an address for one is a guess. So are places on a military base or inside a company's own building, where most visitors would be stopped at the gate.</p>
 
-      <h2>Population and income</h2>
-      <p>
-        County population and median household income are from the <strong>American Community
-        Survey</strong> 5-year estimates (${DINING.year}). City populations come from a separate
-        Census places dataset. The national comparison figure — currently
-        <strong>${DINING.national.per10k} food businesses per 10,000 residents</strong> — is the
-        median across the ${DINING.national.counties} counties our covered cities actually sit in,
-        not across all ~3,100 US counties. A median dominated by rural counties with four restaurants
-        would be technically accurate and useless as a comparison.
-      </p>
-
-      <h2>Campus data</h2>
-      <p>
-        Campus name, city, state, coordinates, size bracket and setting all come from
-        <strong>IPEDS</strong>, the US Department of Education's annual survey of institutions,
-        accessed through the Urban Institute's open Education Data API. Public domain.
-      </p>
-      <p>
-        Student numbers are given as the IPEDS size bracket rather than an exact headcount, because
-        the bracket is what the public dataset provides. We would rather quote the survey than
-        estimate around it. Online divisions and multi-campus districts are excluded: their listed
-        address is an administrative office, so a page about the food near it would be misleading.
-      </p>
-
-      <h2>Places to eat</h2>
-      <p>
-        The restaurants, cafés and fast-food places listed on city, campus and venue pages, and the
-        counts made from them, come from the places data of the
-        <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps Foundation</a>, open data
-        under the CDLA-Permissive-2.0 license. A listing stays in only if Overture does not mark it closed,
-        its confidence score is at least 0.7 (0.85 when its status is unknown), its address starts with a
-        street number, and its map pin is close to the ZIP code it gives.
-      </p>
-      <p>
-        Each list names the month of the release it comes from. Since December 17, 2026 every page uses the
-        November 2026 release, and so does our <a href="/data/">open dataset</a>. The data carries no prices, ratings or opening hours, and a place
-        that closed after its release can still be listed, so check before you go.
-      </p>
-
-      <h2>How the lists are counted</h2>
+      <h2>What we take off</h2>
       <ul>
-        <li><strong>Distances</strong> are straight lines from the campus, venue or city-center point, not
-            walking routes. Half a mile is about a ten-minute walk; a real walk is longer where streets don't
-            run straight. Airports, theme parks, national parks and race tracks are measured from their middle,
-            so few places sit within a short walk of them.</li>
-        <li><strong>Duplicates.</strong> Two sources often describe the same door. Two listings of one name
-            within about 350 feet of each other, or at the same street address, are counted once, keeping the
-            map pin the data is surest of.</li>
-        <li><strong>Chains</strong> are places whose name, or brand in the data, turns up 15 or more times
-            across the US. A name that many unrelated restaurants share, such as China One or Golden Dragon,
-            is not a chain: their listings almost never give the same website.</li>
-        <li><strong>Order.</strong> Lists run closest first. Nobody pays to be listed or to be listed higher,
-            and no page calls a place the best anything.</li>
+        <li><strong>Closed places.</strong> A listing goes when an inspection file, the brand or its own site says it has closed, however sure the map is. A branch that is missing from its brand's list goes too, unless its own page is still up or that list is known to have gaps. Where a brand has no list we can read, a branch goes when its page on the brand's site is gone and the brand's directory leaves it out. Brands that have shut or been sold come off by hand, because a store list can outlive the stores. So does a branch whose entry has no opening hours when the rest of its brand's shops do: most of those are not open yet, or have closed.</li>
+        <li><strong>The same place twice.</strong> Two listings of one name at one address count once, and each store on a brand's list stands for one listing.</li>
+        <li><strong>Old names at a new restaurant's door.</strong> When one place takes over from another, the map often keeps both. If two names share a phone number or an address, we keep the one with the better proof. If the proof is equal, we list neither.</li>
+        <li><strong>Pins in the wrong place.</strong> If the point on the map is not where the street address is, the listing goes.</li>
+        <li><strong>Things that are not restaurants:</strong> caterers and event halls, private clubs, school cafeterias, grocery and convenience stores, gas stations, smoke shops.</li>
+      </ul>
+      <p>We will still be wrong sometimes. A restaurant can close the week after its inspection, and a website can outlive the kitchen. Call ahead if the trip is long.</p>
+
+      <h2>Walking and driving times</h2>
+      <p>A walk is timed along real streets and paths at 3 miles an hour, slower on stairs, and never along a freeway. A drive follows one-way streets at the speed each kind of road usually moves, <strong>without traffic</strong>. If a river or a highway is in the way, the time goes around it, and if the map shows no way through, we say so. A count of places within a 10-minute drive takes in every place up to 3.4 miles from the start. Where a freeway is close by, there can be more just past that.</p>
+      <p>Where the clock starts matters as much. A campus, hospital or stadium is timed from the nearest edge of its grounds, where the map has them, and an airport from its terminal buildings. What is inside an airport is listed apart and is in none of the counts, since most of it takes a boarding pass to reach.</p>
+      <p>City pages start from the center of the city. For ${fmt(cluster)} cities the middle of the map is nowhere near where people eat, so we start where the city's own restaurants gather, and say so on the page.</p>
+
+      <h2>Opening hours, dollar signs and the rest</h2>
+      <ul>
+        <li><strong>Hours</strong> are the ones a restaurant posts on its own website or its brand's store list. ${share(PROOF.hours)} of listed places post them in a form we can read. A place that does not is still listed, without hours, and never counted as open late or early. An independent restaurant that says "24 hours" every day is believed if it is a diner, a deli, a donut shop or something close to that. Elsewhere those are usually the hours a website starts out with, so we show none.</li>
+        <li><strong>"Open late"</strong> means posted hours to 11 PM or later on at least four nights a week. "Open early" means by 7 AM on at least five mornings. Kitchens can stop before the door closes.</li>
+        <li><strong>Holiday weeks</strong> are not in them. We read the hours in the last two weeks of 2026, and left out any that only applied to a holiday.</li>
+        <li><strong>$ signs</strong> are the restaurant's own label for itself, and only ${share(PROOF.price)} give one. We never turn them into dollar amounts.</li>
+        <li><strong>Seats, reservations, drive-thru, delivery</strong> are shown only where the restaurant, the brand or, for seats, Florida's license file says so. A blank means we do not know.</li>
       </ul>
 
-      <h2>What these numbers are not</h2>
-      <p>
-        They count businesses, not quality. A county with 400 restaurants is not necessarily a better
-        place to eat than one with 120 — it is a bigger one. Nothing here is a ranking, and no page on
-        this site claims a particular restaurant is the best anything.
-      </p>
-      <p>
-        The lists on these pages and the app's search are separate things. The pages are built from the
-        Overture release each one names. The app looks places up when you search, reads what menus and
-        reviews say about the thing you asked for, and returns one pick with its reasoning.
-      </p>
-      <p>
-        Government data also lags. County Business Patterns for ${DINING.year} was collected in
-        ${DINING.year} and published later, so a restaurant that opened last month is not in it, and
-        one that closed last year may still be.
-      </p>
+      <h2>How things are counted</h2>
+      <ul>
+        <li><strong>A chain</strong> is a place on a brand's store list, or one whose name turns up at 15 or more addresses in the US. A name many unrelated restaurants share, like China One or Golden Dragon, is not one.</li>
+        <li><strong>What kind of food</strong> a place serves comes from its map listing, or from its name where the listing does not say. Every branch of a chain gets the type most of its branches have.</li>
+        <li><strong>In the <a href="/food/">dish guides</a></strong>, a dish is counted by the kind of restaurant that specializes in it or, where there is no such kind, by the restaurants that put it in their name. Plenty of others serve it.</li>
+        <li><strong>A city's places</strong> are those with that city in their mailing address, which can reach a little past the city limits. New York is all five boroughs.</li>
+        <li><strong>When we compare</strong> cities or campuses, in the rankings and the open dataset, places known only from a health inspection are left out. Most places do not publish those files, and one that does should not rank higher for it.</li>
+        <li><strong>Order.</strong> Lists run closest first, or by the hour, street or kind of food their heading names. Nobody pays to be listed or to be listed higher. The <a href="/rankings/">rankings</a> count things; none of them says a restaurant is good.</li>
+      </ul>
 
-      <h2>Dietary and allergy information</h2>
-      <p>
-        The <a href="/diet/">dietary guides</a> are written from public guidance and from how
-        restaurant kitchens actually work. They are not medical advice, and the matching in the app
-        reads what restaurants and reviewers have written — it is a way to find places worth calling,
-        not a safety check. Every allergy page says so in its own words.
-      </p>
+      <h2>County and campus figures</h2>
+      <p>Some city pages give restaurant counts for the whole <em>county</em>. Those are from the Census Bureau's County Business Patterns (${DINING.year}), which is not published for anything smaller, so we never pass one off as a city figure. They cover full-service restaurants, counter service, snack and coffee bars, and bars. County population is from the American Community Survey (${DINING.year}).</p>
+      <p>A campus's name, place, size and setting are from IPEDS, the US Department of Education's annual survey. Schools that teach only online, and district offices, have no page: food near an office is no use to a student.</p>
 
-      <h2>Corrections</h2>
-      <p>
-        If a figure here is wrong, it is because we have reproduced a public dataset incorrectly or
-        because the dataset itself is out of date — both worth knowing about. The underlying sources
-        are linked above so anything on this site can be checked against them.
-      </p>
+      <h2>Diet and allergy guides</h2>
+      <p>The <a href="/diet/">diet guides</a> are written from public guidance and from how restaurant kitchens work. They are not medical advice, and no listing here is a promise that a kitchen is safe for you. Call and ask, every time.</p>
+
+      <h2>The app is separate</h2>
+      <p>These pages are built from the data above and rebuilt as it is updated. <a href="/">The app</a> looks places up when you search, reads what menus and reviews say about the thing you asked for, and gives you one pick with its reasons.</p>
+
+      <h2>Sources and licenses</h2>
+      <ul>
+        <li>Places: <a href="https://overturemaps.org/" rel="nofollow noopener">Overture Maps Foundation</a>, ${esc(MONTH)} release (CDLA-Permissive-2.0).</li>
+        <li>Brands' store lists: <a href="https://www.alltheplaces.xyz/" rel="nofollow noopener">All the Places</a> (CC0).</li>
+        <li>Streets, paths, building and campus outlines, stations and terminals: &copy; <a href="https://www.openstreetmap.org/copyright" rel="nofollow noopener">OpenStreetMap contributors</a> (ODbL), partly by way of Overture.</li>
+        <li>Inspections and licenses: the open data sites of the states, counties and cities named above.</li>
+        <li>Airports, ports and stations: US Bureau of Transportation Statistics. Fast chargers: the US Department of Energy's Alternative Fuels Data Center.</li>
+        <li>Campuses: <a href="https://nces.ed.gov/ipeds/" rel="nofollow noopener">IPEDS</a>. Counties: <a href="https://www.census.gov/programs-surveys/cbp.html" rel="nofollow noopener">US Census Bureau</a>. All public domain.</li>
+      </ul>
+      <p>Our own counts are free to reuse with credit: see the <a href="/data/">open dataset</a>.</p>
       <hr>
       <p><a href="/about/">About Savor Scout</a> &middot;
          <a href="/eat/">Cities</a> &middot;
          <a href="/campus/">Campuses</a> &middot;
-         <a href="/data/">Open dataset</a> &middot;
+         <a href="/near/">Venues</a> &middot;
          <a href="/">Savor Scout home</a></p>`;
 
 const outDir = path.join(BUILD, "about");
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "data.html"), render(shell, {
-  title: "Where Our Data Comes From | Savor Scout",
-  desc: `Where every figure on Savor Scout comes from: Overture Maps for places to eat, US Census for ` +
-    `restaurant counts and population, IPEDS for campuses.`,
+  title: "How We Check Restaurants Are Open, and Our Data Sources",
+  desc: "What it takes for a restaurant to be listed on Savor Scout, how walking times, hours and chains are worked out, what the numbers miss, and every source.",
   url,
   body,
   who: WHO,
   ld: JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Where the data comes from",
+    headline: "How we check that a place is open, and where the data comes from",
     url,
     author: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/` },
     publisher: { "@type": "Organization", name: "Savor Scout", url: `${ORIGIN}/`, logo: { "@type": "ImageObject", url: `${ORIGIN}/icon-512.png` } },
@@ -205,68 +152,37 @@ const nicheN = manifest("campus").filter((l) => /^\/campus\/[^/]+\/[^/]+$/.test(
 const venueN = VENUES.filter((v) => live(`/near/${v.s}`)).length;
 const cityN = CITIES.filter((c) => live(`/eat/${c.s}`)).length;
 const guideN = manifest("guides").filter((l) => /^\/(food|what-to-eat|diet)\/[^/]+$/.test(l)).length;
-const MONTH = dataMonth(JSON.parse(fs.readFileSync(path.join(__dirname, "data", "campus-places.json"), "utf8")).source);
+const rankN = manifest("rankings").length - 1;
+const CITY_RANKS = !isParked("/rankings/most-independent-cities");
 const aboutUrl = ABOUT.url;
 const aboutTrail = [HOME, ABOUT];
 const aboutDesc = `Savor Scout answers a craving with one place to eat and its reasons. Free guides cover the food ` +
   `near ${fmt(campusN)} campuses, ${fmt(venueN)} venues and ${fmt(cityN)} cities.`;
 const aboutBody = `      ${crumbHtml(aboutTrail)}
       <h1>About Savor Scout</h1>
-      <p class="lede">
-        Savor Scout is a free web app for the moment nobody can decide where to eat. You say what you're
-        craving and it comes back with one place nearby and its reasons, not a list of thirty to sift
-        through. Around the app sit free guides to the places to eat near ${fmt(campusN)} college campuses,
-        ${fmt(venueN)} stadiums, airports, hospitals and other venues, and ${fmt(cityN)} US cities.
-      </p>
+      <p class="lede">Savor Scout is a free web app for the moment nobody can decide where to eat. You say what you're craving and it comes back with one place nearby and its reasons, not a list of thirty to sift through.</p>
 
       <h2>How the app picks</h2>
-      <p>
-        Type a craving, a dish or an occasion. Savor Scout looks at the places near you, reads what menus
-        and reviews say about the thing you asked for rather than a place's overall star average, and
-        returns one pick with its match score, what it beat and the evidence behind it. It keeps your
-        dietary restrictions and allergies in mind, and afterwards it asks whether you went and whether
-        it was any good. Searching is free, there is nothing to download, and you can run one search
-        without an account.
-      </p>
-      <p>
-        The <a href="/type/">taste quiz</a> asks five questions a day for six days about heat, sweetness,
-        value, adventure, late nights and discovery, then names your food personality. Every answer
-        weights what the app suggests to you.
-      </p>
+      <p>Type a craving, a dish or an occasion. Savor Scout looks at the places near you, reads what menus and reviews say about the thing you asked for rather than a place's overall star average, and returns one pick with its match score, what it beat and the evidence behind it. It keeps your dietary restrictions and allergies in mind, and afterwards it asks whether you went and whether it was any good. Searching is free, there is nothing to download, and you can run one search without an account.</p>
+      <p>The <a href="/type/">taste quiz</a> asks five questions a day for six days about heat, sweetness, value, adventure, late nights and discovery, then names your food personality. Every answer weights what the app suggests to you.</p>
 
-      <h2>What the guides cover</h2>
+      <h2>What the guides are for</h2>
+      <p>Some questions about food are really about a place or a clock: 20 minutes until the doors open, a flight at six, a waiting room at 2 AM. The guides start from those.</p>
       <ul>
-        <li><a href="/campus/">Near campus</a>: ${fmt(campusN)} US college campuses, each with the places
-            to eat around it, closest first and on a map, and ${fmt(nicheN)} pages for one kind of food
-            near a campus.</li>
-        <li><a href="/near/">Venues</a>: ${fmt(venueN)} stadiums, ballparks, arenas, airports, hospitals,
-            theme parks, museums, national parks and other places people go, with the food around each.</li>
-        <li><a href="/eat/">Cities</a>: ${fmt(cityN)} US cities, with the places to eat near the center
-            by distance and the county's restaurant counts from the US Census.</li>
-        <li><a href="/food/">Food guides</a>, <a href="/what-to-eat/">what to eat when&hellip;</a> and
-            <a href="/diet/">dietary guides</a>: ${fmt(guideN)} guides to dishes, occasions and diets.</li>
-        <li><a href="/rankings/">College food rankings</a> and the <a href="/data/">open dataset</a>
-            behind them, free to reuse with credit.</li>
+        <li><a href="/near/">Near a venue</a>: ${fmt(venueN)} stadiums, theaters, airports, hospitals, museums, national parks and other places people get hungry, each planned around what you are there for.</li>
+        <li><a href="/campus/">Near a campus</a>: ${fmt(campusN)} US colleges, from commuter schools to college towns, and ${fmt(nicheN)} pages for one kind of food near one of them.</li>
+        <li><a href="/eat/">Cities</a>: ${fmt(cityN)} of them, with the streets where the food is, who is open late and what each has more of than other places.</li>
+        <li><a href="/food/">Dishes</a>, <a href="/what-to-eat/">situations</a> and <a href="/diet/">diets</a>: ${fmt(guideN)} guides to ordering well, deciding fast and asking the right question.</li>
+        <li><a href="/rankings/">Rankings</a>: ${fmt(rankN)} of them, ${CITY_RANKS ? "from the cities with the fewest chains to the train stops with the most food outside" : "college conferences and states by how much food is a walk from campus"}, and the <a href="/data/">open dataset</a> behind ${CITY_RANKS ? "the campus ones" : "them"}.</li>
       </ul>
 
       <h2>How the guides are made</h2>
-      <p>
-        Every place named on these pages comes from the open places data of the Overture Maps Foundation
-        (${esc(MONTH)} release), and every count is made the same way for every page, so one campus can
-        be set against another. Distances are straight lines from the campus, venue or city-center point;
-        half a mile is about a ten-minute walk. Lists run closest first and nothing else decides the
-        order: nobody pays to be listed, and no page calls a place the best anything.
-      </p>
-      <p>
-        The data has no prices, ratings or opening hours, and a place that has closed since the release
-        can still be listed, so check before you go. <a href="/about/data">Where the data comes from</a>
-        sets out every source, what counts as a chain, how a place listed twice is caught, and what the
-        numbers do not tell you.
-      </p>
+      <p>A program builds the lists, tables and counts from public data, by the same rules for every page. The advice around them is written for each kind of page and each dish. A place is listed only when a health inspection, its brand's store list, its own website or an owner-kept map record shows it is open: ${fmt(total)} places pass today.</p>
+      <p>Nobody pays to be listed, and no page calls a restaurant the best anything. We do not claim to have eaten at them. <a href="/about/data">How we check, and every source</a>.</p>
       <hr>
       <p><a href="/about/data">Where the data comes from</a> &middot;
          <a href="/data/">Open dataset</a> &middot;
-         <a href="/campus/">Campuses</a> &middot;
+         <a href="/rankings/">Rankings</a> &middot;
          <a href="/">Find a place to eat</a></p>`;
 fs.writeFileSync(path.join(outDir, "index.html"), render(shell, {
   title: "About Savor Scout: One Pick, and Guides Built From Open Data",
@@ -297,4 +213,4 @@ emit("about", [
   { loc: url, pri: "0.6", freq: "monthly" },
 ]);
 console.log(`${WHO}: /about/ (${fmt(campusN)} campuses, ${fmt(nicheN)} campus food pages, ${fmt(venueN)} venues, ` +
-  `${fmt(cityN)} cities, ${fmt(guideN)} guides) and /about/data`);
+  `${fmt(cityN)} cities, ${fmt(guideN)} guides, ${fmt(rankN)} rankings) and /about/data (${fmt(total)} places)`);

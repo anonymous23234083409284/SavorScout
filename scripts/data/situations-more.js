@@ -303,10 +303,10 @@ module.exports = [
     h1: "Eating out while pregnant",
     title: "Eating Out While Pregnant — What to Order and What to Ask",
     desc: "A practical guide to eating out while pregnant: what to ask the restaurant, which dishes need care, and which cuisines make it easier.",
-    lede: "Eating out while pregnant is mostly about a short list of things to ask about — undercooked meat and eggs, raw fish, unpasteurised cheese and deli meats — and restaurants are generally very willing to help.",
+    lede: "Eating out while pregnant is mostly about a short list of things to ask about — undercooked meat and eggs, raw fish, unpasteurized cheese and deli meats — and restaurants are generally very willing to help.",
     qa: [
       "What should you avoid eating at restaurants when pregnant?",
-      "Common guidance is to avoid raw or undercooked meat, fish and eggs, unpasteurised cheeses and dairy, cold deli meats unless heated until steaming, high-mercury fish such as swordfish, and raw sprouts. Guidance differs between countries and changes over time, so follow your own doctor or midwife's advice — this is a starting point, not medical advice.",
+      "Common guidance is to avoid raw or undercooked meat, fish and eggs, unpasteurized cheeses and dairy, cold deli meats unless heated until steaming, high-mercury fish such as swordfish, and raw sprouts. Guidance differs between countries and changes over time, so follow your own doctor or midwife's advice — this is a starting point, not medical advice.",
     ],
     why: [
       "The things to watch for are well known and mostly simple to manage. Steaks and burgers can be ordered well done. Many sushi restaurants have plenty of cooked rolls. Soft cheeses can be checked for pasteurization. Hollandaise, aioli, Caesar dressing and tiramisu sometimes contain raw egg — it is worth asking.",
@@ -576,7 +576,7 @@ module.exports = [
   },
   {
     s: "traveling-for-work",
-    qa: ["Where should you eat when traveling for work?", "Walk ten minutes from the hotel instead of defaulting to the hotel restaurant or room service. Look for somewhere open late, since meetings run over, with bar or counter seating that's easy for one, and order a regional speciality you can't get at home. Recent, consistent reviews matter more than fame. Skip chains and long taxi rides."],
+    qa: ["Where should you eat when traveling for work?", "Walk ten minutes from the hotel instead of defaulting to the hotel restaurant or room service. Look for somewhere open late, since meetings run over, with bar or counter seating that's easy for one, and order a regional specialty you can't get at home. Recent, consistent reviews matter more than fame. Skip chains and long taxi rides."],
     h1: "Where to eat when you're traveling for work",
     title: "Eating Well on a Work Trip — How to Find Good Food Fast",
     desc: "How to eat well on a business trip: finding good food near your hotel, eating alone comfortably, and avoiding the hotel restaurant trap.",
@@ -584,7 +584,7 @@ module.exports = [
     why: [
       "The most useful search is a narrow one: good food within walking distance of your hotel, open when you finish work. That eliminates most of the noise of a new city.",
       "Eating alone is easier at bars, counters and casual places — ramen, sushi, tacos, a good burger at the bar. Formal dining rooms are harder alone at the end of a long day.",
-      "A work trip is also a chance to eat something you can't get at home. Regional specialities — barbecue in Texas, crab in Maryland, green chile in New Mexico — are worth a short detour.",
+      "A work trip is also a chance to eat something you can't get at home. Regional specialties — barbecue in Texas, crab in Maryland, green chile in New Mexico — are worth a short detour.",
     ],
     look: {
       intro: "What to look for when eating on a work trip:",
@@ -592,7 +592,7 @@ module.exports = [
         ["Close to your hotel", "Walkable."],
         ["Open late", "Meetings run over."],
         ["Bar or counter seating", "Easy for one."],
-        ["Regional specialities", "Something you can't get at home."],
+        ["Regional specialties", "Something you can't get at home."],
         ["Reliable reviews", "Recent and consistent."],
       ],
     },
@@ -603,7 +603,7 @@ module.exports = [
   },
   {
     s: "new-in-town",
-    qa: ["How do you find places to eat when you're new in town?", "Build a short list of reliable everyday places close to home first — a lunch spot, a takeout spot, a weekend breakfast — then explore outward. Favor places popular with locals over ones reviewed mainly by visitors, try the city's local speciality, and keep a range of prices for different nights. Tourist areas and familiar chains won't teach you the city."],
+    qa: ["How do you find places to eat when you're new in town?", "Build a short list of reliable everyday places close to home first — a lunch spot, a takeout spot, a weekend breakfast — then explore outward. Favor places popular with locals over ones reviewed mainly by visitors, try the city's local specialty, and keep a range of prices for different nights. Tourist areas and familiar chains won't teach you the city."],
     h1: "Where to eat when you're new in town",
     title: "New in Town? How to Find the Good Restaurants Fast",
     desc: "How to find good restaurants in a new city: building a short list of reliable places, finding local favorites, and avoiding the tourist traps.",
@@ -611,14 +611,14 @@ module.exports = [
     why: [
       "Start with the basics you'll eat most often: a good coffee shop, a reliable takeout spot, a cheap lunch, a weekend brunch, a place for when friends visit. Once those are settled, everything else is exploration.",
       "Neighbors, colleagues and local reviews are better guides than city-wide lists. The best restaurant in a city is less useful than the best one fifteen minutes from your front door.",
-      "Every city has a speciality — a regional dish or a cuisine its immigrant communities have made famous. Finding the city's version of it is the quickest way to start feeling at home.",
+      "Every city has a specialty — a regional dish or a cuisine its immigrant communities have made famous. Finding the city's version of it is the quickest way to start feeling at home.",
     ],
     look: {
       intro: "What to prioritize when you're new in town:",
       items: [
         ["Close to home", "Your everyday places."],
         ["Popular with locals", "Not just highly rated by visitors."],
-        ["The local speciality", "What the city is known for."],
+        ["The local specialty", "What the city is known for."],
         ["Reliable, not just exciting", "Somewhere you'll go back to."],
         ["A range of prices", "For different nights."],
       ],
@@ -630,11 +630,11 @@ module.exports = [
   },
   {
     s: "outdoor-dining",
-    qa: ["What makes a good restaurant patio?", "Distance from traffic — a garden, courtyard or rooftop rather than pavement tables on a busy road — plus shade, comfortable seating and the full menu served outside. Heaters extend the season in cooler months. Avoid sunny patios with no shade at midday, and don't assume a patio is open in the off-season; check first."],
+    qa: ["What makes a good restaurant patio?", "Distance from traffic — a garden, courtyard or rooftop rather than sidewalk tables on a busy road — plus shade, comfortable seating and the full menu served outside. Heaters extend the season in cooler months. Avoid sunny patios with no shade at midday, and don't assume a patio is open in the off-season; check first."],
     h1: "Where to eat outside",
     title: "Outdoor Dining Near You — How to Find a Great Patio",
     desc: "How to find a restaurant with good outdoor seating: patios, rooftops and gardens, and what makes one worth sitting on.",
-    lede: "A good patio can make an average meal memorable — but plenty of outdoor seating is a few tables on a noisy pavement. The best outdoor spots have shade, some quiet, and a kitchen that cooks as well outside as in.",
+    lede: "A good patio can make an average meal memorable — but plenty of outdoor seating is a few tables on a noisy sidewalk. The best outdoor spots have shade, some quiet, and a kitchen that cooks as well outside as in.",
     why: [
       "Outdoor dining depends on the weather and the season, and restaurants change their outdoor space through the year. A patio listed in a summer review may be closed in March. Check before you go.",
       "The best patios are gardens, courtyards and rooftops away from traffic. A table on a busy street with buses going past is technically outdoors but rarely pleasant.",

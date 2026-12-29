@@ -5,8 +5,9 @@
  * "*-walkable" videos) and is published here in full so the numbers have a
  * page behind them: something a student paper, a reader or a comment can
  * check, cite and link to. The counts are not written here. They are read at
- * build time from food-scene.json (`w`: places within half a mile of the
- * campus point), so a page always shows the same figures as the campus pages.
+ * build time from data/around.json (`ev.w`: places confirmed open within a real
+ * 10-minute walk, on proof every city has), as make-ranking-pages.js explains.
+ * Rankings of cities, airports and train stops are in lib/rank-city.js.
  *
  * Groups:
  *   s        URL slug, /rankings/<s>

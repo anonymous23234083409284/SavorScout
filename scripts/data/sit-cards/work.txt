@@ -1,0 +1,90 @@
+@work-team-lunch
+pick: Nobody answering the thread? | Pick lunch for the team
+h?: Settle these before you name a place
+? Six people or fewer | Walk in at half past eleven or at one. Not at noon. |
+? Eight or more | Send the order the day before. |
+? Someone is vegan, fasting or allergic | Ask privately, then pick a kitchen where it is ordinary. | diet:vegan diet:halal
+? The company is paying | Say the limit out loud, and order first. |
+h=: Back at your desk within the hour
+= Mediterranean >mediterranean-food | Moderate | Easy | Shared platters, one card | Mezze and a grill for the table
+= Thai lunch menu >thai-food | Moderate | Easy at 11:30 | Everyone has a number: splits cleanly | The lunch special
+= Vietnamese >vietnamese-food | Low | Tables turn quickly | At the register, one by one | Bún, or a banh mi
+= Sandwich shop, ordered ahead >sandwiches | Brief | None | One order, one receipt | A mixed platter, half vegetarian
+time: Mon 12:00 | Open at noon on a Monday | mediterranean-food thai-food vietnamese-food indian-food korean-food japanese-food italian-food mexican-food
+go: State capitols with the most on foot | Counted inside a 10-minute walk. | near:capitol w10
+
+@business-dinner
+pick: Client arriving? | Pick one quiet, reliable table
+h?: What does tonight need?
+? They fly home tonight | Six o'clock, near the station or on the way to the airport. |
+? You don't know what they eat | Ask. Or pick a kitchen that does fish, meat and vegetables equally. | mediterranean-food
+? You have to talk numbers | A booth, booked by phone, with the reason given. |
+? You are the junior one | Order something that needs no attention. |
+h=: Rooms that stay out of the way
+= Steakhouse >steak | Low; booths | Easier early in the week than it looks | Hand over the card before they sit | Strip, medium rare, one side
+= Italian >italian-food | Moderate | Book; ask for a wall table | One check | A main, not long pasta
+= Seafood house >seafood | Low | Book | One check | The fish of the day
+= Japanese >japanese-food | Low | Ask for a table, not the counter | One check | A set, so nobody has to choose
+time: Mon 19:00 | Which of them open on a Monday | steak italian-food seafood japanese-food french-food tapas american-food
+go: Convention centers with bookable tables | Where the most places nearby say they take bookings. | near:convention res
+
+@job-interview-lunch
+pick: Asked to choose the place? | Pick a calm one nearby
+h?: What just happened?
+? They asked you to choose | Two blocks away, table service, a short menu. |
+? They ordered first | Match the number of courses, and stay under their price. |
+? They are waiting for you | Ask what is good here, and order that. |
+? You are too nervous to eat | Order something small and solid. Soup shakes. |
+h=: Food that lets you talk
+cols: Place | Noise | Getting a table | Who pays | Order in seconds
+= Café with table service >salad | Moderate at noon | Book for 11:45 or 1:15 | They do; say thank you once | A salad that comes chopped
+= Japanese set lunch >japanese-food | Low | Usually quick | They do | The bento: one bite at a time
+= Mediterranean >mediterranean-food | Moderate | Easy | They do | Grilled chicken plate; skip the pita
+= Bistro >french-food | Low | Book | They do | Omelet, or the fish
+time: Wed 11:45 | Open at a quarter to twelve | japanese-food mediterranean-food french-food italian-food salad american-food
+go: Downtowns with the most around one stop | Cities by how many places sit near their busiest transit stop. | city stop
+
+@quick-lunch
+pick: Clock running? | Pick one counter near me
+h?: How many minutes, honestly?
+? Fifteen | Order on your phone, then walk. |
+? Thirty | A counter where the food is already made. | chinese-bbq banh-mi
+? Forty-five | Sit down at a quarter to twelve and beat the line. |
+? None: it is lunch at your desk | Nothing with a sauce, nothing with a smell. | sandwiches
+h=: Counters that move
+= Banh mi >banh-mi | Brief | A line that moves | Pay as you order | The combination, or grilled pork
+= Chinese barbecue >chinese-bbq | Chopping | None | At the register | Roast pork over rice
+= Grain bowls >grain-bowls | Loud at noon | Order ahead and skip it | On your phone | The house bowl, sauce on the side
+= Burrito line >burritos | Loud | Longer than it looks at 12:15 | At the end of the line | One burrito, no pauses at the glass
+go: Courthouses and stations with food at the door | The most inside a 5-minute walk. | near:court+station w5
+
+@breakfast-meeting
+pick: Meeting before nine? | Pick somewhere open and calm
+h?: What did they actually say?
+? "Seven" | Check that the kitchen opens at seven, not just the door. |
+? "Eight" | Be ten minutes early and take the table by the wall. |
+? "Coffee" | Then it is coffee. Leave the eggs. | coffee
+? "I'll bring my laptop" | Sit side by side, away from the counter. |
+h=: Where you can hear each other at eight
+= Hotel dining room >eggs-benedict | Low | Easy; they serve anyone | One check, in your name | Eggs, however they come fastest
+= Café with tables >coffee | Milk steamer | No bookings | Pay as you order: arrive first | Coffee and one pastry
+= Diner >diner | Clatter | A booth before eight | One check | Two eggs, toast
+= Bakery café >bakery | A line for bread | Few tables | At the counter | Something that does not flake
+time: Tue 7:00 | Open at seven on a weekday | coffee breakfast bakery bagels diner donuts pancakes
+go: Capitols and convention centers that wake up early | The most places nearby open by 7 AM. | near:capitol+convention early
+
+@traveling-for-work
+pick: Just checked in? | Pick one place near the hotel
+h?: What is left of the day?
+? You land after nine | Save one late place near the hotel before you board. |
+? An hour, alone | A bar seat and the full menu. | sushi steak
+? One free evening | The city's own dish, not the hotel's. |
+? The whole week | One place twice. By Thursday they will know you. |
+h=: Dinner for one, on expenses
+cols: Place | Noise | Getting a seat | The receipt | Order in seconds
+= Sushi bar >sushi | Quiet | One seat, any night | Itemized, one total | The set, and a beer
+= Ramen or noodle shop >ramen | Busy | Walk in | Ask for a printed one | House bowl
+= Local specialty >bbq | Loud | Go at six, before the line | Counter receipts vanish: photograph it | Half portions, so you can try two
+= Pub or hotel bar >gastropub | Moderate | Always a stool | One tab | The burger
+time: Mon 21:30 | Open at half past nine on a Monday | ramen sushi burgers pizza thai-food steak gastropub chinese-food
+go: Hotel districts that stay up | The most places nearby open to 11 PM or later. | near:hotel late

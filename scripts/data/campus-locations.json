@@ -1,7 +1,29 @@
 {
-  "_why": "IPEDS places some schools at an office no student attends. These override the point a campus page measures from. Read by scripts/lib/campuses.js and scripts/fetch-nearby-places.py. Coordinates from Overture Maps places (release 2026-09-23.1).",
-  "pima-community-college": {
-    "lat": 32.23701, "lng": -110.97265,
-    "at": "the Downtown Campus, 1255 N Stone Ave (IPEDS lists the district office; Pima has several campuses)"
-  }
+  "_why": "IPEDS places some schools at an office no student attends, or at one of several campuses without saying which. lat and lng move the point a campus page measures from; at names it on the page (\"Distances start from ...\"); c corrects the city; edge is a campus outline, as points around its mapped buildings, for a campus the map has no outline of. Read by scripts/lib/campuses.js, scripts/fetch-nearby-places.py and scripts/places/travel-times.py. Points from Overture Maps places (release 2026-09-23.1) and the middle of OpenStreetMap campus outlines.",
+  "pima-community-college": {"lat": 32.23701, "lng": -110.97265, "at": "the Downtown Campus, 1255 N Stone Ave (IPEDS lists the district office; Pima has several campuses)"},
+  "dallas-college": {"lat": 32.78001, "lng": -96.80517, "at": "the El Centro Campus downtown, 801 Main St, one of the college's seven"},
+  "houston-community-college": {"lat": 29.73639, "lng": -95.37692, "at": "the Central Campus, 1300 Holman St, one of several across the city"},
+  "lone-star-college-system": {"lat": 30.21043, "lng": -95.46755, "at": "the Montgomery campus, one of several"},
+  "valencia-college": {"lat": 28.5217, "lng": -81.46342, "at": "the West Campus, 1800 S Kirkman Rd, one of several"},
+  "el-paso-community-college": {"lat": 31.75191, "lng": -106.3704, "at": "the Valle Verde Campus, one of five"},
+  "hillsborough-community-college": {"lat": 27.97783, "lng": -82.50952, "at": "the Dale Mabry Campus, one of five"},
+  "saint-louis-community-college": {"lat": 38.62789, "lng": -90.27929, "c": "Saint Louis", "at": "the Forest Park campus, one of four"},
+  "community-college-of-allegheny-county": {"lat": 40.44959, "lng": -80.01313, "at": "the Allegheny Campus on the North Side, one of four"},
+  "long-island-university": {"lat": 40.81516, "lng": -73.58869, "at": "the Post campus in Brookville (LIU also has one in Brooklyn)"},
+  "connecticut-state-community-college": {"c": "Hartford", "at": "the Capital campus, 950 Main St, one of twelve around the state"},
+  "university-of-colorado-denver-anschutz-medical-campus": {"c": "Aurora", "at": "the medical campus in Aurora (CU Denver itself is downtown, on the Auraria campus)"},
+  "st-petersburg-college": {"at": "the Downtown Center, 244 2nd Ave N, one of several sites around Pinellas County"},
+  "broward-college": {"at": "the downtown center, 111 E Las Olas Blvd; the larger campuses are in Davie, Coconut Creek and Pembroke Pines"},
+  "tulsa-community-college": {"at": "the Metro Campus downtown, one of four"},
+  "tidewater-community-college": {"at": "the Norfolk campus downtown, one of four"},
+  "erie-community-college": {"at": "the City Campus downtown, one of three"},
+  "depaul-university": {"at": "the Loop campus; the Lincoln Park campus is about 3.5 miles north"},
+  "coastline-community-college": {"at": "the College Center in Fountain Valley; the college also has campuses in nearby towns"},
+  "bethune-cookman-university": {"lat": 29.21185, "lng": -81.03198},
+  "university-of-dubuque": {"lat": 42.49424, "lng": -90.69662},
+  "corban-university": {"lat": 44.88417, "lng": -122.95441},
+  "university-of-alaska-southeast": {"lat": 58.39234, "lng": -134.64781},
+  "chattanooga-state-community-college": {"lat": 35.09915, "lng": -85.23918},
+  "cornell-university": {"edge": [[42.44384,-76.4859],[42.4435,-76.48499],[42.44359,-76.48132],[42.44579,-76.47115],[42.4475,-76.4662],[42.45545,-76.47668],[42.45322,-76.48169],[42.451,-76.48536],[42.44862,-76.48801]]},
+  "southern-illinois-university-carbondale": {"edge": [[37.70844,-89.21853],[37.71106,-89.22546],[37.71206,-89.22637],[37.71534,-89.2254],[37.71669,-89.2228],[37.71846,-89.21955],[37.71902,-89.21776],[37.71857,-89.21255],[37.71471,-89.21242]]}
 }

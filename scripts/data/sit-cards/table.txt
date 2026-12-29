@@ -1,0 +1,161 @@
+@big-group
+pick: Eight opinions? | Pick one place that can take us all
+h?: Count the people first
+? Six or fewer | A call the same day is usually enough. |
+? Seven to twelve | Ask for one long table and one bill before you ask about the food. |
+? More than twelve | You want a set menu, a back room or a buffet. | buffet
+? Nobody will commit | Book for the number who said yes. Add chairs, not tables. |
+h=: Which kitchens cope with a crowd
+= Barbecue >bbq | Loud and roomy | Counter line; often no booking needed | By weight on one tray: one person pays | About half a pound of meat a head, three sides
+= Chinese restaurant with round tables >chinese-food | Loud | Ask for two round tables side by side | One bill | One dish fewer than there are people
+= Korean barbecue >korean-bbq | Loud | A grill seats four to six, so ask for neighbors | One bill | The set for four, twice
+= Pizza hall >pizza | Loud | Walk in early | One bill | One large for every three people
+seats: How many the room holds | buffet steak american-food seafood italian-food bbq mexican-food chinese-food sushi
+go: Stadiums and arenas with bookable tables | Where the most places nearby say they take bookings. | near:stadium+arena+collegearena res
+
+@with-picky-eaters
+pick: Running out of ideas? | Find one place for all of us
+h?: Who is being picky?
+? One adult | Go where their one dish exists, and eat well around it. |
+? Three people with different rules | A counter where everyone builds their own. | burritos
+? A child | Plain rice, plain noodles, plain bread. Good restaurants have all three. | chinese-food
+? You | Read the menu first, and say what you like, not what you don't. |
+h=: Kitchens with a plain version
+= Build-your-own counter >burritos | Loud | Walk in | Everyone pays their own | Rice and chicken, nothing else
+= Barbecue >bbq | Loud | Walk in | By weight | Turkey or plain brisket, sauce on the side
+= Diner >diner | Clatter | Walk in | One check, splits fine | Grilled cheese is always there
+= Pizza >pizza | Loud | Walk in | Halves solve it | Half plain
+go: Theme parks and zoos with the most nearby | The more there is, the easier the one yes. | near:themepark+zoo n
+
+@vegetarians-and-meat-eaters
+pick: Two camps, one table? | Pick a place that suits both
+h?: Count who doesn't eat meat
+? More than half | Choose their kitchen. Nobody misses steak at a good dosa place. | dosa thali
+? One person | Look for three real mains, not one dish "made without". |
+? Someone is vegan | Ask about stock, ghee and fish sauce when you book. | diet:vegan
+? The meat-eaters are the hard ones | Ethiopian or Lebanese: grilled meat on the table, better vegetables around it. | ethiopian-food lebanese-food
+h=: Where neither side is an afterthought
+= Indian >indian-food | Moderate | Easy | One bill, shared | Two vegetable curries, one meat, dal, breads
+= Ethiopian >ethiopian-food | Low | Easy | One platter, one bill | Vegetarian combination, with tibs on its own plate
+= Lebanese >mezze | Moderate | Book for six | Shared | Six small plates and one mixed grill
+= Thai >thai-food | Moderate | Easy | One bill | One curry each way; ask about fish sauce
+go: Cities with the most vegetarian restaurants | Counted from places listed as vegetarian. | dish:diet:vegetarian
+
+@with-a-toddler
+pick: On a countdown? | Find somewhere fast and friendly
+h?: How long before it ends?
+? Twenty minutes | Counter service. Order before you sit down. |
+? An hour | A booth, and the first plate ordered with the drinks. |
+? They nap at one | Lunch at half past eleven: empty room, fast kitchen. |
+? It has already ended | "Boxes and the check, please," in one sentence. |
+h=: Noise is on your side
+= Pizza >pizza | Loud, which helps | Walk in at five | One check | A plain slice now, the rest later
+= Dim sum >dim-sum | Loud | Food can arrive as you sit | One bill | Steamed buns and rice rolls
+= Mexican >mexican-food | Music | Easy at five | One check | Chips land first; then a quesadilla
+= Diner >diner | Clatter | Ask for a booth and a high chair | One check | One pancake and fruit
+time: Tue 16:45 | Open at a toddler's dinner time | pizza mexican-food diner chinese-food italian-food thai-food fried-chicken
+go: Zoos and aquariums with the most nearby | For the meal on the way out. | near:zoo+aquarium n
+
+@with-teenagers
+pick: "I don't mind"? | Pick something they will eat
+h?: Read the mood
+? Hungry | All you can eat, with a grill. | korean-bbq all-you-can-eat
+? Bored | Something to cook or assemble at the table. | hot-pot
+? Only wants chicken | Korean, hot, or wings. They will have an opinion. | korean-fried-chicken hot-chicken wings
+? Not talking | Boba afterwards, somewhere to walk. | boba
+h=: Four places they will not roll their eyes at
+= Korean barbecue >korean-bbq | Loud | Friday line: put your name down first | Often a set price a head | The middle tier; nobody finishes the top one
+= Smash burger counter >smash-burgers | Loud | Walk in | At the counter | A double and fries
+= Hot pot >hot-pot | Steamy | Busy at seven | By the head or by the pot | Split broth: one mild, one not
+= Boba shop >boba | Loud | A line | Each pays | Half sugar, if they will hear it
+time: Fri 21:30 | Open at half past nine on a Friday | korean-food burgers pizza dessert ice-cream fried-chicken wings
+go: Malls with the most around them | Counted outside and in, as far as the listings show. | near:mall n
+
+@with-grandparents
+pick: Need somewhere comfortable? | Pick a quiet, easy place
+h?: What makes it hard?
+? Stairs | Ask two things: steps at the door, and which floor the restrooms are on. |
+? Noise | Half past four or five, a corner table, back to the wall. |
+? Walking | Be dropped at the door, and ask for a table near it. |
+? Unfamiliar food | Go somewhere they have been before. |
+h=: Real chairs, familiar plates
+= American or diner >american-food | Low before six | Easy early | One check | Roast chicken, or soup and half a sandwich
+= Italian >italian-food | Moderate | Ask for a standard-height table | One check | Something in red sauce
+= Seafood house >seafood | Moderate | Big rooms | One check | Broiled fish and a baked potato
+= Steakhouse, early >prime-rib | Low at five | Easy at five | One check | Prime rib, one to share
+time: Tue 16:30 | Kitchens open at half past four | american-food diner italian-food seafood steak buffet chinese-food
+go: Museums with food closest to the door | The most inside a 5-minute walk. | near:museum+garden w5
+
+@meeting-the-parents
+pick: No pressure | Pick a safe, good table for four
+h?: Who is paying, and what do they eat?
+? They are paying | Suggest the middle of the range, and order from the middle of the menu. |
+? You are paying | Give the host your card when you arrive. |
+? They like what they know | Italian, seafood, or a good American grill. | italian-food seafood american-food
+? They are curious | One step out, not five: Lebanese, Thai, Spanish. | lebanese-food thai-food spanish-food
+h=: Four tables that hold a conversation
+= Italian >italian-food | Moderate | Book for half past six | One check | Anything you can eat with a fork alone
+= Seafood house >seafood | Low to moderate | Book | One check | The fish, grilled; leave the lobster
+= American grill >american-food | Moderate | Book, and ask for a booth | One check | Roast chicken
+= Mediterranean >mediterranean-food | Moderate | Book | Shared starters, own mains | Mezze for the table first
+book: Kitchens that say they take bookings | italian-food american-food seafood mediterranean-food french-food steak indian-food
+go: Theaters with bookable tables | Dinner and a show gives everyone something to talk about. These have the most places nearby that say they take bookings. | near:theater res
+
+@friends-visiting
+pick: Everyone looking at you? | Pick the one place we should go
+h?: How long are they here?
+? One night | The dish your city is known for, at the place you actually go. |
+? A weekend | One famous, one cheap, one breakfast. |
+? They are from somewhere bigger | Skip your version of their food. Find what they cannot get. |
+? They have walked all day | Somewhere close with real chairs, before six. |
+h=: A plan for three meals and a snack
+= The local specialty >bbq | Whatever it is | Go at an odd hour; the lines are at noon and seven | Often at a counter | What the person in front ordered
+= Your own regular place >mexican-food | Lively | Book, or go early | One check | What you always get
+= A market or food hall >food-halls | Loud | None needed | Everyone pays their own | One thing each from three stalls
+= A bakery in the morning >bakery | Morning bustle | Before ten | At the counter | Whatever is still warm
+go: Landmarks with the most to eat on foot | Counted inside a 10-minute walk. | near:attraction w10
+
+@trying-something-new
+pick: Ready when you are | Pick me something I haven't had
+h?: Start from what you already like
+? Noodles | Burmese, Lao, or hand-pulled Chinese. | burmese-food laotian-food hand-pulled-noodles
+? Stew and bread | Ethiopian, Georgian, Uzbek. | ethiopian-food georgian-food uzbek-food
+? Barbecue | Persian kebabs, Nigerian suya, Argentine grills. | persian-food nigerian-food argentinian-food
+? Nothing spicy | Georgian, Polish, Persian. | georgian-food polish-food persian-food
+h=: Easy first visits
+= Ethiopian >ethiopian-food | Low, unhurried | Easy | One platter, one bill | Vegetarian combination and tibs
+= Georgian >georgian-food | Moderate | Few of them, rarely full midweek | Shared | Khachapuri and khinkali
+= Burmese >burmese-food | Moderate | Small rooms: early or booked | Shared | Tea leaf salad and one noodle
+= Peruvian >peruvian-food | Moderate | Easy | One check | Lomo saltado, ceviche to share
+time: Mon 19:00 | Check Mondays before you go | ethiopian-food peruvian-food lebanese-food turkish-food persian-food nepali-food filipino-food
+go: Cities with the widest range | Ranked by how evenly their places are spread across cuisines, among cities with at least 150 we could confirm. | city div
+
+@birthday-dinner
+pick: Organizing it again? | Pick one place for the party
+h?: Ask the birthday person one thing
+? They want a cake | Ask the restaurant about bringing one, and about the fee, when you book. |
+? They want a big night | Korean barbecue, tapas, somewhere with a late bar next door. | korean-bbq tapas
+? They hate attention | Six people, good food, and "no singing" said on the phone. |
+? Nobody agrees about money | A set menu at a price agreed before anyone sits down. |
+h=: Rooms that like a party
+= Korean barbecue >korean-bbq | Loud | Book for eight or more | One bill, split evenly | A set for every four people
+= Italian, family style >italian-food | Moderate to loud | Ask about platters | A price a head is easy | Two pastas and two mains for the table
+= Mexican with a bar >mexican-food | Loud | Book, and ask about music | Put drinks on separate tabs | Fajitas or a mixed grill
+= Steakhouse >steak | Moderate | Big rooms, private corners | Sides are extra: agree first | Cuts to share
+seats: Which rooms are big enough | steak buffet american-food seafood italian-food tapas mexican-food korean-food
+go: Where the night can go on | Concert halls with the most open past midnight nearby. | near:concert mid
+
+@graduation
+pick: Left it late? | Find one table near campus
+h?: Work back from the ceremony
+? It ends at noon | Everyone wants one o'clock. Book that first, or eat at three. |
+? Grandparents are coming | Step-free, with parking, and home by eight. |
+? There are eight or more of you | Ask for a set menu weeks ahead, and expect a deposit. |
+? Everything is full | Go one town over, or make it a long breakfast the next day. | brunch
+h=: Tables for a proud crowd
+= Steakhouse >steak | Low to moderate | Big rooms; the first to fill that weekend | One check, sides extra | Set menu
+= Italian >italian-food | Moderate | Ask about platters | A price a head | Pastas and a roast for the table
+= Dim sum or a Chinese banquet >dim-sum | Loud | Round tables of ten | One bill | One dish a person, and a whole fish
+= Barbecue, ordered ahead >bbq | A backyard | Order a week out | Paid once | Trays, sides, extra bread
+seats: Rooms that hold a family | steak buffet american-food seafood italian-food bbq mexican-food
+go: Campuses with bookable tables | Where the most places inside a 20-minute walk say they take bookings. | campus res

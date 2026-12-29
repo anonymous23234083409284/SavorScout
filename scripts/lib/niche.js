@@ -1,322 +1,258 @@
-/* Campus x cuisine pages: /campus/<school>/<food>, "Pizza near Simmons".
+/* One food near one campus: /campus/<school>/<food>, "Pizza near Suffolk".
  *
- * The pages answer a narrow search exactly: the title and h1 are the search,
- * and the body is the real listings that answer it. Data from
- * scripts/data/campus-cuisine.json (scripts/fetch-nearby-places.py), which
- * only includes a pair with at least `min_places` matching listings within a
- * mile (scripts/data/niche-config.json), so no page here is thin or empty.
- * Raise `batch` in that config to publish the next set.
+ * There were 1,731 of these, most of them five or six listings with a straight
+ * line distance. In December 2026 they were cut to the ones that can answer
+ * the search: at least eight confirmed places within the campus page's own
+ * reach, four of them with posted hours (data/campus-food.json, from
+ * places/travel-times.py). The address of every other one goes to its campus
+ * page.
  *
- * What these pages do not claim: prices, opening hours, ratings. The listings
- * carry none of those, so "cheap", "open now" and "best" are not in any title.
+ * People want different things from different foods. Pizza near a campus is
+ * mostly a question about eleven at night, coffee about eight in the morning,
+ * a sandwich about the gap between two classes, sushi about who has a table.
+ * So each kind of food has its own page here, built from the same sections as
+ * the campus and venue pages (lib/modules.js).
  */
-const fs = require("fs");
-const path = require("path");
-const { esc, fitTitle, dataMonth, isParked } = require("./page");
+const { esc, ORIGIN, fitTitle, crumbHtml, isParked, campusList } = require("./page");
+const R = require("./around");
+const M = require("./modules");
+const { campusX, compose, ldFor } = require("./compose");
+const { at } = require("./archetypes");
 const { CAMPUSES } = require("./campuses");
-const { listSentence } = require("./scene");
-const { whereHtml } = require("./map");
+const { T, find, once, fmt, num, and, cap, vary, plural, away, tillWords, fromWords, low } = M;
 
-const FILE = path.join(__dirname, "..", "data", "campus-cuisine.json");
-const DATA = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : { pages: [] };
 const CAMPUS = new Map(CAMPUSES.map((c) => [c.s, c]));
 const DISH = new Map([
   ...require("../data/dishes"), ...require("../data/dishes-more"), ...require("../data/dishes-cuisines"),
   ...require("../data/dishes-formats"), ...require("../data/dishes-formats-2"),
 ].map((d) => [d.s, d]));
 
-/* A parked pair (data/parked.json) is not built and not linked; its data
-   stays in campus-cuisine.json, so taking it off the list brings it back. */
-const PAGES = DATA.pages.filter((p) => CAMPUS.has(p.campus) && DISH.has(p.food) && !isParked(`/campus/${p.campus}/${p.food}`));
-
-/* How each food is named in a title and in a sentence. */
-const LABEL = {
-  coffee: ["Coffee Shops", "coffee shops"], bakery: ["Bakeries", "bakeries"], deli: ["Delis", "delis"],
-  sandwiches: ["Sandwich Shops", "sandwich shops"], burgers: ["Burgers", "burger places"],
-  "fried-chicken": ["Fried Chicken", "fried chicken places"], seafood: ["Seafood", "seafood restaurants"],
-  sushi: ["Sushi", "sushi restaurants"], ramen: ["Ramen", "ramen shops"], pizza: ["Pizza", "pizza places"],
-  tacos: ["Tacos", "taco places"], breakfast: ["Breakfast", "breakfast spots"], "ice-cream": ["Ice Cream", "ice cream shops"],
-  bagels: ["Bagels", "bagel shops"], donuts: ["Donuts", "donut shops"], dessert: ["Dessert", "dessert places"],
-  wings: ["Wings", "wing spots"], bbq: ["BBQ", "barbecue places"],
-};
-function label(food) {
-  if (LABEL[food]) return LABEL[food];
-  const n = DISH.get(food).n;                        // "Korean food"
-  const title = n.replace(/\b\w/g, (ch) => ch.toUpperCase());
-  return [title, `${n.replace(/ food$/, "")} restaurants`];
-}
-
-/* A dish name mid-sentence: "Italian food" keeps its capital, "pizza" does not. */
-function inSentence(n) {
-  if (/^[A-Z]{2}/.test(n)) return n;   // BBQ stays BBQ mid-sentence
-  if (/ food$/.test(n) && !/^(Soul|Halal|Southern) /.test(n)) return n;
-  return /^(Korean|Nashville|Peking|Chinese|Pad|Neapolitan|New|Detroit|Italian|Cuban)/.test(n) ? n : n[0].toLowerCase() + n.slice(1);
-}
-const sentenceLabel = (food) => { const t = LABEL[food] ? LABEL[food][0] : DISH.get(food).n; return (t[0] + t.slice(1).toLowerCase()).replace(/\bbbq\b/i, "BBQ"); };
-
-const shortOf = (c) => c.a || c.n;
-const titleName = (c) => c.t || shortOf(c);
+const PAGES = Object.entries(R.FOOD.pages).map(([k, a]) => { const [, campus, food] = k.split("/"); return { key: k, campus, food, a, n: a.n }; })
+  .filter((p) => CAMPUS.has(p.campus) && DISH.has(p.food) && !isParked(`/${p.key}`) && !isParked(`/campus/${p.campus}`));
 const urlPath = (p) => `/campus/${p.campus}/${p.food}`;
-const fmt = (n) => n.toLocaleString("en-US");
 
-function mapsLink(p) {
-  const q = `${p.n} ${p.st} ${p.loc} ${p.reg}`.replace(/\s+/g, " ").trim();
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+/* Title form, plural, singular, and as a craving mid-sentence. */
+const NAME = {
+  coffee: ["Coffee", "coffee shops", "coffee shop", "coffee"], bakery: ["Bakeries", "bakeries", "bakery", "something from a bakery"],
+  deli: ["Delis", "delis", "deli", "a deli sandwich"], sandwiches: ["Sandwiches", "sandwich shops", "sandwich shop", "a sandwich"],
+  pizza: ["Pizza", "pizza places", "pizza place", "pizza"], sushi: ["Sushi", "sushi restaurants", "sushi restaurant", "sushi"],
+  seafood: ["Seafood", "seafood restaurants", "seafood restaurant", "seafood"], "asian-food": ["Asian Food", "Asian restaurants", "Asian restaurant", "Asian food"],
+};
+function nameOf(food) {
+  if (NAME[food]) return NAME[food];
+  const n = DISH.get(food).n, k = n.replace(/ food$/, "");                 // "Korean food"
+  return / food$/.test(n) ? [`${k} Food`, `${k} restaurants`, `${k} restaurant`, n] : [n, `${n.toLowerCase()} places`, `${n.toLowerCase()} place`, n.toLowerCase()];
 }
+const label = (food) => nameOf(food).slice(0, 2);
 
-/* The count leads: "112 Italian Restaurants Near Suffolk University". A
-   number is the one thing a directory result never puts first, and it is the
-   page's real content. No "best", "verified" or "top picks": the listings are
-   unranked and unreviewed, and a title that promises more than the page has
-   wins the click and loses the visitor. */
-const titleCase = (s) => s.replace(/\b([a-z])/g, (m) => m.toUpperCase());
-
-function title(p, c) {
-  const [L, noun] = label(p.food);
-  const TN = titleCase(noun);
-  const n = fmt(p.n);
-  /* The settled search name, then the full name; a raw abbreviation only when
-     nothing else fits, since many are ambiguous ("BC" is Broward College here
-     and Boston College to most readers). */
-  const plain = c.n.replace(/[- ]Main Campus$/, "").replace(/^City Colleges of Chicago-/, "");
-  const names = [...new Set([c.t, plain, c.t ? null : c.a].filter(Boolean))];
-  const options = names.flatMap((who) => [
-    `${n} ${TN} Near ${who} — Closest First`,
-    `${n} ${TN} Near ${who} | Savor Scout`,
-    `${n} ${TN} Near ${who}`,
-  ]);
-  const fallback = names.flatMap((who) => [`${L} Near ${who}: ${n} Within a Mile`, `${L} Near ${who}`]);
-  return options.find((t) => t.length <= 60) || [...options, ...fallback].find((t) => t.length <= 65) || fallback[fallback.length - 1];
+/* ---- what the page can say about its own list ------------------------------- */
+const ALL = () => true;
+const local = (p) => !p.chain;
+const best = (p) => (p.till ? Math.max(0, ...p.till.filter((q) => q !== null)) : 0);
+const first = (p) => (p.from ? Math.min(...p.from.filter((q) => q !== null)) : 99);
+/* Strictly by the trip, unlike find(), which leans toward places that post their hours. */
+const byTrip = (x) => once(x.L.filter((p) => !p.shy && p.min !== null).sort((a, b) => a.min - b.min || a.mi - b.mi));
+const lates = (x) => find(x, { w: ALL, t: T.late(92) });
+const dist = (x, p) => { const a = away(p, x.car), m = /^(\d+)-min (walk|drive)$/.exec(a); return m ? `${/^(8|11|18)$/.test(m[1]) ? "an" : "a"} ${m[1]}-minute ${m[2]}` : a; };
+const names = (x, ps, n, f) => and(ps.slice(0, n).map((p) => `${p.n} (${[away(p, x.car), f ? f(p) : ""].filter(Boolean).join(", ")})`));
+/* "14 pizza places are open within a 20-minute walk of Suffolk, 8 of them within 10" */
+function count(x) {
+  const n = x.A.n, k = x.car ? x.A.d[0] : x.A.w[1], near = x.car ? "a 5-minute drive" : "10 minutes";
+  return `${fmt(n)} confirmed ${plural(n, x.f[2], x.f[1])} ${plural(n, "is", "are")} within ${x.base} of ${x.who}${k && k < n ? `, ${num(k)} of them within ${near}` : k === n ? `, all within ${near}` : ""}`;
 }
+const nearest = (x) => { const p = byTrip(x)[0]; return p ? `The nearest is ${p.n}, ${dist(x, p)}${/^(on site|\d)/.test(dist(x, p)) ? "" : " away"}.` : ""; };
 
-function desc(p, c) {
-  const [, noun] = label(p.food);
-  const who = c.d || c.n;
-  const k = p.places.length + (p.far || []).length;
-  const first = p.places[0];
-  const closest = first ? ` Closest: ${first.n} (${first.mi < 0.1 ? "under 0.1" : first.mi} mi).` : "";
-  const walk = p.w ? `, ${fmt(p.w)} within a ten-minute walk` : "";
-  return [
-    `${fmt(p.n)} ${noun} within a mile of ${who}${walk}.${closest} Addresses and distances for the closest ${k}.`,
-    `${fmt(p.n)} ${noun} within a mile of ${who}${walk}.${closest}`,
-    `${fmt(p.n)} ${noun} within a mile of ${who}${walk}. Addresses and distances for the closest ${k}.`,
-    `${fmt(p.n)} ${noun} within a mile of ${who}, the closest ${k} with addresses and walking distance.`,
-  ].find((d) => d.length <= 160) || `${fmt(p.n)} ${noun} within a mile of ${who}.`;
-}
+const Q = {
+  closest: (x) => { const ps = byTrip(x), d = dist(x, ps[0]); return `${ps[0].n} at ${ps[0].st}, ${d}${/^on site|miles/.test(d) ? "" : " away"}. After that, ${names(x, ps.slice(1), 3)}.`; },
+  latest: (x) => {
+    const k = x.L.filter((p) => p.h && !p.shy && best(p)).sort((a, b) => best(b) - best(a) || (a.min || 99) - (b.min || 99));
+    if (k.length < 3) return null;
+    const l = lates(x).length;
+    return `Of the ${fmt(k.length)} on this list that post hours, ${k[0].n} goes latest, ${tillWords(k[0])}. ${l > 1 ? `${cap(num(l))} post hours to 11 PM or later on a Friday or Saturday.` : l ? "It is the only one that posts 11 PM or later." : "None posts hours to 11 PM."}`;
+  },
+  earliest: (x) => {
+    const k = x.L.filter((p) => p.h && !p.shy && first(p) < 60).sort((a, b) => first(a) - first(b) || (a.min || 99) - (b.min || 99));
+    return k.length < 3 ? null : `${names(x, k.filter((p) => first(p) <= first(k[0]) + 4), 3, fromWords)}, going by the hours they post.`;
+  },
+  sunday: (x) => {
+    const k = x.L.filter((p) => p.h && p.h[6] !== null && !p.shy), shut = k.filter((p) => !p.h[6].length);
+    if (k.length < 4) return null;
+    return shut.length ? `Of the ${num(k.length)} that post Sunday hours, ${and(shut.slice(0, 4).map((p) => p.n))} ${plural(shut.length, "is", "are")} shut${shut.length > 4 ? `, and so are ${num(shut.length - 4)} more` : ""}.` : `All ${num(k.length)} that post Sunday hours are open.`;
+  },
+  chains: (x) => {
+    const ind = once(find(x, { w: local })), pct = Math.round((100 * x.A.ind) / x.A.n), ch = [...new Set(x.L.filter((p) => p.chain).map((p) => p.n))];
+    if (!ind.length) return `Yes. Every one we could confirm is a chain: ${and(ch.slice(0, 5))}.`;
+    return `${x.A.ind === x.A.n ? "No chains here: every one" : `${cap(num(x.A.ind))} of the ${fmt(x.A.n)}`} ${x.A.ind === x.A.n || x.A.ind === 1 ? "is" : "are"} independent${x.A.ind === x.A.n ? "" : ` (${pct}%)`}, the closest being ${names(x, ind, 3)}.${ch.length ? ` The ${ch.length === 1 ? "one chain" : "chains"}: ${and(ch.slice(0, 5))}${ch.length > 5 ? " and others" : ""}.` : ""}`;
+  },
+  wifi: (x) => { const ps = find(x, { w: (p) => p.wifi }); return ps.length ? `${names(x, ps, 4)} ${plural(ps.length, "lists", "list")} Wi-Fi. None of them publishes how many outlets it has.` : null; },
+  book: (x) => { const ps = find(x, { w: (p) => p.books }); return ps.length ? `${names(x, ps, 4)} ${plural(ps.length, "takes", "take")} reservations. For the rest, walk in or call.` : null; },
+  drop: (x) => { const ps = find(x, { w: (p) => p.delivers }); return ps.length >= 2 ? `These say they deliver: ${names(x, ps, 5)}. The others may, through an app.` : null; },
+  rank: (x) => {
+    const pool = PAGES.filter((o) => o.food === x.food), by = (o) => (x.car ? o.a.d[1] : o.a.w[1]), me = by(x);
+    if (pool.length < 12) return null;
+    const r = 1 + pool.filter((o) => by(o) > me).length, top = pool.slice().sort((a, b) => by(b) - by(a))[0];
+    const w = `within a 10-minute ${x.car ? "drive" : "walk"}`;
+    return `By ${x.f[1]} ${w}, ${x.who} is number ${r} of the ${pool.length} campuses we have ${/^[aeiou]/i.test(x.f[2]) ? "an" : "a"} ${x.f[2]} page for, with ${fmt(me)}.${top.campus === x.c.s ? " Nobody has more." : ` ${CAMPUS.get(top.campus).a || CAMPUS.get(top.campus).n} has the most, ${fmt(by(top))}.`}`;
+  },
+};
 
-/* ---- what the page knows that no other page does ------------------------ */
+/* ---- a page for each kind of food --------------------------------------------- */
+const indie = (h, n = 8) => ["short", { h, w: local, n, need: 3 }];
+const lateList = (h, q = 92) => ["short", { h, w: ALL, t: T.late(q), late: true, n: 8 }];
+const shared = { noun: "campus", label: "Campus", grounds: "campus" };
+const h1Late = (x, f) => { const l = lates(x).length; return l >= 2 ? `${f[0]} near ${x.full}: ${num(l)} open to 11 PM or later` : `${f[0]} near ${x.full}, nearest first`; };
 
+const KIND = {
+  pizza: {
+    ...shared, hook: (x) => { const l = lates(x).length; return l >= 2 ? [`${cap(num(l))} Open to 11 PM or Later`, `${cap(num(l))} Open Late`] : ["By Closing Time"]; },
+    h1: (x) => h1Late(x, x.f),
+    lede: (x) => `${vary(x, "l", ["Pizza near a campus is mostly a question about eleven at night, so this list goes by closing time.", "Everyone agrees on pizza and nobody agrees on where. Start with who is still open.", "Half the reason to order pizza is that it is late. This list goes by who closes last."])} ${count(x)}. ${nearest(x)}`,
+    pick: (x) => ({ ask: vary(x, "a", ["Splitting a pie tonight?", "It's late and everyone wants pizza?", "Who's ordering?"]), w: ALL, t: T.late(92), alt: { w: ALL }, local: true, when: "late", craving: "pizza", btn: (m) => `Pick one pizza place within ${m} min of ${x.ref}`,
+      chips: [["Just a slice", "pizza by the slice"], ["Gluten-free", "gluten-free pizza"], ["Wings as well", "wings and pizza"], ["Not pizza after all", "cheap dinner"]] }),
+    strip: { h: "A slice at noon, a proper pie, a midnight order", items: [{ at: "Between classes", say: "Open by noon on weekdays", w: ALL, t: T.lunch }, { at: "Not a chain", say: "The nearest independents", w: local }, at.late("Late", "Posted open to 11 PM or later", { w: ALL })] },
+    body: [["clock", { h: "All of them, latest closing first", intro: "Each place's closing time on its latest night. The oven can go off before the door is locked." }], indie("The independents"), ["short", { h: "These say they deliver", w: (p) => p.delivers, n: 8 }], ["map", { h: "Where the pizza is from campus" }]],
+    faqH: "Pizza questions",
+    faq: [["Which pizza place is open latest?", Q.latest], ["Which one is closest to campus?", Q.closest], ["Which ones deliver?", Q.drop], ["Is it all chains?", Q.chains], ["Is everything open on Sunday?", Q.sunday], ["How does this campus rank for pizza?", Q.rank]],
+  },
+  coffee: {
+    ...shared, hook: (x) => { const e = find(x, { w: ALL, t: T.by(28) }).length; return e >= 2 ? [`${cap(num(e))} Open by 7 AM`, "First Open, Last to Close", "Opening Hours"] : ["Opening and Closing Times", "Opening Hours"]; },
+    h1: (x) => `Coffee near ${x.full}: first open, last to close`,
+    lede: (x) => `${vary(x, "l", ["There are two kinds of coffee run: the one before an 8 AM and the one that has to last until midnight. The table has both ends of the day.", "Nearest matters at 7:50 in the morning. By evening what matters is who has not started stacking chairs. Both are below."])} ${count(x)}. ${nearest(x)}`,
+    pick: (x) => ({ ask: vary(x, "a", ["Ten minutes until class?", "Need a coffee and a chair?"]), w: ALL, t: T.by(30), alt: { w: ALL }, when: "early", craving: "coffee", btn: (m) => `Pick one coffee stop within ${m} min of ${x.ref}`,
+      chips: [["Somewhere to sit for hours", "quiet coffee shop"], ["With breakfast", "breakfast and coffee"], ["Tea or boba", "bubble tea"], ["Something sweet", "pastries"]] }),
+    strip: { h: "Eight in the morning, three in the afternoon, nine at night", items: [at.early("Before an 8 AM", "Open by 7:30 on weekdays", { w: ALL }), { at: "Settling in", say: "Lists Wi-Fi", w: (p) => p.wifi, or: { w: local } }, at.late("Still writing at nine", "Posted open to 9 PM or later", { w: ALL, to: 84, none: "None of these posts hours to 9 PM. For a later night, look at diners and fast food on the campus page." })] },
+    body: [["table", { h: "Every coffee shop, with both ends of its day", cols: ["go", "opens", "shuts"], max: 40, intro: "Typical weekday opening, and closing as posted. Hours were read between terms, and cafés near a campus often keep the school calendar." }], indie("Not a chain"), ["short", { h: "Lists Wi-Fi", w: (p) => p.wifi, n: 8 }], ["map", { h: "Coffee on every side of campus?" }]],
+    faqH: "Coffee questions",
+    faq: [["Which opens first?", Q.earliest], ["Which stays open latest?", Q.latest], ["Which have Wi-Fi?", Q.wifi], ["Which is closest to campus?", Q.closest], ["Are they mostly chains?", Q.chains], ["Are they open on Sunday?", Q.sunday]],
+  },
+  bakery: {
+    ...shared, hook: () => ["Morning Hours and Walking Times", "Morning Hours", "By Walk"],
+    h1: (x) => `Bakeries near ${x.full}, and when they open`,
+    lede: (x) => `${vary(x, "l", ["A bakery is a morning errand: the good trays go first, and many close by mid-afternoon.", "Go early. Bakeries sell what they baked that day, and plenty are done by three."])} ${count(x)}. ${nearest(x)}`,
+    pick: (x) => ({ ask: "Something warm on the way to class?", w: ALL, t: T.by(32), alt: { w: ALL }, when: "early", craving: "bakery", btn: (m) => `Pick one bakery within ${m} min of ${x.ref}`, chips: [["Bagels", "bagels"], ["Birthday cake", "cake"], ["Croissants", "croissants"], ["Just coffee", "coffee"]] }),
+    strip: { h: "On the way in, on the way home, on Sunday", items: [at.early("On the way in", "Open by 8 on weekdays", { w: ALL, by: 32 }), at.late("On the way home", "Posted open to 6 PM or later", { w: ALL, to: 72, none: "None of these posts hours past 6 PM. Go before class." }), { at: "Sunday", say: "Posted open on Sundays", w: ALL, t: T.sun }] },
+    body: [["min", { h: "Every bakery, nearest first", intro: "What each one calls itself is on its tag. Phone about a cake or a large box; most need a day's notice." }], indie("Independent bakeries"), ["map", { h: "Which way the bread is" }]],
+    faqH: "Before you go",
+    faq: [["Which bakery opens first?", Q.earliest], ["Which one is closest?", Q.closest], ["Are any open on Sunday?", Q.sunday], ["Which are independent?", Q.chains], ["Which closes last?", Q.latest]],
+  },
+  sandwich: {
+    ...shared, hook: () => ["There and Back Before Class", "Back Before Class", "By Walk"],
+    h1: (x) => `${x.f[0]} near ${x.full}, there and back before class`,
+    lede: (x) => `${vary(x, "l", ["A sandwich is what you eat when you have a gap rather than a lunch hour, so the table counts the walk both ways.", "The question with a sandwich is never only where. It is whether you make it back by one."])} ${count(x)}. ${nearest(x)}`,
+    pick: (x) => ({ ask: "Class again in forty minutes?", w: ALL, t: T.lunch, alt: { w: ALL }, craving: x.f[3].replace(/^an? /, ""), btn: (m) => `Pick one sandwich within ${m} min of ${x.ref}`, chips: [["Hot, not cold", "hot sandwich"], ["Vegetarian", "vegetarian sandwich"], ["A salad instead", "salad"], ["Bagel", "bagel"]] }),
+    strip: { h: "Early, at noon, after class", items: [at.early("Before class", "Open by 8:30", { w: ALL, by: 34 }), { at: "At noon", say: "Closest, and open for lunch", w: ALL, t: T.lunch }, at.late("After class", "Posted open to 9 PM or later", { w: ALL, to: 84 })] },
+    body: [["table", { h: "Can you make it back?", cols: ["go", "back", "opens", "shuts"], max: 36, intro: "The second column is the trip both ways plus 25 minutes to order and eat." }], indie("Made by a neighborhood shop"), ["map", { h: "Closest corner to you" }]],
+    faqH: "Lunch-break questions",
+    faq: [["Which is closest to campus?", Q.closest], ["Which are independent?", Q.chains], ["Which is open latest?", Q.latest], ["Are they open on Sunday?", Q.sunday], ["How does this campus rank for sandwiches?", Q.rank]],
+  },
+  mexican: {
+    ...shared, hook: (x) => { const l = lates(x).length; return [...(l >= 2 ? [`Counters, Tables, ${cap(num(l))} Open Late`] : []), "Counter Tacos to Sit-Down Dinners", "Counter or Table", "By Walk"]; },
+    h1: (x) => `Mexican food near ${x.full}: at a counter or at a table`,
+    lede: (x) => `${vary(x, "l", ["Mexican food near campus splits in two: a burrito you carry back, and a table with chips on it. The list is split the same way.", "Decide one thing first: are you sitting down? The two halves of this list have different answers."])} ${count(x)}. ${nearest(x)}`,
+    pick: (x) => ({ ask: vary(x, "a", ["Tacos tonight?", "Burrito run?"]), w: ALL, t: T.lunch, alt: { w: ALL }, craving: "tacos", btn: (m) => `Pick one Mexican place within ${m} min of ${x.ref}`, chips: [["Burrito", "burrito"], ["Birria", "birria"], ["Margaritas and a table", "sit-down Mexican restaurant"], ["Vegetarian", "vegetarian Mexican food"]] }),
+    strip: { h: "Lunch, dinner, late", items: [{ at: "Quick lunch", say: "Counter service, open by noon", w: (p) => p.quick, t: T.lunch, or: { w: ALL, t: T.lunch } }, { at: "A table for four", say: "Sit down and be served", w: (p) => p.sit && !p.chain, or: { w: (p) => p.sit } }, at.late("Late", "Posted open to 11 PM or later", { w: ALL })] },
+    body: [["need", { h: "Counter or table", names: { quick: "Order at the counter", sit: "Sit down", coffee: "Bakeries and coffee", sweet: "Sweets", rest: "Trucks and everything else" } }], lateList("Late-night tacos"), indie("Family-run and other independents"), ["map", { h: "Where they cluster" }]],
+    faqH: "Before you order",
+    faq: [["Which one is closest to campus?", Q.closest], ["Which is open latest?", Q.latest], ["Are they chains?", Q.chains], ["Is anything shut on Sunday?", Q.sunday], ["How does this campus rank for Mexican food?", Q.rank]],
+  },
+  asian: {
+    ...shared, hook: (x) => [`${cap(num((x.A.cu || []).length))} Kinds, by Cuisine and Walk`, "Sorted by Cuisine", "By Cuisine"],
+    h1: (x) => `Asian food near ${x.full}, sorted by cuisine`,
+    lede: (x) => { const cu = (x.A.cu || []).slice(0, 3); return `Nobody craves "Asian food"; they crave ramen, or pho, or dumplings. So this list is split by kitchen${cu.length >= 2 ? `: ${and(cu.map(([l, n]) => `${fmt(n)} ${low(l)}`))}${x.A.kinds > cu.length ? ", and more" : ""}` : ""}. ${count(x)}. ${nearest(x)}`; },
+    pick: (x) => ({ ask: "Noodles, rice or something fried?", w: (p) => !p.sweet, t: T.lunch, alt: { w: ALL }, craving: "noodles", btn: (m) => `Pick one Asian place within ${m} min of ${x.ref}`, chips: [["Ramen", "ramen"], ["Sushi", "sushi"], ["Pho", "pho"], ["Dumplings", "dumplings"], ["Korean", "Korean food"]] }),
+    strip: { h: "Lunch special, dinner, late", items: [{ at: "Weekday lunch", say: "Open by noon", w: ALL, t: T.lunch }, { at: "Dinner with friends", say: "Independent, sit-down", w: (p) => p.sit && !p.chain, or: { w: (p) => p.sit } }, at.late("Late", "Posted open to 11 PM or later", { w: ALL })] },
+    body: [["kind", { h: "By cuisine", intro: "The cuisine is what each place calls itself. The kind there is most of comes first." }], lateList("Open late"), ["short", { h: "Takes reservations", w: (p) => p.books, n: 8 }], ["map", { h: "Around campus" }]],
+    faqH: "Questions about these",
+    faq: [["Which one is closest to campus?", Q.closest], ["Which is open latest?", Q.latest], ["Which take reservations?", Q.book], ["Are they chains?", Q.chains], ["Which are closed on Sunday?", Q.sunday], ["How does this campus rank for Asian food?", Q.rank]],
+  },
+  table: {
+    ...shared, hook: () => ["Tables, Hours and Walking Times", "Tables and Hours", "By Walk"],
+    h1: (x) => `${x.f[0]} near ${x.full}: where to get a table`,
+    lede: (x) => `${vary(x, "l", [`${cap(x.f[3])} is a sit-down plan, so what matters is who takes a booking, who opens for lunch and who shuts on Mondays.`, `This is dinner rather than fuel. Below: who takes reservations, who is open for lunch, and how far each one is.`])} ${count(x)}. ${nearest(x)}`,
+    pick: (x) => ({ ask: `${cap(x.f[3])} tonight?`, w: (p) => p.sit && !p.chain, alt: { w: ALL }, craving: x.f[3], btn: (m) => `Pick one ${x.f[2]} within ${m} min of ${x.ref}`, chips: [["Lunch special", `${x.f[3]} lunch`], ["To go", `${x.f[3]} takeout`], ["Vegetarian", `vegetarian ${x.f[3]}`], ["Something else", "sit-down dinner"]] }),
+    strip: { h: "Lunch, a booked dinner, a late one", items: [{ at: "Weekday lunch", say: "Open by noon", w: ALL, t: T.lunch }, { at: "Booked dinner", say: "Takes reservations", w: (p) => p.books, or: { w: (p) => p.sit && !p.chain } }, at.late("Late", "Posted open to 10 PM or later", { w: ALL, to: 88 })] },
+    body: [["min", { h: "All of them, nearest first" }], ["short", { h: "Takes reservations", w: (p) => p.books, n: 8 }], indie("Not a chain"), ["map", { h: "On the map" }]],
+    faqH: "Before you book",
+    faq: [["Which one is closest to campus?", Q.closest], ["Which take reservations?", Q.book], ["Which is open latest?", Q.latest], ["Which are closed on Sunday?", Q.sunday], ["Are they chains?", Q.chains]],
+  },
+};
+const KIND_OF = { pizza: "pizza", coffee: "coffee", bakery: "bakery", sandwiches: "sandwich", deli: "sandwich", "mexican-food": "mexican", "asian-food": "asian" };
+const specOf = (food) => KIND[KIND_OF[food] || "table"];
+
+/* ---- the pages next to this one ------------------------------------------------- */
 function milesBetween(a, b) {
-  const R = 3958.8, rad = (d) => (d * Math.PI) / 180;
-  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const rad = (d) => (d * Math.PI) / 180, dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+  return 2 * 3958.8 * Math.asin(Math.sqrt(h));
 }
-const ord = (n) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-const NAME_COUNT = CAMPUSES.reduce((m, c) => m.set(c.n, (m.get(c.n) || 0) + 1), new Map());
-
-/* The same food near the closest other campuses: a neighbour's page, not
-   the same twelve cards on every page of a food. */
-function nearestSameFood(p, c, k = 6) {
-  return PAGES.filter((o) => o.food === p.food && o.campus !== p.campus)
-    .map((o) => ({ o, oc: CAMPUS.get(o.campus) }))
-    .map((x) => ({ ...x, d: Math.round(milesBetween(c, x.oc) * 10) / 10 }))
-    .sort((a, b) => a.d - b.d).slice(0, k);
-}
-
-/* The closest list, described from its own rows: how close, how many
-   independent, which chains, and what the places call themselves. */
-function listFacts(p, noun) {
-  const xs = p.places;
-  if (!xs.length) return "";
-  const q = xs.filter((x) => x.mi <= 0.25).length;
-  const local = xs.filter((x) => !x.chain).length;
-  const chains = [...new Set(xs.filter((x) => x.chain).map((x) => x.n))];
-  const tags = Object.entries(xs.reduce((m, x) => { if (x.c) m[x.c] = (m[x.c] || 0) + 1; return m; }, {}))
-    .sort((a, b) => b[1] - a[1]);
-  const out = [];
-  out.push(`The closest is ${xs[0].n}, ${xs[0].mi < 0.1 ? "under 0.1 miles" : `${xs[0].mi} ${xs[0].mi === 1 ? "mile" : "miles"}`} from campus` +
-    `${xs.length > 1 ? `; the farthest of these ${xs.length} is ${xs[xs.length - 1].mi} ${xs[xs.length - 1].mi === 1 ? "mile" : "miles"} away` : ""}.` +
-    `${q ? ` ${q === xs.length ? "All of them are" : `${q} ${q === 1 ? "is" : "are"}`} within a quarter mile, about a five-minute walk.` : ""}`);
-  out.push(local === xs.length ? `None of the ${xs.length} is a chain.`
-    : local === 0 ? `All ${xs.length} are chains: ${listSentence(chains)}.`
-    : `${local} of the ${xs.length} are independent; the ${chains.length === 1 ? "chain is" : "chains are"} ${listSentence(chains)}.`);
-  const tagText = (t) => (/^(Tex-Mex|Cajun|Latin|Pan-Asian|Middle Eastern|Southern|Hawaiian|[A-Z][a-z]+(an|ese|ish|ian|ic|ch|ai|ani|ali))\b/.test(t) ? t : t.toLowerCase());
-  if (tags.length > 1) out.push(`The listings describe themselves as ${listSentence(tags.slice(0, 4).map(([t, n]) => `${tagText(t)} (${n})`))}.`);
-  return out.join(" ");
-}
-
-/* ---- the page ----------------------------------------------------------- */
-
-function build(p, { ORIGIN, HOME, HUB, STATES, breadcrumb, crumbHtml, sceneFor, sourceNote }) {
-  const c = CAMPUS.get(p.campus);
-  const dish = DISH.get(p.food);
-  const [L, noun] = label(p.food);
-  const short = shortOf(c);
-  const url = `${ORIGIN}${urlPath(p)}`;
-  const place = `${c.c}, ${c.r}`;
-  const campusLive = !isParked(`/campus/${c.s}`);
-  const app = `/#near=${encodeURIComponent(place)}&craving=${encodeURIComponent(inSentence(dish.n))}`;   // a fragment, not a new URL (see page.js)
-  const trail = [HOME, HUB,
-    { name: STATES[c.r] || c.r, url: `${ORIGIN}/campus/${c.r.toLowerCase()}` },
-    { name: short, url: `${ORIGIN}/campus/${c.s}` },
-    { name: L, url }];
-
-  const far = p.far || [];
-  const all = [...p.places, ...far];
-  const row = (x) => `<li><a href="${mapsLink(x)}" rel="nofollow noopener" target="_blank"><strong>${esc(x.n)}</strong></a>` +
-    `${x.c ? ` <span class="pill pill--sm pill--plain">${esc(x.c)}</span>` : ""} · ${x.mi < 0.1 ? "under 0.1 miles" : `${x.mi} ${x.mi === 1 ? "mile" : "miles"}`}` +
-    `<br><span class="addr">${esc([x.st, x.loc].filter(Boolean).join(", "))}</span></li>`;
-  const siblings = PAGES.filter((o) => o.campus === p.campus && o.food !== p.food).sort((a, b) => b.n - a.n);
-  const sameFood = nearestSameFood(p, c);
-
-  /* Where this food sits in the campus's whole food scene, when both are
-     counted over the same mile. */
-  const sc = sceneFor ? sceneFor(`campus/${c.s}`) : null;
-  const sameMile = sc && sc.r === 1 && sc.n >= p.n;
-  /* The type's rank among everything listed there, only where the scene
-     counted this food the same way (same total), so the two never disagree. */
-  const typeRank = sc ? sc.top.findIndex((t) => t[1] === p.food && t[2] === p.n) : -1;
-  const Noun = noun[0].toUpperCase() + noun.slice(1);
-  const scene = sameMile
-    ? `${Noun} make up ${Math.round((p.n / sc.n) * 100)}% of the ${fmt(sc.n)} places to eat within a mile of ${short}` +
-      `${typeRank >= 0 ? `, the ${typeRank === 0 ? "most common" : `${ord(typeRank + 1)} most common`} type of food listed there` : ""}.`
-    : "";
-  const walkShare = p.n ? Math.round((p.w / p.n) * 100) : 0;
-  const lede = `Open map listings put ${fmt(p.n)} ${noun} within a mile of ${c.n}` +
-    `${p.w ? `, ${fmt(p.w)} of them (${walkShare}%) within a ten-minute walk` : ", none of them within a ten-minute walk"}` +
-    `${p.n3 > p.n ? `, and ${fmt(p.n3)} within 3 miles` : ""}.`;
-
-  const chains = [...new Set(p.places.filter((x) => x.chain).map((x) => x.n))];
-  const walkPart = !p.w ? ", none of them inside a ten-minute walk"
-    : p.w === p.n ? (p.n === 1 ? ", inside a ten-minute walk" : p.n === 2 ? ", both inside a ten-minute walk" : ", all of them inside a ten-minute walk")
-    : `: ${fmt(p.w)} inside a ten-minute walk and ${fmt(p.n - p.w)} a little farther`;
-  const indiePart = p.loc === 100 ? "None of them is a chain." : p.loc === 0 ? "All of them are chains." : `About ${p.loc}% are independent rather than chains.`;
-  const qa = [
-    /* Worded apart from the lede above, which a reader has just seen. */
-    [`How many ${noun} are near ${short}?`,
-      `${fmt(p.n)} within a mile of campus${walkPart}` +
-      `${p.n3 > p.n ? `. Widen the circle to three miles and the count is ${fmt(p.n3)}` : ""}. ${indiePart}`],
-    [`Which ${noun} are closest to ${short}?`,
-      `${listSentence(p.places.slice(0, 5).map((x) => `${x.n} (${x.mi < 0.1 ? "under 0.1" : x.mi} mi)`))}.`],
-    ...(p.st.length ? [[`Where are most ${noun} near ${short}?`,
-      `${listSentence(p.st.map(([s, n], i) => (i ? `${s} ${fmt(n)}` : `${s} has ${fmt(n)} of the ${fmt(p.n)} within a mile`)))}.`]] : []),
-    [`Are the ${noun} near ${short} mostly chains?`,
-      `${p.loc >= 50 ? "No" : "Yes"}: about ${p.loc}% of the ${fmt(p.n)} within a mile are independent.` +
-      `${chains.length ? ` Chains among the closest ${p.places.length}: ${listSentence(chains)}.` : ` None of the closest ${p.places.length} is a chain.`}`],
-  ];
-
-  const body = `      ${crumbHtml(trail)}
-      <h1>${esc(sentenceLabel(p.food))} near ${esc(c.n)}${c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? ` (${esc(c.a)})` : ""}${NAME_COUNT.get(c.n) > 1 ? ` in ${esc(c.c)}, ${esc(c.r)}` : ""}</h1>
-      <p><a class="cta" href="${app}">Find ${esc(inSentence(dish.n))} near ${esc(short)} &rarr;</a></p>
-      <div class="stats">
-        <div class="stat"><b>${fmt(p.n)}</b><span>${esc(noun)} within 1 mile</span></div>
-        <div class="stat"><b>${fmt(p.w)}</b><span>within a ten-minute walk</span></div>
-        <div class="stat"><b>${p.loc}%</b><span>independent, not chains</span></div>
-      </div>
-      <p class="lede">
-        ${esc(lede)}
-        ${p.st.length ? `The busiest ${p.st.length === 1 ? "street is" : "streets are"} ${listSentence(p.st.map(([s, n]) => `${esc(s)} (${n})`))}.` : ""}
-        ${esc(scene)}
-      </p>
-
-      <h2>The closest ${esc(noun)} to ${esc(short)}</h2>
-      <p>${esc(listFacts(p, noun))}</p>
-      <ul class="spots">
-        ${p.places.map(row).join("\n        ")}
-      </ul>${far.length ? `
-      <h3>Farther out <span class="band">· one to three miles, a short drive or bus ride (${far.length})</span></h3>
-      <p>${p.places.length === 1 ? "Only one is" : `Only ${p.places.length} are`} within a mile, so the next ${far.length === 1 ? "closest follows" : `${far.length} closest follow`}, out to three miles.</p>
-      <ul class="spots">
-        ${far.map(row).join("\n        ")}
-      </ul>` : ""}
-      ${whereHtml(c, all, { from: "campus", label: "Campus", streets: p.st, chains: false,
-        title: `Map of the ${all.length} ${noun} closest to ${c.n}` })}
-      ${sourceNote(dataMonth(DATA.source))}
-      <p>What to order, and how to tell a good one: the <a href="/food/${p.food}">${esc(inSentence(dish.n))} guide</a>.</p>
-
-      <h2>Questions about ${esc(noun)} near ${esc(short)}</h2>
-      <dl class="faq">
-        ${qa.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("\n        ")}
-      </dl>
-${sameFood.length ? `
-      <h2>${esc(sentenceLabel(p.food))} near other campuses close by</h2>
-      <p>The nearest campuses with their own ${esc(noun)} page, and how many each has within a mile (${esc(short)}: ${fmt(p.n)}).</p>
-      <ul class="cards">
-        ${sameFood.map(({ o, oc, d }) => `<li class="card"><a href="${urlPath(o)}">${esc(L)} near ${esc(shortOf(oc))}</a>` +
-          `<span class="meta">${fmt(o.n)} within a mile · ${d} ${d === 1 ? "mile" : "miles"} away · ${esc(oc.c)}, ${esc(oc.r)}</span></li>`).join("\n        ")}
-      </ul>` : ""}
-      <h2>More near ${esc(short)}</h2>
+const shortOf = (c) => c.a || c.n.replace(/-Main Campus$/, "");
+const reach = (a) => (a.how === "w20" ? `within a 20-minute walk` : `within a ${a.how.slice(1)}-minute drive`);
+function linksHtml(p, x) {
+  const same = PAGES.filter((o) => o.food === p.food && o.campus !== p.campus).map((o) => ({ o, c: CAMPUS.get(o.campus) })).map((o) => ({ ...o, d: milesBetween(x.c, o.c) }))
+    .filter((o) => o.d <= 60).sort((a, b) => a.d - b.d).slice(0, 5);
+  const mine = PAGES.filter((o) => o.campus === p.campus && o.food !== p.food);
+  return `
+      <h2>${esc(vary(x, "near", [`Changed your mind about ${/^(an?|something from an?) /.test(x.f[3]) ? x.f[0].toLowerCase() : x.f[3]}?`, "Something else, or somewhere else"]))}</h2>
+      <p>Everything open near ${esc(x.who)}, whatever the food: <a href="/campus/${p.campus}">${esc(x.name)}</a>.${isParked(`/food/${p.food}`) ? "" : ` What to order, and how to tell a good one: the <a href="/food/${p.food}">${esc(DISH.get(p.food).n.replace(/^[A-Z](?=[a-z]+$)/, (m) => m.toLowerCase()))} guide</a>.`}</p>${mine.length ? `
       <p class="pills">
-        ${campusLive ? `<a class="pill" href="/campus/${c.s}">All food near ${esc(short)}</a>` : ""}
-        ${siblings.map((o) => `<a class="pill" href="${urlPath(o)}">${esc(label(o.food)[0])} near ${esc(short)} <span class="ct">${fmt(o.n)}</span></a>`).join("\n        ")}
-      </p>
-      <hr>
-      <p>${campusLive ? `<a href="/campus/${c.s}">${esc(c.n)}</a> &middot; ` : ""}<a href="/food/${p.food}">${esc(dish.n)} guide</a> &middot;
-         <a href="/campus/">All campuses</a></p>`;
-
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage", name: title(p, c), description: desc(p, c), url,
-        about: { "@type": "CollegeOrUniversity", name: c.n,
-          address: { "@type": "PostalAddress", addressLocality: c.c, addressRegion: c.r, addressCountry: "US" } },
-        mainEntity: {
-          "@type": "ItemList", name: `${L} near ${c.n}`, numberOfItems: all.length,
-          itemListElement: all.map((x, i) => ({
-            "@type": "ListItem", position: i + 1,
-            item: { "@type": p.food === "coffee" ? "CafeOrCoffeeShop" : p.food === "bakery" ? "Bakery" : "Restaurant",
-              name: x.n,
-              address: { "@type": "PostalAddress", streetAddress: x.st, ...(x.loc ? { addressLocality: x.loc } : {}),
-                ...(x.reg ? { addressRegion: x.reg } : {}), ...(x.zip ? { postalCode: x.zip } : {}), addressCountry: "US" },
-              geo: { "@type": "GeoCoordinates", latitude: x.lat, longitude: x.lng } },
-          })),
-        },
-        isPartOf: { "@type": "WebSite", name: "Savor Scout", url: `${ORIGIN}/` },
-        breadcrumb: breadcrumb(trail),
-      },
-      { "@type": "FAQPage", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-    ],
-  };
-  return { url, title: title(p, c), desc: desc(p, c), body, ld: JSON.stringify(ld) };
+        ${mine.map((o) => `<a class="pill" href="${urlPath(o)}">${esc(nameOf(o.food)[0])} near ${esc(x.short)} <span class="ct">${fmt(o.n)}</span></a>`).join("\n        ")}
+      </p>` : ""}${same.length ? `
+      <ul class="cards">
+        ${same.map(({ o, c, d }) => `<li class="card"><a href="${urlPath(o)}">${esc(nameOf(p.food)[0])} near ${esc(shortOf(c))}</a><span class="meta">${fmt(o.n)} ${reach(o.a)} · ${d < 1 ? "under a mile" : `${Math.round(d)} ${plural(Math.round(d), "mile")}`} away</span></li>`).join("\n        ")}
+      </ul>` : ""}`;
 }
 
-/* ---- the links in ------------------------------------------------------- */
+/* ---- the page --------------------------------------------------------------------- */
+const NAME_COUNT = CAMPUSES.reduce((m, c) => m.set(c.n, (m.get(c.n) || 0) + 1), new Map());
+function build(p, { STATES }) {
+  const c = CAMPUS.get(p.campus), spec = specOf(p.food), f = nameOf(p.food);
+  const url = `${ORIGIN}${urlPath(p)}`;
+  const x = campusX(c, spec, { states: STATES, shared: NAME_COUNT.get(c.n) > 1 }, p.key);
+  Object.assign(x, { f, food: p.food, a: p.a, n: p.n });
+  const trail = [{ name: "Savor Scout", url: `${ORIGIN}/` }, { name: "Campuses", url: `${ORIGIN}/campus/` },
+    { name: STATES[c.r] || c.r, url: `${ORIGIN}/campus/${c.r.toLowerCase()}` }, { name: shortOf(c), url: `${ORIGIN}/campus/${c.s}` }, { name: f[0], url }];
+  const who = [...new Set([c.t, c.n.replace(/-Main Campus$/, "").replace(/^City Colleges of Chicago-/, ""), c.a].filter(Boolean))];
+  const title = fitTitle([...who.flatMap((w) => spec.hook(x).map((h) => `${f[0]} Near ${w}: ${x.car ? h.replace(/By Walk$/, "By Drive").replace(/Walking Times/, "Drive Times").replace(/and Walk$/, "and Drive") : h}`)), ...who.map((w) => `${f[0]} Near ${w} | Savor Scout`), ...who.map((w) => `${f[0]} Near ${w}`)]);
+  const count1 = `${count(x)}.`, desc = [`${count1} ${nearest(x)} Hours, walking times and who is open late.`, `${count1} ${nearest(x)}`, count1].find((d) => d.length <= 160) || count1;
+  const body = compose(x, spec, { links: linksHtml(p, x) });
+  return {
+    url, title, desc,
+    body: `      ${crumbHtml(trail)}
+      <p class="ss-kicker">${esc(f[0])} &middot; ${esc(c.c)}, ${esc(c.r)}</p>
+      <h1>${esc(body.h1)}</h1>
+      <p class="lede">${esc(body.lede)}</p>${body.pick}
+${body.sections}
+      <hr>
+      <p><a href="/campus/${c.s}">All food near ${esc(shortOf(c))}</a> &middot; <a href="${campusList(c.r)}">${esc(STATES[c.r] || c.r)} campuses</a> &middot; <a href="/">Savor Scout home</a></p>`,
+    ld: ldFor({ title, desc, url, trail, list: body.list, faq: body.faq, about: { "@type": "CollegeOrUniversity", name: c.n,
+      address: { "@type": "PostalAddress", addressLocality: c.c, addressRegion: c.r, addressCountry: "US" } } }),
+  };
+}
 
-/* On a campus page: every cuisine page that campus has. */
+/* ---- the links in ----------------------------------------------------------------- */
+/* On a campus page: each food that has a page there. */
 function campusLinksHtml(c) {
-  const mine = PAGES.filter((p) => p.campus === c.s);
+  const mine = PAGES.filter((p) => p.campus === c.s).sort((a, b) => b.n - a.n);
   if (!mine.length) return "";
   const short = shortOf(c);
   return `
-      <h2>Food guides for ${esc(short)}</h2>
+      <h2>One food at a time</h2>
       <p class="pills">
-        ${mine.map((p) => `<a class="pill" href="${urlPath(p)}">${esc(label(p.food)[0])} near ${esc(short)} <span class="ct">${fmt(p.n)}</span></a>`).join("\n        ")}
+        ${mine.map((p) => `<a class="pill" href="${urlPath(p)}">${esc(nameOf(p.food)[0])} near ${esc(short)} <span class="ct">${fmt(p.n)}</span></a>`).join("\n        ")}
       </p>`;
 }
-
-/* On a state hub, after each campus: its cuisine pages as plain links. This
-   puts every one of them two clicks from the campus hub instead of three, and
-   gives each a link from a page Google crawls often. */
-function campusInlineLinks(c) {
-  return PAGES.filter((p) => p.campus === c.s)
-    .map((p) => `<a href="${urlPath(p)}">${esc(inSentence(sentenceLabel(p.food)))}</a>`).join(", ");
-}
-
-/* On a food guide: every campus with a page for that food. */
-/* Capped: a guide is read by people, and 300 cards is not a section. Every
-   page is also linked from its own campus page and its sibling pages, so the
-   cap costs no page its way in. */
+/* On a state's list, after each campus. */
+const campusInlineLinks = (c) => PAGES.filter((p) => p.campus === c.s).map((p) => `<a href="${urlPath(p)}">${esc(nameOf(p.food)[3].replace(/^(an?|something from an?) /, ""))}</a>`).join(", ");
+/* On a food guide: the campuses with the most of it. */
 function guideLinksHtml(food) {
-  const mine = PAGES.filter((p) => p.food === food).sort((a, b) => b.n - a.n).slice(0, 48);
+  const mine = PAGES.filter((p) => p.food === food).sort((a, b) => b.n - a.n).slice(0, 24);
   if (!mine.length) return "";
-  const [L] = label(food);
+  const [L] = nameOf(food);
   return `
-      <h2>${esc(/^[A-Z]+$/.test(L) ? L : L[0] + L.slice(1).toLowerCase())} near campus</h2>
+      <h2>${esc(cap(L.replace(/ Food$/, " food")))} near campus</h2>
       <ul class="cards">
         ${mine.map((p) => { const c = CAMPUS.get(p.campus); return `<li class="card"><a href="${urlPath(p)}">${esc(L)} near ${esc(shortOf(c))}</a>` +
-          `<span class="meta">${fmt(p.n)} within a mile · ${esc(c.c)}, ${esc(c.r)}</span></li>`; }).join("\n        ")}
+          `<span class="meta">${fmt(p.n)} ${reach(p.a)} · ${esc(c.c)}, ${esc(c.r)}</span></li>`; }).join("\n        ")}
       </ul>`;
 }
 

@@ -893,6 +893,48 @@
       "check": true
     },
     {
+      "src": "^/campus/folsom-lake-college/[^/]+$",
+      "status": 307,
+      "headers": {
+        "Location": "/campus/ca"
+      }
+    },
+    {
+      "src": "^/campus/creighton-university/[^/]+$",
+      "status": 307,
+      "headers": {
+        "Location": "/campus/ne"
+      }
+    },
+    {
+      "src": "^/campus/rice-university/[^/]+$",
+      "status": 307,
+      "headers": {
+        "Location": "/campus/tx"
+      }
+    },
+    {
+      "src": "^/campus/university-of-alaska-fairbanks/[^/]+$",
+      "status": 307,
+      "headers": {
+        "Location": "/campus/ak"
+      }
+    },
+    {
+      "src": "^/campus/university-of-oklahoma-norman-campus/[^/]+$",
+      "status": 307,
+      "headers": {
+        "Location": "/campus/ok"
+      }
+    },
+    {
+      "src": "^/campus/university-of-wisconsin-whitewater/[^/]+$",
+      "status": 307,
+      "headers": {
+        "Location": "/campus/wi"
+      }
+    },
+    {
       "src": "^/campus/([^/]+)/([^/]+)$",
       "status": 308,
       "headers": {

@@ -12,6 +12,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["--yes", "serve", "-l", "4178", "build"],
       "port": 4178
+    },
+    {
+      "name": "page-drafts",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/preview-copy.js"],
+      "port": 4179
     }
   ]
 }

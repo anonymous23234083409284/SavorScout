@@ -9,6 +9,7 @@ const { esc, ORIGIN, breadcrumb, fitTitle, isParked } = require("./page");
 const R = require("./around");
 const M = require("./modules");
 const ASK = require("./longtail");
+const COPY = require("./copy");
 
 /* The food and diet guides a cuisine tag may link to. */
 const GUIDES = new Set([
@@ -137,9 +138,10 @@ function bareHtml({ name, who, town, st, lat, lng, cards, foot }) {
 /* `links` is the closing section ("Nearby"), written by the generator, which
    knows the other pages. `one`: a page for a single food, which has its own headings;
    every other page also gets what people search for and its own places can answer
-   (lib/longtail.js), under headings that say so. */
+   (lib/longtail.js), under headings that say so. A page with words written for it
+   alone (data/page-copy.json) opens with them, once they are switched on. */
 function compose(x, spec, { format, links = "", facts = "", one = false } = {}) {
-  const pick = M.pickHtml(x, spec.pick);
+  const own = COPY.forPage(x), pick = M.pickHtml(x, spec.pick, own && own.pick) + (own ? own.where : "");
   const parts = [], strip = typeof spec.strip === "function" ? spec.strip(x) : spec.strip;
   let body = M.plan(x, spec, format).map(([m, o]) => [m, (typeof o === "function" ? o(x) : o) || {}]);
   if (!one) body = ASK.arrange(x, spec, body, strip);
@@ -148,13 +150,13 @@ function compose(x, spec, { format, links = "", facts = "", one = false } = {}) 
     const html = M.MODS[m](x, m !== "short" && typeof opt.intro === "function" ? { ...opt, intro: opt.intro(x) } : opt);
     parts.push(one ? html : ASK.dress(x, m, opt, html));
   }
-  const faq = one ? M.faqHtml(x, { h: spec.faqH, qs: spec.faq }) : M.faqHtml(x, { h: spec.faqH, qs: ASK.questions(x, spec.faq), most: 8 });
+  const qs = COPY.questions(x, own, one ? spec.faq : ASK.questions(x, spec.faq)), faq = M.faqHtml(x, { h: spec.faqH, qs, most: (one ? 6 : 8) + (own && !own.instead ? 1 : 0) });
   /* The questions come up right after the strip on the pages whose format is
      questions first, otherwise after the lists. */
   if (format === "questions") parts.splice(1, 0, faq.html); else parts.push(faq.html);
   parts.push(M.evidence(x), facts, links);
   const list = R.listLd((x.shown || M.shownOf(x)).slice(0, 30), `${x.city ? "Restaurants in" : "Restaurants near"} ${x.city ? x.place : x.name}`);
-  return { h1: one ? spec.h1(x) : ASK.heading(x, spec.h1(x)), lede: spec.lede(x), pick, sections: parts.filter(Boolean).join("\n"), faq: faq.ld, list };
+  return { h1: one ? spec.h1(x) : ASK.heading(x, spec.h1(x)), lede: own ? own.lede : spec.lede(x), pick, sections: parts.filter(Boolean).join("\n"), faq: faq.ld, list };
 }
 
 /* "Restaurants & Bars Near Kia Center, Orlando: Open Late", the fullest that fits; after compose(), which settles what the page answers. */

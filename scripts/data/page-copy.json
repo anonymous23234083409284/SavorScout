@@ -1,0 +1,956 @@
+{
+ "live": true,
+ "pages": {
+  "campus/california-state-university-los-angeles": {
+   "open": "Cal State LA sits on a hill between El Sereno and Alhambra, and the food splits the same way: quick chains on campus and along Eastern Avenue, independent kitchens along Valley Boulevard. {count}",
+   "head": "On campus, Eastern Avenue or Valley Boulevard",
+   "walk": "Short on time, stay on State University Drive or walk to Eastern Avenue for {Tierra Mia Coffee:m} and {McDonald's:m}. With a car, go east on Valley Boulevard: {Vittoria Pizza:m}, {Hengry:m} and {Wayang Restaurant Halal:m} are all in Alhambra.",
+   "pick": "Mexican Restaurant Las Ranas=Mexican Restaurant Las Ranas",
+   "was": "5-min walk, Mon–Fri 8 AM–9 PM, Sat 9 AM–9 PM, Sun 9 AM–8 PM",
+   "why": "The closest full meal that isn't from a chain, and an easy walk.",
+   "q": "What restaurants are near Cal State LA without a car?",
+   "a": "{Mexican Restaurant Las Ranas=Mexican Restaurant Las Ranas:h} is the nearest independent kitchen. {McDonald's:t} stays open later.",
+   "holds": {
+    "nearest local": [
+     "Mexican Restaurant Las Ranas"
+    ]
+   }
+  },
+  "near/target-center": {
+   "open": "Target Center is ringed by downtown office lunch counters, and several of them close by early evening. For an evening game or show, that matters more than distance. {count}",
+   "head": "Hennepin Avenue, or a steakhouse a few blocks on",
+   "walk": "Hennepin Avenue is the evening side: {Union Rooftop:m} and {Fogo de Chão:m}. The steakhouses are a few blocks east: {Murray's:m} and {801 Chophouse:m}. Two that look handy close early on weekdays: {Leeann Chin:h} and {Chipotle:h}.",
+   "pick": "801 Chophouse",
+   "was": "10-min walk, Mon–Sat 4 PM–10 PM, Sun 4 PM–9 PM",
+   "why": "Open by 4 PM every day, so there is time for a full dinner before a 7 PM start.",
+   "q": "Which restaurants are walking distance from Target Center?",
+   "a": "{Murray's:m} and {Trieste Cafe:m} are the closest tables, and {Jimmy John's:m} is the closest counter. After the event, {Pizza Lucé:t} is open latest within a short walk.",
+   "instead": "Is there food I can walk to",
+   "skip": [
+    "GoldRoom"
+   ],
+   "holds": {
+    "every day": [
+     "801 Chophouse"
+    ],
+    "nearest table": [
+     "Murray's",
+     "Trieste Cafe"
+    ],
+    "nearest counter": [
+     "Jimmy John's"
+    ],
+    "open latest": [
+     "Pizza Lucé"
+    ]
+   }
+  },
+  "near/honda-center": {
+   "open": "Honda Center is a Katella Avenue arena. Nearly everything you could walk to is on that one road, split by the arena into an Anaheim side and an Orange side. {count}",
+   "head": "Katella Avenue, east or west of the arena",
+   "walk": "Watch the addresses: West Katella Avenue in Orange is east of the arena, with {Prime Cut Cafe:w}, {King's Fish House:w} and {Pitfire Pizza:w}. East Katella Avenue in Anaheim is the other way, with {Non's Kitchen:w}, {Aleppo's Kitchen:w} and {Lolas By Mfk:w}.",
+   "pick": "Prime Cut Cafe",
+   "was": "2-min drive, Mon–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM, Sun 11 AM–9 PM",
+   "why": "A sit-down dinner that is open well before doors every day.",
+   "q": "What is open after a game at Honda Center?",
+   "a": "{Denny's:m} never closes. Nearer the arena, {Dave's Hot Chicken:t} is the late counter, and {Chili's:t} is a sit-down choice on the Orange side.",
+   "instead": "What is open after the event",
+   "holds": {
+    "every day": [
+     "Prime Cut Cafe"
+    ],
+    "never closes": [
+     "Denny's"
+    ]
+   }
+  },
+  "campus/sierra-college": {
+   "open": "The closest food to Sierra College is across Rocklin Road, about a minute from the edge of campus. {count}",
+   "head": "Rocklin Road first, then Granite Drive",
+   "walk": "Rocklin Road covers a quick break: {Kiki's Chicken Place:m}, {Bangkok City Thai:m} and {Tokyo Dori:m}. Granite Drive is the next step out, with {Adalberto's:m} and {Sushi Kakogan:m}.",
+   "pick": "Kiki's Chicken Place",
+   "was": "1-min walk, Mon–Sat 10:30 AM–9 PM, Sun 10:30 AM–7 PM",
+   "why": "Local, across the road, and open through both lunch and dinner every day.",
+   "q": "Where can I get food near Sierra College at night?",
+   "a": "{Little Caesars:t} is open latest within a short walk, then {Wingstop:t}.",
+   "instead": "What is open after evening classes",
+   "holds": {
+    "nearest": [
+     "Kiki's Chicken Place"
+    ],
+    "every day": [
+     "Kiki's Chicken Place"
+    ],
+    "open latest": [
+     "Little Caesars",
+     "Wingstop"
+    ]
+   }
+  },
+  "campus/sacramento-city-college": {
+   "open": "City College's food is mostly on Freeport Boulevard, on the west edge of campus, with another small group at Sutterville Road. {count}",
+   "head": "Freeport Boulevard, north or south",
+   "walk": "Between classes, {The Sandwich Spot:m}, {BBQ & Burgers:m} and {Meet & Eat:m} are the closest that aren't national chains. With longer, Freeport has {Sushi Cafe:m} to the south and {Oscar's Very Mexican Food:m} to the north.",
+   "pick": "Chipotle",
+   "was": "1-min walk, Daily 10:45 AM–11 PM",
+   "why": "A chain, but it is the closest full meal with posted hours that cover a night class.",
+   "q": "Does this page have the SCC dining menu?",
+   "a": "No, that comes from the college. These are the places around campus: {The Sandwich Spot:m} and {5 Sips Coffee and Tea:m} are among the nearest, both on 11th Avenue.",
+   "holds": {
+    "nearest with hours": [
+     "Chipotle"
+    ],
+    "nearest local": [
+     "The Sandwich Spot",
+     "BBQ & Burgers",
+     "Meet & Eat"
+    ]
+   }
+  },
+  "near/lenovo-center": {
+   "open": "Lenovo Center stands among parking lots rather than city blocks, so only a handful of places are a realistic walk. {count}",
+   "head": "A few on foot, more on Hillsborough Street",
+   "walk": "On foot: {Backyard Bistro:w}, {Wendy's:w} and {Bru's Public House:w}. By car, Hillsborough Street has the most choice, and {Neomonde=Neomonde:m} is on Beryl Road.",
+   "pick": "Bru's Public House",
+   "was": "3-min drive, Daily 11 AM–11 PM",
+   "why": "Open 11 to 11 every day, which covers before and after most events.",
+   "q": "Can you walk to restaurants from Lenovo Center in Raleigh?",
+   "a": "To a few. {Backyard Bistro:w} is the closest sit-down place, and {Bru's Public House:w} is open 11 to 11 every day.",
+   "instead": "Is there food I can walk to",
+   "holds": {
+    "nearest table": [
+     "Backyard Bistro"
+    ],
+    "every day": [
+     "Bru's Public House"
+    ]
+   }
+  },
+  "campus/college-of-dupage": {
+   "open": "Leaving College of DuPage for lunch usually means driving to Roosevelt Road or Butterfield Road. The exceptions are on campus. {count}",
+   "head": "Roosevelt Road to the north, Butterfield to the south",
+   "walk": "On Fawell Boulevard, {Einstein Bros. Bagels:m} and {Waterleaf Restaurant:m} are on the college side; Waterleaf is student-run and takes diners by reservation only. North on Roosevelt Road are {Flips Beef:m} and {Alfie's Inn:m}. Butterfield Road, to the south, has {Rosati's Pizza:m}.",
+   "pick": "Flips Beef",
+   "was": "6-min drive, Tue–Sat 10:30 AM–8 PM, Sun 10:30 AM–7 PM, closed Mon",
+   "why": "The closest independent off campus with posted hours. Closed Mondays.",
+   "q": "What fast food is near College of DuPage?",
+   "a": "{Wendy's:t} and {Taco Bell:t} are both on Roosevelt Road and open late.",
+   "holds": {
+    "nearest local with hours": [
+     "Waterleaf Restaurant",
+     "Flips Beef"
+    ]
+   }
+  },
+  "near/cmh-airport": {
+   "open": "Columbus airport has two different food runs. Cassady Avenue is the quick one, mostly chains. Gahanna, a few minutes farther, has more of the local restaurants. {count}",
+   "head": "Cassady Avenue for speed, Gahanna for a meal",
+   "walk": "For a short gap, Cassady Avenue has {Waffle House:m} and {Donatos Pizza:m}. With an hour or more, Granville Street in Gahanna has {Blue Agave Gahanna:m}, {Gahanna Grill:m} and {Lola & Giuseppe's:m}.",
+   "pick": "Blue Agave Gahanna",
+   "was": "8-min drive, Mon–Sat 11 AM–10 PM, Sun 11 AM–9 PM",
+   "why": "A local sit-down place, open for lunch and dinner every day.",
+   "q": "What is open near Columbus airport for an early or late flight?",
+   "a": "{Waffle House:m} never closes, and {Wendy's:h} is on the same road.",
+   "instead": "Is anything open 24 hours",
+   "holds": {
+    "every day": [
+     "Blue Agave Gahanna"
+    ],
+    "never closes": [
+     "Waffle House"
+    ]
+   }
+  },
+  "campus/cuny-john-jay-college-of-criminal-justice": {
+   "open": "John Jay's side of Hell's Kitchen eats on 10th Avenue. You can cross the street for Greek, vegan, Korean or Italian before you reach the next block. {count}",
+   "head": "10th Avenue between classes, 9th Avenue at night",
+   "walk": "On 10th: {The Greek Kitchen:m}, {Plant-Blossom:m} and {VFC Kitchen:m}. One avenue over, 9th has the late ones, starting with {The Flame Diner:m}.",
+   "pick": "The Flame Diner",
+   "was": "4-min walk, Open 24 hours",
+   "why": "Open around the clock, so it works before class and after a night one.",
+   "q": "Where is food near John Jay College between classes?",
+   "a": "{Bagel Market:m} and {The Greek Kitchen:m} are both on 10th Avenue. {VFC Kitchen:h} is there too.",
+   "holds": {
+    "never closes": [
+     "The Flame Diner"
+    ]
+   }
+  },
+  "campus/waukesha-county-technical-college": {
+   "open": "From WCTC you choose between Capitol Drive, which is quick, and the village of Pewaukee, which has a few local places by the lake. Neither is far by car. {count}",
+   "head": "Capitol Drive, or the village by the lake",
+   "walk": "Capitol Drive has {King's Wok:m} and {Bubba's Frozen Custard:m}. On West Wisconsin Avenue in the village are {Artisan 179:m}, {Seester's Mexican Cantina:m} and {The Chocolate Factory:m}.",
+   "pick": "Bubba's Frozen Custard",
+   "was": "4-min drive, Mon–Thu 10:30 AM–9:30 PM, Fri–Sat 10:30 AM–10 PM, Sun 10:30 AM–9:30 PM",
+   "why": "Local, fast, and open late enough for an evening class.",
+   "q": "Where can I sit down for a meal near WCTC?",
+   "a": "{Artisan 179:h} and {Asiana Fine Dining:h} both post lunch and dinner hours.",
+   "holds": {
+    "every day": [
+     "Bubba's Frozen Custard"
+    ]
+   }
+  },
+  "near/rdu-airport": {
+   "open": "At RDU, follow Airport Boulevard. It leads to Morrisville, where the choices go well beyond airport food. {count}",
+   "head": "Airport Boulevard into Morrisville",
+   "walk": "On Airport Boulevard: {El Quetzal:m}, {Los Tres Magueyes:m} and {Waffle House:m}. A minute farther, Jerusalem Drive has {Babymoon Cafe:m} and {Dim Sum House:m}.",
+   "pick": "El Quetzal",
+   "was": "6-min drive, Daily 11 AM–8:30 PM",
+   "why": "Guatemalan cooking, open every day from late morning through early evening.",
+   "q": "What fast food is near RDU airport?",
+   "a": "{Krispy Krunchy Chicken:h} is among the closest, and {Waffle House:m} is open at any hour.",
+   "holds": {
+    "every day": [
+     "El Quetzal"
+    ],
+    "never closes": [
+     "Waffle House"
+    ]
+   }
+  },
+  "campus/azusa-pacific-university": {
+   "open": "APU students have it easy: Alosta Avenue runs along campus, and it is lined with food. {count}",
+   "head": "Alosta Avenue, from the edge of campus",
+   "walk": "Within a minute or two: {Rakuten Ramen:m}, {Sushi Ara:m} and {Ari's Thai Eatery:m}. Walk farther for {Bulgogi Town:m} and {Stacks On Route 66:m}.",
+   "pick": "Bulgogi Town",
+   "was": "6-min walk, Mon–Sat 10 AM–9 PM, closed Sun",
+   "why": "Local Korean food with posted lunch and dinner hours. Closed Sundays.",
+   "q": "What food is near Azusa Pacific on a Sunday?",
+   "a": "{Panera Bread:h} is the near one. {Grape Leaf Greek Kouzina:h} is an independent choice farther on.",
+   "instead": "What is open on Sunday",
+   "holds": {
+    "every day": [
+     "Panera Bread",
+     "Grape Leaf"
+    ]
+   }
+  },
+  "near/nationwide-arena": {
+   "open": "Nationwide Arena shares its streets with bars and restaurants, so you can park once and walk. North Market is a few blocks away. {count}",
+   "head": "Nationwide Boulevard, or North Market",
+   "walk": "On Nationwide Boulevard: {Boston's:m}, {Viva Mexican Kitchen:m} and {Wario's Beef and Pork:m}. At and around North Market on Spruce Street: {Satori Ramen Bar:m}, {Hoyo's Kitchen:m} and {Barrel & Boar:m}.",
+   "pick": "Moran's",
+   "was": "5-min walk, Mon 11 AM–3 PM, Tue–Thu 11 AM–8 PM, Fri 11 AM–9 PM, Sat 11 AM–11:30 PM, Sun 3 PM–7:30 PM",
+   "why": "Close and local, but check the night: it posts a 3 PM close on Mondays and stays latest on Saturdays.",
+   "q": "Which restaurants are within walking distance of Nationwide Arena?",
+   "a": "{Rodizio Grill:m} is the closest table, with {Boston's:m} and {Viva Mexican Kitchen:m} on the same street. {Wario's Beef and Pork:m} is the closest local counter.",
+   "instead": "Is there food I can walk to",
+   "holds": {
+    "nearest table": [
+     "Rodizio Grill"
+    ],
+    "nearest local counter": [
+     "Wario's"
+    ]
+   }
+  },
+  "near/us-bank-stadium": {
+   "open": "Nothing much is right outside U.S. Bank Stadium's doors. Walk north to Washington Avenue, and the choices start all at once. {count}",
+   "head": "North to Washington Avenue",
+   "walk": "Washington Avenue has {Fathead Bill's:m}, {Clay Oven:m}, {Day Block Brewing:m} and {Sawatdee:m} close together. {Indígena by Owamni:m} is one street beyond, on 2nd.",
+   "pick": "Fathead Bill's",
+   "was": "8-min walk, Mon–Fri 11 AM–2 AM, Sat–Sun 8 AM–2 AM",
+   "why": "Opens 8 AM on weekends, ahead of a noon kickoff, and stays open to 2 AM.",
+   "q": "Where can you eat within walking distance of U.S. Bank Stadium?",
+   "a": "Along Washington Avenue South. {Fathead Bill's:m} and {Clay Oven:m} are the nearest sit-down places there.",
+   "instead": "Can I walk to a restaurant from the stadium",
+   "holds": {
+    "nearest table": [
+     "Fathead Bill's",
+     "Clay Oven"
+    ]
+   }
+  },
+  "near/grand-casino-arena": {
+   "open": "From Grand Casino Arena, West 7th Street is the answer to most food questions: bars, burgers and an Italian market on one short stretch. {count}",
+   "head": "West 7th Street, or Rice Park",
+   "walk": "On West 7th: {Cossetta:m}, {Burger Moe's:m} and {New Bohemia:m}. For dinner away from the bars, look toward Rice Park for {The St. Paul Grill:m} and {Herbie's On The Park:m}.",
+   "pick": "Burger Moe's",
+   "was": "8-min walk, Daily 11 AM–11 PM",
+   "why": "Open 11 to 11 every day, so it works for a matinee, a weeknight or after the game.",
+   "q": "What are the best places to eat near Grand Casino Arena in St. Paul?",
+   "a": "It depends on the night. {Herbie's On The Park:h} takes reservations, {Wild Bill's Sports Saloon=Wild Bill's:h} runs late from Thursday to Saturday, and {Cossetta:m} is the big Italian stop.",
+   "holds": {
+    "every day": [
+     "Burger Moe's"
+    ],
+    "takes reservations": [
+     "Herbie's On The Park"
+    ]
+   }
+  },
+  "campus/rose-state-college": {
+   "open": "Rose State students can eat Korean, barbecue, burgers or halal without leaving 15th Street. Most of it is an easy walk from campus. {count}",
+   "head": "15th Street, then Air Depot",
+   "walk": "Closest on 15th: {Seoul Garden:m}, {Big O's Pork and Dreams:m} and {Louie's:m}. Around the corner on Air Depot are {The Catch:m} and {Pho B&B:m}.",
+   "pick": "Big O's Pork and Dreams",
+   "was": "4-min walk, Tue–Sat 11 AM–8 PM, closed Mon & Sun",
+   "why": "Local barbecue a few minutes away. Closed Sundays and Mondays.",
+   "q": "What is open late near Rose State College?",
+   "a": "{Whataburger:m} and {IHOP:m} never close. {Louie's:t} is a late local choice, and closer.",
+   "instead": "What is open after evening classes",
+   "holds": {
+    "nearest table": [
+     "Seoul Garden",
+     "Big O's",
+     "Louie's"
+    ],
+    "never closes": [
+     "Whataburger",
+     "IHOP"
+    ]
+   }
+  },
+  "campus/oklahoma-city-community-college": {
+   "open": "OCCC's nearest food is on South May Avenue. You can walk to a few places, but a short drive to I-240 or Western Avenue opens up far more. {count}",
+   "head": "South May on foot, I-240 and Western by car",
+   "walk": "On May: {Perry's Restaurant:m} and {Taqueria Express:m}. By car: {Pho VN:m}, {Cajun Corner=Cajun Corner:m} and {Granny's Kitchen:m}.",
+   "pick": "Perry's Restaurant",
+   "was": "6-min walk, Daily 10 AM–2 AM",
+   "why": "The nearest sit-down place that isn't a chain, open from 10 AM until 2 AM.",
+   "ask": "An hour for lunch between classes?",
+   "q": "Are there places to eat near the OCCC campus on foot?",
+   "a": "A few. {Perry's Restaurant:h} is the closest sit-down one, and {Taco Bell:h} is on May too.",
+   "instead": "Can I walk to food",
+   "holds": {
+    "nearest local table": [
+     "Perry's Restaurant"
+    ],
+    "nearest table": [
+     "Perry's Restaurant"
+    ]
+   }
+  },
+  "campus/eastern-university": {
+   "open": "Eastern is in a quiet pocket of St. Davids, with Lancaster Avenue about half a mile south and downtown Wayne to the west. For a sit-down dinner, head for Wayne. {count}",
+   "head": "Lancaster Avenue for quick, Wayne for dinner",
+   "walk": "Lancaster Avenue has the quicker choices, such as {Main Line Pizza:m}. North Wayne Avenue has {Teresa's Cafe:m}, {Paola's:m} and {The Goat's Beard:m} close together.",
+   "pick": "Teresa's Cafe",
+   "was": "4-min drive, Mon–Thu 11:30 AM–9 PM, Fri–Sat 11:30 AM–10 PM, Sun 11:30 AM–9 PM",
+   "why": "A Wayne sit-down place that takes reservations and serves lunch and dinner every day.",
+   "q": "Where should we eat after an Eastern University campus visit?",
+   "a": "For lunch in Wayne, {Teresa's Cafe:h} and {Rosalie Wayne:h}. Nearer campus, {Main Line Pizza:h}.",
+   "instead": "Where should we eat after a campus tour",
+   "holds": {
+    "every day": [
+     "Teresa's Cafe"
+    ],
+    "takes reservations": [
+     "Teresa's Cafe"
+    ]
+   }
+  },
+  "campus/california-state-university-bakersfield": {
+   "open": "At CSUB, you leave campus on one of two sides: Ming Avenue or Stockdale Highway. Each has its own row of places. {count}",
+   "head": "Ming Avenue or Stockdale Highway",
+   "walk": "Ming Avenue: {Mama Tosca's:m}, {China Bistro:m} and {Chef's Choice Noodle Bar:m}. Stockdale Highway: {Bagels and Blenderz:m}, {Blue Elephant Thai:m} and {Sultans Mediterranean Grill:m}.",
+   "pick": "Mama Tosca's",
+   "was": "2-min walk, Mon–Fri 11 AM–2 PM & 5 PM–9 PM, Sat 5 PM–9:30 PM, closed Sun",
+   "why": "Two minutes away, and it takes reservations. It shuts between lunch and dinner, and all day Sunday.",
+   "q": "What is open late near CSU Bakersfield?",
+   "a": "{Applebee's:t} runs latest close by, then {Carl's Jr.:t}.",
+   "instead": "What is open after an evening class",
+   "holds": {
+    "takes reservations": [
+     "Mama Tosca's"
+    ],
+    "open latest": [
+     "Applebee's"
+    ]
+   }
+  },
+  "campus/american-river-college": {
+   "open": "American River College has more choice on foot than it looks: Auburn Boulevard and Madison Avenue are both within reach. {count}",
+   "head": "Auburn Boulevard or Madison Avenue",
+   "walk": "Toward Auburn: {Xochimilco:m} and {Cricket Country Kitchen:m}. {Noble Vegetarian:m} is on College Oak Drive, and {JJ's Hawaiian BBQ:m} is on Madison.",
+   "pick": "Noble Vegetarian",
+   "was": "7-min walk, Daily 11:30 AM–8 PM",
+   "why": "Local, meat-free, close, and open for lunch and dinner every day.",
+   "ask": "Time to sit down between classes?",
+   "q": "Is there food near ARC for a night class?",
+   "a": "{Chipotle:t} and {IHOP:t} both stay open after most evening classes.",
+   "instead": "What is open after a night class",
+   "holds": {
+    "every day": [
+     "Noble Vegetarian"
+    ]
+   }
+  },
+  "near/phoenix-zoo": {
+   "open": "The Phoenix Zoo is inside Papago Park, so there is no street of restaurants at the gate. Lunch means the garden next door or a short drive. {count}",
+   "head": "The garden next door, or a short drive",
+   "walk": "{Gertrude's:m} is next door at the Desert Botanical Garden, so check the garden's hours first. By car, {Honey Bear's BBQ:m} is on Van Buren, and Mill Avenue in Tempe has {Loco Patron:m} and {Daily Jam:m}.",
+   "pick": "Honey Bear's BBQ",
+   "was": "3-min drive, Tue–Thu 11 AM–7 PM, Fri–Sat 11 AM–8 PM, Sun 11 AM–7 PM, closed Mon",
+   "why": "The closest local lunch with posted hours. Closed Mondays.",
+   "q": "What are good places to eat near the Phoenix Zoo with kids?",
+   "a": "{Honey Bear's BBQ:m} for barbecue, {Mama's Pizza House:m} for pizza, and {5th Street Burger:m} for burgers.",
+   "instead": "Where can we get lunch with kids",
+   "holds": {
+    "nearest local with hours": [
+     "Honey Bear's BBQ"
+    ]
+   },
+   "skip": [
+    "Patio Cafe"
+   ]
+  },
+  "near/ppg-paints-arena": {
+   "open": "At PPG Paints Arena, the closest places are on Fifth Avenue. Downtown has more choice, about ten to twelve minutes on foot. {count}",
+   "head": "Fifth Avenue first, downtown after that",
+   "walk": "On and around Fifth: {Shale's Cafe:m}, {Pizza Milano:m} and {ZBest BBQ Ribs:m}. Toward downtown: {Mitchell's Pub:m} and {Chinatown Inn:m}.",
+   "pick": "Tacos Taps and Tequila",
+   "was": "4-min walk, Tue–Sat 3 PM–midnight, Mon & Sun not listed",
+   "why": "Posts a 3 PM opening Tuesday to Saturday, so it is ready before a 7 PM start.",
+   "q": "Which restaurants are within walking distance of PPG Paints Arena?",
+   "a": "{Shale's Cafe:m} and {Pizza Milano:m} are nearest. Afterward, {Tacos Taps and Tequila:h} or {Uptown Kitchen:t}.",
+   "instead": "Is there food I can walk to",
+   "holds": {
+    "nearest": [
+     "Shale's Cafe",
+     "Pizza Milano"
+    ]
+   }
+  },
+  "campus/kean-university": {
+   "open": "Around Kean, Morris Avenue has the familiar counters. The Colombian kitchens start at the edge of campus and run on into Elizabeth. {count}",
+   "head": "Morris Avenue, and on into Elizabeth",
+   "walk": "By campus: {La Casa Del Pan:m} and {Parador Rojo:m}. Farther out: {Donde Mi Ama:m}, {Port Deli & Grill:m} and {Suspenders:m}.",
+   "pick": "La Casa Del Pan",
+   "was": "1-min walk, Mon–Sat 5 AM–10 PM, Sun 6 AM–10 PM",
+   "why": "Colombian, a minute away, and open from early morning to 10 PM every day.",
+   "q": "What restaurants are near Kean University in Union, NJ?",
+   "a": "{La Casa Del Pan:m} and {Parador Rojo:m} are the closest independents. For a late one, {Donde Mi Ama:h} or {White Castle:t}.",
+   "holds": {
+    "every day": [
+     "La Casa Del Pan"
+    ],
+    "nearest local": [
+     "La Casa Del Pan",
+     "Parador Rojo"
+    ]
+   }
+  },
+  "near/spectrum-center": {
+   "open": "Spectrum Center is in the middle of Uptown Charlotte, so there is plenty to choose from without moving the car. What differs is closing time, so check it if you mean to eat after the event. {count}",
+   "head": "College Street or Trade Street",
+   "walk": "College Street has {Mert's:m}, {forchetta:m} and {Sabor:m}. Trade Street has {Midnight Diner:m} and {Kitchen + Kocktails:m}.",
+   "pick": "Mert's",
+   "was": "6-min walk, Mon–Thu 11 AM–8 PM, Fri–Sun 11 AM–9 PM",
+   "why": "Soul food six minutes away, open well before the event. It closes at 8 or 9 PM, so go before, not after.",
+   "q": "What restaurants are walking distance to Spectrum Center?",
+   "a": "{Midnight Diner:m}, {7th Restaurant:m} and {Mert's:m} are among the closest. After the event, {Amina CLT:t} posts some of the latest hours.",
+   "instead": "Is there food I can walk to",
+   "holds": {
+    "nearest table": [
+     "Midnight Diner",
+     "7th Restaurant",
+     "Mert's"
+    ]
+   }
+  },
+  "campus/robert-morris-university": {
+   "open": "Robert Morris has a compact row of food on University Boulevard and a few more places on Brodhead Road. Both can be reached on foot. {count}",
+   "head": "University Boulevard and Brodhead Road",
+   "walk": "University Boulevard: {Mike & Tony's Gyros:m}, {Brighton Hot Dog Shoppe:m} and {Kiyoshi Bistro:m}. Brodhead Road: {Four Twelve Project:m} and {Jenny Lee Breakfast Nook:m}.",
+   "pick": "Mike & Tony's Gyros",
+   "was": "1-min walk, Mon–Thu 11 AM–8 PM, Fri–Sat 11 AM–9 PM, Sun 11 AM–8 PM",
+   "why": "Local, one minute away, and open for lunch and dinner every day.",
+   "q": "Where can parents eat near RMU?",
+   "a": "{Four Twelve Project:h} takes reservations. {Kiyoshi Bistro:h} is open all week, and {Jenny Lee Breakfast Nook:h} covers the morning.",
+   "instead": "Where should we eat after a campus tour",
+   "holds": {
+    "every day": [
+     "Mike & Tony's",
+     "Kiyoshi Bistro"
+    ],
+    "takes reservations": [
+     "Four Twelve Project"
+    ]
+   }
+  },
+  "near/cincinnati-zoo-and-botanical-garden": {
+   "open": "Outside the Cincinnati Zoo you are between neighborhoods, not on a restaurant street. Jefferson Avenue is closest; Short Vine and Ludlow Avenue are a longer walk with more on them. {count}",
+   "head": "Jefferson Avenue, Short Vine or Ludlow",
+   "walk": "Jefferson: {Adriatico's:m} and {Fries Cafe:m}. Short Vine: {Keystone's Mac Shack:m} and {Alabama Que:m}. Ludlow: {Los Potrillos:m} and {Skyline Chili@Ludlow:m}.",
+   "pick": "Keystone's Mac Shack",
+   "was": "15-min walk, Mon 11:30 AM–11 PM, Tue–Wed 11:30 AM–2 AM, Thu–Sat 11:30 AM–3 AM, Sun 11:30 AM–11 PM",
+   "why": "Mac and cheese by name, with posted lunch and dinner hours every day.",
+   "q": "Where can we eat near the Cincinnati Zoo with children?",
+   "a": "{Adriatico's:m} is the nearest pizza. {Keystone's Mac Shack:m} is farther, and open for lunch every day.",
+   "instead": "Where can we get lunch with kids",
+   "holds": {
+    "nearest pizza": [
+     "Adriatico's"
+    ],
+    "every day": [
+     "Keystone's Mac Shack"
+    ]
+   }
+  },
+  "near/natick-mall": {
+   "open": "Natick Mall has two kinds of food nearby: what is attached to the mall, and what is along Route 9. The second needs a careful walk or a short drive. {count}",
+   "head": "At the mall, on Speen Street, or west on Route 9",
+   "walk": "At the mall: {Night Shift Brewing=Night Shift Brewing:m} and {P.F. Chang's:m}. On Speen Street: {SKYBOKX 109:m} and {Ziti's:m}. West on Route 9 in Framingham: {Ken's Steak House:m}, and {J & M Diner:m} for breakfast.",
+   "pick": "Ziti's",
+   "was": "21-min walk, Mon–Sat 11:30 AM–9 PM, Sun noon–9 PM",
+   "why": "A local Italian sit-down place, open for lunch and dinner every day.",
+   "q": "What are the best restaurants near Natick Mall outside the food court?",
+   "a": "For a local meal, {Ziti's:h} or {J & M Diner:h}. For drinks with food, {Night Shift Brewing=Night Shift Brewing:m}.",
+   "holds": {
+    "every day": [
+     "Ziti's",
+     "J & M Diner"
+    ]
+   }
+  },
+  "campus/massachusetts-institute-of-technology/coffee": {
+   "open": "MIT's coffee follows its two edges: Massachusetts Avenue on the west and Kendall Square on the east. Choose by which building you are in.",
+   "head": "Toward Central Square, or by Kendall",
+   "walk": "Toward Central Square: {Pacific Street Cafe:m}, {The Smoot Standard:m} and {Caffè Nero:m}. By Kendall: {Cafe Luna:m} on Main Street, {Vester:m} and {Blue Bottle Coffee:m} on Ames Street, and {Starbucks:m} on Broadway.",
+   "pick": "Cafe Luna",
+   "was": "1-min walk, Mon–Fri 9 AM–8 PM, Sat–Sun 9 AM–4 PM",
+   "why": "An independent cafe a minute from campus, open every day.",
+   "q": "Which cafes near MIT are open on weekends?",
+   "a": "{Cafe Luna:h}, {Caffè Nero:h} and {Pepita Coffee:h} all post weekend hours.",
+   "instead": "Are they open on Sunday",
+   "holds": {
+    "every day": [
+     "Cafe Luna",
+     "Caffè Nero",
+     "Pepita Coffee"
+    ]
+   }
+  },
+  "campus/southern-connecticut-state-university": {
+   "open": "Southern sits between two avenues that both feed it. Dixwell runs toward Hamden and Whalley through Westville. Pick one before you set out. {count}",
+   "head": "Dixwell Avenue or Whalley Avenue",
+   "walk": "Dixwell: {Hing Wah:m}, {Barbara's Restaurant:m} and {Three Brothers Diner:m}. Whalley: {Rawa:m}, {Poke Oli:m} and {Bella's Cafe:m}.",
+   "pick": "Wing Madness",
+   "was": "9-min walk, Mon–Fri 11 AM–10 PM, Sat–Sun noon–10 PM",
+   "why": "Close, local, and open until 10 PM every night.",
+   "q": "What is open late near SCSU?",
+   "a": "{Popeyes:t} and {Papa Johns:t} run latest, both on Whalley Avenue. {Domino's:t} is closer.",
+   "instead": "What is open after an evening class",
+   "holds": {
+    "every day": [
+     "Wing Madness"
+    ],
+    "open latest": [
+     "Popeyes",
+     "Papa Johns"
+    ]
+   }
+  },
+  "campus/new-jersey-institute-of-technology": {
+   "open": "NJIT's own block handles a quick lunch, but Halsey Street, about seven minutes toward downtown Newark, is where the variety is. {count}",
+   "head": "By campus, or Halsey Street downtown",
+   "walk": "Near campus: {Ramen Gami:m}, {Giovanni:m} and {Intrinsic Cafe:m}. On Halsey: {Yumsem Eats:m}, {Just Fish:m} and {Tribos Peri Peri:m}.",
+   "pick": "The Patio On Sussex",
+   "was": "3-min walk, Tue–Wed 10:30 AM–10 PM, Thu 10:30 AM–midnight, Fri 10:30 AM–2 AM, Sat 10 AM–2 AM, Sun 10 AM–6 PM, closed Mon",
+   "why": "The closest kitchen that runs late: to midnight on Thursdays, and 2 AM on Fridays and Saturdays. Closed Mondays.",
+   "q": "Where is late-night food near NJIT?",
+   "a": "{The Patio On Sussex:h} is the closest. Any night of the week, there is {Wendy's:t} or {IHOP:t}.",
+   "instead": "What is open past 11 PM",
+   "holds": {
+    "nearest late": [
+     "The Patio On Sussex"
+    ],
+    "every day": [
+     "Wendy's",
+     "IHOP"
+    ]
+   }
+  },
+  "near/houston-zoo": {
+   "open": "The Houston Zoo is deep in Hermann Park. A snack is close, but a full meal is at least a 12-minute walk. {count}",
+   "head": "In the park, south to Fannin, or toward the museums",
+   "walk": "Inside the zoo: {Cypress Circle Cafe:m}. In the park: {Sunday Press:m}. To the south, Fannin Street has {MOD Pizza:m}; toward the museums, Binz Street has {Granger's:m} and {Fadi's:m}.",
+   "pick": "MOD Pizza",
+   "was": "13-min walk, Mon–Wed 10:30 AM–10 PM, Thu–Sat 10:30 AM–11 PM, Sun 10:30 AM–10 PM",
+   "why": "Pizza at a counter, open all day, and among the nearest full meals.",
+   "q": "What restaurants can you walk to from the Houston Zoo?",
+   "a": "{MOD Pizza:m}, {Davis Street:m} and {Granger's:m}. For coffee without leaving the park, {Sunday Press:h}.",
+   "instead": "Can we walk to lunch",
+   "holds": {
+    "every day": [
+     "MOD Pizza"
+    ]
+   }
+  },
+  "near/twelve-oaks-mall": {
+   "open": "Around Twelve Oaks Mall, Novi Road is the main food street. South of the freeway it turns more local, toward Grand River Avenue. {count}",
+   "head": "Novi Road, on both sides of the freeway",
+   "walk": "By the mall: {The Cheesecake Factory:m} and {Toasted Oak:m}. By car: {Black Rock:m}, {Athenian Greek eatery:m} and {Masala Indian Kitchen:m}.",
+   "pick": "Toasted Oak",
+   "was": "11-min walk, Mon 6:30 AM–10:30 AM & 11 AM–2 PM & 5 PM–10 PM, Tue–Fri 6:30 AM–10:30 AM & 11 AM–2 PM & 4 PM–10 PM, Sat–Sun 7 AM–2 PM & 5 PM–10 PM",
+   "why": "Close to the mall, takes reservations, and serves breakfast, lunch and dinner.",
+   "q": "What restaurants are near 12 Oaks Mall in Novi, MI?",
+   "a": "{The Cheesecake Factory:h} is the nearest sit-down place. For local food, {Novi Siam Spicy:m} or {Masala Indian Kitchen:h}.",
+   "holds": {
+    "nearest table": [
+     "The Cheesecake Factory"
+    ],
+    "takes reservations": [
+     "Toasted Oak"
+    ]
+   }
+  },
+  "near/tufts-medical-center": {
+   "open": "Tufts Medical Center is in Boston's Chinatown. Step outside and you are already among noodle shops, bakeries and hot pot. {count}",
+   "head": "Harrison Avenue, Washington Street or Stuart Street",
+   "walk": "Harrison Avenue: {Jook Sing Cafe:m}, {Tora Ramen:m} and {Ding Ho:m}. Washington Street: {Happy Lamb Hot Pot:m}. For something plain, {Panera Bread:m} is on Stuart Street.",
+   "pick": "Panera Bread",
+   "was": "2-min walk, Mon–Sat 6 AM–11 PM, Sun 7 AM–10 PM",
+   "why": "Open early, late and every day of the week, two minutes away.",
+   "q": "What food is near Tufts Medical Center for visitors in a hurry?",
+   "a": "{Jook Sing Cafe:h} is right by the hospital. {Panera Bread:h} opens earlier and shuts later.",
+   "instead": "What is closest on foot",
+   "holds": {
+    "every day": [
+     "Panera Bread"
+    ]
+   }
+  },
+  "near/houston-methodist-hospital": {
+   "open": "Houston Methodist is on Fannin Street, in the Texas Medical Center. The quick places are a minute away; there are more sit-down dinners toward Rice Village. {count}",
+   "head": "Fannin Street now, Rice Village for longer",
+   "walk": "On Fannin: {Einstein Bros. Bagels:m}, {Chipotle:m} and {MOD Pizza:m}. {Terrace 54:m} is the nearest table service. University Boulevard has {Pasha:m} and {Roma:m}.",
+   "pick": "Terrace 54",
+   "was": "2-min walk, Daily 6:30 AM–11 PM",
+   "why": "A real table two minutes away, open from early morning to 11 PM.",
+   "q": "Where can I eat near Houston Methodist early in the morning?",
+   "a": "{Starbucks:o} is first, then {Einstein Bros. Bagels:o} and {Terrace 54:o}.",
+   "instead": "What opens before a morning shift",
+   "holds": {
+    "nearest table": [
+     "Terrace 54"
+    ],
+    "every day": [
+     "Terrace 54"
+    ],
+    "opens first": [
+     "Starbucks"
+    ]
+   }
+  },
+  "near/benchmark-international-arena": {
+   "open": "Benchmark International Arena is steps from Tampa's Water Street district. You can have dinner and walk over. {count}",
+   "head": "Water Street or Channelside Drive",
+   "walk": "Water Street: {Anchor and Brine:m}, {Lona:m}, {Boulon:m} and {Columbia Cafe:m}. Channelside Drive: {Bay Club Sliders:m} and {Lilac:m}.",
+   "pick": "Anchor and Brine",
+   "was": "4-min walk, Mon–Thu 11 AM–midnight, Fri–Sat 11 AM–1 AM, Sun 11 AM–midnight",
+   "why": "Open from 11 AM until at least midnight every day, so it works before or after.",
+   "q": "What restaurants are near Benchmark Arena in Tampa after a game?",
+   "a": "{Anchor and Brine:t} is the closest that stays open late, and {Boulon:t} is nearly as close.",
+   "instead": "What is open after the event",
+   "holds": {
+    "nearest late": [
+     "Anchor and Brine"
+    ],
+    "every day": [
+     "Anchor and Brine",
+     "Boulon"
+    ]
+   }
+  },
+  "near/barnes-jewish-hospital": {
+   "open": "Barnes-Jewish Hospital opens onto Euclid Avenue in the Central West End, so a real meal is only a few minutes from the lobby. {count}",
+   "head": "South Euclid, North Euclid or Laclede",
+   "walk": "South Euclid: {Havana's Cuisine:m} and {PokeDoke:m}. North Euclid: {Sushi Koi:m} and {Saigon Cafe:m}. Laclede Avenue: {Brasserie by Niche:m} and {West End Wok:m}.",
+   "pick": "PokeDoke",
+   "was": "2-min walk, Daily 11 AM–8 PM",
+   "why": "Quick, local, two minutes away, and open every day.",
+   "q": "What is open late near Barnes-Jewish Hospital?",
+   "a": "{Shake Shack:t} is open latest within a few minutes' walk. For a table, {Wildflower Saloon:h} or {Bangkok Cafe:h}.",
+   "instead": "What is open late near",
+   "holds": {
+    "every day": [
+     "PokeDoke"
+    ],
+    "open latest": [
+     "Shake Shack"
+    ]
+   }
+  },
+  "campus/washtenaw-community-college": {
+   "open": "From WCC, head for Washtenaw Avenue. It has Mexican, Chinese, Thai and Indian food within a few blocks, about 15 minutes on foot or a short drive. {count}",
+   "head": "Washtenaw Avenue, or one closer in",
+   "walk": "{Los Amigos Fiesta:m}, {Yee Siang Dumplings:m}, {Tuptim Thai Cuisine:m} and {Spice Palace:m} are all on Washtenaw. {Joes Java:m} is nearer, on Huron River Drive.",
+   "pick": "Tuptim",
+   "was": "4-min drive, Mon–Fri 11 AM–9:30 PM, Sat noon–9:30 PM, Sun noon–9 PM",
+   "why": "Local, sit-down, and open through lunch and dinner every day.",
+   "ask": "Time for a proper lunch before the next class?",
+   "q": "What restaurants are on Washtenaw Avenue near WCC?",
+   "a": "Three that post their hours: {Tuptim Thai Cuisine:h}, {Spice Palace:h} and {Yee Siang Dumplings:h}.",
+   "holds": {
+    "every day": [
+     "Tuptim"
+    ]
+   }
+  },
+  "campus/university-of-hartford": {
+   "open": "The University of Hartford has a couple of counters on campus. For anything more, drive: Albany Avenue for Caribbean food, or North Main Street in West Hartford for a sit-down meal. {count}",
+   "head": "Albany Avenue, North Main Street or Farmington Avenue",
+   "walk": "Albany Avenue: {Mr. Snapper's:m} and {Terrace Cafe:m}. North Main Street: {Ocho Cafe:m} and {Blue Plate Kitchen:m}. Farmington Avenue: {Monte Alban:m}.",
+   "pick": "Ocho Cafe",
+   "was": "6-min drive, Mon–Thu 11 AM–10 PM, Fri–Sat 11 AM–11 PM, Sun 11 AM–10 PM",
+   "why": "A sit-down place, open for lunch and dinner every day.",
+   "q": "Where is breakfast near the University of Hartford?",
+   "a": "{Blue Plate Kitchen:h} is the sit-down one. {Starbucks:h} is on campus.",
+   "instead": "Where is breakfast before a morning session",
+   "holds": {
+    "every day": [
+     "Ocho Cafe",
+     "Blue Plate Kitchen"
+    ]
+   }
+  },
+  "campus/rock-valley-college": {
+   "open": "Rock Valley College's restaurants are strung along East Riverside Boulevard, starting about six minutes from the edge of campus. {count}",
+   "head": "East Riverside Boulevard, then Mulford Road",
+   "walk": "Riverside: {Sam's Ristorante:m}, {Waffle Shop:m}, {Aero Ale House:m} and {KBQ Loves Park:m}. Mulford Road adds {Jerry's Cafe:m} and {Salamone's North:m}.",
+   "pick": "Sam's Ristorante",
+   "was": "6-min walk, Tue–Fri 10:30 AM–10 PM, Sun 11 AM–10 PM, closed Mon, Sat not listed",
+   "why": "The closest sit-down place, and it takes reservations. Closed Mondays, and it posts no Saturday hours.",
+   "q": "What is open late near Rock Valley College?",
+   "a": "{Trop Club:t} runs latest, and {Wendy's:t} is the quick one.",
+   "instead": "What is open after evening classes",
+   "holds": {
+    "nearest table": [
+     "Sam's Ristorante"
+    ],
+    "takes reservations": [
+     "Sam's Ristorante"
+    ],
+    "open latest": [
+     "Trop Club"
+    ]
+   }
+  },
+  "campus/nassau-community-college": {
+   "open": "Nassau Community College is a drive-to campus, but Stewart Avenue is close enough to walk, and it has more than the drive-throughs. {count}",
+   "head": "Stewart Avenue, and one on Oak Street",
+   "walk": "Stewart Avenue: {The Cuban:m}, {DJ's International Buffet:m}, {Garden Gourmet Deli:m} and {Pizza Supreme:m}. {Blue Mermaid:m} is on Oak Street.",
+   "pick": "Garden Gourmet Deli",
+   "was": "6-min walk, Mon–Fri 6 AM–4 PM, Sat 7 AM–2 PM, closed Sun",
+   "why": "The nearest quick counter, open from 6 AM on weekdays. Closed Sundays.",
+   "q": "What food is near Nassau Community College after an evening class?",
+   "a": "Three stay open late within a 15-minute walk: {Buffalo Wild Wings:t}, {Applebee's:t} and {Papa Johns:t}.",
+   "instead": "What is open after a night class",
+   "holds": {
+    "nearest counter": [
+     "Garden Gourmet Deli"
+    ]
+   }
+  },
+  "campus/los-angeles-valley-college": {
+   "open": "Burbank Boulevard is Valley College's lunch street: Thai, Mongolian barbecue and Mexican are a minute or two from campus. {count}",
+   "head": "Burbank Boulevard, from the edge of campus",
+   "walk": "Nearest: {Sharky's:m}, {Grandma's Thai Kitchen:m} and {Fresh Mongolian BBQ:m}. Walk farther for {Le Sushi:m}, {Robin Hood British Pub:m} and {Gumri Shish Kabob:m}.",
+   "pick": "Grandma's Thai Kitchen",
+   "was": "2-min walk, Daily 9 AM–9 PM",
+   "why": "Two minutes away and open 9 to 9 every day.",
+   "q": "Is there LAVC food off campus that is open late?",
+   "a": "{Carl's Jr.:m} never closes. For a table, {Fresh Mongolian BBQ:t}.",
+   "instead": "What is open after evening classes",
+   "holds": {
+    "nearest": [
+     "Sharky's",
+     "Grandma's Thai Kitchen",
+     "Fresh Mongolian BBQ"
+    ],
+    "every day": [
+     "Grandma's Thai Kitchen"
+    ],
+    "never closes": [
+     "Carl's Jr."
+    ]
+   }
+  },
+  "campus/hudson-valley-community-college": {
+   "open": "Hudson Valley has quick food at the edge of campus, where Vandenburgh Avenue meets North Greenbush Road. Go farther along North Greenbush for a diner or an Italian dinner. {count}",
+   "head": "Vandenburgh Avenue, then North Greenbush Road",
+   "walk": "By campus: {Deli & Brew:m}, {Tipsy Moose:m} and {Junior's Bar and Grill:m}. Farther along North Greenbush: {Moscatiello's:m} and {Alexis Diner:m}.",
+   "pick": "Bubbakoo's",
+   "was": "2-min walk, Mon–Tue 11 AM–9 PM, Wed 12:15 PM–9 PM, Thu–Sun 11 AM–9 PM",
+   "why": "Two minutes away and quick enough for a break. It isn't open late.",
+   "q": "What food is near HVCC late at night?",
+   "a": "{Wendy's:t} is latest, then {Taco Bell:t}.",
+   "instead": "What is open after a night class",
+   "holds": {
+    "open latest": [
+     "Wendy's",
+     "Taco Bell"
+    ]
+   }
+  },
+  "campus/fairleigh-dickinson-university-metropolitan-campus": {
+   "open": "FDU's Metropolitan Campus is between two food streets: Cedar Lane in Teaneck, with several kosher kitchens, and Hackensack, just across the river. {count}",
+   "head": "Cedar Lane in Teaneck, or across the river",
+   "walk": "Cedar Lane: {Rudra Indian Bistro:m}, {Noah's Ark:m} and {Victor's Pizzeria:m}. Hackensack: {Sari's Kitchen:m} and {Dim Sum Station:m}.",
+   "pick": "Dim Sum Station",
+   "was": "10-min walk, Mon–Wed 11 AM–7:30 PM, Thu–Sat 11 AM–8 PM, Sun 11 AM–7:30 PM",
+   "why": "A sit-down choice you can walk to, with posted hours every day.",
+   "q": "Is there kosher food near FDU in Teaneck?",
+   "a": "Yes, on Cedar Lane: {Estihana:m}, {Noah's Ark:m} and {Sababa Grill:m}. Check hours before Friday evening and Saturday.",
+   "holds": {
+    "every day": [
+     "Dim Sum Station"
+    ]
+   }
+  },
+  "campus/cuny-kingsborough-community-college": {
+   "open": "Kingsborough is at the far end of Manhattan Beach. One pizzeria is by the gate. After that it is a walk of 15 minutes or more, along Oriental Boulevard or over to Sheepshead Bay. {count}",
+   "head": "By the gate, or over to Sheepshead Bay",
+   "walk": "{Mamma Leone's Pizzeria:m} is by the gate. Emmons Avenue is the waterfront row: {Yiasou:m}, {Next Door:m} and {Lokum:m}. {Golden Leo:m} is on Sheepshead Bay Road.",
+   "pick": "Mamma Leone's Pizzeria",
+   "was": "1-min walk, no hours posted",
+   "why": "The one pizzeria by the gate, so there is time to eat. We have no hours for it, so look before you count on it.",
+   "q": "What restaurants are near KCC in Brooklyn?",
+   "a": "{Mamma Leone's Pizzeria:m} is by the gate. {LOFT by Hot Potato:h} is the nearest sit-down place.",
+   "holds": {
+    "nearest counter": [
+     "Mamma Leone's Pizzeria"
+    ],
+    "nearest table": [
+     "LOFT by Hot Potato"
+    ]
+   }
+  },
+  "campus/concordia-university-wisconsin": {
+   "open": "Concordia is on the Lake Michigan bluff in Mequon, and there is one sit-down place within walking distance. For more choice, drive to Mequon Road. {count}",
+   "head": "One on foot, more around Mequon Road",
+   "walk": "On foot: {Highland House:m}. By car: {Zarletti Mequon:m}, {Harvey's Central Grille:m} and {Mint Asian Kitchen:m}.",
+   "pick": "Highland House",
+   "was": "7-min walk, Mon–Thu 11 AM–9 PM, Fri–Sat 11 AM–10 PM, Sun 11 AM–9 PM",
+   "why": "Seven minutes on foot, and open for lunch and dinner every day.",
+   "q": "Where can families eat near Concordia University Wisconsin?",
+   "a": "{Highland House:h} is closest. {Harvey's Central Grille:m} and {Zarletti Mequon:m} both take reservations.",
+   "instead": "Where should we eat after a campus tour",
+   "holds": {
+    "nearest": [
+     "Highland House"
+    ],
+    "only table on foot": [
+     "Highland House"
+    ],
+    "every day": [
+     "Highland House"
+    ],
+    "takes reservations": [
+     "Harvey's Central Grille",
+     "Zarletti Mequon"
+    ]
+   }
+  },
+  "campus/columbus-state-community-college": {
+   "open": "Columbus State is a downtown campus, with one restaurant of its own and a good number of independents a few minutes' walk away. {count}",
+   "head": "On campus, or a few minutes into downtown",
+   "walk": "On campus, {Degrees=Degrees Restaurant:m}. Nearby: {Pierogi Mountain:m}, {Matt and Tony's:m}, {The Roosevelt Coffeehouse:m} and {Creole Kitchen:m}.",
+   "pick": "Pierogi Mountain",
+   "was": "2-min walk, Tue–Thu 11 AM–11 PM, Fri 11 AM–2 AM, Sat–Sun 11 AM–11 PM, closed Mon",
+   "why": "Local, two minutes away, and open late. Closed Mondays.",
+   "q": "When is Degrees restaurant at Columbus State open?",
+   "a": "The college lists lunch and dinner from Monday to Thursday at {Degrees=Degrees Restaurant:m}. It takes reservations. Dates and menus are the college's to change, so check its page before you go.",
+   "holds": {
+    "takes reservations": [
+     "Degrees Restaurant"
+    ]
+   },
+   "skip": [
+    "Degrees Restaurant"
+   ]
+  },
+  "campus/bucks-county-community-college": {
+   "open": "Bucks County Community College is next to Tyler State Park, so lunch is a drive into Newtown: the shopping centers on South Eagle Road, or Sycamore Street. {count}",
+   "head": "South Eagle Road or Sycamore Street",
+   "walk": "South Eagle Road: {PJ Whelihan's:m}, {Harvest Seasonal Grill:m} and {Bomba Taco:m}. Sycamore Street: {Jules Thin Crust:m} and {Melange on Sycamore:m}.",
+   "pick": "Jules Thin Crust",
+   "was": "5-min drive, Mon–Thu 11 AM–8 PM, Fri–Sat 11 AM–9 PM, Sun 11:30 AM–8 PM",
+   "why": "Local pizza, quick, and open for lunch and dinner.",
+   "q": "Where can I sit down near Bucks County Community College in Newtown?",
+   "a": "{Harvest Seasonal Grill:h} and {PJ Whelihan's:h} are both open every day and take reservations.",
+   "holds": {
+    "every day": [
+     "Jules Thin Crust",
+     "Harvest Seasonal Grill",
+     "PJ Whelihan's"
+    ],
+    "takes reservations": [
+     "Harvest Seasonal Grill",
+     "PJ Whelihan's"
+    ]
+   }
+  },
+  "near/iah-airport": {
+   "open": "Bush Airport is big enough that the drive out takes most of the time. Once you are on JFK Boulevard or Will Clayton Parkway, food comes quickly. {count}",
+   "head": "JFK Boulevard or Will Clayton Parkway",
+   "walk": "JFK Boulevard: {Drifters Bistro:m}, {Guanatos Grub:m} and {Blue Dixie:m}. Will Clayton Parkway: {Clutch City Cluckers:m} and {Waffle House:m}.",
+   "pick": "Blue Dixie",
+   "was": "7-min drive, Daily 6 AM–11 PM",
+   "why": "A local sit-down place, open from 6 AM to 11 PM every day.",
+   "q": "What restaurants near IAH are open late?",
+   "a": "{Waffle House:m} never closes. {Clutch City Cluckers:t} is the late local choice.",
+   "instead": "Where can I eat after a late arrival",
+   "holds": {
+    "every day": [
+     "Blue Dixie"
+    ],
+    "never closes": [
+     "Waffle House"
+    ],
+    "local open latest": [
+     "Clutch City Cluckers"
+    ]
+   }
+  },
+  "near/rocket-arena": {
+   "open": "Rocket Arena is around the corner from East 4th Street, a short pedestrian block lined with restaurants. {count}",
+   "head": "East 4th Street or Prospect Avenue",
+   "walk": "East 4th: {Mabel's BBQ:m}, {Goma:m} and {Saigon:m}. Prospect Avenue: {City Tap:m}, {Zanzibar Soul Fusion:m} and {House of Creole:m}.",
+   "pick": "Zanzibar",
+   "was": "7-min walk, Daily 11 AM–10 PM",
+   "why": "Open 11 to 10 every day and takes reservations, so you can settle the time in advance.",
+   "q": "What food is near Rocket Arena after a Cavs game?",
+   "a": "{Mr. Hero:t} and {Shah's Halal Food:t} are open latest, both at 2013 Ontario Street. {Barrio Tacos:t} is on Prospect Avenue.",
+   "instead": "What is open after the event",
+   "holds": {
+    "every day": [
+     "Zanzibar"
+    ],
+    "takes reservations": [
+     "Zanzibar"
+    ],
+    "open latest": [
+     "Mr. Hero",
+     "Shah's Halal Food"
+    ]
+   }
+  },
+  "near/caesars-superdome": {
+   "open": "Most of the Superdome's nearest restaurants are on or just off Poydras Street, on the walk back toward the river. Plan on 12 to 15 minutes on foot. {count}",
+   "head": "Poydras Street, toward the river",
+   "walk": "Poydras: {Walk-On's:m}, {Copper Vine:m} and {Taquerias Carnalito:m}. Just off it: {Dahla:m}, {Rizzuto's Prime:m} and {Clarinet Bistreaux:m}.",
+   "pick": "Copper Vine",
+   "was": "13-min walk, Mon–Thu 11 AM–9 PM, Fri 11 AM–10 PM, Sat 10:30 AM–10 PM, Sun 10:30 AM–9 PM",
+   "why": "Takes reservations and opens late morning every day, in time for most kickoffs.",
+   "q": "What restaurants are near the Superdome in New Orleans after a game?",
+   "a": "{Taquerias Carnalito:t} and {Walk-On's:t} are open latest within a 15-minute walk.",
+   "instead": "What stays open after a night game",
+   "holds": {
+    "every day": [
+     "Copper Vine"
+    ],
+    "takes reservations": [
+     "Copper Vine"
+    ],
+    "open latest": [
+     "Taquerias Carnalito",
+     "Walk-On's"
+    ]
+   }
+  }
+ }
+}

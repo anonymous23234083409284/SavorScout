@@ -25,7 +25,8 @@
 const fs = require("fs");
 const path = require("path");
 
-const BUILD = path.join(__dirname, "..", "..", "build");
+/* SS_BUILD: another folder to write to, for looking at pages without touching the site's own build (scripts/preview-copy.js). */
+const BUILD = process.env.SS_BUILD ? path.resolve(process.env.SS_BUILD) : path.join(__dirname, "..", "..", "build");
 const ORIGIN = "https://www.savorscout.net";
 const MANIFEST_DIR = path.join(BUILD, ".sitemap");
 

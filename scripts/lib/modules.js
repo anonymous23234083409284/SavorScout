@@ -160,7 +160,8 @@ const allWeek = (p) => !!p.h && at(p, 50) >= 4 && at(p, 74) >= 4 && [5, 6].some(
    families come for a weekend. A place that posts itself shut that day is no answer. */
 const DAY = [[/kickoff moved|kickoff is hours|before kickoff|this weekend|in town\. where/i, 5], [/three hours to kickoff/i, 6]];
 const openThen = (ask) => { const d = DAY.find(([re]) => re.test(ask)); return d ? (p) => !(p.h && p.h[d[1]] && !p.h[d[1]].length) : undefined; };
-function pickHtml(x, spec) {
+/* `own`: the place and the reason somebody wrote for this one page (lib/copy.js), in the same box with the same button. */
+function pickHtml(x, spec, own) {
   const s = typeof spec === "function" ? spec(x) : spec;
   let got = null, by = s;
   const tries = [s, s.alt, { w: W.sit }, { w: W.any }].filter(Boolean), then = openThen(s.ask), timed = tries.map((c) => ({ ...c, t: both(both(c.t, meal(s.ask, !c.t)), then) }));
@@ -171,15 +172,16 @@ function pickHtml(x, spec) {
   }
   /* A question about no meal in particular is not answered by a place that shuts at two or all weekend, when another is about as close. */
   if (got && got.h && !allWeek(got) && meals && !s.when && (!s.t || s.t === T.known) && !meal(s.ask)) got = find(x, { w: by.w, t: both(allWeek, then), local: by.local, max: Math.max(8, got.min + 4), n: 1 })[0] || got;
+  if (own) got = own.p;
   const m = got ? NICE.find((k) => k >= got.min) || 30 : x.car ? 15 : 20;
   /* Past twenty minutes on foot, the one place to go to is a drive. */
   const far = got && !got.inside && got.w > 20 && got.d !== null ? `${Math.max(1, got.d)}-min drive` : got ? away(got, x.car) : "";
-  const reasons = got ? why(x, got, { ...by, when: by.when || s.when }) : [];
+  const reasons = own ? [own.why] : got ? why(x, got, { ...by, when: by.when || s.when }) : [];
   const chips = (s.chips || []).map(([l, c]) => `<a class="pill" href="${esc(appHref(x, c))}">${esc(l)}</a>`).join(" ");
   return `
       <div class="ss-pick">
-        <p class="ss-pick__q">${esc(s.ask)}</p>${got ? `
-        <p class="ss-pick__a">${link(got)}${got.c ? `, ${esc(low(got.c))}` : ""}, <b>${esc(far)}</b><span class="ss-pick__s"> at ${esc(got.st)}</span></p>${reasons.length ? `
+        <p class="ss-pick__q">${esc((own && own.ask) || s.ask)}</p>${got ? `
+        <p class="ss-pick__a">${link(own ? own.shown : got)}${got.c ? `, ${esc(low(got.c))}` : ""}, <b>${esc(far)}</b><span class="ss-pick__s"> at ${esc(got.st)}</span></p>${reasons.length ? `
         <p class="ss-pick__w">${esc(reasons.join(" · "))}</p>` : ""}` : ""}
         <p class="ss-pick__go"><a class="ss-btn" href="${esc(appHref(x, s.craving))}">${esc(s.btn(m))}</a></p>${chips ? `
         <p class="ss-pick__or"><span>Or start from</span> ${chips}</p>` : ""}

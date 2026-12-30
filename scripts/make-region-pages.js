@@ -19,7 +19,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked, isNoindexed } = require("./lib/page");
+const { placeCard, BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked, isNoindexed } = require("./lib/page");
 const STATES = require("./data/states");
 const R = require("./lib/around");
 const { CAMPUSES } = require("./lib/campuses");
@@ -394,11 +394,11 @@ const PAGES = {
         Hours change and kitchens stop before doors close, so call before a long trip.</p>
       <p class="note">Place records: Overture Maps Foundation and All the Places. Walking times and the map: OpenStreetMap data.</p>`;
     /* The closest campuses, venues and cities that have a page here. */
-    const mid = { lat: 40.8, lng: -73.52 }, card = (href, t, meta) => `<li class="card"><a href="${href}">${esc(t)}</a><span class="meta">${esc(meta)}</span></li>`;
+    const mid = { lat: 40.8, lng: -73.52 };
     const nearest = (rows, href, n) => rows.filter((o) => !isParked(href(o)) && !isNoindexed(href(o))).map((o) => ({ o, d: miles(mid, o) })).sort((p, q) => p.d - q.d).slice(0, n).map(({ o }) => o);
-    const camps = nearest(CAMPUSES, (k) => `/campus/${k.s}`, 4).map((k) => card(`/campus/${k.s}`, `Food near ${k.n}`, `Campus · ${k.c}, ${k.r}`));
-    const venues = nearest(LIVE_VENUES, (v) => `/near/${v.s}`, 3).map((v) => card(`/near/${v.s}`, `Food near ${(v.short && v.short[0]) || v.n}`, `${VENUE_LABEL[v.k] || "Venue"} · ${v.c}, ${v.r}`));
-    const cities = nearest(CITIES, (k) => `/eat/${k.s}`, 2).map((k) => card(`/eat/${k.s}`, `Where to eat in ${k.c}, ${k.r}`, "City guide"));
+    const camps = nearest(CAMPUSES, (k) => `/campus/${k.s}`, 4).map((k) => placeCard(`/campus/${k.s}`, k.n, `Campus · ${k.c}, ${k.r}`));
+    const venues = nearest(LIVE_VENUES, (v) => `/near/${v.s}`, 3).map((v) => placeCard(`/near/${v.s}`, (v.short && v.short[0]) || v.n, `${VENUE_LABEL[v.k] || "Venue"} · ${v.c}, ${v.r}`));
+    const cities = nearest(CITIES, (k) => `/eat/${k.s}`, 2).map((k) => placeCard(`/eat/${k.s}`, `${k.c}, ${k.r}`, "City guide", "Restaurants in"));
     const next = `
       <h2>Nearby</h2>
       <ul class="cards">

@@ -22,7 +22,7 @@
  * around its middle), the list from data/around.json. As on the other pages,
  * nothing is said that the listings do not hold.
  */
-const { esc, isParked } = require("./page");
+const { esc, isParked, placeCard } = require("./page");
 const M = require("./modules");
 const R = require("./around");
 const { STATS, CITY, LIVE_CITIES, rank, paper, even } = require("./city-ranks");
@@ -180,8 +180,9 @@ function airport(x, { h }) {
       <p><a href="/near/${v.s}">Everything timed from the ${esc(v.code || "airport")} terminals &rarr;</a></p>`);
 }
 /* The neighbouring cities, each with the one thing that sets it apart. */
+const nextTowns = (x, n = 5) => LIVE_CITIES.filter((c) => c.s !== x.city.s && Math.abs(c.lat - x.city.lat) < 1.5 && STATS[c.s]).map((c) => ({ c, d: miles(x.city, c) })).sort((a, b) => a.d - b.d).slice(0, n);
 function towns(x, { h, intro, n = 5 }) {
-  const near = LIVE_CITIES.filter((c) => c.s !== x.city.s && Math.abs(c.lat - x.city.lat) < 1.5 && STATS[c.s]).map((c) => ({ c, d: miles(x.city, c) })).sort((a, b) => a.d - b.d).slice(0, n);
+  const near = nextTowns(x, n);
   if (!near.length) return "";
   const why = (c) => {
     const C = STATS[c.s], hi = specialties(C)[0];
@@ -192,7 +193,7 @@ function towns(x, { h, intro, n = 5 }) {
   };
   return section(h, intro, `
       <ul class="cards">
-        ${near.map(({ c, d }) => `<li class="card"><a href="/eat/${c.s}">Where to eat in ${esc(c.c)}, ${esc(c.r)}</a><span class="meta">${mi(Math.max(1, Math.round(d)))} · ${fmt(STATS[c.s].n)} open places · ${pct(STATS[c.s].ind, STATS[c.s].n)}% independent${why(c) ? ` · ${esc(why(c))}` : ""}</span></li>`).join("\n        ")}
+        ${near.map(({ c, d }) => placeCard(`/eat/${c.s}`, `${c.c}, ${c.r}`, `${mi(Math.max(1, Math.round(d)))} · ${fmt(STATS[c.s].n)} open places · ${pct(STATS[c.s].ind, STATS[c.s].n)}% independent${why(c) ? ` · ${why(c)}` : ""}`, "Restaurants in")).concat(require("./neighbours").regionCards(x.city, 10)).join("\n        ")}
       </ul>`);
 }
 /* Suburbs with too few confirmed places for a page of their own, folded into this one. */
@@ -309,4 +310,4 @@ const line1 = {
   stop: (x) => { const s = x.C.rl; if (s[1] && s[1][2] === s[0][2]) return `${s[0][0]} and ${s[1][0]} tie for the most, each with ${s[0][2]} open places within a quarter mile.`; return `${s[0][0]}${s[0][1] ? ` (${s[0][1]})` : ""} has the most, ${s[0][2]} open places within a quarter mile${s[1] ? `, then ${s[1][0]} with ${s[1][2]}` : ""}.`; },
   campus: (x) => { const all = campusRank(x), cs = all.filter((o) => o.own === all[0].own); return cs.length ? cs[0].A.w[1] ? `${cap(num(cs[0].A.w[1]))} open ${plural(cs[0].A.w[1], "place is", "places are")} a 10-minute walk or less from ${theCampus(cs[0])}${cs[1] ? `; at ${theCampus(cs[1])} it is ${num(cs[1].A.w[1])}` : ""}.` : `Around ${theCampus(cs[0])} the food is a drive, not a walk.` : ""; },
 };
-module.exports = { STATS, CITY, LIVE_CITIES, line, Q, line1, foodName, specialties, LEAD_NOT, kindOfCity, airportFor, off, mi, pct, share, fair, inTown, kindsOf, streetsOf, cells, nth, compass, miles };
+module.exports = { STATS, CITY, LIVE_CITIES, nextTowns, line, Q, line1, foodName, specialties, LEAD_NOT, kindOfCity, airportFor, off, mi, pct, share, fair, inTown, kindsOf, streetsOf, cells, nth, compass, miles };

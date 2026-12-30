@@ -13,7 +13,7 @@
  * So each kind of food has its own page here, built from the same sections as
  * the campus and venue pages (lib/modules.js).
  */
-const { esc, ORIGIN, fitTitle, crumbHtml, isParked, campusList } = require("./page");
+const { CHECKED, esc, ORIGIN, fitTitle, crumbHtml, isParked, campusList } = require("./page");
 const R = require("./around");
 const M = require("./modules");
 const { campusX, compose, ldFor } = require("./compose");
@@ -30,6 +30,11 @@ const DISH = new Map([
 const PAGES = Object.entries(R.FOOD.pages).map(([k, a]) => { const [, campus, food] = k.split("/"); return { key: k, campus, food, a, n: a.n }; })
   .filter((p) => CAMPUS.has(p.campus) && DISH.has(p.food) && !isParked(`/${p.key}`) && !isParked(`/campus/${p.campus}`));
 const urlPath = (p) => `/campus/${p.campus}/${p.food}`;
+/* The pages for one food a campus has, by what lib/longtail.js calls the food: { pizza: "/campus/nyu/pizza" }. */
+const NEED_OF = { "mexican-food": "mexican", pizza: "pizza", sushi: "japanese", "japanese-food": "japanese", "italian-food": "italian", seafood: "seafood", "korean-food": "korean", burgers: "burgers", "vietnamese-food": "vietnamese", "chinese-food": "chinese", "indian-food": "indian" };
+const BY_CAMPUS = new Map();
+for (const p of PAGES) if (NEED_OF[p.food]) BY_CAMPUS.set(p.campus, { ...(BY_CAMPUS.get(p.campus) || {}), [NEED_OF[p.food]]: urlPath(p) });
+const pagesFor = (c) => BY_CAMPUS.get(c.s) || {};
 
 /* Title form, plural, singular, and as a craving mid-sentence. */
 const NAME = {
@@ -193,7 +198,7 @@ function linksHtml(p, x) {
   const mine = PAGES.filter((o) => o.campus === p.campus && o.food !== p.food);
   return `
       <h2>${esc(vary(x, "near", [`Changed your mind about ${/^(an?|something from an?) /.test(x.f[3]) ? x.f[0].toLowerCase() : x.f[3]}?`, "Something else, or somewhere else"]))}</h2>
-      <p>Everything open near ${esc(x.who)}, whatever the food: <a href="/campus/${p.campus}">${esc(x.name)}</a>.${isParked(`/food/${p.food}`) ? "" : ` What to order, and how to tell a good one: the <a href="/food/${p.food}">${esc(DISH.get(p.food).n.replace(/^[A-Z](?=[a-z]+$)/, (m) => m.toLowerCase()))} guide</a>.`}</p>${mine.length ? `
+      <p>Whatever the food: <a href="/campus/${p.campus}">restaurants near ${esc(x.name.replace(/^The /, "the "))}</a>.${isParked(`/food/${p.food}`) ? "" : ` What to order, and how to tell a good one: the <a href="/food/${p.food}">${esc(DISH.get(p.food).n.replace(/^[A-Z](?=[a-z]+$)/, (m) => m.toLowerCase()))} guide</a>.`}</p>${mine.length ? `
       <p class="pills">
         ${mine.map((o) => `<a class="pill" href="${urlPath(o)}">${esc(nameOf(o.food)[0])} near ${esc(x.short)} <span class="ct">${fmt(o.n)}</span></a>`).join("\n        ")}
       </p>` : ""}${same.length ? `
@@ -214,11 +219,11 @@ function build(p, { STATES }) {
   const who = [...new Set([c.t, c.n.replace(/-Main Campus$/, "").replace(/^City Colleges of Chicago-/, ""), c.a].filter(Boolean))];
   const title = fitTitle([...who.flatMap((w) => spec.hook(x).map((h) => `${f[0]} Near ${w}: ${x.car ? h.replace(/By Walk$/, "By Drive").replace(/Walking Times/, "Drive Times").replace(/and Walk$/, "and Drive") : h}`)), ...who.map((w) => `${f[0]} Near ${w} | Savor Scout`), ...who.map((w) => `${f[0]} Near ${w}`)]);
   const count1 = `${count(x)}.`, desc = [`${count1} ${nearest(x)} Hours, walking times and who is open late.`, `${count1} ${nearest(x)}`, count1].find((d) => d.length <= 160) || count1;
-  const body = compose(x, spec, { links: linksHtml(p, x) });
+  const body = compose(x, spec, { links: linksHtml(p, x), one: true });
   return {
     url, title, desc,
     body: `      ${crumbHtml(trail)}
-      <p class="ss-kicker">${esc(f[0])} &middot; ${esc(c.c)}, ${esc(c.r)}</p>
+      <p class="ss-kicker">${esc(f[0])} &middot; ${esc(c.c)}, ${esc(c.r)} &middot; <span class="nw">Checked ${CHECKED[0]}</span></p>
       <h1>${esc(body.h1)}</h1>
       <p class="lede">${esc(body.lede)}</p>${body.pick}
 ${body.sections}
@@ -243,6 +248,18 @@ function campusLinksHtml(c) {
 }
 /* On a state's list, after each campus. */
 const campusInlineLinks = (c) => PAGES.filter((p) => p.campus === c.s).map((p) => `<a href="${urlPath(p)}">${esc(nameOf(p.food)[3].replace(/^(an?|something from an?) /, ""))}</a>`).join(", ");
+/* On a city's page: the food pages of the campuses it is the nearest city page to, sixteen at most; the rest go to the next city along. */
+const byCity = new Map();
+function cityLinks(city, cities) {
+  if (!byCity.size) {
+    const near = PAGES.map((p) => ({ p, c: CAMPUS.get(p.campus) })).filter((o) => o.c && !isParked(urlPath(o.p))).map((o) => ({ ...o, to: cities.map((t) => [milesBetween(t, o.c), t.s]).filter((t) => t[0] <= 30).sort((a, b) => a[0] - b[0]).slice(0, 4) })).filter((o) => o.to.length);
+    for (const o of near.sort((a, b) => a.to[0][0] - b.to[0][0])) {
+      const to = o.to.find(([, s]) => (byCity.get(s) || []).length < 16) || o.to[0];
+      byCity.set(to[1], [...(byCity.get(to[1]) || []), `<a href="${urlPath(o.p)}">${esc(nameOf(o.p.food)[0].replace(/ Food$/, " food"))} near ${esc(shortOf(o.c))}</a>`]);
+    }
+  }
+  return byCity.get(city.s) || [];
+}
 /* On a food guide: the campuses with the most of it. */
 function guideLinksHtml(food) {
   const mine = PAGES.filter((p) => p.food === food).sort((a, b) => b.n - a.n).slice(0, 24);
@@ -256,4 +273,4 @@ function guideLinksHtml(food) {
       </ul>`;
 }
 
-module.exports = { PAGES, build, campusLinksHtml, campusInlineLinks, guideLinksHtml, urlPath, label };
+module.exports = { PAGES, pagesFor, build, cityLinks, campusLinksHtml, campusInlineLinks, guideLinksHtml, urlPath, label };

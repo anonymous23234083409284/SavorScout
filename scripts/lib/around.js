@@ -141,6 +141,10 @@ const MORNING = new Set(["Breakfast & brunch", "Diner", "Bagels", "Donuts", "Bak
 const NOT_BREAKFAST = /\bcookies?\b|crumbl|cupcake|bundt|pretzel|auntie anne|wetzel|cinnabon|\bdesserts?\b|cheesecake|\bcandy\b|macaron|churro|ice cream|creamery|\bcake (?:shop|house|bar|boutique|studio)\b|(?:custom|wedding|birthday) cakes/i;
 const KIDS = new Set(["Pizza", "Burgers", "Chicken", "American", "Diner", "Pancakes", "Sandwiches", "Mexican", "Barbecue", "Hot dogs", "Italian", "Buffet", "Bar & grill", "Tex-Mex"]);
 /* A brewery files itself under American, and a salad counter is quick, but neither answers "where will the kids eat?" */
+/* "Bar & grill" and "American" cover both a family restaurant and a sports bar. A chain counts by name; anywhere else has to say pizza, burgers or diner. */
+const EITHER = new Set(["Bar & grill", "American"]), PLAIN_NAME = /\b(?:family|diner|burgers?|pizza|pizzeria|pancakes?|coney)\b/i;
+const FAMILY = /applebee|chili's|red robin|perkins|cheesecake factory|bob evans|\bbj's|ruby tuesday|ninety nine|hard rock cafe|rainforest cafe|friendly's|shoney's|fridays|dave (?:&|and) buster|skyline chili|eat'?n park|marie callender|bubba's 33|big boy|cracker barrel|lazy dog|houlihan|quaker steak|walk-on's|glory days|beef 'o'|rusty bucket|flanigan|duffy's sports|54th street|burtons grill|golden corral/i;
+const ADULT = /hooters|twin peaks|ojos locos|tilted kilt|tequila bar|tap ?house|kalaveras|rocco's tacos|winery|wine bar|cocktail|\blounge\b|martini/i;
 const GROWN = new Set(["Salad", "Health food", "Vegan", "Vegetarian", "Poke", "Sushi", "Juice bar", "Açaí bowls"]);
 const DRINKS_FIRST = /\b(?:brew\w*|taproom|tap ?house|ale ?house|beer garden|pub|tavern|wine|cocktails?|lounge|saloon|speakeasy|bar(?!\s?-?\s?b))\b/i;
 const SHARE = new Set(["Pizza", "Barbecue", "Buffet", "Mexican", "Chinese", "Italian", "Korean", "Tex-Mex", "Indian", "Bar & grill", "Mediterranean", "Wings", "American", "Dim sum"]);
@@ -243,7 +247,10 @@ function make([n, lab, st, loc, reg, zip, lat, lng, g, chain, ver, vd, hrs, pric
   p.nice = p.sit && price !== 1 && ((price >= 3 && !PLAIN.has(label)) || (NICE.has(label) && !p.chain)) && (p.books || !CASUAL.test(n) || FORMAL.test(n))
     && (!p.till || p.books || p.till.some((q) => q !== null && q > 80));   // shut by eight every night is no proper dinner
   p.morning = (MORNING.has(label) || p.coffee) && !NOT_BREAKFAST.test(n);
-  p.kids = (KIDS.has(label) || (p.quick && !GROWN.has(label))) && (p.chain || (!DRINKS_FIRST.test(n) && !p.nice && !(price >= 3) && !(label === "American" && p.books)));
+  p.kids = ((p.quick && !GROWN.has(label)) || (KIDS.has(label) && (!EITHER.has(label) || (p.chain ? FAMILY.test(n.replace(/’/g, "'")) : PLAIN_NAME.test(n) || (label === "American" && price > 0 && price <= 2 && !p.books)))))
+    && !ADULT.test(n.replace(/’/g, "'")) && (p.chain || (!DRINKS_FIRST.test(n) && !p.nice && !(price >= 3)));
+  /* A bar before it is a restaurant, by its name. */
+  p.pours = ADULT.test(n.replace(/’/g, "'")) || (!p.chain && DRINKS_FIRST.test(n));
   p.share = SHARE.has(label) || seats >= 100;
   return p;
 }
@@ -271,16 +278,17 @@ function aroundFor(key) {
   if (!a) return null;
   const val = (x) => (x < 0 ? null : x);
   const inn = [], list = [];
-  for (const [i, mi, wk, ed, dr, past] of a.p) {
-    const c = val(wk), e = val(ed);
-    const w = e !== null && (c === null || e < c) ? e : c;
-    const p = { ...place(i), mi: mi / 100, w, wc: c, we: e, d: val(dr) };
-    if (past) inn.push({ ...p, shy: true, inside: "at the airport" });
+  const read = ([i, mi, wk, ed, dr]) => { const c = val(wk), e = val(ed); return { ...place(i), mi: mi / 100, w: e !== null && (c === null || e < c) ? e : c, wc: c, we: e, d: val(dr) }; };
+  for (const r of a.p) {
+    const p = read(r);
+    if (r[5]) inn.push({ ...p, shy: true, inside: "at the airport" });
     else if (!p.bad) list.push(p);
   }
+  /* The nearest of a food that are too far down the list to be on it: the third-nearest Thai place may be the ninetieth place of all. */
+  const more = (a.x || []).filter((r) => !r[5]).map(read).filter((p) => !p.bad);
   const car = a.how !== "w20";
-  list.forEach((p) => { p.min = car ? p.d : p.w; });
-  return { ...a, car, list, inn, base: car ? `a ${a.how.slice(1)}-minute drive` : "a 20-minute walk" };
+  for (const p of [...list, ...more]) p.min = car ? p.d : p.w;
+  return { ...a, car, list, more, inn, base: car ? `a ${a.how.slice(1)}-minute drive` : "a 20-minute walk" };
 }
 
 const mapsLink = (p) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.n} ${p.st} ${p.loc} ${p.reg}`.replace(/\s+/g, " ").trim())}`;

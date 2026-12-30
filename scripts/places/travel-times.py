@@ -38,6 +38,8 @@ NOT_PASSENGERS = re.compile(r"cargo|general aviation|\bfbo\b|fedex|\bfdx\b|\bups
 FOOD_MIN, FOOD_HOURS, FOOD_KEEP = 8, 4, 40
 ASIAN = {"Chinese", "Japanese", "Korean", "Thai", "Vietnamese", "Asian", "Asian fusion", "Pan-Asian", "Sushi", "Ramen", "Dim sum", "Filipino",
          "Taiwanese", "Cantonese", "Sichuan", "Malaysian", "Indonesian", "Burmese", "Cambodian", "Laotian", "Mongolian", "Dumpling", "Poke"}
+# Kinds of food people name in a search, with the map labels that answer each: a page keeps the nearest few of every one
+NEEDS = {k: set(v) for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "needs.json"), encoding="utf-8"))["food"].items()}
 W = {}
 
 
@@ -370,7 +372,18 @@ def main():
             if i % 800 == 799:
                 print(i + 1, f"{time.time() - t0:.0f}s", flush=True)
     shutil.rmtree(folder, ignore_errors=True)
-    order = sorted(used, key=used.get)
+    # a place keeps the number it had in the last run, so a small change in the data is a small change in the files
+    name = lambda r: (r[0], r[1], r[2], r[6], r[7])
+    was = defaultdict(list)
+    if os.path.exists(out + "/places.json"):
+        for i, r in enumerate(json.load(open(out + "/places.json", encoding="utf-8"))["rows"]):
+            was[name(r)].append(i)
+    old = lambda k: k.pop(0) if k else 1 << 40
+    order = sorted(used, key=lambda j: (old(was[name(row_of(P[j]))]), used[j]))
+    num = {used[j]: k for k, j in enumerate(order)}
+    for pg in itertools.chain(pages.values(), foods.values()):
+        for r in itertools.chain(pg["p"], pg.get("x", [])):
+            r[0] = num[r[0]]
     rows = [row_of(P[j]) for j in order]
     src = f"Overture Maps Foundation, places release {R['release']}"
     with open(out + "/places.json", "w", encoding="utf-8", newline="\n") as f:
@@ -543,6 +556,18 @@ def finish(pg, wk, ed, dr, info, P, tr, used, how=None):
     rows = []
     for i in pick:
         rows.append([i if one else used.setdefault(ids[i], len(used)), round(mi[i] * 100), num(wk[i]), num(ed[i]), num(dr[i])])
+    # how many of each kind of food people ask for by name are in the group the page describes, how many of them are not chains and
+    # how many are open to 11 PM most nights; and, beyond the page's list, the nearest three of each and the nearest three with waiters that are nobody's chain
+    nd, more, group = {}, [], set(base)
+    for need, labels in ({} if one else NEEDS).items():
+        js = [i for i in order if lim(i) and p(i)["lab"] in labels]
+        if js:
+            js_in = [i for i in js if i in group]
+            nd[need] = [len(js_in), sum(1 for i in js_in if not p(i)["chain"]), sum(1 for i in js_in if traits(p(i))["late"] >= 4)]
+            for i in js[:3] + [i for i in js if not p(i)["chain"] and p(i)["cat"] == "restaurant"][:3]:
+                if i not in have:
+                    more.append(i); have.add(i)
+    more = [[used.setdefault(ids[i], len(used)), round(mi[i] * 100), num(wk[i]), num(ed[i]), num(dr[i])] for i in sorted(more, key=rank)]
     hrs = [i for i in base if p(i)["hrs"]]
     labs, streets, guide = Counter(), tally(street(p(i)["st"]) for i in base), {}
     for i in base:
@@ -566,6 +591,7 @@ def finish(pg, wk, ed, dr, info, P, tr, used, how=None):
             "mid": c(lambda i: t(i).get("mid", 0) >= 3), "early": c(lambda i: t(i)["early"] >= 5),
             "sun": c(lambda i: t(i)["sun"] is True), "dt": c(lambda i: p(i)["fl"] & 1), "res": c(lambda i: p(i)["fl"] & 8),
             "cu": [[l, k, guide[l]] for l, k in labs.most_common(12)], "kinds": len(labs),
+            **({} if one else {"nd": nd, "x": more}),
             "st": [[s, k] for s, k in streets.most_common(4) if k >= 3]}
 
 

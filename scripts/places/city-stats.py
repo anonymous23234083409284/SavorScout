@@ -22,6 +22,9 @@ runs first and finds it). Writes data/city-stats.json:
   grid   where the places are, as a small map
   lt     open latest                      el   open earliest       rd   open around the clock (independents first in each)
   sp     for each kind in `hi`, a few of the places      lo   independents people sit down in, spread over the city
+  nd     each kind of food people ask for by name (data/needs.json): [how many, how many are no chain, five to name]
+  gr     places that book tables or seat a hundred: [how many, eight to name, each with reservations and seats after it]
+  ni     the same for a dressed-up dinner
   rl     rail and subway stops with four or more places within a quarter mile, busiest first
   ev     [n, ind, div] without the places only an inspection file vouches for. Few cities publish those files, so the
          rankings compare cities on these. Where that leaves some out, epk and erl are pk and rl counted the same way.
@@ -72,6 +75,7 @@ def main():
     weak |= tt.inside_airports(out)
     own = {s: [p for p in ps if (p[9], p[8]) not in weak] for s, ps in R["own"].items()}
     guide = R["lab_guide"]
+    extra = {(p["n"], p["st"]): (p["fl"], p["seats"], p["price"]) for p in R["places"]}     # reservations, seats and price, where listed
     stops = [s for s in json.load(open(stations, encoding="utf-8")) if not (s["tour"] or s["use"] in ("tourism", "leisure") or s["st"] in ("miniature", "funicular")) and public(s)]
     sll = np.array([(s["lat"], s["lng"]) for s in stops])
     natl, total = Counter(), 0
@@ -116,7 +120,7 @@ def main():
             "pk": pockets(ps, tr, x, y, n),
             "lp": late_spot(ps, tr, x, y),
             "grid": grid(x, y) if n >= MANY else None,
-            **examples(ps, tr, x, y, [h[0] for h in hi[:3]]),
+            **examples(ps, tr, x, y, [h[0] for h in hi[:3]], [extra.get((p[9], p[8]), (0, 0, 0)) for p in ps]),
             "rl": by_stop(ps, tr, stops, sll, c, x, y),
         }
         ok = [i for i, p in enumerate(ps) if p[10] & 14]
@@ -227,7 +231,8 @@ def spread(js, ps, k, per_kind=2):
 
 
 BAD = re.compile(r"hookah|smoke ?shop|cabaret|gentlem|strip club|nightclub|concession|casino|cafeteria|terminal|employee", re.I)
-def examples(ps, tr, x, y, hi):
+DRESS = {"Steakhouse", "French", "Seafood", "Italian", "Tapas", "Spanish", "Japanese", "Gastropub", "Peruvian", "Greek"}
+def examples(ps, tr, x, y, hi, flags):
     n = range(len(ps))
     ok = [j for j in n if ps[j][0] and not BAD.search(ps[j][9])]
     mid = lambda j: math.hypot(x[j], y[j])
@@ -245,7 +250,20 @@ def examples(ps, tr, x, y, hi):
     for l in hi:
         js = sorted((j for j in ok if ps[j][0] == l), key=lambda j: (ps[j][1], not ps[j][2], mid(j)))
         sp.append([l, [cell(ps, x, y, j) for j in spread(js, ps, 6, 9)]])
-    return {"lt": [cell(ps, x, y, j) for j in spread(late, ps, 10, 3)], "el": [cell(ps, x, y, j) for j in spread(early, ps, 6, 3)],
+    # every kind of food people ask for by name: how many, how many of them no chain, and five to name, the ones with
+    # waiters and posted hours first
+    nd = {}
+    for need, labels in tt.NEEDS.items():
+        js = sorted((j for j in ok if ps[j][0] in labels), key=lambda j: (ps[j][1], ps[j][3] != "restaurant", not ps[j][2], mid(j)))
+        if len(js) >= 2:
+            nd[need] = [len(js), sum(1 for j in js if not ps[j][1]), [cell(ps, x, y, j) for j in spread(js, ps, 5, 9)]]
+    # where a big party fits (books tables, or a hundred seats), and where to dress up for (a kind of kitchen people do, not a chain,
+    # open into the evening), those that take reservations first. The page checks the names again (lib/around.js).
+    room = sorted((j for j in ok if ps[j][3] == "restaurant" and (flags[j][0] & 8 or flags[j][1] >= 100)), key=lambda j: (ps[j][1], not flags[j][0] & 8, not ps[j][2], mid(j)))
+    dress = sorted((j for j in ok if ps[j][3] == "restaurant" and not ps[j][1] and ps[j][0] in DRESS and flags[j][2] != 1 and till(j) >= 81),
+                   key=lambda j: (-bool(flags[j][0] & 8) - bool(flags[j][2] >= 3), mid(j)))
+    more = lambda js, k, per: [cell(ps, x, y, j) + [1 if flags[j][0] & 8 else 0, flags[j][1]] for j in spread(js, ps, k, per)]
+    return {"nd": nd, "gr": [len(room), more(room, 8, 2)], "ni": [len(dress), more(dress, 10, 3)], "lt": [cell(ps, x, y, j) for j in spread(late, ps, 10, 3)], "el": [cell(ps, x, y, j) for j in spread(early, ps, 6, 3)],
             "rd": [cell(ps, x, y, j) for j in spread(clock, ps, 5, 3)], "lo": [cell(ps, x, y, j) for j in spread(local, ps, 12, 1)], "sp": sp}
 
 

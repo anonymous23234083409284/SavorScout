@@ -63,6 +63,13 @@ const CAMPUS_LINKS = FOCUS.pages.map(([p]) => p)
   .slice(0, 8)
   .map((p) => { const c = BY_SLUG.get(p.slice(8)); return [p, `Near ${c.a && c.a.length <= 24 ? c.a : c.n}`]; });
 
+/* Venues and cities: until Dec 29, 2026 the homepage led to none by name. Truist Park, Angel Stadium and Target Field have the most
+   food searches around their names in Semrush (November 2026); the others are picks among the best known. The cities are the biggest. */
+const { LIVE_VENUES } = require("./lib/venue-counts"), { LIVE_CITIES } = require("./lib/city-ranks");
+const VENUE_LINKS = [["fenway-park", "Fenway Park"], ["wrigley-field", "Wrigley Field"], ["truist-park", "Truist Park"], ["angel-stadium", "Angel Stadium"], ["target-field", "Target Field"], ["madison-square-garden", "Madison Square Garden"],
+  ["sofi-stadium", "SoFi Stadium"], ["times-square", "Times Square"], ["navy-pier", "Navy Pier"], ["lax-airport", "LAX"], ["ord-airport", "O'Hare"], ["mall-of-america", "Mall of America"]].filter(([s]) => LIVE_VENUES.some((v) => v.s === s)).map(([s, n]) => [`/near/${s}`, n]);
+const CITY_LINKS = LIVE_CITIES.slice().sort((a, b) => b.p - a.p).slice(0, 12).map((c) => [`/eat/${c.s}`, c.c]);
+
 let html = fs.readFileSync(FILE, "utf8");
 if (!html.includes(MARKER)) {
   console.error("make-home-links: marker missing from build/index.html — was the footer nav removed?");
@@ -71,7 +78,7 @@ if (!html.includes(MARKER)) {
 
 /* Every target must exist in the build. A homepage link to a page that is not
    there would be the worst broken link on the site. */
-const missing = [...POPULAR, ...CAMPUS_LINKS].filter(([href]) => {
+const missing = [...POPULAR, ...CAMPUS_LINKS, ...VENUE_LINKS, ...CITY_LINKS].filter(([href]) => {
   const p = href.replace(/\/$/, "");
   return !fs.existsSync(path.join(__dirname, "..", "build", p + ".html")) &&
          !fs.existsSync(path.join(__dirname, "..", "build", p, "index.html"));
@@ -81,13 +88,11 @@ if (missing.length) {
   process.exit(1);
 }
 
-const row = `<div style="margin:0 0 14px;color:#FDF8F2;font-weight:600">Popular guides</div>
-        <div style="margin:0 0 20px">${POPULAR.map(([href, label]) =>
-          `<a href="${href}" style="color:#FF9E1F;margin:0 10px;text-decoration:none;white-space:nowrap">${label}</a>`).join("\n        ")}</div>
-        <div style="margin:0 0 14px;color:#FDF8F2;font-weight:600">Restaurants near campus</div>
-        <div style="margin:0 0 20px">${CAMPUS_LINKS.map(([href, label]) =>
+const rowOf = (title, links) => `<div style="margin:0 0 14px;color:#FDF8F2;font-weight:600">${title}</div>
+        <div style="margin:0 0 20px">${links.map(([href, label]) =>
           `<a href="${href}" style="color:#FF9E1F;margin:0 10px;text-decoration:none;white-space:nowrap">${label}</a>`).join("\n        ")}</div>`;
+const row = [["Popular guides", POPULAR], ["Restaurants near campus", CAMPUS_LINKS], ["Restaurants near stadiums, sights and airports", VENUE_LINKS], ["Restaurants by city", CITY_LINKS]].map(([t, l]) => rowOf(t, l)).join("\n        ");
 
 html = html.replace(MARKER, '<div id="ss-home-popular">' + row + '</div>');
 fs.writeFileSync(FILE, html);
-console.log(`make-home-links: ${POPULAR.length} popular guides and ${CAMPUS_LINKS.length} campuses linked from the homepage`);
+console.log(`make-home-links: ${POPULAR.length} popular guides ${CAMPUS_LINKS.length} campuses, ${VENUE_LINKS.length} venues and ${CITY_LINKS.length} cities linked from the homepage`);

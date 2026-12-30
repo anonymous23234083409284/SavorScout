@@ -23,14 +23,14 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked, isNoindexed, MERGED, campusList, townKey } = require("./lib/page");
+const { placeCard, CHECKED, BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked, isNoindexed, MERGED, campusList, townKey } = require("./lib/page");
 const STATES = require("./data/states");
 const { CAMPUSES: ALL_CAMPUSES } = require("./lib/campuses");
 const { CAMPUS, kindOf, TWO_YEAR, COMMUTES } = require("./lib/campus-archetypes");
 const { campusX, bareHtml, compose, titleFor, descFor, ldFor } = require("./lib/compose");
 const { fmt, and, vary, plural } = require("./lib/modules");
 const { AROUND } = require("./lib/around");
-const { LIVE_CAMPUSES: CAMPUSES, BY_SLUG, neighboursOf, walkWords } = require("./lib/neighbours");
+const { LIVE_CAMPUSES: CAMPUSES, BY_SLUG, neighboursOf, regionCards, walkWords } = require("./lib/neighbours");
 const { LIVE_VENUES, metric, metricWords, VENUE_LABEL, milesBetween } = require("./lib/venue-counts");
 const { embedHtml } = require("./lib/nearby");
 const { PRIORITY, preferSearched } = require("./lib/search");
@@ -112,11 +112,11 @@ function linksHtml(c, x, spec) {
   const big = !own || own.p < 100000 ? cities.find((t) => t.o.p >= 100000 && t.d > 10 && t.d <= 60) : null;
   const towns = [...new Set([...(own && !isParked(`/eat/${own.s}`) ? [own] : []), ...near, ...(big ? [big.o] : [])])].slice(0, 3);
   const { near: camps, sisters, system } = neighboursOf(c);
-  const card = (href, name, meta) => `<li class="card"><a href="${href}">${esc(name)}</a><span class="meta">${esc(meta)}</span></li>`;
   const cards = [
-    ...towns.map((o) => card(`/eat/${o.s}`, `Where to eat in ${o.c}, ${o.r}`, big && o === big.o ? `The nearest bigger city, ${Math.round(big.d)} miles` : own === o ? "City guide" : `City guide · ${Math.max(1, Math.round(milesBetween(o, c)))} mi away`)),
-    ...vs.map(({ v, d }) => { const m = metric(v); return card(`/near/${v.s}`, v.n, `${VENUE_LABEL[v.k]} · ${miWords(d)} away${m ? ` · ${fmt(m)} open ${metricWords(v.k)}` : ""}`); }),
-    ...camps.map(({ c: o, d }) => { const w = walkWords(o.s); return card(`/campus/${o.s}`, o.n, `${d < 10 ? miWords(d) : `${Math.round(d)} miles`} away${w ? ` · ${w}` : ""}`); }),
+    ...regionCards(c, 5.3),
+    ...towns.map((o) => placeCard(`/eat/${o.s}`, `${o.c}, ${o.r}`, big && o === big.o ? `The nearest bigger city, ${Math.round(big.d)} miles` : own === o ? "City guide" : `City guide · ${Math.max(1, Math.round(milesBetween(o, c)))} mi away`, "Restaurants in")),
+    ...vs.map(({ v, d }) => { const m = metric(v); return placeCard(`/near/${v.s}`, v.n, `${VENUE_LABEL[v.k]} · ${miWords(d)} away${m ? ` · ${fmt(m)} open ${metricWords(v.k)}` : ""}`); }),
+    ...camps.map(({ c: o, d }) => { const w = walkWords(o.s); return placeCard(`/campus/${o.s}`, o.n, `${d < 10 ? miWords(d) : `${Math.round(d)} miles`} away${w ? ` · ${w}` : ""}`); }),
   ];
   const guides = spec.guides.filter((s) => SITUATIONS.has(s) && !isParked(`/what-to-eat/${s}`)).map((s) => `<li><a href="/what-to-eat/${s}">${esc(SITUATIONS.get(s).h1)}</a></li>`);
   return `${NICHE.campusLinksHtml(c)}
@@ -146,7 +146,7 @@ function page(c) {
       <hr>
       <p><a href="${campusList(c.r)}">All campuses in ${esc(STATES[c.r] || c.r)}</a> &middot; <a href="/campus/">All ${fmt(CAMPUSES.length)} campuses</a> &middot;
          <a href="/near/">Near a venue</a> &middot; <a href="/">Savor Scout home</a></p>`;
-  const kicker = `<p class="ss-kicker">Campus &middot; ${esc(c.c)}, ${esc(c.r)}</p>`;
+  const kicker = `<p class="ss-kicker">Campus &middot; ${esc(c.c)}, ${esc(c.r)} &middot; <span class="nw">Checked ${CHECKED[0]}</span></p>`;
   const x = campusX(c, spec, { states: STATES, shared: NAME_COUNT.get(c.n) > 1 });
   if (!x || x.L.length < 3) {
     const title = fitTitle([`Food Near ${c.n}: What We Could Confirm`, `Food Near ${c.n}`]);
@@ -156,9 +156,10 @@ function page(c) {
       ${kicker}${bareHtml({ name: c.n, who: shortOf(c), town: c.c, st: c.r, lat: c.lat, lng: c.lng, cards, foot })}`;
     return { url, kind: "bare", html: render(shell, { title, desc, url, body, ld: ldFor({ title, desc, url, about, trail }), who: WHO }) };
   }
+  x.foodPages = NICHE.pagesFor(c);
+  const p = compose(x, spec, { links: linksHtml(c, x, spec), facts: factsHtml(c, x) });          // first: the title says what the page turned out to answer
   const title = titleFor(x, spec, preferSearched(`/campus/${c.s}`, titleNames(c)));
   const desc = descFor(x, x.who, spec.d);
-  const p = compose(x, spec, { links: linksHtml(c, x, spec), facts: factsHtml(c, x) });
   const body = `      ${crumbHtml(trail)}
       ${kicker}
       <h1>${esc(p.h1)}</h1>
@@ -246,7 +247,7 @@ const EACH = [["urban", "In the thick of a city", "Too many places, so these pag
 const hubTrail = [HOME, HUB];
 const best = (k) => CAMPUSES.filter((c) => KIND.get(c.s) === k && !isNoindexed(`/campus/${c.s}`) && around(c))
   .sort((p, q) => (PRIORITY.findIndex((o) => o.url === `/campus/${q.s}`) >= 0) - (PRIORITY.findIndex((o) => o.url === `/campus/${p.s}`) >= 0) || q.sz - p.sz || around(q).n - around(p).n).slice(0, 6);
-const campusCard = (c) => { const w = walkWords(c.s); return `<li class="card"><a href="/campus/${c.s}">${esc(c.n)}</a><span class="meta">${esc(c.c)}, ${esc(c.r)}${w ? ` · ${w}` : ""}</span></li>`; };
+const campusCard = (c) => { const w = walkWords(c.s); return placeCard(`/campus/${c.s}`, c.n, `${c.c}, ${c.r}${w ? ` · ${w}` : ""}`); };
 /* States whose own list is off the site for now: their campuses are listed on the index instead. */
 const listedHere = stateCodes.filter((st) => isParked(`/campus/${st.toLowerCase()}`)).sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
 const hubTitle = fitTitle([`Restaurants Near Campus: Where to Eat at ${fmt(CAMPUSES.length)} US Colleges`, `Restaurants Near Campus | Savor Scout`]);
@@ -255,7 +256,7 @@ fs.writeFileSync(path.join(outDir, "index.html"), render(shell, {
   desc: `Food near ${fmt(CAMPUSES.length)} US campuses, every place checked as open and timed on foot or by car: late night, between classes, game days and family weekends.`,
   url: HUB.url, who: WHO,
   body: `      ${crumbHtml(hubTrail)}
-      <h1>Where to eat near campus: ${fmt(CAMPUSES.length)} US colleges</h1>
+      <h1>Restaurants near campus: ${fmt(CAMPUSES.length)} US colleges</h1>
       <p class="lede">A commuter with fifty minutes, a library closing at midnight and a family on a tour need three different lists. Pick your campus and you get the one that fits it, with every place checked as open.</p>
 
       <h2>Browse by state</h2>
@@ -278,7 +279,7 @@ ${listedHere.length ? `
 ${listedHere.map((st) => `      <p id="${st.toLowerCase()}" style="scroll-margin-top:96px"><strong>${esc(STATES[st] || st)}:</strong> ${CAMPUS_BY_STATE[st].slice().sort((a, b) => a.n.localeCompare(b.n)).map((c) => `<a href="/campus/${c.s}">${esc(c.n)}</a>`).join(" &middot; ")}</p>`).join("\n")}
 ` : ""}
       <h2>What is included</h2>
-      <p class="note">Campuses are from IPEDS, the US Department of Education's survey of institutions: four-year schools with 1,000 students or more and two-year colleges with 5,000 or more, public and private not-for-profit. How each place to eat is checked: <a href="/about/data">our sources</a>.</p>
+      <p class="note">Campuses are from IPEDS, the US Department of Education's survey of institutions: four-year schools with 1,000 students or more and two-year colleges with 5,000 or more, public and private not-for-profit. How each place to eat is checked: <a href="/about/data">our sources</a>. The same campuses in one table, by how much is open within a 10-minute walk: <a href="/data/campus-ranking">every campus ranked by nearby food</a>.</p>
       <hr>
       <p><a href="/near/">Near a venue</a> &middot; <a href="/eat/">Cities</a> &middot; <a href="/what-to-eat/">What to eat when&hellip;</a> &middot; <a href="/">Savor Scout home</a></p>`,
   ld: JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Where to eat near campus", url: HUB.url,

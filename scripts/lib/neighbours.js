@@ -5,7 +5,7 @@
  * would otherwise be in nobody's six (REMOTE and ALSO below), and the others
  * in its system. City pages take their campuses from here too.
  */
-const { isParked } = require("./page");
+const { isParked, placeCard } = require("./page");
 const { CAMPUSES } = require("./campuses");
 const { AROUND } = require("./around");
 
@@ -77,4 +77,9 @@ function walkWords(slug) {
 }
 const campusesNear = (place, k = 8, maxMiles = 20) => nearest(place, k, maxMiles, null);
 
-module.exports = { LIVE_CAMPUSES, BY_SLUG, miles, systemOf, neighboursOf, campusesNear, walkWords };
+/* A region with a page of its own (make-region-pages.js), for the pages in it or beside it: the nearest of its towns, and how far that is. */
+const REGIONS = require("../data/regions.json").filter((g) => !isParked(`/eat/${g.s}`));
+const regionCards = (o, r) => REGIONS.filter((g) => g.r === o.r).map((g) => { const [d, a] = g.areas.map((t) => [miles(o, t), t]).sort((p, q) => p[0] - q[0])[0]; return { g, a, d }; }).filter((t) => t.d <= r)
+  .map(({ g, a, d }) => placeCard(`/eat/${g.s}`, `${g.n}, ${g.r}`, `${g.areas.length} towns, one by one · ${a.n} is ${d < 1.5 ? "a mile" : `${Math.round(d)} miles`} away`, "Restaurants in"));
+
+module.exports = { LIVE_CAMPUSES, BY_SLUG, regionCards, miles, systemOf, neighboursOf, campusesNear, walkWords };

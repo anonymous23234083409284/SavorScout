@@ -8,6 +8,7 @@ const path = require("path");
 const { esc, ORIGIN, breadcrumb, fitTitle, isParked } = require("./page");
 const R = require("./around");
 const M = require("./modules");
+const ASK = require("./longtail");
 
 /* The food and diet guides a cuisine tag may link to. */
 const GUIDES = new Set([
@@ -130,37 +131,41 @@ function bareHtml({ name, who, town, st, lat, lng, cards, foot }) {
 
 /* ---- the page ------------------------------------------------------------------ */
 /* `links` is the closing section ("Nearby"), written by the generator, which
-   knows the other pages. */
-function compose(x, spec, { format, links = "", facts = "" } = {}) {
+   knows the other pages. `one`: a page for a single food, which has its own headings;
+   every other page also gets what people search for and its own places can answer
+   (lib/longtail.js), under headings that say so. */
+function compose(x, spec, { format, links = "", facts = "", one = false } = {}) {
   const pick = M.pickHtml(x, spec.pick);
-  const parts = [];
-  if (spec.strip) parts.push(M.strip(x, typeof spec.strip === "function" ? spec.strip(x) : spec.strip));
-  for (const [m, o] of M.plan(x, spec, format)) {
-    const opt = typeof o === "function" ? o(x) : o;
+  const parts = [], strip = typeof spec.strip === "function" ? spec.strip(x) : spec.strip;
+  let body = M.plan(x, spec, format).map(([m, o]) => [m, (typeof o === "function" ? o(x) : o) || {}]);
+  if (!one) body = ASK.arrange(x, spec, body, strip);
+  for (const [m, opt] of [...(strip ? [["strip", strip]] : []), ...body]) {
     /* A short list writes its own opening line from what it found; everywhere else the line is settled here. */
-    parts.push(M.MODS[m](x, m !== "short" && opt && typeof opt.intro === "function" ? { ...opt, intro: opt.intro(x) } : opt));
+    const html = M.MODS[m](x, m !== "short" && typeof opt.intro === "function" ? { ...opt, intro: opt.intro(x) } : opt);
+    parts.push(one ? html : ASK.dress(x, m, opt, html));
   }
-  const faq = M.faqHtml(x, { h: spec.faqH, qs: spec.faq });
+  const faq = one ? M.faqHtml(x, { h: spec.faqH, qs: spec.faq }) : M.faqHtml(x, { h: spec.faqH, qs: ASK.questions(x, spec.faq), most: 8 });
   /* The questions come up right after the strip on the pages whose format is
      questions first, otherwise after the lists. */
   if (format === "questions") parts.splice(1, 0, faq.html); else parts.push(faq.html);
   parts.push(M.evidence(x), facts, links);
-  const list = R.listLd((x.shown || M.shownOf(x)).slice(0, 30), `Places to eat near ${x.name}`);
-  return { h1: spec.h1(x), lede: spec.lede(x), pick, sections: parts.filter(Boolean).join("\n"), faq: faq.ld, list };
+  const list = R.listLd((x.shown || M.shownOf(x)).slice(0, 30), `${x.city ? "Restaurants in" : "Restaurants near"} ${x.city ? x.place : x.name}`);
+  return { h1: one ? spec.h1(x) : ASK.heading(x, spec.h1(x)), lede: spec.lede(x), pick, sections: parts.filter(Boolean).join("\n"), faq: faq.ld, list };
 }
 
-/* "Restaurants Near Kia Center: Before Doors and After 10:30 PM", the fullest that fits. */
+/* "Restaurants & Bars Near Kia Center, Orlando: Open Late", the fullest that fits; after compose(), which settles what the page answers. */
 function titleFor(x, spec, names) {
   if (spec.title) return fitTitle([`${spec.title(x)}: ${spec.hook[0]}`, `${spec.title(x)}: ${spec.hook[1] || spec.hook[0]}`, spec.title(x)]);
   const v = x.v, lead = (w) => `Restaurants Near ${w}`;
   if (v && v.k === "exit") return fitTitle([`${v.n} Food in ${v.c}, ${v.r}: ${spec.hook[0]}`, `${v.n} Food (${v.c}, ${v.r}): ${spec.hook[1]}`, `${v.n} Food: ${spec.hook[0]}`]);
   if (v && v.k === "ev") return fitTitle([...spec.hook.slice(1), "On Foot"].map((h) => `Food Near the ${v.c}, ${v.r} Tesla Supercharger: ${h}`).concat(`Food Near the ${v.c}, ${v.r} Tesla Supercharger`));
-  const tries = names.flatMap((w) => spec.hook.map((h) => `${lead(w)}: ${h}`));
-  return fitTitle([...tries, ...names.map((w) => `${lead(w)} | Savor Scout`), ...names.map(lead)]);
+  return ASK.titleOf(x, names);
 }
 
 /* The description: how much is close, then what this page does with it, in 160 characters. */
 function descFor(x, who, d) {
+  const own = ASK.descOf(x, who);
+  if (own) return own;
   const { near } = require("./archetypes");
   const { a, b, s, l, w } = near(x), f = (n) => n.toLocaleString("en-US");
   const brief = a ? `${f(a)} open ${a === 1 ? "place" : "places"} within a ${s}-minute ${w} of ${who}${b > a ? `, ${f(b)} within ${l}` : ""}.` : b ? `${f(b)} open ${b === 1 ? "place" : "places"} within a ${l}-minute ${w} of ${who}.` : "";

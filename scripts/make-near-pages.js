@@ -21,7 +21,7 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, isParked, isNoindexed, fitTitle, townKey } = require("./lib/page");
+const { placeCard, CHECKED, BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, isParked, isNoindexed, fitTitle, townKey } = require("./lib/page");
 const STATES = require("./data/states");
 const { KINDS, ORDER, FAMILIES, FOR, BROADER } = require("./lib/kinds");
 const { NEAR, archetypeOf, Cnt } = require("./lib/archetypes");
@@ -30,6 +30,7 @@ const { AROUND } = require("./lib/around");
 const { fmt, and, plural, vary } = require("./lib/modules");
 const { milesBetween, metric, metricWords, LIVE_VENUES: VENUES } = require("./lib/venue-counts");
 const { CAMPUSES } = require("./lib/campuses");
+const { regionCards } = require("./lib/neighbours");
 const SITUATIONS = new Map([...require("./data/situations"), ...require("./data/situations-more")].map((s) => [s.s, s]));
 
 const WHO = "make-near-pages";
@@ -96,6 +97,8 @@ const miWords = (d) => `${d < 0.1 ? "under 0.1" : d} ${d === 1 ? "mile" : "miles
 const lowKind = (k) => KINDS[k].crumb.toLowerCase().replace(/^nfl/, "NFL").replace(/^ev /, "EV ");
 const shownName = (v) => (v.k === "wed" ? `${v.c}, ${v.r}` : v.k === "ev" ? `Supercharger, ${v.c}, ${v.r}` : v.n);
 
+const venueCard = (o, meta) => placeCard(`/near/${o.s}`, shownName(o), meta, o.k === "wed" ? "Restaurants in" : undefined);
+
 const CITY_PAGE = new Map(CITIES.map((x) => [townKey(x.c, x.r), x]));
 function cityFor(v) {
   const own = CITY_PAGE.get(townKey(v.c, v.r));
@@ -142,10 +145,11 @@ function linksHtml(v, x, city) {
   const same = others.filter((c) => c.o.k === v.k && !close.some((y) => y.o.s === c.o.s)).sort((a, b) => a.d - b.d).slice(0, 3);
   const camps = CAMPUSES.filter((c) => !isParked(`/campus/${c.s}`)).map((c) => ({ c, d: round1(miles(v, c)) })).filter((c) => c.d <= (air ? 6 : 3)).sort((a, b) => a.d - b.d).slice(0, 4);
   const cards = [
-    ...(city ? [`<li class="card"><a href="/eat/${city.s}">Where to eat in ${esc(city.c)}, ${esc(city.r)}</a><span class="meta">${guideMeta(city)}</span></li>`] : []),
-    ...close.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">${esc(shownName(o))}</a><span class="meta">${esc(KINDS[o.k].label)} · ${miWords(d)} away</span></li>`),
-    ...same.filter((c) => c.d <= 40).map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">${esc(shownName(o))}</a><span class="meta">${esc(KINDS[o.k].label)} · ${esc(o.c)}, ${esc(o.r)} · ${d < 0.1 ? "next door" : `${d < 1 ? d : Math.round(d)} ${Math.round(d) === 1 && d >= 1 ? "mile" : "miles"} away`}</span></li>`),
-    ...camps.map(({ c, d }) => `<li class="card"><a href="/campus/${c.s}">${esc(c.a && c.a.length <= 24 ? c.a : c.n)}</a><span class="meta">Campus · ${miWords(d)} away</span></li>`),
+    ...(city ? [placeCard(`/eat/${city.s}`, `${city.c}, ${city.r}`, guideMeta(city), "Restaurants in")] : []),
+    ...regionCards(v, 5.3),
+    ...close.map(({ o, d }) => venueCard(o, `${KINDS[o.k].label} · ${miWords(d)} away`)),
+    ...same.filter((c) => c.d <= 40).map(({ o, d }) => venueCard(o, `${KINDS[o.k].label} · ${o.c}, ${o.r} · ${d < 0.1 ? "next door" : `${d < 1 ? d : Math.round(d)} ${Math.round(d) === 1 && d >= 1 ? "mile" : "miles"} away`}`)),
+    ...camps.map(({ c, d }) => placeCard(`/campus/${c.s}`, c.a && c.a.length <= 24 ? c.a : c.n, `Campus · ${miWords(d)} away`)),
   ];
   /* The next resort or raceway can be two states away: a link, but not one to call nearby. */
   const farther = same.filter((c) => c.d > 40 && c.d <= 300).map(({ o, d }) => `<a href="/near/${o.s}">${esc(shownName(o))}</a> (${esc(o.c)}, ${esc(o.r)}, ${fmt(Math.round(d))} miles)`);
@@ -203,13 +207,14 @@ function page(v) {
   const x = venueX(v, spec, { states: STATES });
   if (!x || x.L.length < 3) return bare(v, { url, trail, about, foot, city });
   const names = v.k === "airport" ? [...new Set([x.short.replace(/ \(/, " Airport ("), x.short, v.code].filter(Boolean))].map((n) => (n === v.code ? `${n} Airport` : n))
+    : v.k === "mall" && !/\bmall\b/i.test(v.n) && (v.aka || []).some((a) => /\bMall$/.test(a)) ? [...new Set([v.aka.find((a) => /\bMall$/.test(a)), v.n])]
     : v.k === "themepark" ? [...new Set([...(v.short || []), v.n])] : v.k === "hotel" ? [v.n, cutThe(x.name)] : [...new Set([v.n, ...(v.short || []), ...(v.n.length > 44 ? v.aka || [] : [])])];
+  const format = FORMAT.get(v.s);
+  const p = compose(x, spec, { format, links: linksHtml(v, x, city) });          // first: the title says what the page turned out to answer
   const title = titleFor(x, spec, names);
   const desc = descFor(x, v.k === "wed" ? `the middle of ${v.c}, ${v.r}` : x.who, typeof spec.d === "function" ? spec.d(x) : spec.d);
-  const format = FORMAT.get(v.s);
-  const p = compose(x, spec, { format, links: linksHtml(v, x, city) });
   const body = `      ${crumbHtml(trail)}
-      <p class="ss-kicker">${esc(K.label)}${v.k === "wed" || v.k === "exit" || v.k === "ev" ? "" : ` &middot; ${esc(v.c)}, ${esc(v.r)}`}</p>
+      <p class="ss-kicker">${esc(K.label)}${v.k === "wed" || v.k === "exit" || v.k === "ev" ? "" : ` &middot; ${esc(v.c)}, ${esc(v.r)}`} &middot; <span class="nw">Checked ${CHECKED[0]}</span></p>
       <h1>${esc(p.h1)}</h1>
       <p class="lede">${esc(p.lede)}${former ? ` You may know it as ${esc(former)}.` : ""}</p>${p.pick}
 ${p.sections}${foot}`;
@@ -223,8 +228,8 @@ function bare(v, { url, trail, about, foot, city }) {
   const title = fitTitle([`Food Near ${v.n}: What We Could Confirm`, `Food Near ${v.n}`]);
   const near = VENUES.filter((o) => o.s !== v.s && !isNoindexed(`/near/${o.s}`)).map((o) => ({ o, d: Math.round(miles(v, o)) })).sort((a, b) => a.d - b.d).slice(0, 6);
   const desc = `We could not confirm enough open places to eat near ${v.n} in ${v.c}, ${v.r} to list. Here is where to look instead.`;
-  const cards = [...(city ? [`<li class="card"><a href="/eat/${city.s}">Where to eat in ${esc(city.c)}, ${esc(city.r)}</a><span class="meta">${guideMeta(city)}</span></li>`] : []),
-    ...near.map(({ o, d }) => `<li class="card"><a href="/near/${o.s}">${esc(shownName(o))}</a><span class="meta">${esc(KINDS[o.k].label)} · ${d} ${plural(d, "mile")} away</span></li>`)];
+  const cards = [...(city ? [placeCard(`/eat/${city.s}`, `${city.c}, ${city.r}`, guideMeta(city), "Restaurants in")] : []),
+    ...near.map(({ o, d }) => venueCard(o, `${KINDS[o.k].label} · ${d} ${plural(d, "mile")} away`))];
   const body = `      ${crumbHtml(trail)}${bareHtml({ name: v.n, who: v.n, town: v.c, st: v.r, lat: v.lat, lng: v.lng, cards, foot })}`;
   return { url, title, kind: "bare", html: render(shell, { title, desc, url, body, ld: ldFor({ title, desc, url, about, trail }), who: WHO }) };
 }
@@ -281,7 +286,7 @@ for (const k of SHOWN) {
   const states = [...new Set(vs.map((v) => v.r))];
   const body = `      ${crumbHtml(trail)}
       <h1>${esc(K.t)}</h1>
-      <p class="lede">${esc(K.i)} ${vs.length} ${esc(kindsHere)}, timed over real streets, with every place checked as open in December 2026.</p>
+      <p class="lede">${esc(K.i)} ${vs.length} ${esc(kindsHere)}, timed over real streets, with every place checked as open in ${CHECKED[1]}.</p>
 ${factsHtml(k, vs)}
 ${states.map((st) => `
       <h2>${esc(STATES[st] || st)}</h2>

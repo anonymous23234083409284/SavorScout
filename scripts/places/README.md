@@ -54,7 +54,30 @@ Run from `scripts/places/`. About two hours, most of it downloads. Set the relea
 7. **Build the data files.** `bash build.sh DATA ROADS`. It must end in `BUILT`. In order it runs
    `../fetch-nearby-places.py` (names, kinds, doubles, which places belong to which page), `travel-times.py` (minutes on foot
    and by car), `city-stats.py`, `dish-stats.py`, `block-maps.py` and `gate.js` (thin pages get a noindex tag).
-8. **Build the site** (`npm run build`), look at a few pages, run `node make-lastmod.js`, commit, and only then deploy.
+8. **Build the site** (`npm run build`) and look at a few pages. Then `node make-answer-links.js`, which reads from the build which page
+   answers what and settles the links between those answers (`data/answer-links.json`), and build once more. Then
+   `node make-lastmod.js`, commit, and only then deploy.
+
+## What people search for
+
+Few people type "restaurants near Fenway Park" and stop. `data/searches.json` holds what they add (bars, a food, breakfast, "open now",
+the town), in per cent of the searches that name a place, for each kind of page. It was read in December 2026 from what Google and
+Bing suggest after 4,442 questions about 266 of our places. It is an estimate of shares, not a count of searches. `fits` in the same
+file is the usual share of a page's places that fit each need.
+
+`lib/longtail.js` uses it to decide what a page answers: a section only where the page's own places fill it, the most asked for and
+the least usual first, three at most besides the foods. It also writes the plain headings, the titles and the descriptions.
+`lib/now.js` and `public/open-now.js` are the "open now" table and list, and `lib/answers.js` the links between answers.
+`data/needs.json` says which kinds of place make up each food and need. Step 7 counts them:
+
+- `data/around.json`: `nd` is, for each food and need, how many places within the page's reach fit, how many of those are not chains
+  and how many are open late; `x` holds rows for places past the page's list that a section needs.
+- `data/city-stats.json`: `nd` is the same over the whole city, with a few places of each; `gr` places that book tables or seat a
+  hundred; `ni` sit-down places for a nice dinner.
+
+When this changes, check three things over the whole site, before and after: how many searches a page answers in its title or under a
+heading, how alike two pages of a kind are with names and numbers taken out (it must not go up), and how many sentences stand on most
+pages of a kind (cut or vary those).
 
 ## Smaller jobs
 
@@ -171,6 +194,10 @@ Run from `scripts/places/`. About two hours, most of it downloads. Set the relea
 - **A listing can be taken over.** A diner in Steamboat Springs was called "Mua bán xe toàn quốc", somebody's car trade; a food
   factory, a shoe store and an insurance agent were filed as cafes. Sort the names against the website each listing gives, and put
   what is not a place to eat into `NOT_PLACES`.
+- **A bar is not a family restaurant.** Every chain filed under bar and grill counted as good for children, so Hooters and Twin Peaks
+  were on those lists. `FAMILY` and `ADULT` in `../lib/around.js` say which chains count; an independent bar and grill never does.
+- **"Just outside" can be 77 miles.** A heading that says how far something is has to look at the distance first (`nextTowns()` in
+  `../lib/city.js`).
 - **Not every station is a train stop.** OpenStreetMap has Hogsmeade in Orlando, Main Street in Anaheim and every airport's
   terminal train. `public()` in `city-stats.py` leaves out rides, airport trains and closed stations.
 

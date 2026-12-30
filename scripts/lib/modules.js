@@ -7,7 +7,7 @@
  * claims what the listings do not say (whether a place takes luggage, has
  * outlets, or is quiet is not in any of them).
  */
-const { esc } = require("./page");
+const { CHECKED, esc } = require("./page");
 const { mapHtml, side } = require("./map");
 const R = require("./around");
 const { clock, hoursLine, usual, nights, mornings, lateFri, away, proof, mapsLink } = R;
@@ -29,7 +29,7 @@ const W = {
   /* Where there is no ice cream: a cookie, a doughnut or a slice of cake, which the map files under bakeries. */
   treat: (p) => p.sweet && (p.c !== "Bakery" || /\b(cookies?|cupcakes?|cakes?|cakery|sweets?|candy|crumbl|chocolates?|desserts?|treats?|pies?)\b/i.test(p.n)),
   morning: (p) => p.morning, dt: (p) => p.dt, kids: (p) => p.kids && !p.sweet, share: (p) => p.sit && (p.share || p.books),
-  bar: (p) => /^(Bar & grill|Gastropub)$/.test(p.c) || /\b(tavern|pub|taproom|brew(ery|ing|house|pub)|alehouse|sports bar)\b/i.test(p.n),
+  bar: (p) => /^(Bar & grill|Gastropub)$/.test(p.c) || (/\b(tavern|pub|taproom|brew(ery|ing|house|pub)|alehouse|sports bar)\b/i.test(p.n) && !p.coffee && !p.sweet && !/^(Donuts|Bakery|Bagels|Tea|Bubble tea|Smoothies|Juice)$/.test(p.c)),   // not The Donut Pub
   /* Brunch is eggs at a table: a breakfast restaurant or a diner, not a drive-thru coffee. */
   brunch: (p) => /^(Breakfast & brunch|Diner|Pancakes|Waffles)$/.test(p.c) || /\bbrunch\b/i.test(p.n),
   counterOrCoffee: (p) => p.quick || p.coffee || p.c === "Bakery", carry: (p) => /^(Sandwiches|Deli|Bagels|Bakery|Wraps)$/.test(p.c),
@@ -37,11 +37,13 @@ const W = {
   cheap: (p) => p.price === 1 || (p.quick && !(p.price > 1)), local: (p) => p.sit && !p.chain, big: (p) => p.seats >= 100 || (p.sit && p.books),
 };
 /* When it has to be open, as a test on the hours a place posts. Quarter hours: 28 is 7 AM, 92 is 11 PM, 96 midnight. */
+/* Each test made for an hour says which it is, so that lib/longtail.js can tell a late list from an early one. */
 const T = {
-  by: (q) => (p) => mornings(p, q) >= 4, late: (q) => (p) => lateFri(p, q), most: (q) => (p) => nights(p, q) >= 5,
+  by: (q) => Object.assign((p) => mornings(p, q) >= 4, { k: "by", q }), late: (q) => Object.assign((p) => lateFri(p, q), { k: "late", q }), most: (q) => Object.assign((p) => nights(p, q) >= 5, { k: "most", q }),
   h24: (p) => p.h24, sun: (p) => !!(p.h && p.h[6] && p.h[6].length), lunch: (p) => !!(p.h && [0, 1, 2, 3, 4].filter((d) => p.from[d] !== null && p.from[d] <= 48 && !(p.till[d] !== null && p.till[d] < 53)).length >= 4),
   known: (p) => !!p.h,
 };
+for (const k of ["h24", "sun", "lunch", "known"]) T[k].k = k;
 /* The meal a question or a heading is about, as the time (12:30 or 6:30 PM) a place that posts hours has to be serving at on
    most of the days it lists: no lunch pick that opens at four, no dinner pick that shuts at two. */
 const LUNCH = /\blunch|midday|at noon|recess|bags dropped|meltdown|photos done|entry slot|next session|two hours in|1:15|done with lines|field trip/i;
@@ -215,8 +217,9 @@ function strip(x, { h, intro, items }) {
 }
 
 /* ---- the main list, in one of six orders ----------------------------------- */
-const LIST_MAX = 48;
-const shownOf = (x, n = LIST_MAX) => x.L.slice(0, n);
+/* A city's list is only of its center; its other sections are over the whole of it. */
+const LIST_MAX = 36, CITY_MAX = 28, ONE_FOOD = 48;     // a page for one food is that list
+const shownOf = (x, n = x.city ? CITY_MAX : x.f ? ONE_FOOD : LIST_MAX) => x.L.slice(0, n);
 const block = (x, groups) => groups.filter((g) => g[1].length).map(([t, ps, note]) => `
       <h3>${esc(t)}${note ? ` <span class="band">${esc(note)}</span>` : ""}</h3>${listHtml(x, ps)}`).join("");
 
@@ -598,7 +601,7 @@ function evidence(x, { h } = {}) {
   const checked = !A.n ? `Nothing ${where} passed. What is listed is farther out, and passed the same check.` : `${one ? `The one place ${where}` : `Of the ${fmt(A.n)} places ${where},`} ${!bits.length ? (one ? "is a listing its owner maintains." : "all are listings their owners maintain.") : one ? `${and(bits.map((b) => b.replace(/^1 /, "")))}.` : `${and(bits)} (some more than one).`}`;
   return `
       <h2>${esc(h)}</h2>
-      <p>Map listings outlive restaurants, so nothing gets on this page on a map's word alone unless its owner keeps the record. ${checked} ${A.hrs ? `${one ? "It posts its" : `${fmt(A.hrs)} ${plural(A.hrs, "posts its", "post their")}`} hours, read in December 2026${x.season === "quiet" ? ", which also makes them off-season hours" : x.season === "busy" ? ", the busy season here" : x.term ? ", between terms at most schools, so a place that keeps the school calendar may differ once classes are on" : ""}.` : ""}
+      <p>Map listings outlive restaurants, so nothing gets on this page on a map's word alone unless its owner keeps the record. ${checked} ${A.hrs ? `${one ? "It posts its" : `${fmt(A.hrs)} ${plural(A.hrs, "posts its", "post their")}`} hours, read in ${CHECKED[1]}${x.season === "quiet" ? ", which also makes them off-season hours" : x.season === "busy" ? ", the busy season here" : x.term ? ", between terms at most schools, so a place that keeps the school calendar may differ once classes are on" : ""}.` : ""}
         Hours change and kitchens stop before doors close, so call before a long trip. <a href="/about/data">How each listing is checked</a>.</p>`;
 }
 
@@ -606,6 +609,8 @@ function evidence(x, { h } = {}) {
 /* Each returns a sentence or two from this page's data, or null. */
 const nm = (x, p, when) => `${p.n} (${[p.c ? low(p.c) : "", away(p, x.car), when === "late" ? tillWords(p) : when === "early" ? fromWords(p) : ""].filter(Boolean).join(", ")})`;
 const few = (x, ps, n, when) => and(once(ps).slice(0, n).map((p) => nm(x, p, when)));
+/* A page keeps the nearest sixty to ninety places; where there are more, what fits among them is "at least" so many. */
+const atLeast = (x, n) => (x.A.n > x.L.length ? `at least ${num(n)}` : num(n));
 /* "Yes" only where the question was a yes-or-no one. */
 const yesTo = (q) => (/^(Can|Is|Are|Do|Does|Will)\b/.test(q || "") ? "Yes. " : "");
 /* The places for an answer. A question about lunch or dinner leaves out a place whose posted hours miss that meal, and `at` says so. */
@@ -617,7 +622,7 @@ const ANS = {
   walk: (x, q = "") => {
     const or = /or is it a drive/.test(q), yes = or ? "You can walk: " : yesTo(q) ? "Yes: " : "";
     /* Food past the gate takes a ticket, so it is counted apart from what someone can walk out to. */
-    const inn = x.L.filter((p) => p.inside && p.w !== null), [a, b, c] = x.A.w.map((n, i) => n - inn.filter((p) => p.w <= 5 * (i + 1)).length), near = find(x, { w: W.any, near: true, n: 3 });
+    const inn = x.L.filter((p) => p.inside && p.w !== null), [a, b, c] = x.A.w.map((n, i) => Math.max(0, n - inn.filter((p) => p.w <= 5 * (i + 1)).length)), near = find(x, { w: W.any, near: true, n: 3 });
     const more = inn.length ? ` ${cap(num(inn.length))} more ${plural(inn.length, "is", "are")} ${inn[0].inside}.` : "";
     if (!c && !b) { const p1 = near[0]; return `${/^How many/i.test(q) ? "None that we could confirm" : `${or ? "It is a drive. " : yes ? "Not really. " : ""}No open place we could confirm is`} within a 15-minute walk of ${x.noun}.${more}${p1 ? ` The nearest is ${nm(x, p1)}.` : ""}`; }
     const off = /off campus/.test(q), foot = once(x.L.filter((p) => p.w !== null && p.w <= 20 && !p.shy && !p.sweet && (!off || p.w > 0)).sort((m, n) => m.w - n.w)).slice(0, 3);
@@ -632,18 +637,23 @@ const ANS = {
     const ps = find(x, { t: T.late(92), near: true });
     if (!ps.length && !x.L.some((p) => p.h)) return `We can't say: no place on this page posts its hours. Call a nearby bar and grill before you count on it.`;
     if (!ps.length) return `None of the places here with posted hours stays open to 11 PM. ${x.A.hrs ? `Hours are posted for ${fmt(x.A.hrs)} of ${fmt(x.A.n)}` : "Few places out here post theirs"}, so a call to a nearby bar and grill is worth making.`;
-    return `${cap(num(ps.length))} on this page ${plural(ps.length, "posts", "post")} hours to 11 PM or later on a Friday or Saturday. Closest: ${few(x, ps, 3, "late")}. Kitchens can stop earlier than the door.`;
+    const n = atLeast(x, ps.length);
+    return vary(x, "al", [`${cap(n)} ${plural(ps.length, "place")} nearby ${plural(ps.length, "posts", "post")} hours to 11 PM or later on a Friday or Saturday. Closest: ${few(x, ps, 3, "late")}. Kitchens can stop earlier than the door.`,
+      `Closest, by the hours they post for Friday and Saturday: ${few(x, ps, 3, "late")}. ${ps.length > 3 ? `In all, ${n} nearby run to 11 PM or later. ` : ""}Ask when the kitchen stops.`,
+      `By posted hours ${n} nearby ${plural(ps.length, "runs", "run")} to 11 PM or later on a weekend night, starting with ${few(x, ps, 3, "late")}. The kitchen may close first.`]);
   },
   h24: (x, q) => { const ps = find(x, { t: T.h24, near: true }); if (ps.length) return `${yesTo(q)}${few(x, ps, 3)} ${plural(ps.length, "posts", "post")} 24-hour service${ps.length === 1 ? "" : ", nearest first"}.`; const l = find(x, { t: T.late(96), n: 2 }); return `No place we could confirm within ${x.base} posts 24-hour service.${l.length ? ` Open latest: ${few(x, l, 2, "late")}.` : ""}`; },
-  early: (x) => { const ps = find(x, { t: T.by(28) }); return ps.length ? `${cap(num(ps.length))} on this page ${plural(ps.length, "opens", "open")} by 7 AM on most days: ${few(x, ps, 3, "early")}${ps.length > 3 ? ", among them" : ""}.` : null; },
-  breakfast: (x, q = "") => { const eggs = /brunch/i.test(q) ? find(x, { w: W.brunch, t: T.by(44) }) : [], ps = [...eggs, ...find(x, { w: W.morning, t: T.by(34) }).filter((p) => !eggs.includes(p))]; if (ps.length < 1) { const q = find(x, { w: W.morning, near: true, n: 2 }); return q.length ? `The nearest breakfast ${plural(q.length, "kind of place is", "kinds of place are")} ${few(x, q, 2)}; ${plural(q.length, "its", "their")} hours are not posted, so call first.` : null; } return `${few(x, ps, 3, "early")}${ps.length > 3 ? `, and ${num(ps.length - 3)} more on this page` : ""}.`; },
-  group: (x, q) => { const { ps } = askFor(x, q, { w: W.big, local: true }); return ps.length ? `Call ahead at a place that books tables or has the room: ${and(ps.slice(0, 3).map((p) => `${p.n} (${[away(p, x.car), p.books ? "takes reservations" : "", p.seats >= 100 ? `${p.seats} seats` : ""].filter(Boolean).join(", ")})`))}.` : null; },
+  early: (x) => { const ps = find(x, { t: T.by(28) }); return ps.length ? `${cap(atLeast(x, ps.length))} ${plural(ps.length, "place")} nearby ${plural(ps.length, "opens", "open")} by 7 AM on most days: ${few(x, ps, 3, "early")}${ps.length > 3 ? ", among them" : ""}.` : null; },
+  breakfast: (x, q = "") => { const eggs = /brunch/i.test(q) ? find(x, { w: W.brunch, t: T.by(44) }) : [], ps = [...eggs, ...find(x, { w: W.morning, t: T.by(34) }).filter((p) => !eggs.includes(p))]; if (ps.length < 1) { const q = find(x, { w: W.morning, near: true, n: 2 }); return q.length ? `The nearest breakfast ${plural(q.length, "kind of place is", "kinds of place are")} ${few(x, q, 2)}; ${plural(q.length, "its", "their")} hours are not posted, so call first.` : null; } return `${few(x, ps, 3, "early")}${ps.length > 3 ? `, and ${x.A.n > x.L.length ? "at least " : ""}${num(ps.length - 3)} more nearby` : ""}.`; },
+  /* The same for a team of children: nowhere that is a bar first, and nowhere dressed up. */
+  team: (x, q) => ANS.group(x, q, (p) => W.big(p) && !p.pours && !p.nice && !(p.price >= 3)),
+  group: (x, q, w = W.big) => { const { ps } = askFor(x, q, { w, local: true }); return ps.length ? `Call ahead at a place that books tables or has the room: ${and(ps.slice(0, 3).map((p) => `${p.n} (${[away(p, x.car), p.books ? "takes reservations" : "", p.seats >= 100 ? `${p.seats} seats` : ""].filter(Boolean).join(", ")})`))}.` : null; },
   sit: (x, q) => { const { ps, at } = askFor(x, q, { w: W.sit, near: true }); return ps.length ? `The closest sit-down ${plural(Math.min(ps.length, 3), "place", "places")}${at} ${plural(Math.min(ps.length, 3), "is", "are")} ${few(x, ps, 3)}.` : null; },
   quick: (x, q) => { const { ps } = askFor(x, q, { w: W.quick, near: true }); return ps.length ? `Counter service is your friend: ${few(x, ps, 3)}.` : null; },
   dt: (x, q) => { const ps = find(x, { w: W.dt, near: true }); return ps.length ? `${yesTo(q)}The nearest confirmed drive-thrus are ${few(x, ps, 3)}.` : null; },
   coffeeEarly: (x) => { const ps = find(x, { w: W.coffee, t: T.by(30) }); return ps.length >= 2 ? `${few(x, ps, 3, "early")}, by the hours they post.` : ANS.coffee(x); },
   coffee: (x) => { const ps = find(x, { w: W.coffee, near: true }); return ps.length ? `${few(x, ps, 3, "early")}.` : null; },
-  kids: (x, q) => { const { ps, at } = askFor(x, q, { w: W.kids, near: true }); return ps.length ? `The nearest pizza, burger and pancake kinds of place${at}: ${few(x, ps, 3)}.` : null; },
+  kids: (x, q) => { const { ps, at } = askFor(x, q, { w: W.kids, near: true }); return ps.length ? `${vary(x, "ak", [`The nearest pizza, burger and pancake kinds of place${at}:`, `Food most children eat${at}, nearest first:`, `The closest with food most children eat${at}:`])} ${few(x, ps, 3)}.` : null; },
   sunday: (x, q = "") => {
     const k = x.L.filter((p) => p.h && p.h[6] !== null), shut = k.filter((p) => !p.h[6].length && !p.shy);
     if (k.length < 8) return null;
@@ -653,7 +663,7 @@ const ANS = {
   sunMorning: (x) => {
     const on = (p) => p.h && p.h[6] && p.h[6].length && p.from[6] <= 42;
     const ps = find(x, { w: (p) => on(p) }).sort((a, b) => a.min - b.min);
-    return ps.length >= 2 ? `${cap(num(ps.length))} on this page post Sunday hours from 10:30 AM or earlier. Closest: ${and(once(ps).slice(0, 3).map((p) => `${p.n} (${[p.c ? low(p.c) : "", away(p, x.car), p.h24 ? "24 hours" : `opens ${clock(p.from[6])}`].filter(Boolean).join(", ")})`))}.` : null;
+    return ps.length >= 2 ? `${cap(atLeast(x, ps.length))} places nearby post Sunday hours from 10:30 AM or earlier. Closest: ${and(once(ps).slice(0, 3).map((p) => `${p.n} (${[p.c ? low(p.c) : "", away(p, x.car), p.h24 ? "24 hours" : `opens ${clock(p.from[6])}`].filter(Boolean).join(", ")})`))}.` : null;
   },
   local: (x) => { const ps = find(x, { w: W.local, near: true }); return ps.length ? `${indep(x)} The closest sit-down ${x.A.ind ? "" : "independent "}${plural(Math.min(ps.length, 3), "one is", "ones are")} ${few(x, ps, 3)}.`.trim() : null; },
   chains: (x) => { const m = new Map(); x.L.filter((p) => p.chain).forEach((p) => { if (!m.has(p.n)) m.set(p.n, p); }); const ps = [...m.values()].slice(0, 6); return ps.length >= 3 ? `The nearest chains are ${and(ps.map((p) => `${p.n} (${away(p, x.car)})`))}.` : null; },
@@ -662,13 +672,13 @@ const ANS = {
   bar: (x) => { const ps = find(x, { w: W.bar, near: true }); return ps.length ? `${few(x, ps, 3, "late")}.` : null; },
   nice: (x) => { const ps = find(x, { w: W.nice, local: true, t: serving([74]) }); return ps.length ? `For a proper dinner: ${few(x, ps, 3)}. Book if it is a weekend.` : null; },
 };
-function faqHtml(x, { h, qs }) {
+function faqHtml(x, { h, qs, most = 6 }) {
   const got = [];
   for (const [q, a] of qs) {
     const ask = typeof q === "function" ? q(x) : q;
     const text = typeof a === "function" ? a(x, ask) : ANS[a](x, ask);
     if (text) got.push([ask, text]);
-    if (got.length === 6) break;
+    if (got.length === most) break;
   }
   if (got.length < 2) return { html: "", ld: null };
   return {
@@ -705,8 +715,8 @@ const ORDERED = {
 };
 function fits(x, form) {
   if (form === "street") return listStreets(x).filter((s) => s[1] >= 3).length >= 2;
-  if (form === "side") { const s = side(x, x.L.slice(0, LIST_MAX)); return !!(s && s.lopsided); }
-  if (form === "clock") return x.L.slice(0, LIST_MAX).filter((p) => p.h).length >= 12;
+  if (form === "side") { const s = side(x, shownOf(x)); return !!(s && s.lopsided); }
+  if (form === "clock") return shownOf(x).filter((p) => p.h).length >= 12;
   return true;
 }
 function dataForm(x, own) {
@@ -715,7 +725,7 @@ function dataForm(x, own) {
   if (own !== "min" && own !== "need") return own;
   const st = listStreets(x), top3 = st.slice(0, 3).reduce((a, s) => a + s[1], 0);
   if (st[0] && st[0][1] >= 8 && top3 >= 0.5 * shownOf(x).length && fits(x, "street")) return "street";
-  const s = !x.car && side(x, x.L.slice(0, LIST_MAX));
+  const s = !x.car && side(x, shownOf(x));
   if (s && s.of >= 20 && s.n / s.of >= 0.64) return "side";
   return own;
 }
@@ -726,7 +736,7 @@ const FIRST = {
   group: (x) => ["short", { h: `If there are eight of you`, w: W.big, local: true, n: 8, intro: "These take reservations or hold a hundred or more." }],
   local: (x) => ["short", { h: `Not a chain, and close`, w: W.local, n: 10, intro: `${indep(x)} The nearest sit-down ones:`.trim() }],
   kids: () => ["short", { h: "The kids will eat here", w: W.kids, n: 8, intro: "Pizza, burgers, pancakes and the like, nearest first." }],
-  short: () => ["short", { h: "If you only read one list", w: (p) => p.sit && !!p.h, local: true, n: 7, intro: "Sit-down, close, and with hours posted." }],
+  short: () => ["short", { k: "sit", h: "If you only read one list", w: (p) => p.sit && !!p.h, local: true, n: 7, intro: "Sit-down, close, and with hours posted." }],
 };
 function plan(x, spec, format) {
   const body = spec.body.map((m) => m.slice());
@@ -746,4 +756,4 @@ function plan(x, spec, format) {
 
 const MODS = { min: byMinutes, clock: byClock, side: bySide, street: byStreet, need: byNeed, kind: byKind, table, short: shortlist, barriers, streets, cravings, inside, map, strip, evidence };
 
-module.exports = { plan, W, T, find, once, strip, pickHtml, appHref, MODS, ANS, faqHtml, evidence, indep, vary, fmt, num, and, cap, plural, low, brief, link, tillWords, fromWords, away, streetOf, oneName, shownOf, row, listHtml, esc };
+module.exports = { plan, W, T, serving, atLeast, find, once, strip, pickHtml, appHref, MODS, ANS, faqHtml, evidence, indep, vary, fmt, num, and, cap, plural, low, brief, link, tillWords, fromWords, away, streetOf, oneName, shownOf, row, listHtml, esc };

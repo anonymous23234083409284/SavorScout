@@ -23,7 +23,7 @@ const chipsOf = (x, more) => [...x.C.cu.filter((k) => !/^(Coffee|American|Fast f
 const CITIES = {
   /* ---- most of the city is still open at eleven ---- */
   late: {
-    h1: (x) => `Where to eat in ${x.place} when it's already late`,
+    h1: (x) => `Restaurants in ${x.place}, for when it's already late`,
     hook: (x) => [`${fmt(x.C.late)} Open Past 11 PM`, "Open Past 11 PM", "Open Late"],
     lede: (x) => vary(x, "l", [`${x.name} eats late. ${pct(x.C.late, x.C.hrs)}% of the places here that post their hours stay open to 11 PM or later most nights${medianLate(x)}. So this page goes by the clock.`,
       `Ten at night is not too late for dinner in ${x.name}: ${pct(x.C.late, x.C.hrs)}% of the places that post their hours run to 11 PM or later most nights${medianLate(x)}. The trick is knowing which ones.`]),
@@ -39,7 +39,7 @@ const CITIES = {
   },
   /* ---- one food the city has far more of ---- */
   special: {
-    h1: (x) => `Where to eat in ${x.place}: start with ${foodName(x.lead[0])}`,
+    h1: (x) => `Restaurants in ${x.place}: start with ${foodName(x.lead[0])}`,
     hook: (x) => [`${cap(foodName(x.lead[0])).replace(/ food$/, " Food")} First`, `Start With ${cap(low(x.lead[0]))}`],
     lede: (x) => vary(x, "l", [`If you only eat once in ${x.name}, make it ${foodName(x.lead[0])}. ${cap(num(x.lead[1]))} of the ${fmt(x.C.n)} open places we can confirm cook it, about ${Math.round(x.lead[2])} times the national share.`,
       `Every city has pizza. What ${x.name} has more of than almost anywhere is ${foodName(x.lead[0])}: ${num(x.lead[1])} of its ${fmt(x.C.n)} confirmed places, about ${Math.round(x.lead[2])} times the national share.`]),
@@ -55,7 +55,7 @@ const CITIES = {
   },
   /* ---- beside a hub airport ---- */
   airport: {
-    h1: (x) => `Where to eat in ${x.place}, before a flight or after one`,
+    h1: (x) => `Restaurants in ${x.place}, before a flight or after one`,
     hook: (x) => [`Before or After ${x.air.code}`, "Before or After a Flight"],
     lede: (x) => vary(x, "l", [`${x.airName} is ${mi(miles(x.city, x.air))} from the center of ${x.name}, close enough that a meal here often has a boarding time attached. ${Q.air(x)}`, `If you are eating in ${x.name} with one eye on a departure board, start here. ${Q.air(x)} The rest of the city is below, with who opens early and who stays late.`]),
     pick: (x) => ({ ask: vary(x, "a", ["Flight in three hours?", "Just landed, or about to leave?"]), w: W.sit, t: T.known, local: true, alt: { w: W.any }, craving: "good quick meal", btn: (m) => `Pick one within ${m} min of the center`, chips: [["Early breakfast", "breakfast open early"], ["Drive-thru", "drive-thru"], ["Open late", "food open late"], ["Coffee", "coffee"]] }),
@@ -69,7 +69,7 @@ const CITIES = {
   },
   /* ---- campuses fill it ---- */
   college: {
-    h1: (x) => `Where to eat in ${x.place}, ${own(x).length > 1 ? "campus by campus" : "on and off campus"}`,
+    h1: (x) => `Restaurants in ${x.place}, ${own(x).length > 1 ? "campus by campus" : "on and off campus"}`,
     hook: (x) => (own(x).length > 1 ? ["Campus by Campus", "By Campus"] : ["On and Off Campus", "Near Campus and Beyond"]),
     lede: (x) => (own(x).length < 2 ? vary(x, "l", [`Start from the campus. ${line1.campus(x)} After that comes the rest of ${x.name}, by how late it opens and where it clusters.`, `${x.name} has one crowd on campus and another in town, and they do not eat in the same places. ${line1.campus(x)}`]) : vary(x, "l", [`In ${x.name} it matters which campus you are standing on. ${line1.campus(x)} Each one is below, then the rest of the city.`, `Students, visiting parents and the people who work around them all eat in ${x.name}, but not in the same places. ${line1.campus(x)}`])),
     pick: (x) => ({ ask: vary(x, "a", ["Class let out and nobody can agree?", "Hungry now, and not fussy?"]), w: W.quick, t: T.lunch, local: true, alt: { w: W.any }, craving: "cheap and quick", btn: (m) => `Pick one quick meal within ${m} min of the center`, chips: [["Coffee and a table", "coffee shop"], ["Dinner with parents", "nice sit-down dinner"], ["Late night", "food open late"], ["Wings", "wings"]] }),
@@ -83,7 +83,7 @@ const CITIES = {
   },
   /* ---- the food is at the stops ---- */
   rail: {
-    h1: (x) => `Where to eat in ${x.place}, stop by stop`,
+    h1: (x) => `Restaurants in ${x.place}, stop by stop`,
     hook: () => ["Which Stop Has the Food", "Stop by Stop"],
     lede: (x) => vary(x, "l", [`You can eat well in ${x.name} without a car or a plan, as long as you get off at the right stop. ${line1.stop(x)}`, `In ${x.name}, "where should we eat" usually means "which stop". ${line1.stop(x)}`]),
     pick: (x) => ({ ask: vary(x, "a", ["Getting off soon, and hungry?", "Which stop, and then which door?"]), w: W.sit, t: T.known, local: true, alt: { w: W.any }, craving: "independent local restaurant", btn: (m) => `Pick one place within ${m} min of the center`, chips: chipsOf(x, [["Open late", "food open late"], ["Coffee", "coffee"]]) }),
@@ -96,7 +96,7 @@ const CITIES = {
   },
   /* ---- mostly independents ---- */
   local: {
-    h1: (x) => `Where to eat in ${x.place}, where ${share(x)}% of places aren't chains`,
+    h1: (x) => `Restaurants in ${x.place}, where ${share(x)}% of places aren't chains`,
     hook: (x) => [`${share(x)}% Aren't Chains`, "Mostly Not Chains"],
     lede: (x) => { const r = rank("ind", x.city.s); return vary(x, "l", [`You did not come to ${x.name} for a chain, and you will not have to look hard: ${share(x)}% of its ${fmt(x.C.n)} confirmed places are independent${r && fair(x) === share(x) ? `. The typical city manages ${Math.round(r.median * 100)}%` : ""}.`,
       `The easy part of eating in ${x.name} is avoiding the places you have at home. ${share(x)}% of the ${fmt(x.C.n)} we can confirm are not part of a chain${r ? `, ${r.rank <= r.of / 4 ? "one of the highest shares in the country" : fair(x) === share(x) ? `against ${Math.round(r.median * 100)}% in the typical city` : "well above the typical city"}` : ""}.`]); },
@@ -110,7 +110,7 @@ const CITIES = {
   },
   /* ---- a centre you can walk ---- */
   walk: {
-    h1: (x) => `Where to eat in ${x.place} without moving the car`,
+    h1: (x) => `Restaurants in ${x.place} without moving the car`,
     hook: (x) => [`${fmt(x.A.w[1])} Within a 10-Minute Walk`, "On Foot From the Center"],
     lede: (x) => vary(x, "l", [`Park once. ${cap(num(x.A.w[1]))} open places are within a 10-minute walk of the center of ${x.name}, and ${fmt(x.A.w[3])} within 20, so the middle of town can feed you all day.`, `Standing in the middle of ${x.name} with no plan is not a problem: ${num(x.A.w[1])} open places are within a 10-minute walk, ${fmt(x.A.w[3])} within 20.`]),
     pick: (x) => ({ ask: vary(x, "a", ["Downtown, on foot, hungry?", "Already parked?"]), w: W.sit, t: T.known, local: true, alt: { w: W.sit }, craving: "good sit-down meal", btn: (m) => `Pick one within ${an(m)} ${m}-minute ${x.car ? "drive" : "walk"} of the center`, chips: chipsOf(x, [["Coffee", "coffee"], ["Open late", "food open late"]]) }),
@@ -123,7 +123,7 @@ const CITIES = {
   },
   /* ---- the centre is not where the food is ---- */
   drive: {
-    h1: (x) => `Where to eat in ${x.place}: which roads have the food`,
+    h1: (x) => `Restaurants in ${x.place}: which roads have the food`,
     hook: () => ["Which Roads Have the Food", "Where the Food Is"],
     lede: (x) => vary(x, "l", [`Do not start in the middle. ${x.A.w[1] ? `Only ${num(x.A.w[1])} open ${x.A.w[1] === 1 ? "place is" : "places are"}` : "Nothing we could confirm is"} within a 10-minute walk of the center of ${x.name}. ${pk(x).length ? `The food is around ${streetsOf(pk(x)[0])}, ${off(pk(x)[0][5], pk(x)[0][6])}.` : "You will want the car."}`,
       `${x.name} is a city you eat in by car. ${pk(x).length ? `${pk(x)[0][1]} places sit within a third of a mile of each other around ${streetsOf(pk(x)[0])}; the center itself has ${x.A.w[1] ? `${num(x.A.w[1])} within a 10-minute walk` : "next to nothing within a walk"}.` : ""}`]),
@@ -137,7 +137,7 @@ const CITIES = {
   },
   /* ---- several busy spots ---- */
   town: {
-    h1: (x) => `Where to eat in ${x.place}: pick a side of town first`,
+    h1: (x) => `Restaurants in ${x.place}: pick a side of town first`,
     hook: () => ["Pick a Side of Town", "By Side of Town"],
     lede: (x) => vary(x, "l", [`${x.name} has no single restaurant row, so "downtown?" is the wrong first question. ${Q.part(x) || ""}`, `Eating in ${x.name} goes better if you choose the side of town before the restaurant. ${Q.part(x) || ""}`]),
     pick: (x) => ({ ask: vary(x, "a", ["Everyone's hungry and nobody will choose?", "Dinner tonight, and no plan?"]), w: W.sit, t: T.known, local: true, alt: { w: W.sit }, craving: "good casual dinner", btn: (m) => `Pick one within ${m} min of the center`, chips: chipsOf(x, [["Open late", "food open late"], ["Coffee", "coffee"]]) }),
@@ -150,7 +150,7 @@ const CITIES = {
   },
   /* ---- few enough to print ---- */
   small: {
-    h1: (x) => `Where to eat in ${x.place}: every place we can confirm is open`,
+    h1: (x) => `Restaurants in ${x.place}: every place we can confirm is open`,
     hook: (x) => [x.C.n >= 8 ? `${fmt(x.C.n)} Confirmed Open` : "Confirmed Open", "Confirmed Open"],
     lede: (x) => vary(x, "l", [`The list for ${x.name} is short on purpose. We only print a place when something beyond a map pin shows it is open, and ${x.C.n ? `${num(x.C.n)} in ${x.name} pass` : "few here pass"}.`, `Better a short list you can trust than a long one with shut doors on it. ${x.C.n ? `${cap(num(x.C.n))} places in ${x.name} pass our check.` : ""}`]),
     pick: (x) => ({ ask: vary(x, "a", [`Eating in ${x.name} tonight?`, "Nobody can agree?"]), w: W.sit, alt: { w: W.any }, craving: "good casual meal", btn: (m) => `Pick one within ${m} min of the center`, chips: chipsOf(x, [["Open late", "food open late"], ["Coffee", "coffee"]]) }),

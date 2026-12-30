@@ -31,9 +31,9 @@ const SOUTHERN = (p) => /^(Soul food|Southern|Barbecue|Cajun & Creole|Caribbean|
 const LIGHT = (p) => /^(Salad|Health food|Poke|Açaí bowls|Soup|Mediterranean|Vietnamese|Japanese|Falafel|Wraps|Deli|Sandwiches)$/.test(p.c);
 
 /* Sections several kinds share. Each takes its own heading, so two kinds never print the same one. */
-const cafes = (h, intro) => ["short", { h, w: (p) => p.coffee && (p.wifi || M.T.most(84)(p)), need: 2, n: 7, late: true, intro: intro || "Each of these lists Wi-Fi or stays open to 9 PM or later most nights. Nobody publishes how many outlets there are, so go early to find out." }];
+const cafes = (h, intro) => ["short", { k: "cafe", h, w: (p) => p.coffee && (p.wifi || M.T.most(84)(p)), need: 2, n: 7, late: true, intro: intro || "Each of these lists Wi-Fi or stays open to 9 PM or later most nights. Nobody publishes how many outlets there are, so go early to find out." }];
 const cheap = (h, intro) => ["short", { h, w: W.cheap, n: 8, intro: intro || "Counter service, or a place that marks itself $. We cannot read most menus, so treat this as where to look, not a price promise." }];
-const family = (h, intro) => ["short", { h, w: (p) => p.nice || (p.sit && p.books), local: true, n: 6, intro }];
+const family = (h, intro) => ["short", { k: "nice", h, w: (p) => p.nice || (p.sit && p.books), local: true, n: 6, intro }];
 const late = (h, q = 92, intro) => ["short", { h, w: W.any, t: T.late(q), late: true, n: 8, intro }];
 
 const CAMPUS = {
@@ -41,7 +41,7 @@ const CAMPUS = {
   commuter: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Quick Lunch Between Classes", "Drive-Thrus and Quick Lunches", "Quick Lunches", "Between Classes"],
-    h1: (x) => h1(x, "Food near {}, between class and work", "Food near {}"),
+    h1: (x) => h1(x, "Restaurants near {}, between class and work", "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`You parked once, you have fifty minutes, and there is a shift after this. ${There(x)}, ${byCar(x)}.`,
       `Lunch here is a race between the end of one class and the start of the next, or of work. ${There(x)}, ${byCar(x)}.`,
       `Most people drive to ${x.who}, so the useful question is what you can reach and eat without losing your parking space for an hour. ${There(x)}.`]), closest(x, W.quick, "counter")),
@@ -59,7 +59,7 @@ const CAMPUS = {
   citycollege: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Lunch You Can Walk To", "Lunch on Foot"],
-    h1: (x) => h1(x, "Lunch near {}, on foot", "Food near {}"),
+    h1: (x) => h1(x, "Restaurants near {}, for lunch on foot", "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`A break at ${x.who} is long enough to leave the building if you know where you are going. ${There(x)}.`, `No car, no meal plan, forty minutes. That is lunch at ${x.who}, and ${there(x)}.`]), edge(x)),
     pick: (x) => ({ ask: vary(x, "a", ["Break before the next class?", "Lunch, on foot, now?"]), w: W.quick, t: T.lunch, alt: { w: W.any }, craving: "cheap lunch near me", btn: (m) => `Pick one lunch within ${m} min of ${x.ref}`,
       chips: [["Coffee", "coffee"], ["Halal", "halal"], ["Something hot", "soup or noodles"], ["Dinner after class", "dinner open late"]] }),
@@ -90,7 +90,7 @@ const CAMPUS = {
   football: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Game Days, Late Nights, Sundays", "Game Day to Sunday Brunch", "Game Day and After", "Game Days"],
-    h1: (x) => h1(x, "Where to eat near {}: game days and all the others", "Where to eat near {}, game day or not", "Where to eat near {}"),
+    h1: (x) => h1(x, "Restaurants near {}: game days and all the others", "Restaurants near {}, game day or not", "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`A home Saturday turns lunch near ${x.who} into a contact sport. The rest of the year, what matters is what is close and open late. ${There(x)}.`, `Two towns share this spot: the one with a home game, where every table is gone by ten, and the one the rest of the year. ${There(x)}.`]), edge(x)),
     pick: (x) => ({ ask: vary(x, "a", ["Everyone's in town. Where do you eat?", "Kickoff is hours away. Now what?"]), w: W.sit, t: T.by(46), alt: { w: W.sit }, craving: "casual sit-down meal for a group", btn: (m) => `Pick one table within ${m} min of ${x.ref}`,
       chips: [["Wings", "wings"], ["Breakfast before a noon kickoff", "breakfast"], ["Late night", "food open late"], ["Just coffee", "coffee"]] }),
@@ -105,12 +105,12 @@ const CAMPUS = {
   hbcu: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Homecoming, Late Night, Sunday Dinner", "Homecoming to Sunday Dinner", "Homecoming and After", "Homecoming"],
-    h1: (x) => h1(x, "Where to eat near {}, from homecoming to a Tuesday", "Where to eat near {}"),
+    h1: (x) => h1(x, "Restaurants near {}, from homecoming to a Tuesday", "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`Homecoming at ${x.who} means twenty people, three generations and one table. A Tuesday means something open after class. This page is for both. ${There(x)}.`, `Alumni in town for homecoming and students who live here every week want different things from the same few streets. Around ${x.who}, ${there(x)}.`]), closest(x, KITCHEN, "Southern, barbecue or Caribbean kitchen", { food: false })),
     pick: (x) => ({ ask: vary(x, "a", ["Everybody's back in town. Where to?", "Family visiting this weekend?"]), w: KITCHEN, alt: { w: W.sit }, craving: "soul food or barbecue", btn: (m) => `Pick one good plate within ${m} min of ${x.ref}`,
       chips: [["Wings", "wings"], ["Late night", "food open late"], ["Sunday brunch", "brunch"], ["Coffee", "coffee"]] }),
     strip: { h: "Homecoming, a weeknight, Sunday after church", items: [{ at: "Homecoming crowd", say: "Books tables, or has the room", w: W.big, or: { w: W.share } }, at.late("A weeknight after class", "Open to 10 PM or later", { to: 88 }), { at: "Sunday dinner", say: "Posted open on Sundays", w: W.sit, t: T.sun }] },
-    body: [["short", { h: "Southern, barbecue, Caribbean and chicken", w: SOUTHERN, n: 10, need: 2, intro: "By what each place calls itself, nearest first." }], ["min", { h: "Everything else open nearby", intro: "Nearest first." }], ["short", { h: "A long table for the family", w: W.big, local: true }], late("Late, after a step show or a study group"), ["short", { h: "Independent, and close", w: W.local, n: 8, intro: (x) => `${pctInd(x)}% of the open places within ${x.base} are not chains.` }], ["map", { h: "The neighborhood around campus" }]],
+    body: [["short", { k: "soul", h: "Southern, barbecue, Caribbean and chicken", w: SOUTHERN, n: 10, need: 2, intro: "By what each place calls itself, nearest first." }], ["min", { h: "Everything else open nearby", intro: "Nearest first." }], ["short", { h: "A long table for the family", w: W.big, local: true }], late("Late, after a step show or a study group"), ["short", { h: "Independent, and close", w: W.local, n: 8, intro: (x) => `${pctInd(x)}% of the open places within ${x.base} are not chains.` }], ["map", { h: "The neighborhood around campus" }]],
     faqH: "Visiting, or here every week",
     faq: [["Where can a large family sit down together?", "group"], ["What is open late near campus?", "late"], ["Is everything open on Sunday?", "sunday"], ["Which local places are closest?", "local"], ["Can I walk to food from campus?", "walk"]],
     d: "Tables for homecoming, Southern and barbecue kitchens, and weeknights.",
@@ -120,7 +120,7 @@ const CAMPUS = {
   arts: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Open After Studio and Rehearsal", "Open After Rehearsal", "Open Late"],
-    h1: (x) => h1(x, "Where to eat near {}, after studio lets out", "Where to eat near {}"),
+    h1: (x) => h1(x, "Restaurants near {}, after studio lets out", "Restaurants near {}"),
     lede: (x) => only(`Studio, rehearsal and service all end when they end, and never at dinnertime. ${There(x)}.`, lateOne(x)),
     pick: (x) => ({ ask: "Just got out, and it's past ten?", w: W.any, t: T.late(92), local: true, when: "late", craving: "food open late", btn: (m) => `Pick one still open within ${m} min of ${x.ref}`, chips: [["Coffee and a big table", "coffee shop"], ["Cheap noodles", "noodles"], ["Somewhere independent", "independent local restaurant"], ["After the show", "dessert open late"]] }),
     strip: { h: "Before critique, mid-project, after the show", items: [at.early("Before a morning critique", "Coffee, open by 8", { by: 32 }), at.quick("Mid-project", "Twenty minutes, hands still dirty"), at.late("After the show", "Open to 11 PM or later")] },
@@ -134,11 +134,11 @@ const CAMPUS = {
   grad: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["For Long Shifts and Short Breaks", "Long Shifts, Short Breaks", "Short Breaks"],
-    h1: (x) => h1(x, "Food near {}, for long shifts and short breaks", "Food near {}"),
+    h1: (x) => h1(x, "Restaurants near {}, for long shifts and short breaks", "Restaurants near {}"),
     lede: (x) => only(`The schedule at ${x.who} was not designed around meals: an early clinical, a twenty-minute break, a class that ends at nine. ${There(x)}.`, closest(x, W.quick, "counter")),
     pick: (x) => ({ ask: "Twenty minutes until you're needed again?", w: W.quick, alt: { w: W.any }, craving: "quick healthy lunch", btn: (m) => `Pick one quick meal within ${m} min of ${x.ref}`, chips: [["Coffee", "coffee"], ["Something light", "salad or soup"], ["Open now, very late", "food open 24 hours"], ["A real dinner", "sit-down dinner"]] }),
     strip: { h: "Before clinicals, on a break, after a late one", items: [at.early("Before clinicals", "Open by 6:30", { by: 26 }), at.quick("On a break", "Counter service, closest first"), at.late("After a late one", "Open to 11 PM or later")] },
-    body: [["table", { h: "Can you get there, eat and be back?", cols: ["what", "back", "opens", "shuts"], max: 30, intro: "The time column is the trip both ways plus 25 minutes to eat." }], ["short", { h: "Lighter than another burger", w: LIGHT, n: 8 }], ["short", { h: "Around the clock", w: W.any, t: T.h24, need: 1 }], cafes("Coffee with somewhere to read"), family("When the exam is finally over"), ["map", { h: "What is around the buildings" }]],
+    body: [["table", { h: "Can you get there, eat and be back?", cols: ["what", "back", "opens", "shuts"], max: 30, intro: "The time column is the trip both ways plus 25 minutes to eat." }], ["short", { k: "light", h: "Lighter than another burger", w: LIGHT, n: 8 }], ["short", { h: "Around the clock", w: W.any, t: T.h24, need: 1 }], cafes("Coffee with somewhere to read"), family("When the exam is finally over"), ["map", { h: "What is around the buildings" }]],
     faqH: "Between commitments",
     faq: [["What is the fastest meal near campus?", "quick"], ["Is anything open 24 hours?", "h24"], ["What opens before 7 AM?", "early"], ["What is still open at 11 PM?", "late"], ["Where is coffee close by?", "coffee"]],
     d: "Meals that fit a short break, what opens before an early clinical and who stays open late.",
@@ -148,7 +148,7 @@ const CAMPUS = {
   tech: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Problem-Set Hours", "Open Late for Problem Sets", "Open Late"],
-    h1: (x) => h1(x, "Food near {}, for problem-set hours", "Food near {}"),
+    h1: (x) => h1(x, "Restaurants near {}, for problem-set hours", "Restaurants near {}"),
     lede: (x) => only(`The set is due at eight, it is ten past eleven, and the dining hall closed hours ago. ${There(x)}.`, lateOne(x)),
     pick: (x) => ({ ask: "Due tomorrow, and nobody has eaten?", w: W.any, t: T.late(92), local: true, when: "late", craving: "food open late", btn: (m) => `Pick one open late within ${m} min of ${x.ref}`, chips: [["Pizza for the group", "pizza"], ["Coffee", "coffee"], ["Noodles", "noodles"], ["A real lunch", "sit-down lunch"]] }),
     strip: { h: "Three times you will need this", items: [at.early("Morning lab", "Open by 7:30"), at.quick("Forty minutes between lectures", "Counter service, closest first"), at.late("The night before it's due", "Open to midnight or later", { to: 96 })] },
@@ -162,7 +162,7 @@ const CAMPUS = {
   town: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["Downtown, Late Night, Parents Weekend", "Downtown and Parents Weekend", "Late Night to Sunday", "Late and Sunday", "Open Late"],
-    h1: (x) => h1(x, `Where to eat near {}, the ${x.town} edition`, "Where to eat near {}"),
+    h1: (x) => h1(x, `Restaurants near {}, the ${x.town} edition`, "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`${x.town} is small enough that you will learn its food in a month. This is the shortcut. ${There(x)}.`, `In a town like ${x.town} two things catch people out: what closes early, and what fills up on parents weekend. ${There(x)}.`,
       `Everybody at ${x.who} eats on the same few streets. ${There(x)}, and they do not all keep the hours you would guess.`]), edge(x)),
     pick: (x) => ({ ask: vary(x, "a", ["Sick of the dining hall?", "Same place again tonight?", "Family in town?"]), w: W.sit, local: true, craving: "local sit-down dinner", btn: (m) => `Pick one in ${x.town.length <= 14 ? x.town : "town"} within ${m} min of ${x.ref}`,
@@ -178,7 +178,7 @@ const CAMPUS = {
   rural: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["What's Open, and When", "What's Open"],
-    h1: (x) => h1(x, "Food near {}: the short list, with hours", "Food near {}, the short list", "Food near {}"),
+    h1: (x) => h1(x, "Restaurants near {}: the short list, with hours", "Restaurants near {}, the short list", "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`There is no strip of restaurants outside ${x.who}, so the thing worth knowing is what is actually open. ${There(x)}, ${byCar(x)}.`, `Out here you do not browse, you check the hours and go. Around ${x.who}, ${there(x)}, ${byCar(x)}.`]), closest(x, W.sit, "table")),
     pick: (x) => ({ ask: vary(x, "a", ["Not the dining hall. What else is there?", "Hungry, with a car and not many choices?"]), w: W.any, t: T.known, craving: "good casual food", btn: (m) => `Pick one within ${m} min of ${x.ref}`, chips: [["Pizza", "pizza"], ["Breakfast", "breakfast"], ["Coffee", "coffee"], ["Worth a longer drive", "best dinner worth a drive"]] }),
     strip: { h: "Three times it is easy to get stuck", items: [at.early("Early, before a drive", "Open by 8", { by: 32 }), at.late("After nine on a weekend", "Open to 10 PM or later on Friday or Saturday", { to: 88 }), { at: "Sunday night", say: "Posted open to 8 PM or later", w: W.any, t: sunNight, when: "late", none: "Nothing here posts hours past 8 on a Sunday, so eat early or plan on the dining hall." }] },
@@ -207,13 +207,13 @@ const CAMPUS = {
   visit: {
     noun: "campus", label: "Campus", grounds: "campus",
     hook: ["For a Tour or Family Weekend", "Tours and Family Weekend", "For a Campus Visit", "For a Visit"],
-    h1: (x) => h1(x, "Where to eat near {} on a campus visit", "Where to eat near {}"),
+    h1: (x) => h1(x, "Restaurants near {} for a campus visit", "Restaurants near {}"),
     lede: (x) => only(vary(x, "l", [`In town for a tour, a move-in or a family weekend at ${x.who}? You want one good table, close, that will still be serving. ${There(x)}.`, `Visiting ${x.who} usually leaves one meal to get right. ${There(x)}.`,
       `The tour ends at noon and everyone is hungry. Near ${x.who}, ${there(x)}.`, `Whether you are visiting for a day or here for four years, the first question is the same: what is close and any good? ${There(x)}.`]), closest(x, W.local, "independent sit-down place"), edge(x)),
     pick: (x) => ({ ask: vary(x, "a", ["Tour's over. Where's lunch?", "One meal with your student. Where?", "Visiting for the day?"]), w: W.sit, local: true, t: T.known, alt: { w: W.sit }, craving: "nice sit-down lunch", btn: (m) => `Pick one good table within ${m} min of ${x.ref}`,
       chips: [["Coffee first", "coffee"], ["With younger kids", "family-friendly restaurant"], ["Dinner tonight", "nice dinner"], ["Quick before the drive", "quick lunch"]] }),
     strip: { h: "Before the tour, after the tour, before the drive home", items: [at.early("Before a 9 AM session", "Coffee or breakfast nearby", { by: 33 }), at.sit("After the tour", "Lunch with time to talk it over", { t: T.lunch }), at.quick("Before the drive home", "Something quick, or a drive-thru")] },
-    body: [["short", { h: "Tables worth sitting down for", w: (p) => p.nice || (p.sit && !p.chain), n: 10, need: 3, intro: "Sit-down places, independents first, nearest to campus." }], ["min", { h: "Everything open around campus" }], cafes("A café for the student in the family"), ["short", { h: "Younger brother or sister along?", w: W.kids, n: 6 }], late("After you have gone home, and they are still up", 92), ["map", { h: "Getting your bearings" }]],
+    body: [["short", { k: "sit", h: "Tables worth sitting down for", w: (p) => p.nice || (p.sit && !p.chain), n: 10, need: 3, intro: "Sit-down places, independents first, nearest to campus." }], ["min", { h: "Everything open around campus" }], cafes("A café for the student in the family"), ["short", { h: "Younger brother or sister along?", w: W.kids, n: 6 }], late("After you have gone home, and they are still up", 92), ["map", { h: "Getting your bearings" }]],
     faqH: "Visiting questions",
     faq: [["Where should we eat after a campus tour?", "sit"], ["Is there anywhere nice for family weekend?", "nice"], ["Can we walk from campus?", "walk"], ["Where is breakfast before a morning session?", "breakfast"], ["Is anything open late for students?", "late"], ["What is open on Sunday?", "sunday"]],
     d: "One good table for a tour or family weekend, and coffee before a session.",

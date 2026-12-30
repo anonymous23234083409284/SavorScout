@@ -134,6 +134,7 @@ const STYLE = `
   .ss-static .crumb a:hover{color:var(--ink)}
   .ss-kicker{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
     color:var(--saffron);margin:0 0 12px}
+  .ss-kicker .nw{white-space:nowrap}
   .ss-static .ss-sub{font-size:clamp(17px,2.2vw,19px);line-height:1.55;color:var(--soft);margin:0 0 22px;max-width:62ch}
   .ss-static .lede{font-size:clamp(18px,2.4vw,20px);line-height:1.55;color:var(--ink);margin-bottom:22px}
 
@@ -291,6 +292,7 @@ const STYLE = `
   .ss-static .card{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.03)}
   .ss-static .card a{border:0;font-weight:600;color:var(--ink)}
   .ss-static .card a:hover{color:var(--link)}
+  .ss-static .card .ss-pre{display:block;font-size:12.5px;font-weight:500;line-height:1.35;color:var(--mid)}
   .ss-static .card .meta{display:block;font-size:13.5px;color:var(--mid);margin-top:2px}
   .ss-static .cols{columns:2;column-gap:26px}
   .ss-static .cols li{break-inside:avoid}
@@ -363,6 +365,15 @@ const STYLE = `
   .ss-static .ss-short li{margin:0;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.45;font-size:16px}
   .ss-static .ss-short li:last-child{border-bottom:0}
   .ss-static .ss-short .tg{display:block}
+  .ss-static .ss-in{color:var(--ink)}
+  .ss-static .ss-more{font-size:15px;line-height:1.5;color:var(--soft)}
+  .ss-static .ss-fine{font-size:14px;line-height:1.5;color:var(--mid)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .ss-static .ss-hrs{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+  .ss-static .ss-hrs th,.ss-static .ss-hrs td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}
+  .ss-static .ss-hrs th[scope=row]{text-align:left;color:var(--ink);font-weight:600;padding-left:0}
+  .ss-static .ss-hrs thead th{font-size:12.5px;color:var(--mid);white-space:nowrap}
+  .ss-static .ss-hrs tr>:last-child{padding-right:0}
 
   .ss-endnav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
   .ss-static .ss-endnav a{padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--soft);font-size:14px}
@@ -404,6 +415,8 @@ const STYLE = `
     .ss-hero:has(.ss-pick__a){display:flex;flex-direction:column}
     .ss-hero:has(.ss-pick__a)>*{order:3}
     .ss-hero:has(.ss-pick__a)>:is(.crumb,.ss-kicker,h1){order:0}
+    .ss-kicker{letter-spacing:.1em}
+    .ss-static .ss-hrs th,.ss-static .ss-hrs td{padding-left:2px;padding-right:2px}
     .ss-hero:has(.ss-pick__a)>.ss-pick{order:1;margin:14px 0 0}
     .ss-hero:has(.ss-pick__a)>.lede{order:2;margin:20px 0 0}
     .ss-static{font-size:16.5px}
@@ -693,14 +706,16 @@ function layout(body, { url, desc, title, profile }) {
   const sections = rest.split(/(?=<h2[\s>])/).filter((s) => s.trim()).map((chunk) => {
     const m = chunk.match(/<h2([^>]*)>([\s\S]*?)<\/h2>/);
     const title = m ? textOf(m[2]) : "";
-    const base = slugify(title).slice(0, 60) || "section";
+    /* <h2 data-id="bars">: a section other pages link to has an address that does not move with its heading. */
+    const fixed = m && (m[1].match(/\sdata-id="([^"]*)"/) || [])[1];
+    const base = fixed || slugify(title).slice(0, 60) || "section";
     let id = base;
     for (let k = 2; ids.has(id); k++) id = `${base}-${k}`;
     ids.add(id);
     /* <h2 data-toc="Hicksville">: the menu's name for a section with a long heading. */
     const own = m && (m[1].match(/\sdata-toc="([^"]*)"/) || [])[1];
     toc.push([id, own ? textOf(own) : title]);
-    return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim().replace(/(<h2[^>]*?)\sdata-toc="[^"]*"/, "$1")}\n      </section>`;
+    return `      <section class="ss-sec" id="${id}">\n      ${chunk.trim().replace(/<h2[^>]*>/, (h) => h.replace(/\sdata-(?:id|toc)="[^"]*"/g, ""))}\n      </section>`;
   });
   /* The menu names each section in a few words. The headings spell out the
      page's subject ("The food scene around Appalachian State University"), and
@@ -939,6 +954,12 @@ function shellOrDie(who) {
   return fs.readFileSync(src, "utf8");
 }
 
+/* A card that leads to a place's own page. The link says what the page is, small, and then where: a bare "Fenway Park" told
+   nobody that a list of restaurants is behind it, and two links in three between these pages were that (Dec 29, 2026). */
+const placeCard = (href, name, meta, what = "Restaurants near") => `<li class="card"><a href="${href}"><span class="ss-pre">${what} </span>${esc(name)}</a>${meta ? `<span class="meta">${esc(meta)}</span>` : ""}</li>`;
+/* When every listing was last gone through: open or not, and its hours. Said at the top of each page and again under "How we know". */
+const CHECKED = ["Dec 2026", "December 2026"];
+
 /* "Overture Maps Foundation, places release 2026-11-18.0" -> "November 2026":
    the month a data file's listings come from, for the note under a list. Each
    file says its own release, so a page never quotes another file's month. */
@@ -956,6 +977,6 @@ const townKey = (name, st) => (st === "NY" && IN_NEW_YORK.test(name) ? "new york
 
 module.exports = {
   townKey,
-  BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed, PARKED, MERGED, isParked, campusList,
+  placeCard, CHECKED, BUILD, ORIGIN, MANIFEST_DIR, NOINDEX, isNoindexed, PARKED, MERGED, isParked, campusList,
   esc, slugify, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, dataMonth,
 };

@@ -1,0 +1,29 @@
+{
+  "note": "Kinds of food people name when they look for somewhere to eat near a place or in a city (from search suggestions, December 2026), and the map labels that answer each. Read by places/travel-times.py and places/city-stats.py, which keep the nearest few of each for a page, and by lib/longtail.js, which prints them.",
+  "food": {
+    "mexican": ["Mexican", "Tacos", "Tex-Mex"],
+    "italian": ["Italian"],
+    "pizza": ["Pizza"],
+    "chinese": ["Chinese", "Dim sum", "Cantonese", "Sichuan", "Shanghainese", "Dongbei", "Fujian"],
+    "japanese": ["Japanese", "Sushi", "Ramen"],
+    "indian": ["Indian", "North Indian", "South Indian"],
+    "thai": ["Thai"],
+    "korean": ["Korean"],
+    "vietnamese": ["Vietnamese"],
+    "seafood": ["Seafood"],
+    "steak": ["Steakhouse"],
+    "bbq": ["Barbecue"],
+    "burgers": ["Burgers"],
+    "wings": ["Wings"],
+    "mediterranean": ["Mediterranean", "Greek", "Middle Eastern", "Lebanese", "Turkish", "Persian", "Falafel", "Kebabs", "Syrian", "Israeli"],
+    "southern": ["Soul food", "Southern", "Cajun & Creole"],
+    "caribbean": ["Caribbean", "Jamaican", "Cuban", "Puerto Rican", "Dominican", "Haitian", "Trinidadian"],
+    "vegan": ["Vegan", "Vegetarian"],
+    "halal": ["Halal"],
+    "kosher": ["Kosher"],
+    "french": ["French", "Bistro", "Brasserie"],
+    "breakfast": ["Breakfast & brunch", "Diner", "Pancakes", "Waffles"],
+    "bar": ["Bar & grill", "Gastropub"],
+    "dessert": ["Ice cream", "Dessert", "Frozen yogurt", "Gelato"]
+  }
+}

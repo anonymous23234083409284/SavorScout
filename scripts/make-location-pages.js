@@ -27,16 +27,18 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked, isNoindexed, MERGED, campusList, townKey } = require("./lib/page");
+const { placeCard, CHECKED, BUILD, ORIGIN, esc, render, breadcrumb, crumbHtml, emit, shellOrDie, fitTitle, isParked, isNoindexed, MERGED, campusList, townKey } = require("./lib/page");
 const STATES = require("./data/states");
 const { LIVE_CITIES: CITIES, STATS, CITY, TABLES, even } = require("./lib/city-ranks");
-const { kindOfCity, airportFor, miles, mi, streetsOf, foodName, specialties } = require("./lib/city");
+const { kindOfCity, airportFor, miles, mi, streetsOf, foodName, specialties, nextTowns } = require("./lib/city");
 const { CITIES: SPECS, GUIDES_FOR } = require("./lib/city-archetypes");
 const { base, bareHtml, compose, ldFor } = require("./lib/compose");
+const ASK = require("./lib/longtail");
 const { fmt, and, vary } = require("./lib/modules");
 const { AROUND } = require("./lib/around");
 const { LIVE_VENUES, metric, metricWords, VENUE_LABEL } = require("./lib/venue-counts");
 const { campusesNear, walkWords } = require("./lib/neighbours");
+const NICHE = require("./lib/niche");
 const { embedHtml } = require("./lib/nearby");
 const { ranksHtml } = require("./lib/scene");
 const { BY_STATE: CAMPUS_BY_STATE } = require("./lib/campuses");
@@ -94,20 +96,26 @@ function venueCards(city) {
   const own = LIVE_VENUES.filter((v) => VENUE_CITY.get(v.s) === city.s && !got.has(v.s) && !isNoindexed(`/near/${v.s}`)).map((v) => ({ v, d: miles(city, v) })).sort((a, b) => a.d - b.d);
   return { near, own };
 }
+/* Named for the venues only where there are one or two. In a longer list the heading leaves the names to the links: each has a page of its own that should be found for it. */
+const venuesHead = (x, near, at) => `Restaurants near ${near.length <= 2 ? and(near.map(({ v }) => venueName(v))) : `venues ${at} ${x.name}`}`;
+const OPEN = CITIES.filter((c) => !isNoindexed(`/eat/${c.s}`));
 function linksHtml(x, kind) {
   const { near, own } = venueCards(x.city), out = [];
   if (near.length) {
     const here = near.filter(({ v }) => v.c === x.city.c && v.r === x.city.r).length, at = here === near.length ? "in" : here ? "in or near" : "near";      // Buffalo Grove's are all in other towns
     out.push(`
-      <h2>${esc(vary(x, "vn", [`Hungry somewhere specific ${at} ${x.name}?`, `Eating around a venue ${at} ${x.name}`, `Before, after, or stuck waiting`]))}</h2>${cards(near.map(({ v, d }) => {
+      <h2 data-toc="Near a venue">${esc(venuesHead(x, near, at))}</h2>${cards(near.map(({ v, d }) => {
       const m = metric(v);
-      return card(`/near/${v.s}`, `Food near ${venueName(v)}`, `${VENUE_LABEL[v.k] || "Venue"}${v.c !== x.city.c ? ` · ${v.c}, ${v.r}` : ""}${m ? ` · ${fmt(m)} open ${metricWords(v.k)}` : ` · ${mi(d)} from the center`}`);
+      return placeCard(`/near/${v.s}`, venueName(v), `${VENUE_LABEL[v.k] || "Venue"}${v.c !== x.city.c ? ` · ${v.c}, ${v.r}` : ""}${m ? ` · ${fmt(m)} open ${metricWords(v.k)}` : ` · ${mi(d)} from the center`}`);
     }))}${own.length ? `
       <p>Farther out, with no closer city page than this one: ${own.map(({ v }) => `<a href="/near/${v.s}">${esc(venueName(v))}</a>`).join(", ")}.</p>` : ""}`);
   }
   const camps = kind === "college" ? [] : campusesNear(x.city, 6, 12);
   if (camps.length) out.push(`
-      <h2>${esc(vary(x, "cp", [`Campuses in and around ${x.name}`, `On a campus near ${x.name}`, `Eating near campus`]))}</h2>${cards(camps.map(({ c, d }) => { const w = walkWords(c.s); return card(`/campus/${c.s}`, c.n.replace(/-Main Campus$/, ""), `${mi(d)} from the center${w ? ` · ${w}` : ""}`); }))}`);
+      <h2 data-toc="Near a campus">${esc(camps.length === 1 ? `Restaurants near ${camps[0].c.n.replace(/-Main Campus$/, "")}` : vary(x, "cp", [`Restaurants near campuses in and around ${x.name}`, `Restaurants near a campus in or near ${x.name}`]))}</h2>${cards(camps.map(({ c, d }) => { const w = walkWords(c.s); return placeCard(`/campus/${c.s}`, c.n.replace(/-Main Campus$/, ""), `${mi(d)} from the center${w ? ` · ${w}` : ""}`); }))}`);
+  const foods = NICHE.cityLinks(x.city, OPEN);
+  if (foods.length) out.push(`
+      <p class="ss-more">${vary(x, "cf", ["One food, near one campus", "By food, near a campus", "Near a campus, one food at a time"])}: ${foods.join(", ")}.</p>`);
   const guides = GUIDES_FOR[kind].filter((s) => SITUATIONS.has(s) && !isParked(`/what-to-eat/${s}`)).map((s) => `<li><a href="/what-to-eat/${s}">${esc(SITUATIONS.get(s).h1)}</a></li>`);
   if (guides.length) out.push(`
       <p class="pills-label">If you know the occasion better than the food:</p>
@@ -126,7 +134,7 @@ function page(city) {
   const foot = `
       <hr>
       <p><a href="/eat/${city.r.toLowerCase()}">All ${esc(STATES[city.r] || city.r)} cities</a> &middot; <a href="/eat/">All cities</a> &middot; <a href="/food/">Food guides</a> &middot; <a href="/">Savor Scout home</a></p>`;
-  const kicker = `<p class="ss-kicker">City &middot; ${esc(STATES[city.r] || city.r)}</p>`;
+  const kicker = `<p class="ss-kicker">City &middot; ${esc(STATES[city.r] || city.r)} &middot; <span class="nw">Checked ${CHECKED[0]}</span></p>`;
   const air = airportFor(city), camps = campusesNear(city, 6, 9);
   const x = C && base(key, spec, {
     city, C, D: DINING.cities[city.s], natl: NATIONAL, metro: METRO.get(city.s), dishName: DISH_NAME, folded: FOLDED[city.s], air, airA: air && AROUND.pages[`near/${air.s}`],
@@ -139,15 +147,15 @@ function page(city) {
     const near = CITIES.filter((o) => o.s !== city.s && STATS[o.s]).map((o) => ({ o, d: miles(city, o) })).sort((a, b) => a.d - b.d).slice(0, 6);
     const body = `      ${crumbHtml(trail)}
       ${kicker}${bareHtml({ name: place, who: city.c, town: city.c, st: city.r, lat: city.lat, lng: city.lng, foot,
-      cards: near.map(({ o, d }) => card(`/eat/${o.s}`, `Where to eat in ${o.c}, ${o.r}`, `${Math.round(d)} miles · ${fmt(STATS[o.s].n)} open places`)) })}`;
+      cards: near.map(({ o, d }) => placeCard(`/eat/${o.s}`, `${o.c}, ${o.r}`, `${Math.round(d)} miles · ${fmt(STATS[o.s].n)} open places`, "Restaurants in")) })}`;
     return { url, kind: "bare", html: render(shell, { title, desc, url, body, ld: ldFor({ title, desc, url, about, trail }), who: WHO }) };
   }
-  const hooks = typeof spec.hook === "function" ? spec.hook(x) : spec.hook;
-  const title = fitTitle([...hooks.map((h) => `Where to Eat in ${place}: ${h}`), `Where to Eat in ${place}`]);
-  const desc = [...spec.desc(x).map((d) => (SAME_NAME.has(city.c) ? d.replace(city.c, place) : d)), `Where to eat in ${place}: ${fmt(C.n)} places we can confirm are open, where they cluster, who stays open late, and what is local.`, `Where to eat in ${place}: open places, where they cluster, and who stays open late.`].find((d) => d.length <= 160);
+  const describe = () => ASK.descOf(x) || [...spec.desc(x).map((d) => (SAME_NAME.has(city.c) ? d.replace(city.c, place) : d)), `Where to eat in ${place}: ${fmt(C.n)} places we can confirm are open, where they cluster, who stays open late, and what is local.`, `Where to eat in ${place}: open places, where they cluster, and who stays open late.`].find((d) => d.length <= 160);
   /* Every city page ends the same way round: its numbers, the suburbs folded into it, then the towns next door. */
-  const tail = [["numbers", { h: spec.numbersH(x) }], ["folded", {}], ["towns", { h: vary(x, "tw", ["One town over", `If ${x.name} is not the plan`, `The next places from ${x.name}`]) }]];
+  const tail = [["numbers", { h: spec.numbersH(x) }], ["folded", {}], ["towns", { h: vary(x, "tw", [...((nextTowns(x)[0] || {}).d <= 10 ? ["One town over"] : []), `If ${x.name} is not the plan`, `The next places from ${x.name}`]) }]];
   const p = compose(x, { ...spec, faq: spec.faq(x), body: [...spec.body(x), ...tail] }, { links: `${ranksHtml("city", city.s, city.c)}${linksHtml(x, kind)}${EMBEDDABLE.has(city.s) ? embedHtml(key) : ""}` });
+  /* After the sections, which settle what the page answers. */
+  const title = ASK.cityTitle(x), desc = describe();
   const body = `      ${crumbHtml(trail)}
       ${kicker}
       <h1>${esc(p.h1)}</h1>

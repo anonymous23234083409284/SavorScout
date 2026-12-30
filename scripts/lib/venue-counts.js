@@ -13,7 +13,11 @@ const { isParked } = require("./page");
 const { AROUND } = require("./around");
 const { KINDS } = require("./kinds");
 
-const POINTS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "near-points.json"), "utf8"));
+const CALLED = require("../data/venue-everyday-names");
+const POINTS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "near-points.json"), "utf8")).map((v) => {
+  const { as, ...e } = CALLED[v.s] || {};
+  return CALLED[v.s] ? { ...v, ...e, ...(as ? { aka: [...new Set([...(v.aka || []), ...as])] } : {}) } : v;
+});
 /* Venue pages that are on the site: every point but the parked ones. */
 const LIVE_VENUES = POINTS.filter((v) => !isParked(`/near/${v.s}`));
 

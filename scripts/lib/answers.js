@@ -20,7 +20,7 @@ const ANSWER = {
   bar: ["bars", "bars"], late: ["open-late", "food open late"], h24: ["open-24-hours", "food open 24 hours"], breakfast: ["breakfast", "breakfast"], early: ["open-early", "early breakfast"], brunch: ["brunch", "brunch"],
   fast: ["fast-food", "fast food"], dt: ["drive-thrus", "drive-thrus"], group: ["large-groups", "restaurants for large groups"], book: ["reservations", "restaurants that take reservations"], nice: ["nice-dinners", "nice dinner restaurants"],
   kids: ["with-kids", "kid-friendly restaurants"], coffee: ["coffee", "coffee shops"], cheap: ["cheap-eats", "cheap eats"], sit: ["sit-down", "sit-down restaurants"], local: ["local-restaurants", "local restaurants"],
-  sweet: ["dessert", "ice cream and dessert"], sunday: ["open-sunday", "restaurants open on Sunday"],
+  best: ["best-bets", "best bets for restaurants"], patio: ["outdoor-seating", "restaurants with outdoor seating"], sweet: ["dessert", "ice cream and dessert"], sunday: ["open-sunday", "restaurants open on Sunday"],
 };
 const idOf = (k) => (ANSWER[k] || [])[0] || "";
 

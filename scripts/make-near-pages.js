@@ -26,8 +26,9 @@ const STATES = require("./data/states");
 const { KINDS, ORDER, FAMILIES, FOR, BROADER } = require("./lib/kinds");
 const { NEAR, archetypeOf, Cnt } = require("./lib/archetypes");
 const { venueX, compose, titleFor, descFor, ldFor, cutThe, bareHtml } = require("./lib/compose");
+const ASK = require("./lib/longtail");
 const { AROUND } = require("./lib/around");
-const { fmt, and, plural, vary } = require("./lib/modules");
+const { fmt, and, plural, vary, cap } = require("./lib/modules");
 const { milesBetween, metric, metricWords, LIVE_VENUES: VENUES } = require("./lib/venue-counts");
 const { CAMPUSES } = require("./lib/campuses");
 const { regionCards } = require("./lib/neighbours");
@@ -153,12 +154,12 @@ function linksHtml(v, x, city) {
   ];
   /* The next resort or raceway can be two states away: a link, but not one to call nearby. */
   const farther = same.filter((c) => c.d > 40 && c.d <= 300).map(({ o, d }) => `<a href="/near/${o.s}">${esc(shownName(o))}</a> (${esc(o.c)}, ${esc(o.r)}, ${fmt(Math.round(d))} miles)`);
-  const former = FORMER[v.s];
+  const former = FORMER[v.s] || v.was;
   const bare = (n) => cutThe(n).toLowerCase();
   /* "Arches Visitor Center" says nothing next to "Arches National Park Visitor Center". */
   const words = (n) => n.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), said = (a, L) => L.some((b) => b !== a && words(b).length > words(a).length && words(a).every((w) => words(b).includes(w)));
-  const aka = [...new Set([...(v.n !== x.name && v.k !== "hotel" ? [v.n] : []), ...(v.aka || [])])].filter((a) => bare(a) !== bare(x.name) && a !== former && a !== v.code);
-  const called = aka.filter((a) => !isHere(a)), inside = aka.filter(isHere), here = inside.filter((a) => !said(a, inside));
+  const aka = [...new Set([...(v.n !== x.name && v.k !== "hotel" ? [v.n] : []), ...(v.aka || [])])].filter((a) => bare(a) !== bare(x.name) && a !== former && a !== v.code && bare(a) !== bare(v.ab || ""));
+  const called = aka.filter((a) => !isHere(a)), inside = [...aka.filter(isHere), ...(v.here || [])], here = inside.filter((a) => !said(a, inside));
   const names = [former ? `It used to be called ${former}.` : "", called.length ? `Also known as ${and(called)}.` : "", here.length ? `In the same place: ${and(here)}.` : "", v.resort ? `Part of ${v.resort}.` : ""].filter(Boolean).join(" ");
   const guides = (FOR[v.k] || []).filter((s) => SITUATIONS.has(s) && !isParked(`/what-to-eat/${s}`)).map((s) => `<li><a href="/what-to-eat/${s}">${esc(SITUATIONS.get(s).h1)}</a></li>`);
   return `
@@ -192,10 +193,10 @@ function page(v) {
   const url = `${ORIGIN}/near/${v.s}`;
   const city = cityFor(v);
   const trail = [HOME, HUB, hubNode(v.k), { name: shownName(v), url }];
-  const former = FORMER[v.s];
+  const former = FORMER[v.s] || v.was;
   const about = {
     "@type": K.schema, name: v.k === "wed" ? v.c : v.n,
-    ...((v.aka || []).some((a) => !isHere(a)) || former ? { alternateName: [...new Set([...(former ? [former] : []), ...(v.aka || []).filter((a) => !isHere(a))])] } : {}),
+    ...((v.aka || []).some((a) => !isHere(a)) || former || v.ab ? { alternateName: [...new Set([v.ab, former, ...(v.aka || []).filter((a) => !isHere(a))].filter(Boolean))] } : {}),
     ...(v.code && v.k === "airport" ? { iataCode: v.code } : {}),
     address: { "@type": "PostalAddress", ...(v.st ? { streetAddress: v.st.replace(/\s+/g, " ") } : {}), addressLocality: v.c, addressRegion: v.r, addressCountry: "US" },
     geo: { "@type": "GeoCoordinates", latitude: v.lat, longitude: v.lng },
@@ -208,7 +209,7 @@ function page(v) {
   if (!x || x.L.length < 3) return bare(v, { url, trail, about, foot, city });
   const names = v.k === "airport" ? [...new Set([x.short.replace(/ \(/, " Airport ("), x.short, v.code].filter(Boolean))].map((n) => (n === v.code ? `${n} Airport` : n))
     : v.k === "mall" && !/\bmall\b/i.test(v.n) && (v.aka || []).some((a) => /\bMall$/.test(a)) ? [...new Set([v.aka.find((a) => /\bMall$/.test(a)), v.n])]
-    : v.k === "themepark" ? [...new Set([...(v.short || []), v.n])] : v.k === "hotel" ? [v.n, cutThe(x.name)] : [...new Set([v.n, ...(v.short || []), ...(v.n.length > 44 ? v.aka || [] : [])])];
+    : v.k === "themepark" ? [...new Set([...(v.short || []), v.n])] : v.k === "hotel" ? [v.n, cutThe(x.name)] : [...new Set([...(x.nick ? [v.n, ...(v.ab ? v.short || [] : [])].map((n) => `${n} (${cap(x.nick)})`) : []), v.n, ...(v.short || []), ...(v.n.length > 44 ? v.aka || [] : [])])];
   const format = FORMAT.get(v.s);
   const p = compose(x, spec, { format, links: linksHtml(v, x, city) });          // first: the title says what the page turned out to answer
   const title = titleFor(x, spec, names);
@@ -216,8 +217,8 @@ function page(v) {
   const body = `      ${crumbHtml(trail)}
       <p class="ss-kicker">${esc(K.label)}${v.k === "wed" || v.k === "exit" || v.k === "ev" ? "" : ` &middot; ${esc(v.c)}, ${esc(v.r)}`} &middot; <span class="nw">Checked ${CHECKED[0]}</span></p>
       <h1>${esc(p.h1)}</h1>
-      <p class="lede">${esc(p.lede)}${former ? ` You may know it as ${esc(former)}.` : ""}</p>${p.pick}
-${p.sections}${foot}`;
+      <p class="lede">${esc(p.lede)}${former && former !== v.ab ? ` You may know it as ${esc(former)}.` : ""}${v.conv ? ` This is ${esc(v.c)}'s convention center.` : ""}</p>${p.pick}
+${ASK.withTown(p.sections, x, title, p.h1)}${foot}`;
   const ld = ldFor({ title, desc, url, about, list: p.list, faq: p.faq, trail });
   return { url, title, kind, html: render(shell, { title, desc, url, body, ld, who: WHO }) };
 }

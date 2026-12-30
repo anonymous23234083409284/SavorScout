@@ -16,7 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 const { isParked, isNoindexed } = require("./lib/page");
-const C = require("./lib/compose"), L = require("./lib/longtail"), M = require("./lib/modules"), A = require("./lib/archetypes"), R = require("./lib/around"), NICHE = require("./lib/niche"), STATES = require("./data/states");
+const C = require("./lib/compose"), L = require("./lib/longtail"), M = require("./lib/modules"), A = require("./lib/archetypes"), R = require("./lib/around"), NICHE = require("./lib/niche"), SAID = require("./lib/says"), STATES = require("./data/states");
 const { ANSWER, idOf } = require("./lib/answers");
 const { CAMPUS } = require("./lib/campus-archetypes");
 const { LIVE_CAMPUSES, miles } = require("./lib/neighbours");
@@ -38,7 +38,7 @@ function sectionsOf(key) {
 }
 const within = (x) => ({ "a 20-minute walk": "20w", "a 10-minute drive": "10d", "a 15-minute drive": "15d", "a 20-minute drive": "20d" }[x.base]);
 function placesFor(x, k) {
-  const ps = L.FOOD[k] ? L.foodPlaces(x, k) : k === "bar" ? L.barPlaces(x) : L.NEED[k] && L.NEED[k].q ? M.find(x, { ...L.NEED[k].q, n: 90 }) : [];
+  const ps = L.FOOD[k] ? L.foodPlaces(x, k) : k === "bar" ? L.barPlaces(x) : k === "best" ? L.bestPlaces(x) : k === "brunch" || k === "patio" ? SAID.places(x, k[0]) : L.NEED[k] && L.NEED[k].q ? M.find(x, { ...L.NEED[k].q, n: 90 }) : [];
   return new Set(ps.map((p) => p.i));
 }
 const any = Object.values(CAMPUS)[0], pages = [];
@@ -47,14 +47,14 @@ function add(key, x, label, more) {
   if (!x || !live(key)) return;
   const have = sectionsOf(key), sets = {};
   for (const k of new Set([...have, ...Object.keys(more || {})])) sets[k] = placesFor(x, k);
-  pages.push({ key, x, label, have, sets, food: more || {}, lat: x.lat, lng: x.lng, town: town(x.town, x.st), count: (k) => ((x.A.nd || {})[k] || [0])[0], base: within(x) });
+  pages.push({ key, x, label, have, sets, food: more || {}, lat: x.lat, lng: x.lng, town: town(x.town, x.st), count: (k) => (k === "bar" ? L.barCount(x) : ((x.A.nd || {})[k] || [0])[0]), base: within(x) });
 }
 for (const v of LIVE_VENUES) { const x = C.venueX(v, A.NEAR[A.archetypeOf(v, R.AROUND.pages[`near/${v.s}`])], { states: STATES }); add(`near/${v.s}`, x, x && L.named(x)); }
 for (const c of LIVE_CAMPUSES) {
   const x = C.campusX(c, any, { states: STATES, shared: NAME_COUNT.get(c.n) > 1 }), own = NICHE.pagesFor(c);
   add(`campus/${c.s}`, x, x && L.named(x), Object.fromEntries(Object.entries(own).filter(([, href]) => live(href.slice(1)))));
 }
-const cities = LIVE_CITIES.filter((c) => live(`eat/${c.s}`) && STATS[c.s]).map((c) => ({ key: `eat/${c.s}`, label: c.c, have: sectionsOf(`eat/${c.s}`), lat: c.lat, lng: c.lng, town: town(c.c, c.r), x: { city: c }, count: (k) => ((STATS[c.s].nd || {})[k] || [0])[0] }));
+const cities = LIVE_CITIES.filter((c) => live(`eat/${c.s}`) && STATS[c.s]).map((c) => ({ key: `eat/${c.s}`, label: c.c, have: sectionsOf(`eat/${c.s}`), lat: c.lat, lng: c.lng, town: town(c.c, c.r), x: { city: c }, count: (k) => (k === "bar" ? L.barCount({ city: c }) : ((STATS[c.s].nd || {})[k] || [0])[0]) }));
 
 /* ---- who is near whom ---------------------------------------------------------------- */
 const cell = (o) => `${Math.floor(o.lat * 4)},${Math.floor(o.lng * 4)}`, GRID = new Map();

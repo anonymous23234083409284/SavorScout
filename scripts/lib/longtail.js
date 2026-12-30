@@ -24,8 +24,11 @@ const M = require("./modules");
 const R = require("./around");
 const NOW = require("./now");
 const { idOf, moreHtml } = require("./answers");
+const SAID = require("./says");
 const { LIVE_VENUES } = require("./venue-counts");
 const { STATS } = require("./city-ranks");
+const BARS = require("./bars");
+const BEST = require("./best");
 const { W, T, find, once, fmt, num, and, cap, plural, low, vary, tillWords, fromWords, link, away, atLeast } = M;
 
 const { kinds: SEARCHES, fits: FITS } = require("../data/searches.json");
@@ -55,6 +58,10 @@ for (const [key, A] of Object.entries(R.AROUND.pages)) {
   if (k && A.n >= 8) for (const pool of k === "campus" ? [k] : [k, "venue"]) note(pool, A.n, A.nd, A.late, A.hrs);
 }
 for (const C of Object.values(STATS)) if (C.n >= 30) note("city", C.n, C.nd, C.late, C.hrs);
+/* The usual number of bars to a hundred places. */
+const BAR_SHARE = {};
+for (const [key, b] of Object.entries(BARS.BARS.pages)) { const A = R.AROUND.pages[key], k = key.startsWith("campus/") ? "campus" : VKIND.get(key); if (k && A && A.n >= 8) for (const pool of k === "campus" ? [k] : [k, "venue"]) (BAR_SHARE[pool] = BAR_SHARE[pool] || []).push(BARS.total(b.n) / A.n); }
+for (const [s, b] of Object.entries(BARS.BARS.cities)) if (STATS[s] && STATS[s].n >= 30) (BAR_SHARE.city = BAR_SHARE.city || []).push(BARS.total(b) / STATS[s].n);
 for (const u of Object.values(USUAL)) { u.lateMid = middle(u.late); u.foodMean = Object.fromEntries(Object.entries(u.food).map(([f, v]) => [f, mean(v)])); }
 const usual = (x) => { const u = USUAL[kindOf(x)]; return u && u.pages >= 15 ? u : USUAL[family(x)]; };
 /* "stadium", "campus", "zoo": the kind of page, as its neighbours would be called. */
@@ -68,6 +75,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /* ---- the place, in a heading --------------------------------------------------------- */
 /* "Denver Airport (DEN)", "LAX"; otherwise its name where that is short enough to read, or what the page calls it. */
 const named = (x) => (x.city ? x.name : x.v && x.v.k === "wed" ? x.v.c : x.v && x.v.k === "airport" ? x.short.replace(/ \((\w{3})\)$/, (m, c) => `${/airport/i.test(x.short) ? "" : " Airport"} (${c})`) : x.who.length <= 46 ? x.who : x.ref);
+const downtown = (x) => !!x.city && R.DOWNTOWN.has(x.city.s);
+const center = (x) => (downtown(x) ? `near downtown ${x.name}` : `near the center of ${x.name}`);
 const inOrNear = (x) => (x.city || (x.v && x.v.k === "wed") ? "in" : "near");
 const at = (x) => `${inOrNear(x)} ${named(x)}`;
 /* After the first few, a heading says "near the stadium": a page that repeats its name in every line reads as written for a machine. */
@@ -107,18 +116,18 @@ const times = (x, k) => { const u = usual(x).foodMean[k], n = totalOf(x); return
 /* The same as a scale: 0 for typical, 1 for twice, -1 for half; small numbers count for less. */
 const unusual = (x, k) => { const n = countOf(x, k)[0], t = times(x, k); return n && t ? clamp(Math.log2(t) * Math.min(1, n / 4), -1.5, 2) : 0; };
 function foodWorth(x, k) {
-  if (x.city) { const [n, , cs] = countOf(x, k); return n && cs.length >= 2 ? asked(x, k) * Math.min(1, n / 4) ** 0.5 * (1 + 0.35 * unusual(x, k)) : 0; }
+  if (x.city) { const [n, , cs] = countOf(x, k); return n && cs.length ? asked(x, k) * Math.min(1, n / 4) ** 0.5 * (1 + 0.35 * unusual(x, k)) : 0; }
   const ps = foodPlaces(x, k), n = countOf(x, k)[0];
   return ps.length ? asked(x, k) * Math.min(1, (n + 0.4 * Math.max(0, ps.length - n)) / 4) ** 0.7 * Math.exp(-Math.max(0, ps[0].min - 8) / 14) * (1 + 0.35 * unusual(x, k)) : 0;
 }
 /* The foods a page gives a list to, and the ones it has a line on. What the layout already has a section for is left to it. */
-const LISTED = 4;
+const LISTED = 4, listed = (x) => (!x.city || x.C.n < 150 ? LISTED : x.C.n < 400 ? 5 : x.C.n < 900 ? 6 : 7);
 function foods(x) {
   if (x.foods) return x.foods;
   const skip = new Set(x.own || []);
   if (x.has && x.has.has("special")) (x.C.sp || []).filter(([, cs]) => cs.length >= 2).forEach(([l]) => skip.add(LABEL.get(l)));
   const all = EAT.filter((k) => !skip.has(k)).map((k) => ({ k, v: foodWorth(x, k) })).filter((f) => f.v > 0).sort((a, b) => b.v - a.v);
-  const top = all.filter((f) => (x.city ? countOf(x, f.k)[2].length >= 3 : foodPlaces(x, f.k).length >= 2)).slice(0, LISTED), more = all.filter((f) => !top.includes(f)).slice(0, 7);
+  const top = all.filter((f) => (x.city ? countOf(x, f.k)[2].length >= 3 : foodPlaces(x, f.k).length >= 2)).slice(0, listed(x)), more = all.filter((f) => !top.includes(f)).slice(0, x.city ? 11 : 7);
   return (x.foods = { top: top.map((f) => f.k), more: more.map((f) => f.k) });
 }
 
@@ -174,7 +183,7 @@ function foodsHtml(x, o = {}) {
       <ul class="ss-short">
         ${shown.map((p) => item(x, p, k)).join("\n        ")}${page ? `
         <li><a href="${page}">All the ${esc(FOOD[k].adj)} places near ${esc(x.who)}, with hours &rarr;</a></li>` : ""}
-      </ul>${moreHtml(x, k)}`;
+      </ul>${k === "halal" || k === "vegan" ? SAID.also(x, k, foodPlaces(x, k)) : ""}${moreHtml(x, k)}`;
   };
   const also = x.city ? [] : more.map((k) => { const p = foodPlaces(x, k)[0], page = (x.foodPages || {})[k], n = cap(THINGS[k] || FOOD[k].t); return `<li>${page ? `<a href="${page}"><strong>${esc(n)}</strong></a>` : `<strong>${esc(n)}</strong>`}: ${link(p)}, ${esc(away(p, x.car))}</li>`; });
   return `
@@ -197,7 +206,7 @@ function cityFood(x, k) {
   const [n, ind, cs] = countOf(x, k), F = FOOD[k], ps = cellPlaces(x, cs).slice(0, 3), t = n >= 5 ? times(x, k) : 0, late = latestOf(ps);
   return `
       <h3 id="${idOf(k)}">${esc(F.h)}</h3>
-      <p>${vary(x, `f${k}`, [`${esc(x.name)} has ${num(n)} ${F.adj} places we can confirm${chainsOf(n, ind)}.`, `We can confirm ${num(n)} ${F.adj} places in ${esc(x.name)}${chainsOf(n, ind)}.`])}${t >= 1.7 ? (x.shareSaid ? ` Again, ${often(t)} the usual share.` : ((x.shareSaid = 1), ` That is ${often(t)} the share in the typical city.`)) : late ? ` Of the ones below, ${esc(late.n)} is open latest, ${tillWords(late)}.` : ""}</p>${listOf(ps)}${moreHtml(x, k)}`;
+      <p>${vary(x, `f${k}`, [`${esc(x.name)} has ${num(n)} ${F.adj} places we can confirm${chainsOf(n, ind)}.`, `We can confirm ${num(n)} ${F.adj} places in ${esc(x.name)}${chainsOf(n, ind)}.`])}${t >= 1.7 ? (x.shareSaid ? ` Again, ${often(t)} the usual share.` : ((x.shareSaid = 1), ` That is ${often(t)} the share in the typical city.`)) : late ? ` Of the ones below, ${esc(late.n)} is open latest, ${tillWords(late)}.` : ""}</p>${listOf(ps)}${k === "halal" || k === "vegan" ? SAID.also(x, k, cellPlaces(x, cs)) : ""}${moreHtml(x, k)}`;
 }
 function cityAlso(x, more) {
   const li = more.map((k) => { const [n, , cs] = countOf(x, k), p = cellPlaces(x, cs)[0]; return p ? `${esc(FOOD[k].t)} (${fmt(n)}, among them ${link(p)})` : ""; }).filter(Boolean);
@@ -227,14 +236,30 @@ function onsite(x) {
 
 /* ---- bars -------------------------------------------------------------------------------- */
 /* "bars near X" is the search most often made after "restaurants near X", so a page's bars are counted and listed from all around
-   it, not only from the places at the top of its list. */
+   it, by kind, those that serve food and those that do not (lib/bars.js). A bar past a gate is left out, like everything else there. */
+function barsAt(x) {
+  if (x.barsAt === undefined) {
+    const b = x.city ? null : BARS.around(x.slug, x.car), gate = x.v && require("./compose").TICKET.has(x.v.k), shut = new Set(x.L.filter((p) => p.inside || p.shy).map((p) => p.i));
+    x.barsAt = b ? { ...b, list: b.list.filter((p) => !shut.has(p.i) && !(gate && (p.we === 0 || (p.we === null && p.w === 0)))) } : null;
+  }
+  return x.barsAt;
+}
 function barPlaces(x) {
-  if (!x.bars) x.bars = once([...x.L, ...(x.A.more || [])].filter((p) => !p.shy && !p.bad && p.min !== null && W.bar(p)).sort((a, b) => trip(x, a) - trip(x, b) || a.mi - b.mi));
+  if (!x.bars) { const b = barsAt(x); x.bars = once((b ? b.list : [...x.L, ...(x.A.more || [])].filter((p) => !p.shy && !p.bad && p.min !== null && W.bar(p))).slice().sort((a, b) => trip(x, a) - trip(x, b) || a.mi - b.mi)); }
   return x.bars;
 }
+/* The page's bars to a hundred places against the usual: 1 is typical. */
+const barTimes = (x) => { const u = mean(BAR_SHARE[kindOf(x)] && BAR_SHARE[kindOf(x)].length >= 15 ? BAR_SHARE[kindOf(x)] : BAR_SHARE[family(x)] || []), b = x.city ? BARS.BARS.cities[x.city.s] : (barsAt(x) || {}).n; return u && b && totalOf(x) ? BARS.total(b) / totalOf(x) / u : 0; };
+const barCount = (x) => { const b = x.city ? BARS.BARS.cities[x.city.s] : (barsAt(x) || {}).n; return b ? BARS.total(b) : x.city ? ((STATS[x.city.s] || {}).nd || {}).bar ? STATS[x.city.s].nd.bar[0] : 0 : countOf(x, "bar")[0]; };
+const bestPlaces = (x) => (BEST.picks(x).ok ? BEST.picks(x).got.map((g) => g.p) : []);
+/* The kinds a page gives a list to: how much each is asked for by how many there are. Not a kind of one, and not "other bars". */
+const kindsHere = (n, has, most) => BARS.ORDER.filter((k) => k !== "bar" && n[k] && n[k][0] >= 2 && has(k) >= 2).map((k) => [k, BARS.KIND[k].v * Math.min(1, n[k][0] / 5) ** 0.5]).sort((p, q) => q[1] - p[1]).slice(0, most).map(([k]) => k);
+const BAR_WORDS = { sports: "sports bars", brew: "breweries", pub: "pubs", cocktail: "cocktail bars", wine: "wine bars", grill: "bar and grills" };
+const barHead = (ks) => { const v = ks.filter((k) => k !== "grill" || ks.length < 3).map((k) => BAR_WORDS[k]); return v.length ? `: ${and(v)}` : ""; };
 function barsHtml(x, { h }) {
-  const all = barPlaces(x), [n, ind, late] = countOf(x, "bar"), who = esc(x.noun);
+  const all = barPlaces(x), [n, ind, late] = countOf(x, "bar"), who = esc(x.noun), b = barsAt(x);
   if (all.length < 2) return "";
+  if (b) return barsByKind(x, all, b.n);
   const ps = all.map((p) => ({ p, s: trip(x, p) + (p.h ? 0 : 4) })).sort((a, b) => a.s - b.s).slice(0, 6).map((o) => o.p).sort((a, b) => trip(x, a) - trip(x, b));
   const late2 = all.filter((p) => T.late(92)(p)).length;
   const say = n >= Math.max(3, all.length) ? `${cap(num(n))} bar and grills and gastropubs are within ${x.base} of ${who}${chainsOf(n, ind)}.${late ? ` ${cap(num(late))} ${plural(late, "posts", "post")} hours to 11 PM or later at least four nights a week.` : ""}`
@@ -245,6 +270,49 @@ function barsHtml(x, { h }) {
       <ul class="ss-short">
         ${ps.map((p) => `<li>${link(p)}${p.c ? `, ${esc(low(p.c))}` : ""}, ${esc(away(p, x.car))}${tillWords(p) ? ` <span class="tg">${esc(tillWords(p))}</span>` : ""}</li>`).join("\n        ")}
       </ul>`;
+}
+
+/* "14 sports bars, nine pubs and six breweries", then the nearest of each kind. */
+const barItem = (x, p, k) => `<li>${link(p)}${!p.eats || !p.c || /^Bar & grill$|^Gastropub$/.test(p.c) ? "" : `, ${esc(low(p.c))}`}, ${esc(away(p, x.car))}${tillWords(p) ? ` <span class="tg">${esc(tillWords(p))}</span>` : ""}</li>`;
+function barsByKind(x, all, n) {
+  const total = BARS.total(n), late = BARS.total(n, 1), eats = BARS.total(n, 2), of = (k) => all.filter((p) => p.bar === k), who = esc(x.noun);
+  const ks = kindsHere(n, (k) => of(k).length, 3), few = `${cap(num(total))} ${plural(total, "bar")}`, t = barTimes(x), often2 = total >= 8 && t >= 1.7 ? ` That is ${often(t)} the usual number for ${aKind(x)}.` : "", kinds = BARS.kindsLine(n, { num, and });
+  const say = total >= 2 ? `${vary(x, "bk", [`${few} are within ${x.base} of ${who}`, `Within ${x.base} of ${who} we can confirm ${num(total)} ${plural(total, "bar")}`, `${few} within ${x.base} of ${who} passed our open check`])}${kinds ? `: ${kinds}` : ""}.${often2}` : `Few bars near ${who} passed our open check; these are the nearest.`;
+  const food = total >= 2 && eats ? (eats === total ? " All of them serve food." : ` ${cap(num(eats))} ${plural(eats, "serves", "serve")} food.`) : "", hrs = late ? ` ${cap(num(late))} ${plural(late, "posts", "post")} hours to 11 PM or later at least four nights a week.` : "";
+  const list = (ps, k) => `
+      <ul class="ss-short">
+        ${ps.map((p) => barItem(x, p, k)).join("\n        ")}
+      </ul>`;
+  const seen = new Set(), take = (k, m) => { const ps = of(k).filter((p) => !seen.has(p.n)).slice(0, m); ps.forEach((p) => seen.add(p.n)); return ps; };
+  const parts = ks.map((k) => { const ps = take(k, 3); return ps.length ? `
+      <h3>${esc(BARS.KIND[k].h)}${n[k][0] > ps.length ? ` <span class="band">${ps.length} of ${fmt(n[k][0])}</span>` : ""}</h3>${list(ps, k)}` : ""; });
+  const also = BARS.ORDER.filter((k) => !ks.includes(k) && of(k).length).map((k) => { const p = take(k, 1)[0]; return p ? `${link(p)} (${BARS.KIND[k].one.replace("other bar", "bar").replace("brewery or taproom", "brewery")}, ${esc(away(p, x.car))})` : ""; }).filter(Boolean);
+  return `
+      <h2 data-id="${idOf("bar")}" data-toc="Bars">${esc(`Bars ${where(x, true)}${barHead(ks)}`)}</h2>
+      <p>${say}${food}${hrs}</p>${ks.length ? parts.join("") : list(all.slice(0, 6), "bar")}${ks.length && also.length ? `
+      <p>${vary(x, "bka", ["The nearest of the rest", "Also close", "Other kinds, the nearest of each"])}: ${and(also)}.</p>` : ""}${moreHtml(x, "bar")}`;
+}
+/* "14 within a 10-minute walk; the nearest are Game On (sports bar, 1-min walk) and ...": for a page whose bars get no section. */
+function barAnswer(x) {
+  const b = barsAt(x), all = barPlaces(x);
+  if (!b) return M.ANS.bar(x, "");
+  if (all.length < 2) return null;
+  const total = BARS.total(b.n), ps = once(all).slice(0, 3);
+  return `${total > 3 ? `${cap(num(total))} are within ${x.base}. ` : ""}${vary(x, "ba", ["The nearest are", "Closest:"])} ${and(ps.map((p) => `${p.n} (${BARS.KIND[p.bar].one.replace("other bar", "bar").replace("brewery or taproom", "brewery")}, ${away(p, x.car)})`))}.`;
+}
+/* The same for a city, counted over the whole of it. */
+function cityBars(x) {
+  const g = BARS.inCity(x.city.s, x.city);
+  if (!g) return null;
+  const n = Object.fromEntries(Object.entries(g).map(([k, v]) => [k, [v.n, v.ind]])), ks = kindsHere(n, (k) => g[k].ps.length, 4);
+  return ks.length ? { g, n, ks, total: BARS.total(n), ind: BARS.total(n, 1) } : null;
+}
+function cityBarsHtml(x) {
+  const { g, n, ks, total } = cityBars(x), t = barTimes(x);
+  return `
+      <h2 data-id="${idOf("bar")}" data-toc="Bars and breweries">${esc(`Bars in ${x.name}${barHead(ks)}`)}</h2>
+      <p>${vary(x, "cbk", [`We can confirm ${fmt(total)} bars in ${esc(x.name)}`, `${esc(x.name)} has ${fmt(total)} bars that passed our open check`])}: ${BARS.kindsLine(n, { num: (v) => (v < 10 ? num(v) : fmt(v)), and })}. ${t >= 1.7 ? `For its size that is ${often(t)} the usual number. ` : ""}The ones named are nearest ${downtown(x) ? "downtown" : "the center"}.</p>${ks.map((k) => `
+      <h3>${esc(BARS.KIND[k].h)}</h3>${listOf(g[k].ps.slice(0, 3))}`).join("")}`;
 }
 
 /* ---- what people add besides a food --------------------------------------------------- */
@@ -310,8 +378,8 @@ function moments(items) {
 }
 /* The nearest 48 of 118: how much of what is close the list holds. */
 function listHead(x, m, o) {
-  const c = x.city ? `near the center of ${x.name}` : "";
-  if (m === "min") return x.car ? [`Restaurants ${c || where(x)} by drive time`, "By drive time"] : [x.city ? `Restaurants within walking distance of the center of ${x.name}` : `Restaurants within walking distance of ${where(x).replace(/^near /, "")}`, "Walking distance"];
+  const c = x.city ? center(x) : "";
+  if (m === "min") return x.car ? [`Restaurants ${c || where(x)} by drive time`, "By drive time"] : [downtown(x) ? `Restaurants within walking distance of downtown ${x.name}` : x.city ? `Restaurants within walking distance of the center of ${x.name}` : `Restaurants within walking distance of ${where(x).replace(/^near /, "")}`, "Walking distance"];
   if (m === "clock") return [`Restaurants ${c || where(x)} by closing time`, "By closing time"];
   if (m === "side") return [`Restaurants ${c || where(x)} by direction`, "By direction"];
   if (m === "street") return [vary(x, "ls", [`Restaurants ${c || where(x)}, street by street`, `Restaurants by street ${c || where(x)}`]), "Street by street"];
@@ -342,7 +410,7 @@ function headFor(x, m, o) {
         : [vary(x, "co", [`Local restaurants in ${x.name}, not chains`, `Independent restaurants in ${x.name}`]), "Local restaurants"];
   }
   const N = NEED[k];
-  return N ? [vary(x, `h${k}`, N.h).replace("{}", x.city ? `near the center of ${x.name}` : where(x)), N.toc] : null;
+  return N ? [vary(x, `h${k}`, N.h).replace("{}", x.city ? center(x) : where(x)), N.toc] : null;
 }
 /* "After the final whistle" + ".": the section's old heading, now its first words. Left out where it only says the new one again. */
 const stop = (s) => (/[.?!…:]$/.test(s) ? s : `${s}.`);
@@ -355,12 +423,12 @@ function same(old, now) {
 }
 /* Puts the plain heading on a finished section, and its old one at the start of its first line. */
 function dress(x, m, o, html) {
-  if (!html || !o || o.done) return html;
+  if (!html || !o || o.done || /^\s*<h2 data-id=/.test(html)) return html;
   const was = /<h2>([\s\S]*?)<\/h2>/.exec(html), now = was && headFor(x, m, o);
   if (!now) return html;
   const first = o.plain || same(was[1], now[0]) ? "" : lead(was[1]), more = LISTS.has(m) ? held(x) : "";
   const k = purpose(m, o), id = m === "strip" || LISTS.has(m) ? "" : idOf(k);
-  let out = html.replace(was[0], () => `<h2${id ? ` data-id="${id}"` : ""} data-toc="${esc(now[1])}">${esc(now[0])}</h2>`) + (id ? moreHtml(x, k) : "");
+  let out = html.replace(was[0], () => `<h2${id ? ` data-id="${id}"` : ""} data-toc="${esc(now[1])}">${esc(now[0])}</h2>`) + (id ? moreHtml(x, k) : "") + (k && k === x.brunchUnder ? SAID.brunch(x, 3) : "");
   if (!first && !more) return out;
   if (/<\/h2>\s*<p>/.test(out)) return out.replace(/(<\/h2>\s*<p>)([\s\S]*?)<\/p>/, (t, a, b) => `${a}${first}${b.trim()}${more ? ` ${more}` : ""}</p>`);
   const said = [first || m === "short" ? opener(x, m, o) : "", more].filter(Boolean).join(" ");
@@ -402,7 +470,7 @@ const MAY = ["bar", "late", "h24", "breakfast", "fast", "dt", "group", "nice", "
 const fitting = (x, k) => (k === "bar" ? barPlaces(x).length : once(find(x, { ...NEED[k].q, n: 90 })).length);
 function above(x, k) {
   if (k === "late") return lateHere(x);
-  if (k === "bar") return clamp(Math.log2(Math.max(0.2, times(x, "bar"))), -1, 1.5);
+  if (k === "bar") return clamp(Math.log2(Math.max(0.2, barTimes(x) || times(x, "bar"))), -1, 1.5);
   const u = (FITS[kindOf(x)] || FITS[family(x)] || {})[k];
   return u === undefined ? 0 : clamp(Math.log2((fitting(x, k) / once(x.L).length + 0.03) / (u + 0.03)), -1, 1.5);
 }
@@ -469,7 +537,7 @@ const CITY_NEED = {
     say: (x) => vary(x, "cg", [`${cap(num(x.C.gr[0]))} places in ${esc(x.name)} list reservations or a hundred seats or more. No listing says who has a private room, so ask these first.`, `These book tables or seat a hundred, as ${num(x.C.gr[0])} places in ${esc(x.name)} do. Ask about a private room when you call.`]) },
   breakfast: { ps: (x) => cellPlaces(x, nd(x, "breakfast")[2]).filter((p) => !p.from || p.from.some((q) => q !== null && q <= 40)).slice(0, 5), also: { brunch: 0.7, early: 0.3 }, toc: "Breakfast", h: ["Breakfast and brunch in {}", "Breakfast restaurants in {}"],
     say: (x) => { const [n, ind] = nd(x, "breakfast"); return `${cap(num(n))} breakfast houses, diners and pancake places in ${esc(x.name)} pass our open check${chainsOf(n, ind)}.${x.C.early >= 2 ? ` ${vary(x, "cb", [`Counting coffee shops, ${fmt(x.C.early)} places open by 7 AM most mornings.`, `By 7 AM ${fmt(x.C.early)} places are open, coffee shops included.`])}` : ""}`; } },
-  bar: { ps: (x) => cellPlaces(x, nd(x, "bar")[2]).slice(0, 5), also: { late: 0.2 }, toc: "Bars and pubs", h: ["Bars and pubs with food in {}", "Bars in {} that serve food"],
+  bar: { ps: (x) => { const b = cityBars(x); return b ? b.ks.flatMap((k) => b.g[k].ps.slice(0, 3)) : cellPlaces(x, nd(x, "bar")[2]).slice(0, 5); }, html: (x) => (cityBars(x) ? cityBarsHtml(x) : ""), also: { late: 0.2, sports: 1, brew: 1 }, toc: "Bars and pubs", h: ["Bars and pubs with food in {}", "Bars in {} that serve food"],
     say: (x) => { const [n, ind] = nd(x, "bar"); return `${cap(num(n))} bar and grills and gastropubs we can confirm in ${esc(x.name)}${chainsOf(n, ind)}.`; } },
   late: { ps: (x) => cellPlaces(x, x.C.lt).filter((p) => p.h).sort((a, b) => (b.h24 ? 999 : last(b)) - (a.h24 ? 999 : last(a))).slice(0, 6), when: "late", also: { h24: 0.4, now: 0.2 }, toc: "Open late", h: ["Restaurants open late in {}", "Late-night food in {}"],
     say: (x) => `${x.C.late >= 2 ? `${fmt(x.C.late)} places in ${esc(x.name)} post hours to 11 PM or later at least four nights a week. ` : ""}These keep the latest hours.` },
@@ -491,10 +559,11 @@ function chooseCity(x, body, strip) {
   return { add: out, have };
 }
 function cityNeed(x, { k, ps }) {
-  const N = CITY_NEED[k];
+  const N = CITY_NEED[k], own = N.html && N.html(x);
+  if (own) return own + moreHtml(x, k);
   return `
       <h2 data-id="${idOf(k)}" data-toc="${esc(N.toc)}">${esc(vary(x, `c${k}`, N.h).replace("{}", x.name))}</h2>
-      <p>${N.say(x, ps)}</p>${listOf(ps, (p) => [N.when === "late" ? cap(tillWords(p).replace(/^to /, "open to ")) : p.h ? R.hoursLine(p.h) : "", noted(p)].filter(Boolean).join(" · "))}${moreHtml(x, k)}`;
+      <p>${N.say(x, ps)}</p>${listOf(ps, (p) => [N.when === "late" ? cap(tillWords(p).replace(/^to /, "open to ")) : p.h ? R.hoursLine(p.h) : "", noted(p)].filter(Boolean).join(" · "))}${moreHtml(x, k)}${k === x.brunchUnder ? SAID.brunch(x, 3) : ""}`;
 }
 
 /* ---- the page's sections, in order ------------------------------------------------------------- */
@@ -507,32 +576,50 @@ function arrange(x, spec, body, strip) {
   x.own = body.filter(([m, o]) => m === "short" && fills(x, m, o)).flatMap(([m, o]) => STANDS[purpose(m, o)] || []);
   const got = x.city ? chooseCity(x, body, strip) : choose(x, body, strip);
   x.have = got.have; x.added = got.add.map((c) => c.k);
+  const best = BEST.picks(x);
+  if (best.ok) x.have.best = 1;
   const out = body.filter(([m]) => m !== "bars"), c = out.findIndex(([m]) => m === "cravings"), f = foods(x), own = body.filter(([m]) => m === "bars");
   const extra = got.add.map((a) => (x.city ? ["asked", { ...a, done: true }] : a.k === "bar" ? ["bars", { k: "bar", h: NEED.bar.toc, plain: true }] : ["short", { ...NEED[a.k].q, k: a.k, h: NEED[a.k].toc, plain: true, need: 3, intro: () => needLine(x, a.k, a.all) }]));
   extra.unshift(...own);
-  if (asked(x, "now") >= 2 && NOW.posting(x).length >= 12) { extra.unshift(["now", { done: true }]); x.have.now = 1; }
+  /* What places say on their own websites: brunch under the breakfast section, or by itself where three say so; outdoor seating where three do. */
+  const secs = [...body.filter(([m, o]) => fills(x, m, o || {})).map(([m, o]) => purpose(m, o || {})), ...x.added], eggs = ["breakfast", "early"].find((k) => secs.includes(k)), br = SAID.places(x, "b").length;
+  if (br >= (eggs ? 2 : 3) && !secs.includes("brunch")) { x.brunchUnder = eggs || ""; x.have.brunch = 1; if (!eggs) extra.push(["brunch", { done: true }]); }
+  if (SAID.places(x, "p").length >= 3 && !secs.includes("patio")) { extra.push(["patio", { done: true }]); x.have.patio = 1; }
+  if (asked(x, "now") >= (x.c ? 0.5 : 2) && NOW.posting(x).length >= 12) { extra.unshift(["now", { done: true }]); x.have.now = 1; }
   if (onGrounds(x).length >= 2) { extra.unshift(["onsite", { done: true }]); x.have.inside = 1; }
-  if (f.top.length < 2) { const i = out.findIndex(([m]) => LISTS.has(m)); out.splice(i < 0 ? 1 : i + 1, 0, ...extra); return out; }
+  const first = best.ok ? [["best", { h: bestHead(x), done: true }]] : [];
+  if (f.top.length < 2) { const i = out.findIndex(([m]) => LISTS.has(m)); out.splice(i < 0 ? 1 : i + 1, 0, ...extra); return [...first, ...out]; }
   const block = ["foods", { lead: c >= 0 ? out[c][1].h : "", done: true }];
   if (c >= 0) out.splice(c, 1);
   f.top.forEach((k) => { x.have[k] = 1; }); f.more.forEach((k) => { x.have[k] = Math.max(x.have[k] || 0, 0.4); });
   const main = out.findIndex(([m]) => LISTS.has(m)), i = x.city && !(main === 0) ? (out[1] && out[1][0] === "written" ? 2 : 1) : main + 1;
   if (c === 0) { out.unshift(block); out.splice(main < 0 ? 1 : main + 2, 0, ...extra); } else out.splice(i, 0, block, ...extra);
-  return out;
+  return [...first, ...out];
 }
+/* "Our best bets for restaurants near Fenway Park, and why". */
+const bestHead = (x) => vary(x, "hbest", ["Our best bets for restaurants {}, and why", "Best bets for restaurants {}, each for a reason", "Restaurants {}: our best bets and the reasons"]).replace("{}", where(x, true));
 
 /* ---- questions --------------------------------------------------------------------------------- */
 /* The layout's own questions name the place where they do not already, and what nothing on the page answers yet is asked last. */
 const HERE = /\bnear\b|\bnearby\b|\bclosest\b|\bnearest\b|\bclose by\b|\bclose\b|\bhere\b|\baround\b|\bcampus\b|\bin town\b|\bfrom the\b|\bwalk\b|\bthe center\b|\bdowntown\b|\bto the\b|\bat the\b|\bthe (?:terminals?|airport|stadium|ballpark|city|port|gate|park|mall|hotel|hospital|venue|arena|ballroom|resort)\b/i;
 const few = (x, ps, n, when) => and(once(ps).slice(0, n).map((p) => `${p.n} (${[p.c ? low(p.c) : "", away(p, x.car), when === "late" ? tillWords(p) : when === "early" ? fromWords(p) : ""].filter(Boolean).join(", ")})`));
-const diet = (k) => (x) => { const ps = foodPlaces(x, k); return ps.length ? `${ps.length === 1 ? "Yes, one we could confirm:" : "Yes. The nearest are"} ${few(x, ps, 3)}. ${k === "vegan" ? "Many other kitchens have a dish or two, but listings do not say which." : "That goes by how each place describes itself, so ask to see a certificate if you need one."}` : null; };
+const diet = (k) => (x) => {
+  const ps = x.city ? once(cellPlaces(x, nd(x, k)[2])) : foodPlaces(x, k), own = k === "kosher" ? [] : SAID.places(x, k === "vegan" ? "v" : "h").filter((p) => !ps.some((q) => q.n === p.n)), at2 = SAID.inOwn(Math.min(3, own.length)), one = own.length === 1;
+  if (!ps.length && !own.length) return null;
+  const kind = ps.length ? `${ps.length === 1 ? "Yes, one we could confirm:" : `Yes. ${x.city ? "Among them are" : "The nearest are"}`} ${SAID.few(x, ps, own.length ? 2 : 3)}.` : "";
+  if (k === "vegan") return `${kind}${own.length ? `${kind ? " " : ""}${SAID.few(x, own, 3)} ${kind ? "also " : ""}${one ? "mentions" : "mention"} vegan or vegetarian dishes on ${at2}.` : " Many other kitchens have a dish or two, but listings do not say which."}`;
+  return `${kind}${own.length ? `${kind ? " " : ""}${SAID.few(x, own, 3)} ${one ? "says" : "say"} on ${at2} that ${one ? "it serves" : "they serve"} halal food.` : ""} ${kind && !own.length ? "That goes by how each place describes itself, so ask" : "Ask"} to see a certificate if you need one.`;
+};
+const BRUNCH = (p) => p.c === "Breakfast & brunch" || /\bbrunch\b/i.test(p.n);
 const ASK = {
   walk: [(w) => `Are there restaurants within walking distance of ${w.replace(/^(?:near|in) /, "")}?`, "walk"], late: [(w) => `What is open late ${w}?`, "late"], h24: [(w) => `Is anything open 24 hours ${w}?`, "h24"],
   breakfast: [(w) => `Where can you get breakfast ${w}?`, "breakfast"], fast: [(w) => `What fast food is ${w}?`, (x) => { const ps = once(find(x, { w: (p) => p.quick && (p.chain || p.dt), near: true })); return ps.length ? `The closest ${plural(Math.min(3, ps.length), "is", "are")} ${few(x, ps, 3)}.` : null; }],
   dt: [(w) => `Is there a drive-thru ${w}?`, "dt"], nice: [(w) => `Where is a nice dinner ${w}?`, "nice"], group: [(w) => `Which restaurants ${w} can seat a large group?`, "group"],
   book: [(w) => `Which restaurants ${w} take reservations?`, (x) => { const ps = once(find(x, { w: (p) => p.sit && p.books, near: true })); return ps.length >= 2 ? `${cap(atLeast(x, ps.length))} places nearby list reservations. The nearest: ${few(x, ps, 3)}.` : null; }],
-  kids: [(w) => `Where can you eat ${w} with kids?`, "kids"], bar: [(w) => `Which bars ${w} serve food?`, "bar"], coffee: [(w) => `Where is the nearest coffee ${w.replace(/^(?:near|in) /, "to ")}?`, "coffee"], cheap: [(w) => `Where is cheap food ${w}?`, "cheap"],
+  kids: [(w) => `Where can you eat ${w} with kids?`, "kids"], bar: [(w) => `Are there bars ${w}?`, barAnswer], coffee: [(w) => `Where is the nearest coffee ${w.replace(/^(?:near|in) /, "to ")}?`, "coffee"], cheap: [(w) => `Where is cheap food ${w}?`, "cheap"],
   sunday: [(w) => `Are restaurants ${w} open on Sunday?`, "sunday"], halal: [(w) => `Is there halal food ${w}?`, diet("halal")], vegan: [(w) => `Is there vegan or vegetarian food ${w}?`, diet("vegan")], kosher: [(w) => `Is there kosher food ${w}?`, diet("kosher")],
+  brunch: [(w) => `Where can you get brunch ${w}?`, (x) => SAID.ANS.brunch(x, once(find(x, { w: BRUNCH, near: true })))], patio: [(w) => `Which restaurants ${w} have outdoor seating?`, SAID.ANS.patio],
+  buffet: [(w) => `Is there a buffet ${w}?`, (x) => SAID.ANS.buffet(x, once(find(x, { w: (p) => p.c === "Buffet", near: true })))],
 };
 /* Is there food on campus? Said only where the outline of the campus is mapped, and only where the answer is short: two places or more get a section (onsite above). */
 ASK.inside = [() => "", (x) => {
@@ -544,6 +631,8 @@ ASK.inside = [() => "", (x) => {
 }];
 /* For a city: what it is asked that its sections seldom answer. */
 const CITY_ASK = {
+  patio: [(x) => `Which restaurants in ${x.name} have outdoor seating?`, SAID.ANS.patio], vegan: [(x) => `Where can you get vegan or vegetarian food in ${x.name}?`, (x) => (diet("vegan")(x) || "").replace(/^Yes\. Among them are/, "Among the ones we could confirm are").replace(/^Yes, one/, "One") || null],
+  brunch: [(x) => `Where can you get brunch in ${x.name}?`, (x) => SAID.ANS.brunch(x, once(cellPlaces(x, nd(x, "breakfast")[2]).filter(BRUNCH)))], buffet: [(x) => `Is there a buffet in ${x.name}?`, (x) => SAID.ANS.buffet(x, [])],
   lunch: [(x) => vary(x, "ql", [`Where can you get lunch in ${x.name}?`, `What is open for lunch in ${x.name}?`]), (x) => {
     const ps = once(find(x, { t: T.lunch, near: true })), sit = ps.filter((p) => p.sit && !p.chain), quick = ps.filter((p) => p.quick);
     return ps.length >= 6 && sit.length >= 2 ? `${cap(atLeast(x, ps.length))} places around the center are open for a weekday lunch. To sit down: ${few(x, sit, 3)}.${quick.length >= 2 ? ` At a counter: ${few(x, quick, 2)}.` : ""}` : null;
@@ -559,6 +648,9 @@ const CITY_ASK = {
 };
 const OF_ANSWER = { team: "group", walk: "walk", late: "late", h24: "h24", early: "breakfast", breakfast: "breakfast", group: "group", sit: "sit", quick: "fast", dt: "dt", coffeeEarly: "coffee", coffee: "coffee", kids: "kids", sunday: "sunday", sunMorning: "sunday", local: "local", cheap: "cheap", bar: "bar", nice: "nice", sweet: "sweet" };
 function questions(x, qs) {
+  /* A page with a list of who serves brunch does not also need the layout's question; one with a single place that says so answers with it. */
+  const isBrunch = (q) => /\bbrunch\b/i.test(typeof q === "function" ? q(x) : q);
+  qs = qs.filter(([q]) => !(x.brunchUnder !== undefined && isBrunch(q))).map(([q, a]) => (isBrunch(q) && SAID.places(x, "b").length ? [q, (y) => SAID.ANS.brunch(y, once(find(y, { w: BRUNCH, near: true })))] : [q, a]));
   const w = at(x), name = x.city ? x.name : x.who;
   let left = 3;
   const own = qs.map(([q, a]) => {
@@ -568,11 +660,11 @@ function questions(x, qs) {
   });
   if (x.city) {
     const has = (k) => (x.have || {})[k] || 0;
-    const extra = Object.keys(CITY_ASK).map((k) => ({ k, v: asked(x, k) * (1 - has(k)) })).filter((c) => c.v >= 0.4 && CITY_ASK[c.k][1](x)).sort((a, b) => b.v - a.v).slice(0, 2);
+    const extra = Object.keys(CITY_ASK).map((k) => ({ k, v: asked(x, k) * (1 - has(k)) })).filter((c) => c.v >= 0.2 && CITY_ASK[c.k][1](x)).sort((a, b) => b.v - a.v).slice(0, 3);
     return [...own.slice(0, 8 - extra.length), ...extra.map(({ k }) => [CITY_ASK[k][0](x), CITY_ASK[k][1]])];
   }
   const done = new Set(qs.map(([, a]) => (typeof a === "string" ? OF_ANSWER[a] : "")));
-  const more = Object.keys(ASK).filter((k) => !done.has(k)).map((k) => ({ k, v: asked(x, k) * (1 - ((x.have || {})[k] || 0)) })).filter((c) => c.v >= 0.2).filter((c) => c.k !== "inside" || ASK.inside[1](x)).sort((a, b) => b.v - a.v).slice(0, 3).map(({ k }) => [k === "inside" ? vary(x, "qi", [`Is there food on campus at ${x.who}?`, `Can you eat on campus at ${x.who}?`]) : ASK[k][0](w), ASK[k][1]]);
+  const more = Object.keys(ASK).filter((k) => !done.has(k)).map((k) => ({ k, v: asked(x, k) * (1 - ((x.have || {})[k] || 0)) })).filter((c) => c.v >= 0.2 && (typeof ASK[c.k][1] !== "function" || ASK[c.k][1](x))).sort((a, b) => b.v - a.v).slice(0, Math.max(3, 8 - own.length)).map(({ k }) => [k === "inside" ? vary(x, "qi", [`Is there food on campus at ${x.who}?`, `Can you eat on campus at ${x.who}?`]) : ASK[k][0](w), ASK[k][1]]);
   return [...own, ...more];
 }
 
@@ -581,7 +673,7 @@ const TAG = { walk: "Walkable", late: "Open Late", h24: "24 Hours", breakfast: "
 const TAGGED = Object.keys(TAG).filter((k) => k !== "walk" && k !== "coffee");
 /* "bars near Fenway Park" is a search of its own, and nearly as common: a page with bars to list says so first. */
 const SOBER = new Set(["hospital", "kids", "cancer", "zoo", "natpark"]);
-const hasBars = (x) => !x.city && !SOBER.has(kindOf(x)) && ((x.have || {}).bar || 0) >= 0.9 && barPlaces(x).length >= 4 && asked(x, "bar") >= 6;
+const hasBars = (x) => !x.city && !SOBER.has(kindOf(x)) && ((x.have || {}).bar || 0) >= 0.9 && barPlaces(x).length >= 4 && asked(x, "bar") >= 4;
 /* What the page answers best, by how often it is asked and how unusual it is here, as two or three words for a title. */
 function tags(x) {
   if (x.tags) return x.tags;
@@ -592,18 +684,23 @@ function tags(x) {
     if (x.C.n >= 40 && x.C.ind / x.C.n >= 0.6) v["Local Spots"] = asked(x, "local") * 2 * (x.C.ind / x.C.n);
     if (have.nice >= 0.9) v["Nice Dinners"] = asked(x, "nice");
     if (have.group >= 0.9) v["Big Groups"] = asked(x, "group");
+    if (BEST.picks(x).ok && BEST.picks(x).known >= 2) v["Best Bets"] = asked(x, "best") * 0.5;
   } else {
+    if (BEST.picks(x).ok && (BEST.picks(x).known || BEST.picks(x).strong >= 4.5)) v["Best Bets"] = asked(x, "best") * 0.35;
     for (const k of TAGGED) if ((have[k] || 0) >= 0.9) { const c = fitting(x, k); const u = above(x, k); if (c >= 4 && u > -0.4) v[TAG[k]] = asked(x, k) * Math.min(1, c / 6) * (1 + 0.6 * u); }
     if (!x.car && x.A.w[1] >= 8) v.Walkable = asked(x, "walk") * (x.A.w[1] >= 20 ? 1.4 : 1);
     if (x.A.n >= 12 && x.A.ind / x.A.n >= 0.68) v["Local Spots"] = Math.max(v["Local Spots"] || 0, 0.7);
   }
+  const br = have.brunch >= 1 ? SAID.places(x, "b").length : 0;
+  if (br >= 5 && asked(x, "brunch") >= 0.9) v.Brunch = asked(x, "brunch") * Math.min(1, br / 8);
   /* A food only where there is a good deal more of it than usual. */
   for (const k of [...foods(x).top, ...(x.own || [])]) { const n = countOf(x, k)[0], t = times(x, k); if (n >= 5 && t >= 1.6) v[FOOD[k].card] = asked(x, k) * Math.min(2, t / 1.4); }
   return (x.tags = Object.entries(v).sort((a, b) => b[1] - a[1]).slice(0, 7));
 }
-/* The main heading: an airport by its name and its letters, and "and bars" where there are bars to list. */
+/* The main heading: an airport by its name and its letters, a venue by its full name and what people call it, and "and bars" where there are bars to list. */
 function heading(x, h) {
   if (x.v && x.v.k === "airport") h = h.replace(x.short, () => named(x));
+  if (x.whole) h = h.includes(x.who) ? h.replace(x.who, () => x.whole) : h.replace(x.name, () => x.whole.replace(/^the /, ""));
   return hasBars(x) ? h.replace(/^Restaurants ((?:at and )?near)\b/, "Restaurants and bars $1") : h;
 }
 const row = (ts) => (ts.length < 2 ? ts.join("") : `${ts.slice(0, -1).join(", ")} & ${ts[ts.length - 1]}`);
@@ -623,10 +720,11 @@ function best(leads, ts) {
 /* The fullest title that fits: the name people search by, "bars" where they are, the town (one search in nine adds it), then what the page answers best. */
 function titleOf(x, names) {
   const town = x.town.toLowerCase(), has = (n) => n.toLowerCase().includes(town), leads = [], ts = tags(x), v = Object.fromEntries(ts);
-  /* "bars near X", "breakfast near X", "fast food near X": said the way they are typed, next to "restaurants", two at most. */
-  const also = [...(hasBars(x) ? [["Bars", asked(x, "bar") * 0.6]] : []), ...["Breakfast", "Fast Food"].filter((t) => v[t] > 0).map((t) => [t, v[t]])], sets = [[]];
+  /* "bars near X", "breakfast near X", "fast food near X": said the way they are typed, next to "restaurants", two at most. Bars before
+     the town or "best bets" where they do not all fit: "best restaurants near X" finds "Restaurants Near X", "bars near X" does not. */
+  const also = [...(hasBars(x) ? [["Bars", asked(x, "bar") * 0.7]] : []), ...["Breakfast", "Fast Food"].filter((t) => v[t] > 0).map((t) => [t, v[t]])], sets = [[]];
   also.forEach((a, i) => { sets.push([a]); also.slice(i + 1).forEach((b) => sets.push([a, b])); });
-  names.forEach((n, i) => { for (const s of sets) for (const w of has(n) ? [0] : [1, 0]) leads.push([`${row(["Restaurants", ...s.map((a) => a[0])])} Near ${n}${w ? `, ${x.town}` : ""}`, 24 - 6 * i + s.reduce((t, a) => t + a[1] + 0.2, 0) + (w || has(n) ? asked(x, "+city") * 0.6 : 0)]); });
+  names.forEach((n, i) => { for (const s of sets) for (const w of has(n) ? [0] : [1, 0]) leads.push([`${row(["Restaurants", ...s.map((a) => a[0])])} Near ${n}${w ? `, ${x.town}` : ""}`, 24 - 6 * i + (x.nick && /\)$/.test(n) ? 12 : 0) + s.reduce((t, a) => t + a[1] + 0.2, 0) + (w || has(n) ? asked(x, "+city") * 0.4 : 0)]); });
   return best(leads, ts.filter(([t]) => t !== "Breakfast" && t !== "Fast Food")) || fitTitle(names.map((n) => `Restaurants Near ${n}`));
 }
 /* A city's says bars or breakfast only where it has at least its share of them. */
@@ -637,7 +735,7 @@ function cityTitle(x) {
 }
 
 /* "Mexican, seafood and Thai food, bars, what is open late": what is on the page, for its description, longest first. */
-const SAYS = { bar: "bars", late: "what is open late", h24: "what never closes", breakfast: "breakfast", fast: "fast food", dt: "drive-thrus", group: "tables for a group", nice: "nice dinners", kids: "food for kids", coffee: "coffee", cheap: "cheap eats", local: "local places", sunday: "Sunday hours", inside: "food on the grounds" };
+const SAYS = { best: "our best bets", bar: "bars", late: "what is open late", h24: "what never closes", breakfast: "breakfast", fast: "fast food", dt: "drive-thrus", group: "tables for a group", nice: "nice dinners", kids: "food for kids", coffee: "coffee", cheap: "cheap eats", local: "local places", sunday: "Sunday hours", inside: "food on the grounds" };
 const foodWords = (ks) => { const c = ks.filter((k) => !THINGS[k]).map((k) => FOOD[k].t); return [...(c.length ? [`${and(c)} food`] : []), ...ks.filter((k) => THINGS[k]).map((k) => THINGS[k])]; };
 function whatIsHere(x) {
   const f = foods(x).top.slice(0, 3), s = Object.keys(SAYS).filter((k) => ((x.have || {})[k] || 0) >= 0.9 && !(k === "inside" && kindOf(x) === "airport")).sort((a, b) => asked(x, b) - asked(x, a)).map((k) => (k === "inside" && x.c ? "food on campus" : SAYS[k])), out = [];
@@ -656,6 +754,13 @@ function descOf(x, who) {
 
 const nowHtml = (x) => NOW.nowHtml(x, { h: `Restaurants open now ${where(x, true)}`, low, cap, num, fmt, vary, note: x.city && once(cellPlaces(x, x.C.rd)).length < 2 ? vary(x, "hol", ["Nobody posts holiday hours far ahead, so call first on Thanksgiving, Christmas and New Year's Day.", "These are the usual hours. On Christmas, Thanksgiving or another holiday, call first."]) : "" });
 
-Object.assign(M.MODS, { now: nowHtml, foods: foodsHtml, asked: cityNeed, onsite, bars: barsHtml });
+Object.assign(M.MODS, { now: nowHtml, foods: foodsHtml, asked: cityNeed, onsite, bars: barsHtml, brunch: (x) => SAID.brunch(x, 2), patio: (x) => SAID.patio(x), best: (x, o) => BEST.html(x, o).replace("<h2>", `<h2 data-id="${idOf("best")}" data-toc="Best bets">`) });
 
-module.exports = { MAY, fitting, arrange, dress, questions, heading, titleOf, cityTitle, descOf, hasBars, foods, foodPlaces, barPlaces, named, at, asked, FOOD, NEED, CITY_NEED, LABEL, tags, times };
+/* A title without room for the town leaves it to the first heading that says what the page is near: "Late-night food near Mass General, Boston". */
+function withTown(html, x, title, h1) {
+  const t = x.town, e = t && esc(t); if (!t || title.includes(t) || h1.includes(t) || x.short.includes(t) || html.split("<h2").slice(1).some((h) => h.slice(0, h.indexOf("</h2>")).includes(e))) return html;
+  let done = false;
+  return html.replace(/<h2([^>]*)>([^<]*\bnear [^<,:]*)<\/h2>/g, (all, a, h) => (done || h.length + e.length > 86 ? all : ((done = true), `<h2${a}>${h}, ${e}</h2>`)));
+}
+
+module.exports = { withTown, barCount, bestPlaces, downtown, MAY, fitting, arrange, dress, questions, heading, titleOf, cityTitle, descOf, hasBars, foods, foodPlaces, barPlaces, named, at, asked, FOOD, NEED, CITY_NEED, LABEL, tags, times };

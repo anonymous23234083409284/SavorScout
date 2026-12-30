@@ -34,8 +34,10 @@ const { kindOfCity, airportFor, miles, mi, streetsOf, foodName, specialties, nex
 const { CITIES: SPECS, GUIDES_FOR } = require("./lib/city-archetypes");
 const { base, bareHtml, compose, ldFor } = require("./lib/compose");
 const ASK = require("./lib/longtail");
-const { fmt, and, vary } = require("./lib/modules");
+const { fmt, and, vary, low } = require("./lib/modules");
 const { AROUND } = require("./lib/around");
+const { BARS } = require("./lib/bars");
+const BEST = require("./lib/best");
 const { LIVE_VENUES, metric, metricWords, VENUE_LABEL } = require("./lib/venue-counts");
 const { campusesNear, walkWords } = require("./lib/neighbours");
 const NICHE = require("./lib/niche");
@@ -188,13 +190,25 @@ function stateHub(st) {
   const inds = by((c) => (E(c).n ? E(c).ind / E(c).n : null)), late = by((c) => (S(c).hrs >= 40 ? S(c).late / S(c).hrs : null)), pocket = by((c) => (E(c).pk[0] ? E(c).pk[0][1] : null)), walk = by((c) => (AROUND.pages[`eat/${c.s}`] ? AROUND.pages[`eat/${c.s}`].ev.w[1] : null));
   const known = list.map((c) => ({ c, h: specialties(S(c)).filter((k) => k[1] >= 6 && k[2] >= 2.5)[0] })).filter((o) => o.h).sort((p, q) => q.h[2] * Math.sqrt(q.h[1]) - p.h[2] * Math.sqrt(p.h[1])).slice(0, 6);
   const one = list.length === 1 ? list[0] : null;
+  const barsOf = (c, k) => { const b = BARS.cities[c.s]; return b && b[k] && b[k][0] >= 5 ? b[k][0] : null; }, brew = by((c) => barsOf(c, "brew")), sports = by((c) => barsOf(c, "sports")), most = by((c) => S(c).n);
   const facts = got.length >= 4 ? `
-      <h2>How ${esc(name)} cities differ</h2>
+      <h2>Best food cities in ${esc(name)}, by what you are after</h2>
       <ul>
+        <li><strong>Most places to eat:</strong> ${most.map((o) => a(o.c, `${fmt(o.v)} open`)).join(", ")}</li>
         <li><strong>Fewest chains:</strong> ${inds.map((o) => a(o.c, `${Math.round(o.v * 100)}% independent`)).join(", ")}</li>
         ${late.length === 3 ? `<li><strong>Latest to bed:</strong> ${late.map((o) => a(o.c, `${Math.round(o.v * 100)}% of posted hours run to 11 PM or later`)).join(", ")}</li>` : ""}
         <li><strong>Most food on a few blocks:</strong> ${pocket.map((o) => `${a(o.c)}: ${o.v} places around ${esc(streetsOf(E(o.c).pk[0]))}`).join("; ")}</li>
-        <li><strong>Best center to walk:</strong> ${walk.map((o) => a(o.c, `${fmt(o.v)} within 10 minutes`)).join(", ")}</li>
+        <li><strong>Best center to walk:</strong> ${walk.map((o) => a(o.c, `${fmt(o.v)} within 10 minutes`)).join(", ")}</li>${brew.length === 3 ? `
+        <li><strong>Most breweries and taprooms:</strong> ${brew.map((o) => a(o.c, fmt(o.v))).join(", ")}</li>` : ""}${sports.length === 3 ? `
+        <li><strong>Most sports bars:</strong> ${sports.map((o) => a(o.c, fmt(o.v))).join(", ")}</li>` : ""}
+      </ul>` : "";
+  /* The ones with an encyclopedia article of their own, the oldest first (data/known.json). */
+  const names = list.flatMap((c) => (BEST.KNOWN.cities[c.s] || []).map((k) => ({ c, n: k[0], what: k[1], y: k[10] && k[10] <= 2000 ? k[10] : 0, p: c.p }))).sort((p, q) => (p.y || 3000) - (q.y || 3000) || q.p - p.p || p.n.localeCompare(q.n)), old = names.filter((o) => o.y).length;
+  const famous = names.length >= 3 ? `
+      <h2>${esc(old >= 3 ? `Old and well-known restaurants in ${name}` : `Well-known restaurants in ${name}`)}</h2>
+      <p>${esc(`${names.length > 14 ? `14 of ${names.length} places` : "Places"} in these cities with a Wikipedia article of their own${old >= 3 ? ", the oldest first" : ""}. Each passed our check as open.`)}</p>
+      <ul>
+        ${names.slice(0, 14).map((o) => `<li><strong>${esc(o.n)}</strong>, ${o.what ? `${esc(low(o.what))}, ` : ""}${a(o.c)}${o.y ? `, since ${o.y}` : ""}</li>`).join("\n        ")}
       </ul>` : "";
   const special = known.length >= 3 ? `
       <h2>What to eat where</h2>
@@ -209,17 +223,17 @@ function stateHub(st) {
       <h2>${regions.length === 1 ? "A region, town by town" : "Regions, town by town"}</h2>${cards(regions.map((g) => card(`/eat/${g.s}`, `Restaurants in ${g.n}, ${g.r}`, `${g.areas.length} towns, from ${g.areas[0].n} to ${g.areas[g.areas.length - 1].n}`)))}` : "";
   const camp = CAMPUS_BY_STATE[st] && CAMPUS_BY_STATE[st].some((c) => !isParked(`/campus/${c.s}`));
   const body = `      ${crumbHtml(trail)}
-      <h1>${esc(one ? `Where to eat in ${name}` : `Where to eat in ${name}, city by city`)}</h1>
+      <h1>${esc(one ? `Restaurants in ${name}` : `Restaurants in ${name}: where to eat, city by city`)}</h1>
       <p class="lede">${esc(lead)}</p>
-      <p><a class="cta" href="/#near=${encodeURIComponent(one ? `${one.c}, ${st}` : name)}">Pick one place for me in ${esc(name)} &rarr;</a></p>${facts}${special}${region}
+      <p><a class="cta" href="/#near=${encodeURIComponent(one ? `${one.c}, ${st}` : name)}">Pick one place for me in ${esc(name)} &rarr;</a></p>${facts}${famous}${special}${region}
       <h2>${one ? `The ${esc(name)} city here` : `All ${list.length} ${esc(name)} cities`}</h2>
       <ul>
 ${list.slice().sort((p, q) => p.c.localeCompare(q.c)).map(row).join("\n")}
       </ul>
       <hr>
       <p><a href="/eat/">All states</a> &middot;${camp ? ` <a href="${campusList(st)}">${esc(name)} campuses</a> &middot;` : ""} <a href="/near/">Near a venue</a> &middot; <a href="/">Savor Scout home</a></p>`;
-  const title = fitTitle(one ? [`Where to Eat in ${name} | Savor Scout`, `Where to Eat in ${name}`]
-    : [`Where to Eat in ${name}: ${list.length} Cities, Late, Local and Walkable`, `Where to Eat in ${name}: ${list.length} Cities Compared`, `Where to Eat in ${name}: ${list.length} Cities`, `Where to Eat in ${name}`]);
+  const title = fitTitle(one ? [`Restaurants in ${name}: Where to Eat | Savor Scout`, `Restaurants in ${name}: Where to Eat`]
+    : [...(old >= 3 ? [`Restaurants in ${name}: ${list.length} Cities, Old & Well-Known Places`, `Restaurants in ${name}: Best Cities & Old Favorites`] : []), `Restaurants in ${name}: Best Food Cities, by What You Want`, `Restaurants in ${name}: ${list.length} Cities Compared`, `Restaurants in ${name}: ${list.length} Cities`, `Restaurants in ${name}`]);
   const desc = [lead, `${fmt(total)} places confirmed open across ${list.length} ${name} cities, and how those cities differ.`].find((d) => d.length <= 160);
   return { url, html: render(shell, { title, desc, url, body, who: WHO, ld: JSON.stringify({
     "@context": "https://schema.org", "@type": "CollectionPage", name: `Where to eat in ${name}`, url,

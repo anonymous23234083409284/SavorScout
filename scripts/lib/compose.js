@@ -88,13 +88,17 @@ function venueX(v, spec, { states }) {
   const own = (v.short && v.short[0]) || v.n;
   const bare = v.k === "hotel" ? v.n.replace(/\s+Hotels\b.*$/, "") : v.k === "convention" && v.n.length <= 40 ? v.n : own;
   const noun = nounFor(v, spec);
+  /* The main heading gives the full name, and in brackets what people call the place where the name does not hold those words already: "Children's Hospital of Philadelphia (CHOP)". */
+  const words = (s) => s.toLowerCase().replace(/^the /, "").split(/[^a-z0-9]+/).filter(Boolean), within = (a, b) => words(a).every((w) => words(b).includes(w));
+  const plain = !["airport", "hotel", "exit", "ev", "wed"].includes(v.k), fullest = own !== v.n && within(v.n, own) ? own : v.n;
+  const nick = !plain ? "" : (v.ab || (within(own, fullest) ? "" : own)).replace(/^The /, "the ").replace(/ \((.*)\)$/, ", $1");
   const who = v.k === "hotel" && /^Magnificent/.test(bare) ? `the ${bare}` : say(bare, v.k);
   const city = own.replace(/ (International )?Airport$/, "");
   const short = air ? (city === v.code ? v.code : `${city} (${v.code})`) : bare;
   const ref = air ? (v.code || own) : v.k === "exit" ? `Exit ${v.no}` : v.k === "ev" || v.k === "wed" ? v.c : who.length <= SHORT_REF ? who : noun;
   return base(`near/${v.s}`, spec, {
     v, lat: v.lat, lng: v.lng, town: v.c, st: v.r, stName: states[v.r] || v.r, teams: v.teams, area: whereIn(bare, v.area),
-    name: v.k === "hotel" ? who : bare, who: air ? short : who, short, ref, noun,
+    name: v.k === "hotel" ? who : bare, who: air ? short : who, short, ref, noun, nick, whole: plain ? `${say(fullest, v.k)}${nick && fullest.length + nick.length <= 72 ? ` (${nick})` : ""}` : "",
     near: v.k === "ev" || v.k === "wed" ? `${v.c}, ${v.r}` : `${air ? `${short} airport` : cutThe(bare)}, ${v.c}, ${v.r}`,
   });
 }
@@ -103,7 +107,7 @@ function venueX(v, spec, { states }) {
    schools share the name. */
 function campusX(c, spec, { states, shared }, key = `campus/${c.s}`) {
   const plain = c.n.replace(/-Main Campus$/, "");
-  const abbr = c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? c.a : "";
+  const abbr = c.ab || (c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? c.a : "");
   const short = c.a || plain;
   const who = /^University of /.test(short) ? `the ${short}` : short.replace(/^The /, "the ");
   return base(key, spec, {
@@ -185,4 +189,4 @@ function ldFor({ title, desc, url, about, list, faq, trail }) {
   return JSON.stringify(faq ? { "@context": "https://schema.org", "@graph": [page, faq] } : { "@context": "https://schema.org", ...page });
 }
 
-module.exports = { GUIDES, say, cutThe, base, venueX, campusX, bareHtml, compose, titleFor, descFor, ldFor, esc };
+module.exports = { TICKET, GUIDES, say, cutThe, base, venueX, campusX, bareHtml, compose, titleFor, descFor, ldFor, esc };

@@ -62,7 +62,7 @@ Run from `scripts/places/`. About two hours, most of it downloads. Set the relea
 
 Few people type "restaurants near Fenway Park" and stop. `data/searches.json` holds what they add (bars, a food, breakfast, "open now",
 the town), in per cent of the searches that name a place, for each kind of page. It was read in December 2026 from what Google and
-Bing suggest after 4,442 questions about 266 of our places. It is an estimate of shares, not a count of searches. `fits` in the same
+Bing suggest after 9,246 questions about 642 of our places. It is an estimate of shares, not a count of searches. `fits` in the same
 file is the usual share of a page's places that fit each need.
 
 `lib/longtail.js` uses it to decide what a page answers: a section only where the page's own places fill it, the most asked for and
@@ -74,6 +74,21 @@ the least usual first, three at most besides the foods. It also writes the plain
   and how many are open late; `x` holds rows for places past the page's list that a section needs.
 - `data/city-stats.json`: `nd` is the same over the whole city, with a few places of each; `gr` places that book tables or seat a
   hundred; `ni` sit-down places for a nice dinner.
+
+Five more files answer searches the place lists cannot:
+
+| File | What it holds | Made by |
+| --- | --- | --- |
+| `data/bars.json` | Bars around every campus, venue and city, by kind (sports bars, breweries, pubs, cocktail and wine bars), with or without food. "Bars near X" is the search most often added. | `bars-sure.py` takes out what is filed as a bar and is none, then `bars-near.py`; run `gather/check.sh` on the bars first |
+| `data/downtown.json` | The cities whose center, the point the page measures from, is downtown. Only those pages say "downtown". | `downtown.py` |
+| `data/known.json` | Places on our lists that have an encyclopedia article of their own, and the year each dates from (Wikidata, CC0). Facts only, none of the article's words. | `known.py` |
+| `data/says.json` | What places say on their own websites that no listing tells: brunch and its days, outdoor seating, halal food, vegan or vegetarian dishes, a buffet, a happy hour. Read from the sites `gather/web_check.py` had already opened. `lib/says.js` gives a page a list only where two or more places around it say so. | `says.py` |
+| `data/food-answers.js` | Short answers for the food pages: is it spicy, gluten-free, halal, what it is made of. Written by hand; no health claims and no promise about a kitchen. | by hand |
+
+`lib/best.js` picks the "best bets": each needs a reason a reader can check (open latest, dates from 1925, the only one of its kind close
+by), and the section says that nobody here has rated the food. `data/campus-everyday-names.js` and `data/venue-everyday-names.js` say what
+people call a place: "UNC", "Pitt", "MSG", and the name a renamed arena had until lately. Letters and old names stand in brackets in the
+title and heading; an old name only where Google still completes "restaurants near ..." with it. Look both files over once a year.
 
 When this changes, check three things over the whole site, before and after: how many searches a page answers in its title or under a
 heading, how alike two pages of a kind are with names and numbers taken out (it must not go up), and how many sentences stand on most
@@ -91,7 +106,8 @@ pages of a kind (cut or vary those).
   `wikipedia_read.py` and `wikipedia_closed.js` for the ones that closed or moved; `names_read.py` and `names_check.js` for
   names that lead somewhere else. They only make lists to read. Decide each one yourself, with a news story or the venue's own
   site, before changing `data/near-points.json`. A closed venue goes into `data/merged.json` with a redirect in `vercel.json`;
-  a renamed one keeps its address, and its old name goes into `FORMER` in `make-near-pages.js`.
+  a renamed one keeps its address, and its old name goes into `FORMER` in `make-near-pages.js`, and into `ab` in
+  `data/venue-everyday-names.js` while people still search by it.
 
 ## Pages that are finished but not live
 
@@ -198,6 +214,8 @@ pages of a kind (cut or vary those).
   were on those lists. `FAMILY` and `ADULT` in `../lib/around.js` say which chains count; an independent bar and grill never does.
 - **"Just outside" can be 77 miles.** A heading that says how far something is has to look at the distance first (`nextTowns()` in
   `../lib/city.js`).
+- **Not everything filed as a bar is one.** Jewelers, gas stations and state liquor stores were. `bars-sure.py` keeps a place whose name
+  says bar, that an inspection or a careful map record vouches for, or whose own website calls itself one: 930 left the lists.
 - **Not every station is a train stop.** OpenStreetMap has Hogsmeade in Orlando, Main Street in Anaheim and every airport's
   terminal train. `public()` in `city-stats.py` leaves out rides, airport trains and closed stations.
 

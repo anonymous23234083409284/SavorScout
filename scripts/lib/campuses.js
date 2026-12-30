@@ -36,6 +36,9 @@ const EXTRA = require("../data/campus-aliases");
    named after "Restaurants Near" in a page title. */
 const SEARCH_NAMES = require("../data/campus-search-names");
 
+/* What people call the rest: "UNC", "Pitt", "Fresno State". */
+const EVERYDAY = require("../data/campus-everyday-names");
+
 /* Where a page measures from, where IPEDS has an office rather than a campus. */
 const LOCATIONS = require("../data/campus-locations.json");
 
@@ -147,7 +150,12 @@ const CAMPUSES = [...read("campuses.json"), ...read("campuses-more.json"), ...re
       a: sn.short || sn.title.replace(/\s*\(.*\)$/, ""), t: sn.title, d: sn.desc || "" };
   }
   return { ...c, al, a: CALLED[c.s] ?? (abbr || callable(c.a, c) || callable(as[0], c)), t: "" };
-}).map(named).map((c) => ({ ...c, aka: said(c) }));
+}).map(named).map((c) => {
+  const e = EVERYDAY[c.s], was = (RENAMED[c.ipeds || ""] || {}).was || (RENAMED[c.ipeds || ""] ? c.ipeds : "");
+  if (!e) return { ...c, aka: said(c), ...(was ? { was } : {}) };
+  const own = e.as || [], a = e.a || c.a;
+  return { ...c, a, ab: e.ab || "", t: e.t || c.t, al: [...new Set([...own, a, e.ab, ...c.al])].filter(Boolean), aka: [...new Set([...own, ...said(c)])].filter((t) => t !== a && t !== e.ab), ...(e.was || was ? { was: e.was || was } : {}) };
+});
 
 const BY_STATE = {};
 CAMPUSES.forEach((c) => { (BY_STATE[c.r] = BY_STATE[c.r] || []).push(c); });

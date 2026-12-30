@@ -87,7 +87,8 @@ function tillWords(p) {
   const first = wk.length ? Math.min(...wk) : null, usual = wk.length > 2 ? wk.find((q) => wk.filter((z) => z === q).length >= wk.length - 1) : undefined;
   const but = usual !== undefined && usual - first > 2, a = but ? usual : first, b = we.length ? Math.max(...we) : null, on = but ? "most weeknights" : "weeknights";
   if (a !== null && b !== null && Math.abs(a - b) < 2) return `to ${clock(b)}${but ? " most nights" : ""}`;
-  if (b !== null && a !== null) return `to ${clock(b)} ${days}, ${clock(a)} ${on}`;
+  /* The later of the two first: "to 11 PM Fri–Sat, 9 PM weeknights", but "to 10 PM weeknights, 9 PM Fri–Sat". */
+  if (b !== null && a !== null) return a > b ? `to ${clock(a)} ${on}, ${clock(b)} ${days}` : `to ${clock(b)} ${days}, ${clock(a)} ${on}`;
   return b !== null ? `to ${clock(b)} ${days}` : `to ${clock(a)} ${on}`;
 }
 function fromWords(p) {

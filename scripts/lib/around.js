@@ -222,7 +222,10 @@ function nameOf(n, loc, chain) {
 const cache = new Map();
 const place = (i) => { if (!cache.has(i)) cache.set(i, make(PLACES.rows[i], i)); return cache.get(i); };
 /* One of the examples in data/city-stats.json, which carry less: [name, kind, street, hours, chain, miles east, miles north]. */
-const loose = ([n, lab, st, hrs, chain, x, y], city) => Object.assign(make([n, lab, st, city.c, city.r, "", 0, 0, "", chain, 0, "", hrs, 0, 0, 0, "", 0], -1), { x, y });
+/* Cities whose center, the point the page measures from, is downtown: a neighborhood of that name is mapped there, or three or more
+   businesses around it call themselves that (scripts/places/downtown.py). */
+const DOWNTOWN = new Set(require("../data/downtown.json").cities);
+const loose = ([n, lab, st, hrs, chain, x, y], city) => Object.assign(make([n, lab, st, city.c, city.r, "", 0, 0, "", chain, 0, "", hrs, 0, 0, 0, "", 0], -1), { x, y, dt: DOWNTOWN.has(city.s) });
 function make([n, lab, st, loc, reg, zip, lat, lng, g, chain, ver, vd, hrs, price, fl, seats, ph, cat], i) {
   const label = lab || (CAT[cat] === "fast_food_restaurant" ? "Fast food" : "");
   const h = sane(spans(hrs), MORNING.has(label) || g === "coffee", !!chain, SWEET.has(label) || g === "coffee");
@@ -335,5 +338,5 @@ function listLd(rows, name) {
   };
 }
 
-module.exports = { AROUND, FOOD, PLACES, MONTH, DAY, aroundFor, place, make, loose, nameOf, spans, clock, hoursLine, usual, hoursLd, nights, mornings, lateFri, openAt, away, proof, mapsLink, listLd, esc,
+module.exports = { DOWNTOWN, AROUND, FOOD, PLACES, MONTH, DAY, aroundFor, place, make, loose, nameOf, spans, clock, hoursLine, usual, hoursLd, nights, mornings, lateFri, openAt, away, proof, mapsLink, listLd, esc,
   COUNTER, TABLE, SHARE, KIDS, MORNING, SWEET };

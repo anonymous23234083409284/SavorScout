@@ -35,9 +35,9 @@ const { W, T, find, once, fmt, num, and, cap, plural, low, vary, tillWords, from
 const COMPASS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
 const compass = (x, y) => COMPASS[Math.round((((Math.atan2(x, y) * 180) / Math.PI + 360) % 360) / 45) % 8];
 const mi = (d) => { const k = d < 10 ? Math.round(d * 10) / 10 : Math.round(d); return `${k} ${k === 1 ? "mile" : "miles"}`; };
-function off(x, y) {
+function off(x, y, dt) {
   const d = Math.hypot(x, y);
-  return d < 0.35 ? "in the middle of town" : `${mi(d)} ${compass(x, y)} of the center`;
+  return d < 0.35 ? (dt ? "downtown" : "in the middle of town") : `${mi(d)} ${compass(x, y)} of the center`;
 }
 const pct = (a, b) => Math.round((100 * a) / Math.max(1, b));
 const share = (x) => pct(x.C.ind, x.C.n);
@@ -69,7 +69,7 @@ const kindsOf = (l) => KINDS[l] || `${low(l)} ${/food$/i.test(l) ? "places" : "r
 
 /* One line of a list for the whole city: where it is in town, since the reader is not at the centre. */
 function line(p, t) {
-  return `<li>${link(p)}${p.c ? `, ${esc(low(p.c))}` : ""}<br><span class="addr">${esc(p.st)}${p.x !== undefined ? `, ${esc(off(p.x, p.y))}` : ""}</span>${t ? `<br><span class="hrs">${esc(t)}</span>` : ""}</li>`;
+  return `<li>${link(p)}${p.c ? `, ${esc(low(p.c))}` : ""}<br><span class="addr">${esc(p.st)}${p.x !== undefined ? `, ${esc(off(p.x, p.y, p.dt))}` : ""}</span>${t ? `<br><span class="hrs">${esc(t)}</span>` : ""}</li>`;
 }
 const section = (h, intro, inner) => `
       <h2>${esc(h)}</h2>${intro ? `
@@ -122,7 +122,7 @@ function pockets(x, { h, intro, n = 5, by, map = true }) {
     if (late >= 2) bits.push(`${num(late)} post hours to 11 PM or later most nights`);
     const ps = cells(x, ex).filter((p) => by !== "ind" || !p.chain);
     return `
-      <h3>${i + 1}. ${esc(st.join(" and "))} <span class="band">${count} places, ${esc(off(k[5], k[6]))}</span></h3>
+      <h3>${i + 1}. ${esc(st.join(" and "))} <span class="band">${count} places, ${esc(off(k[5], k[6], R.DOWNTOWN.has(x.city.s)))}</span></h3>
       <p>${esc(bits.join(", and "))}.${kinds.length ? ` Most of all: ${esc(and(kinds.map(kindsOf)))}.` : ""}</p>${ps.length ? ul(ps.map((p) => line({ ...p, x: undefined }, p.h ? R.hoursLine(p.h) : ""))) : ""}`;
   };
   return section(h, intro, `${map ? gridMap(x, ks) : ""}${ks.map(one).join("")}`);
@@ -258,7 +258,7 @@ const campusRank = (x) => campusesNear(x.city, 6, 9).map((o) => ({ ...o, own: in
 const campusName = (o) => o.c.n.replace(/-Main Campus$/, "");
 const theCampus = (o) => campusName(o).replace(/^(?=(University|College|Community College|School|Institute) of )/, "the ");   // inside a sentence
 const Q = {
-  part: (x) => (pk(x).length ? `The blocks around ${streetsOf(pk(x)[0])}: ${pk(x)[0][1]} open places within a third of a mile, ${off(pk(x)[0][5], pk(x)[0][6])}.${pk(x)[1] ? ` Next is ${streetsOf(pk(x)[1])}, with ${pk(x)[1][1]}.` : ""}` : null),
+  part: (x) => (pk(x).length ? `The blocks around ${streetsOf(pk(x)[0])}: ${pk(x)[0][1]} open places within a third of a mile, ${off(pk(x)[0][5], pk(x)[0][6], R.DOWNTOWN.has(x.city.s))}.${pk(x)[1] ? ` Next is ${streetsOf(pk(x)[1])}, with ${pk(x)[1][1]}.` : ""}` : null),
   chains: (x) => { const s = share(x), r = rank("ind", x.city.s), typical = r && `against ${Math.round(r.median * 100)}% in the typical city. That ranks ${nth(r.rank)} of ${fmt(r.of)} cities`;
     return `${s >= 62 ? "No" : s <= 45 ? "Mostly, yes" : "About half and half"}: ${s}% of the ${fmt(x.C.n)} places we can confirm are independent${!r ? "" : fair(x) === s ? `, ${typical}` : `. Leave out the ones we know only from a health inspection, which few cities publish, and it is ${fair(x)}%, ${typical}`}.`; },
   late: (x) => { const ps = latest(x).slice(0, 3); return ps.length ? `${x.C.late >= 2 ? `${cap(num(x.C.late))} places post hours to 11 PM or later at least four nights a week. ` : ""}Among the latest: ${and(ps.map((p) => nm(p, tillWords(p))))}. Kitchens can stop earlier than the door.` : null; },
@@ -267,7 +267,7 @@ const Q = {
   sunday: (x) => (x.C.sunk >= 15 ? `${x.C.sun === x.C.sunk ? "All" : `${pct(x.C.sun, x.C.sunk)}% of`} the ${fmt(x.C.sunk)} places that post Sunday hours are open.${x.C.sunk - x.C.sun >= 5 ? ` The other ${fmt(x.C.sunk - x.C.sun)} are shut, so check before a Sunday trip.` : ""}` : null),
   known: (x) => { const hs = (x.C.hi || []).slice(0, 3); return hs.length ? `Going by what there is more of than elsewhere: ${and(hs.map(([l, n, t]) => `${foodName(l)} (${n} places, ${t >= 10 ? Math.round(t) : t} times the national share)`))}.` : null; },
   common: (x) => { const c = x.C.cu.filter((k) => k[0] !== "Coffee").slice(0, 4); return c.length >= 3 ? `By number of places: ${and(c.map(([l, n]) => `${low(l)} (${fmt(n)})`))}.` : null; },
-  walk: (x, q) => (x.A.w[3] ? M.ANS.walk(x, q) : `Not from the center: nothing we could confirm is within a 20-minute walk of it.${pk(x).length ? ` The food starts around ${streetsOf(pk(x)[0])}, ${off(pk(x)[0][5], pk(x)[0][6])}.` : ""}`),
+  walk: (x, q) => (x.A.w[3] ? M.ANS.walk(x, q) : `Not from the center: nothing we could confirm is within a 20-minute walk of it.${pk(x).length ? ` The food starts around ${streetsOf(pk(x)[0])}, ${off(pk(x)[0][5], pk(x)[0][6], R.DOWNTOWN.has(x.city.s))}.` : ""}`),
   stop: (x) => { const s = x.C.rl; return s && s.length ? `${s[0][0]}${s[0][1] ? ` (${s[0][1]})` : ""}, with ${s[0][2]} open places within a quarter mile.${s[1] ? ` Then ${and(s.slice(1, 3).map((k) => `${k[0]} with ${k[2]}`))}.` : ""}` : null; },
   campus: (x) => { const cs = campusRank(x), a = cs[0], b = cs[1];
     if (!b || !a.A.w[1]) return null;

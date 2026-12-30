@@ -28,6 +28,7 @@ const STATES = require("./data/states");
 const { CAMPUSES: ALL_CAMPUSES } = require("./lib/campuses");
 const { CAMPUS, kindOf, TWO_YEAR, COMMUTES } = require("./lib/campus-archetypes");
 const { campusX, bareHtml, compose, titleFor, descFor, ldFor } = require("./lib/compose");
+const ASK = require("./lib/longtail");
 const { fmt, and, vary, plural } = require("./lib/modules");
 const { AROUND } = require("./lib/around");
 const { LIVE_CAMPUSES: CAMPUSES, BY_SLUG, neighboursOf, regionCards, walkWords } = require("./lib/neighbours");
@@ -57,12 +58,14 @@ const SIZE = { 1: "under 1,000 students", 2: "1,000 to 4,999 students", 3: "5,00
 const miWords = (d) => `${d < 0.1 ? "under 0.1" : d} ${d === 1 ? "mile" : "miles"}`;
 const shortOf = (c) => (c.a && c.a.length <= 24 ? c.a : c.n.replace(/-Main Campus$/, ""));
 
+const OTHER_NAMES = (c) => [...new Set([c.a, c.ab, ...(c.aka || [])])].filter((t) => t && t !== c.n);
+
 /* ---- names for a title, fullest first ------------------------------------------ */
 const STATE_NAMES = new Set(Object.values(STATES));
 const SHORT_COUNT = ALL_CAMPUSES.reduce((m, c) => (c.a ? m.set(c.a, (m.get(c.a) || 0) + 1) : m), new Map());
 function titleNames(c) {
   const full = c.n.replace(/-Main Campus$/, "");
-  const abbr = c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? c.a : null;
+  const abbr = c.ab || (c.a && c.a !== c.n && /^[A-Z&]{2,6}$/.test(c.a) ? c.a : null);
   /* Not a one-word short name: in a title it reads as the place, not the
      school ("Illinois", "Brooklyn"), and several are shared. */
   const short = c.a && c.a !== abbr && c.a.length <= 24 && !/^[A-Z][a-z]+$/.test(c.a) && !STATE_NAMES.has(c.a) && c.a !== c.c ? c.a : null;
@@ -138,7 +141,7 @@ function page(c) {
   const trail = [HOME, HUB, { name: STATES[c.r] || c.r, url: `${ORIGIN}/campus/${c.r.toLowerCase()}` },
     ...(town ? [{ name: `${town.c}, ${town.r}`, url: `${ORIGIN}/eat/${town.s}` }] : []), { name: c.n, url }];
   const about = {
-    "@type": "CollegeOrUniversity", name: c.n, ...(c.aka && c.aka.length ? { alternateName: c.aka } : {}),
+    "@type": "CollegeOrUniversity", name: c.n, ...(OTHER_NAMES(c).length ? { alternateName: OTHER_NAMES(c) } : {}),
     address: { "@type": "PostalAddress", addressLocality: c.c, addressRegion: c.r, addressCountry: "US" },
     geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lng },
   };
@@ -163,8 +166,8 @@ function page(c) {
   const body = `      ${crumbHtml(trail)}
       ${kicker}
       <h1>${esc(p.h1)}</h1>
-      <p class="lede">${esc(p.lede)}</p>${p.pick}
-${p.sections}${foot}`;
+      <p class="lede">${esc(p.lede)}${c.was ? ` You may know it as ${esc(c.was.replace(/^(?=(University|College) of )/, "the "))}.` : ""}</p>${p.pick}
+${ASK.withTown(p.sections, x, title, p.h1)}${foot}`;
   return { url, kind, html: render(shell, { title, desc, url, body, ld: ldFor({ title, desc, url, about, list: p.list, faq: p.faq, trail }), who: WHO }) };
 }
 
@@ -220,12 +223,12 @@ ${xs.slice().sort((p, q) => p.n.localeCompare(q.n)).map(row).join("\n")}
       </ul>` : "");
   const lead = top[0] && top[0].a.w[1] ? ` ${shortOf(top[0].c)} has the most open places within a 10-minute walk, ${fmt(top[0].a.w[1])}.` : "";
   const body = `      ${crumbHtml(trail)}
-      <h1>Where to eat near ${esc(name)} campuses</h1>
+      <h1>Restaurants near ${esc(name)} colleges, campus by campus</h1>
       <p class="lede">${list.length} ${esc(name)} ${plural(list.length, "campus", "campuses")}${two.length ? `, ${two.length} of them two-year ${plural(two.length, "college")}` : ""}, each with the places around it checked as open and timed on foot and by car.${esc(lead)}</p>${facts}${
     group(four.length === list.length ? `Every ${name} campus here` : "Four-year schools", four)}${group("Two-year colleges", two)}
       <hr>
       <p><a href="/campus/">All states</a> &middot;${CITY_STATES.has(st) ? ` <a href="/eat/${st.toLowerCase()}">${esc(name)} cities</a> &middot;` : ""} <a href="/">Savor Scout home</a></p>`;
-  const title = fitTitle([`Food Near ${list.length} ${name} Campuses, by Walk and Hours | Savor Scout`, `Food Near ${list.length} ${name} Campuses, by Walk and Hours`, `Where to Eat Near ${name} Campuses`]);
+  const title = fitTitle([`Restaurants Near ${name} Colleges: ${list.length} Campuses Compared`, `Food Near ${name} Colleges: ${list.length} Campuses Compared`, `Food Near ${name} Colleges, Campus by Campus`]);
   const desc = [`Open places near ${list.length} ${name} ${plural(list.length, "campus", "campuses")}, timed on foot and by car.${lead}`, `Open places near ${list.length} ${name} ${plural(list.length, "campus", "campuses")}, timed on foot and by car.`].find((d) => d.length <= 160);
   return { url, html: render(shell, { title, desc, url, body, who: WHO, ld: JSON.stringify({
     "@context": "https://schema.org", "@type": "CollectionPage", name: `Where to eat near ${name} campuses`, url,

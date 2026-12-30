@@ -38,6 +38,7 @@ const { guideLinksHtml } = require("./lib/niche");
 const DISH = require("./lib/dish");
 const { LAYOUTS, titles } = require("./lib/dish-archetypes");
 const SIT = require("./lib/sit");
+const ANSWERS = require("./lib/food-answers");
 const { LAYOUTS: SIT_LAYOUTS } = require("./lib/sit-archetypes");
 /* Group advice that is really a pitch for the parked rooms feature. Shown only
    while rooms are switched on; plain advice about eating as a group stays. */
@@ -395,8 +396,10 @@ const dishName = (s) => inSentence(dishMap.get(s).n);
 const PLACE_TYPE = { coffee: "CafeOrCoffeeShop", matcha: "CafeOrCoffeeShop", bakery: "Bakery", donuts: "Bakery", bagels: "Bakery", "ice-cream": "IceCreamShop", gelato: "IceCreamShop", "shaved-ice": "IceCreamShop" };
 
 function dishPage(x) {
-  const deep = DEEP[x.s];
+  let deep = DEEP[x.s];
   const g = DISH.guide(x, { name: inSentence(x.n), has: hasDish, nameOf: dishName });
+  /* A page with questions of its own at the end takes the new ones into that list, once each. */
+  if (deep && deep.faq) deep = { ...deep, faq: { ...deep.faq, items: [...deep.faq.items, ...ANSWERS.items(x.s, inSentence(x.n), [x.qa ? x.qa[0] : "", ...deep.faq.items.map(([q]) => q)])] } };
   if (!g) { console.error(`${WHO}: /food/${x.s} has no card in data/dish-cards`); process.exit(1); }
   if (SEARCH_COPY[x.s]) {
     x = { ...x, ...SEARCH_COPY[x.s] };
@@ -407,7 +410,7 @@ function dishPage(x) {
       if (x.seoTitle) x.seoTitle = x.seoTitle.map((t) => fillCount(t, n));
     }
   } else {
-    x = { ...x, desc: withCount(x.desc, g) };
+    x = { ...x, desc: ANSWERS.desc(withCount(x.desc, g), x.s) };
   }
   const url = `${ORIGIN}/food/${x.s}`;
   const trail = [HOME, FOOD_HUB, { name: x.n, url }];
@@ -429,7 +432,9 @@ function dishPage(x) {
       deep.more && moreHtml(deep.more),
     ].filter(Boolean).join("") : "",
   };
-  const sections = layout.body(g, e).filter(Boolean).join("\n");
+  const parts = layout.body(g, e).filter(Boolean);
+  if (!(deep && deep.faq)) parts.splice(2, 0, ANSWERS.html(x.s, inSentence(x.n)));       // after what to look for and which kind to get
+  const sections = parts.join("\n");
   const relDish = (x.related || []).map((d) =>
     `<a href="/food/${d}">${esc(dishMap.get(d).n.replace(/^[a-z]/, (m) => m.toUpperCase()))}</a>`).join(", ");
   const relSit = (x.situations || []).map((s) =>
@@ -495,6 +500,8 @@ const dietKind = (s) => Object.keys(DIET_KIND).find((k) => DIET_KIND[k].includes
 /* Only where the words make a sensible search on their own: never for an allergy, where a search is not a safety check. */
 const DIET_CHIP = { vegan: "Vegan", vegetarian: "Vegetarian", pescatarian: "Pescatarian", halal: "Halal", kosher: "Kosher", jain: "Jain", "keto-and-low-carb": "Low-carb", paleo: "Paleo", "high-protein": "High-protein" };
 
+/* The answers of the food guides, sorted, on the four guides they are about. */
+const SORTED_FOR = { "gluten-free": "gf", vegetarian: "veg", vegan: "vegan", halal: "halal" };
 function dietPage(x) {
   if (SEARCH_COPY_DIET[x.s]) x = { ...x, ...SEARCH_COPY_DIET[x.s] };
   const kind = dietKind(x.s);
@@ -567,7 +574,7 @@ ${html}`;
   const body = `      ${crumbHtml(trail)}
       <h1>${esc(x.h1)}</h1>
       <p class="lede">${esc(x.lede)}</p>${DISH.pickHtml(g, PICK[kind])}${kind === "allergy" ? limit : ""}${qaHtml(x.qa)}
-${BODY[kind]().filter(Boolean).join("\n")}
+${BODY[kind]().filter(Boolean).join("\n")}${SORTED_FOR[x.s] ? ANSWERS.sorted(SORTED_FOR[x.s], { has: hasDish, nameOf: (s) => dishMap.get(s).n }) : ""}
 
       <h2>How Savor Scout helps</h2>
       <p>${esc(x.tool)}</p>${kind === "allergy" ? "" : limit}
@@ -740,7 +747,8 @@ hub({
       const st = styleLine(d.s);
       return `        <li><a href="/food/${d.s}">${esc(d.n.charAt(0).toUpperCase() + d.n.slice(1))}</a>${st ? `<br><span class="addr">${esc(st)}</span>` : ""}</li>`;
     }).join("\n") + "\n      </ul>").join("\n"),
-  extra: `      <h2>Or start from where you are</h2>
+  extra: `${ANSWERS.sorted("hot", { has: hasDish, nameOf: (s) => dishMap.get(s).n })}
+      <h2>Or start from where you are</h2>
       <p>
         Pick one of ${RANKED_CITIES.toLocaleString("en-US")} US cities and Savor Scout opens with the location already set.
       </p>

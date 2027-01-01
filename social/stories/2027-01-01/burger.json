@@ -1,0 +1,77 @@
+{
+ "track": "/tmp/sounds/disco-108.m4a",
+ "beats": [
+  {
+   "dur": 2.2,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/burger.jpg",
+   "text": "America's first burger had no bun.",
+   "hi": [
+    "no",
+    "bun."
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 2.6,
+   "bg": "base",
+   "text": "New Haven, 1900. A lunch wagon.",
+   "hi": [
+    "1900."
+   ]
+  },
+  {
+   "dur": 2.8,
+   "bg": "saffron",
+   "text": "A customer in a hurry. Louis Lassen grills ground steak...",
+   "hi": [
+    "Louis",
+    "Lassen"
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "ember",
+   "text": "...and puts it between two slices of toast.",
+   "hi": [
+    "toast."
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "base",
+   "text": "In 2000 the Library of Congress honored his spot, Louis' Lunch.",
+   "hi": [
+    "Library",
+    "of",
+    "Congress"
+   ],
+   "sub": "As a \"Connecticut Legacy.\" Other places claim the first burger too."
+  },
+  {
+   "dur": 2.8,
+   "bg": "saffron",
+   "text": "It still cooks in cast-iron broilers from 1898.",
+   "hi": [
+    "1898."
+   ]
+  },
+  {
+   "dur": 2.6,
+   "bg": "base",
+   "text": "Still on toast. And no ketchup.",
+   "hi": [
+    "no",
+    "ketchup."
+   ],
+   "sub": "\"We don't offer any condiments.\""
+  }
+ ],
+ "end": {
+  "dur": 2.6,
+  "text": "Yale has 159 places to eat within a mile. Find yours:",
+  "hi": [
+   "159"
+  ]
+ }
+}

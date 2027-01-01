@@ -1,0 +1,82 @@
+{
+ "track": "/tmp/sounds/lofi-104.m4a",
+ "beats": [
+  {
+   "dur": 2.2,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/indian.jpg",
+   "text": "This curry might be Scottish.",
+   "hi": [
+    "Scottish."
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 3.0,
+   "bg": "base",
+   "text": "Glasgow, 1970s. A customer says his chicken tikka is too dry.",
+   "hi": [
+    "too",
+    "dry."
+   ]
+  },
+  {
+   "dur": 2.6,
+   "bg": "saffron",
+   "text": "The chef grabs a can of tomato soup.",
+   "hi": [
+    "tomato",
+    "soup."
+   ]
+  },
+  {
+   "dur": 2.6,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/indian.jpg",
+   "text": "Adds spices. Chicken tikka masala.",
+   "hi": [
+    "tikka",
+    "masala."
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 2.8,
+   "bg": "base",
+   "text": "That's how Ali Ahmed Aslam told it.",
+   "hi": [
+    "Ali",
+    "Ahmed",
+    "Aslam"
+   ],
+   "sub": "His restaurant, Shish Mahal, opened in Glasgow in 1964."
+  },
+  {
+   "dur": 2.6,
+   "bg": "ember",
+   "text": "Nobody can prove who made it first.",
+   "hi": [
+    "prove"
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/indian.jpg",
+   "text": "Glasgow even campaigned to make it official.",
+   "hi": [
+    "Glasgow"
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  }
+ ],
+ "end": {
+  "dur": 2.4,
+  "text": "Find curry near your campus",
+  "hi": [
+   "near",
+   "your",
+   "campus"
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "track": "/tmp/sounds/house-103.m4a",
+ "beats": [
+  {
+   "dur": 2.2,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/pizza.jpg",
+   "text": "Pepperoni isn't Italian.",
+   "hi": [
+    "isn't"
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 2.4,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/pizza.jpg",
+   "text": "Order a pepperoni pizza in Italy...",
+   "hi": [
+    "Italy"
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 2.4,
+   "bg": "saffron",
+   "text": "...and you may get bell peppers.",
+   "hi": [
+    "bell",
+    "peppers."
+   ]
+  },
+  {
+   "dur": 2.8,
+   "bg": "base",
+   "text": "\"Peperoni\" is Italian for peppers.",
+   "hi": [
+    "peppers."
+   ],
+   "sub": "The vegetable."
+  },
+  {
+   "dur": 2.6,
+   "bg": "ember",
+   "text": "The spicy salami? It's American.",
+   "hi": [
+    "American."
+   ]
+  },
+  {
+   "dur": 3.0,
+   "bg": "base",
+   "text": "Sold in New York City by 1919.",
+   "hi": [
+    "1919."
+   ],
+   "sub": "Italian-American, not Italian."
+  },
+  {
+   "dur": 2.6,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/pizza.jpg",
+   "text": "Now it's America's favorite pizza topping.",
+   "hi": [
+    "favorite"
+   ],
+   "credit": "Photo: Pexels, for illustration",
+   "sub": "YouGov poll, 2023"
+  }
+ ],
+ "end": {
+  "dur": 2.4,
+  "text": "Find the pizza near your campus",
+  "hi": [
+   "near",
+   "your",
+   "campus"
+  ]
+ }
+}

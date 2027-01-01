@@ -1174,3 +1174,22 @@ fast, so add tracks as it repeats:
   `social-media` branch with an entry in `library.json`. Give it a `bpm`, plus
   `offset` (seconds to the first downbeat) and a `mood`. A TikTok Business
   account should only use music cleared for business use.
+
+## Skits that learn (from Jan 1, 2027)
+
+The owner, Jan 1: "can you just iterate based on what works and stop what doesn't in terms of skit scripts?" He
+called "Day 4" decent and three other scripts terrible; `social/show/taste.md` has his words and the rules that follow.
+Each run, before writing any skit:
+1. `python social/pipeline/skitlab.py score` (after `make_day.py stats`): every bank script gets keep, rerun, kill or
+   trial in `social/show/ledger.json`, judged on TikTok against the same week's countdowns (views, share of the video
+   watched, shares). The owner's verdict outranks the numbers. A killed script never posts again; a shape whose last
+   three scripts were killed rests 30 days.
+2. `python social/pipeline/skitlab.py brief` and read all of it. Write 8 one-line premises, drop any that break the
+   taste rules, write the best 2 as bank scripts (one in a keep shape, one in a new shape), add each to the ledger
+   with its shape, and run `show.py bank lint` and `skitlab.py check <file>`.
+3. When the owner says a skit is funny or not, record it: `skitlab.py taste <script> good|bad "his words"`.
+File 5 of the bank (`05-picture-punchline.txt`) needs new stage pieces before it builds: a CARD beat (a paper title
+card), a PIC beat (the cast in a changed look: skeleton, beard, snow, an empty tray, spinach soup), and two sets
+(car, booth).
+
+Posting changed too: the day's finished batch is shown to the owner for one yes before it is queued in Buffer.

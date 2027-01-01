@@ -1,0 +1,272 @@
+{
+ "scripts": {
+  "day-4": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "keep",
+   "owner": {
+    "verdict": "good",
+    "why": "the owner called it decent (Jan 1)",
+    "day": "2027-01-01"
+   },
+   "reason": "owner: the owner called it decent (Jan 1)"
+  },
+  "nani-video-call": {
+   "format": null,
+   "shape": "family-call",
+   "posts": [],
+   "status": "kill",
+   "owner": {
+    "verdict": "bad",
+    "why": "the owner called it terrible (Jan 1)",
+    "day": "2027-01-01"
+   },
+   "reason": "owner: the owner called it terrible (Jan 1)"
+  },
+  "meal-plan": {
+   "format": null,
+   "shape": "list-gag",
+   "posts": [],
+   "status": "kill",
+   "owner": {
+    "verdict": "bad",
+    "why": "the owner called it terrible (Jan 1)",
+    "day": "2027-01-01"
+   },
+   "reason": "owner: the owner called it terrible (Jan 1)"
+  },
+  "laundromat-tacos": {
+   "format": null,
+   "shape": "gentle-reveal",
+   "posts": [],
+   "status": "kill",
+   "owner": {
+    "verdict": "bad",
+    "why": "the owner said it wasn't funny (Jan 1)",
+    "day": "2027-01-01"
+   },
+   "reason": "owner: the owner said it wasn't funny (Jan 1)"
+  },
+  "forty-minutes": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "waiting for 3 days of numbers"
+  },
+  "six-hours": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "waiting for 3 days of numbers"
+  },
+  "one-fry": {
+   "format": "picture",
+   "shape": "tiny-lie-reveal",
+   "posts": [],
+   "status": "trial",
+   "reason": "waiting for 3 days of numbers"
+  },
+  "the-spinach": {
+   "format": "picture",
+   "shape": "plan-vs-fridge",
+   "posts": [],
+   "status": "trial",
+   "reason": "waiting for 3 days of numbers"
+  },
+  "the-read-fridge": {
+   "format": "read",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "the-read-fridge-nyu",
+     "day": "2026-11-16",
+     "views": 152,
+     "watch": 5.5,
+     "seconds": 26.1,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "152 views vs 1269 countdown median, 21% watched, 0 shares"
+  },
+  "five-stages-hungry": {
+   "format": "stages",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "five-stages-hungry-nyu",
+     "day": "2026-11-16",
+     "views": 135,
+     "watch": 3.71,
+     "seconds": 29.0,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "135 views vs 1269 countdown median, 13% watched, 0 shares"
+  },
+  "pov-vending-machine": {
+   "format": "pov",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "pov-vending-machine",
+     "day": "2026-11-16",
+     "views": 120,
+     "watch": 2.43,
+     "seconds": 19.6,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "120 views vs 1269 countdown median, 12% watched, 0 shares"
+  },
+  "delivery-math": {
+   "format": "spiral",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "delivery-math-uc-berkeley",
+     "day": "2026-11-17",
+     "views": 117,
+     "watch": 1.82,
+     "seconds": 25.6,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "117 views vs 1269 countdown median, 7% watched, 0 shares"
+  },
+  "three-places": {
+   "format": "reveal",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "three-places-michigan",
+     "day": "2026-11-18",
+     "views": 321,
+     "watch": 8.17,
+     "seconds": 25.1,
+     "shares": 0
+    }
+   ],
+   "status": "rerun",
+   "reason": "321 views vs 1269 countdown median, 33% watched, 0 shares"
+  },
+  "freshman-senior": {
+   "format": "types",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "freshman-senior-ohio-state",
+     "day": "2026-11-18",
+     "views": 308,
+     "watch": 5.12,
+     "seconds": 25.2,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "308 views vs 1269 countdown median, 20% watched, 0 shares"
+  },
+  "walking-past": {
+   "format": "spiral",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "walking-past-ut-austin",
+     "day": "2026-11-18",
+     "views": 179,
+     "watch": 2.83,
+     "seconds": 25.1,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "179 views vs 1269 countdown median, 11% watched, 0 shares"
+  },
+  "near-ohio-state": {
+   "format": "search",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "near-ohio-state",
+     "day": "2026-11-19",
+     "views": 320,
+     "watch": 4.55,
+     "seconds": 21.7,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "320 views vs 1269 countdown median, 21% watched, 0 shares"
+  },
+  "near-ut-austin": {
+   "format": "search",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "near-ut-austin",
+     "day": "2026-11-19",
+     "views": 178,
+     "watch": 5.52,
+     "seconds": 21.8,
+     "shares": 0
+    }
+   ],
+   "status": "rerun",
+   "reason": "178 views vs 1269 countdown median, 25% watched, 0 shares"
+  },
+  "near-michigan": {
+   "format": "search",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "near-michigan",
+     "day": "2026-11-20",
+     "views": 6,
+     "watch": 1,
+     "seconds": 21.3,
+     "shares": 0
+    }
+   ],
+   "status": "kill",
+   "reason": "6 views vs 818 countdown median, 5% watched, 0 shares"
+  },
+  "scout-notification": {
+   "format": "mascot",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "scout-notification-nyu",
+     "day": "2026-12-15",
+     "views": 115,
+     "watch": 4.25,
+     "seconds": 20.9,
+     "shares": 0
+    }
+   ],
+   "status": "trial",
+   "reason": "waiting for 3 days of numbers"
+  },
+  "hotline-cereal": {
+   "format": "hotline",
+   "shape": null,
+   "posts": [
+    {
+     "episode": "hotline-cereal-ohio-state",
+     "day": "2026-12-16",
+     "views": 0,
+     "watch": 0,
+     "seconds": 22.4,
+     "shares": 0
+    }
+   ],
+   "status": "trial",
+   "reason": "waiting for 3 days of numbers"
+  }
+ }
+}

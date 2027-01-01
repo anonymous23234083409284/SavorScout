@@ -1,0 +1,62 @@
+# THE SCRIPT BANK, file 5: the picture is the punchline (from Jan 1 2027).
+#
+# The owner's bar (Jan 1): "Day 4" was "decent"; a grandmother's video call, a "meal plan" card and "the
+# laundromat was always tacos" were "terrible". What Day 4 has and they didn't:
+#   - a situation everyone has lived (nobody can decide where to eat), set up in a few fast lines;
+#   - the laugh is a picture nobody explains (a time card, then the same four friends as skeletons);
+#   - Scout says almost nothing, once, at the very end.
+# So: 45 spoken words or fewer, Scout speaks twice at most, a silent picture beat in every script, first line
+# 7 words or fewer. `python social/pipeline/skitlab.py check <this file>` enforces it, beside show.py bank lint.
+#
+# New in this file (the stage needs them before these build; listed per script):
+#   CARD <text> <seconds>     a full-frame paper title card ("DAY 4", "40 MINUTES LATER")
+#   PIC <look> <seconds>      the cast shown in a changed look (skeleton, beard, snow), no words
+#   sets "car" (four seats, windshield) and "booth" (a restaurant table) are new sets.
+# Shapes, for the ledger: indecision-timeskip, tiny-lie-reveal, plan-vs-fridge.
+
+== day-4 | picture | june,theo | car | four friends, one question | when nobody in the car will pick where to eat
+J > Where do you wanna eat?
+T > I don't care.
+J > Pizza?
+T deadpan > Not pizza.
+CARD DAY 4 1.2
+PIC skeleton 1.6
+! S deadpan 0.8
+S deadpan cam > Savor Scout dot net. I literally have a list.
+
+== forty-minutes | picture | theo,june | booth | he's still reading the menu | when your friend reads the whole menu and orders the first thing
+J > You ready to order?
+T chin > One sec.
+CARD 40 MINUTES LATER 1.2
+PIC beard 1.6
+T happy > I'll get the burger.
+! J deadpan 1.2
+S deadpan > Savor Scout dot net. Read it in bed next time.
+
+== six-hours | picture | june,theo | quad | "we should get food after" | when the group says "we should get food after" and nobody moves
+T happy > We should get food after.
+J > Yeah, for sure.
+T > Where though?
+J shrug > Wherever.
+CARD 6 HOURS LATER 1.2
+PIC snow 1.6
+! T deadpan 1.0
+S deadpan > Savor Scout dot net. It's been six hours.
+
+== one-fry | picture | june,theo | booth | "I'll just have one of your fries" | when they said they'd only take one fry
+J happy > Just a salad for me.
+T > Fries for me.
+J > Can I have one fry?
+T > One.
+CARD 2 MINUTES LATER 1.0
+PIC empty-tray 1.6
+! T deadpan 1.3
+S deadpan > Savor Scout dot net. Order your own fries.
+
+== the-spinach | picture | milo,scout | dorm | "I'm cooking every night this week" | when you buy spinach to become a new person
+M happy > I'm cooking every night this week.
+CARD FRIDAY 1.0
+PIC spinach-soup 1.6
+! M deadpan 1.2
+MAP w S > There are {w} places to eat within a 10-minute walk.
+S deadpan > Savor Scout dot net. It happens to everyone.

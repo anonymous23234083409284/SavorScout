@@ -1,0 +1,77 @@
+{
+ "id": "six-hours-wisconsin",
+ "format": "picture",
+ "bank": "six-hours",
+ "cast": [
+  "june",
+  "theo"
+ ],
+ "music": "cozy",
+ "caption": "when the group says \"we should get food after\" and nobody moves\n\n#wisconsin #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "theo",
+   "say": "We should get food after.",
+   "face": "happy",
+   "pose": "idle",
+   "two": true,
+   "title": "\"we should get food after\"",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "Yeah, for sure.",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Where though?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Wherever.",
+   "face": "neutral",
+   "pose": "shrug",
+   "two": true
+  },
+  {
+   "card": "6 HOURS LATER",
+   "dur": 1.2
+  },
+  {
+   "who": "june",
+   "react": true,
+   "two": true,
+   "pic": "snow",
+   "face": "deadpan",
+   "dur": 1.6
+  },
+  {
+   "who": "theo",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.0
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. It's been six hours.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-107",
+ "set": "quad",
+ "campus": "university-of-wisconsin-madison"
+}

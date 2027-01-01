@@ -14,40 +14,38 @@
 #   sets "car" (four seats, windshield) and "booth" (a restaurant table) are new sets.
 # Shapes, for the ledger: indecision-timeskip, tiny-lie-reveal, plan-vs-fridge.
 
-== day-4 | picture | june,theo | car | four friends, one question | when nobody in the car will pick where to eat
-J > Where do you wanna eat?
-T > I don't care.
-J > Pizza?
-T deadpan > Not pizza.
+== day-4 | picture | june,theo | car | Friday, 5 p.m. | when nobody in the car will pick where to eat
+J 2 > Where do you wanna eat?
+T 2 > I don't care.
+J 2 > Pizza?
+T deadpan 2 hold=0.4 > Not pizza.
 CARD DAY 4 1.2
-PIC skeleton 1.6
-! S deadpan 0.8
+PIC skeleton 1.8
 S deadpan cam > Savor Scout dot net. I literally have a list.
-
 == forty-minutes | picture | theo,june | booth | he's still reading the menu | when your friend reads the whole menu and orders the first thing
-J > You ready to order?
-T chin > One sec.
+J 2 > You ready to order?
+T chin 2 > One sec.
 CARD 40 MINUTES LATER 1.2
-PIC beard 1.6
-T happy > I'll get the burger.
+PIC beard 1.6 T
+T happy 2 > I'll get the burger.
 ! J deadpan 1.2
 S deadpan > Savor Scout dot net. Read it in bed next time.
 
 == six-hours | picture | june,theo | quad | "we should get food after" | when the group says "we should get food after" and nobody moves
-T happy > We should get food after.
-J > Yeah, for sure.
-T > Where though?
-J shrug > Wherever.
+T happy 2 > We should get food after.
+J 2 > Yeah, for sure.
+T 2 > Where though?
+J shrug 2 > Wherever.
 CARD 6 HOURS LATER 1.2
 PIC snow 1.6
 ! T deadpan 1.0
 S deadpan > Savor Scout dot net. It's been six hours.
 
 == one-fry | picture | june,theo | booth | "I'll just have one of your fries" | when they said they'd only take one fry
-J happy > Just a salad for me.
-T > Fries for me.
-J > Can I have one fry?
-T > One.
+J happy 2 > Just a salad for me.
+T 2 > Fries for me.
+J 2 > Can I have one fry?
+T 2 > One.
 CARD 2 MINUTES LATER 1.0
 PIC empty-tray 1.6
 ! T deadpan 1.3

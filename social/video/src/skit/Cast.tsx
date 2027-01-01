@@ -10,7 +10,7 @@ import React from 'react';
 export type Face = 'neutral' | 'panic' | 'shock' | 'deadpan' | 'smug' | 'happy' | 'sad' | 'squint' | 'plead' | 'determined';
 export type Pose = 'idle' | 'headgrab' | 'armsup' | 'point' | 'shrug' | 'phone' | 'paper' | 'chin' | 'facepalm' | 'present';
 export type Look = 'cam' | 'left' | 'right' | 'down' | 'up';
-export type Acting = {face: Face; pose: Pose; look: Look; mouth: number; f: number; uid: string; who?: string};
+export type Acting = {face: Face; pose: Pose; look: Look; mouth: number; f: number; uid: string; who?: string; state?: string};
 
 // Everyone human is the same paper puppet with their own colours and hair.
 type Palette = {skin: string; skinSh: string; hair: string; hairHi: string; top: string; topSh: string; hairdo: 'curls' | 'bun' | 'flat'};
@@ -190,7 +190,10 @@ const MILO_ARMS: Record<Pose, {l: Pt[]; r: Pt[]; front: boolean}> = {
 };
 
 export const Milo: React.FC<{a: Acting}> = ({a}) => {
-	const P = PEOPLE[a.who ?? 'milo'] ?? PEOPLE.milo;
+	const P0 = PEOPLE[a.who ?? 'milo'] ?? PEOPLE.milo;
+	const bones = a.state === 'skeleton';
+	// A skeleton is the same puppet in bone: bald skull, faded clothes (the picture punchline, Jan 2027).
+	const P: Palette = bones ? {...P0, skin: '#efe7d4', skinSh: '#cfc4a8', hair: '#efe7d4', hairHi: '#efe7d4', top: '#8f8aa0', topSh: '#76718a'} : P0;
 	const spec = FACES[a.face];
 	const look = LOOKS[a.look];
 	const f = step(a.f);
@@ -239,6 +242,7 @@ export const Milo: React.FC<{a: Acting}> = ({a}) => {
 				<path d="M 236 556 Q 300 640 364 556" fill={P.topSh} stroke={OUT} strokeWidth={8} />
 				<path d="M 268 600 L 262 700 M 332 600 L 338 700" stroke="#fff" strokeWidth={10} strokeLinecap="round" />
 				<path d="M 214 842 L 386 842 L 372 930 L 228 930 Z" fill={P.topSh} opacity={0.55} />
+				{a.state === 'snow' ? <path d="M 110 700 Q 130 600 236 580 L 364 580 Q 470 600 490 700 Q 420 650 380 672 Q 330 630 300 660 Q 260 628 220 672 Q 170 648 110 700 Z" fill="#fff" stroke={OUT} strokeWidth={8} strokeLinejoin="round" /> : null}
 			</g>
 			{!arms.front ? armsEl : null}
 			{/* head */}
@@ -247,10 +251,10 @@ export const Milo: React.FC<{a: Acting}> = ({a}) => {
 				<ellipse cx={126} cy={318} rx={28} ry={40} fill={P.skin} stroke={OUT} strokeWidth={8} />
 				<ellipse cx={474} cy={318} rx={28} ry={40} fill={P.skin} stroke={OUT} strokeWidth={8} />
 				<ellipse cx={300} cy={300} rx={172} ry={182} fill={P.skin} stroke={OUT} strokeWidth={9} />
-				{curls.map(([x, y, r], i) => (
+				{(bones ? [] : curls).map(([x, y, r], i) => (
 					<circle key={`o${i}`} cx={x} cy={y} r={r} fill={OUT} stroke={OUT} strokeWidth={18} />
 				))}
-				{curls.map(([x, y, r], i) => (
+				{(bones ? [] : curls).map(([x, y, r], i) => (
 					<circle key={`h${i}`} cx={x} cy={y} r={r} fill={P.hair} />
 				))}
 				{P.hairdo === 'curls' ? <path d="M 232 96 Q 262 70 292 96 M 330 88 Q 364 70 388 104 M 190 176 Q 214 150 240 172" stroke={P.hairHi} strokeWidth={8} strokeLinecap="round" fill="none" /> : null}
@@ -261,6 +265,29 @@ export const Milo: React.FC<{a: Acting}> = ({a}) => {
 					<rect x={322} y={196} width={92} height={20} rx={10} fill={OUT} transform={`rotate(${spec.br} 368 206)`} />
 				</g>
 				<Mouth cx={300} cy={420} shape={spec.mouth} m={a.mouth} wide={spec.wide} uid={`${a.uid}m`} />
+				{bones ? (
+					<g>
+						<ellipse cx={236} cy={300} rx={64} ry={72} fill="#2a2036" stroke={OUT} strokeWidth={8} />
+						<ellipse cx={364} cy={300} rx={64} ry={72} fill="#2a2036" stroke={OUT} strokeWidth={8} />
+						<path d="M 300 352 L 282 392 L 318 392 Z" fill="#2a2036" stroke={OUT} strokeWidth={6} strokeLinejoin="round" />
+						<rect x={218} y={408} width={164} height={44} rx={10} fill="#fff" stroke={OUT} strokeWidth={7} />
+						<path d="M 259 408 L 259 452 M 300 408 L 300 452 M 341 408 L 341 452" stroke={OUT} strokeWidth={5} />
+						<path d="M 190 190 L 214 222 L 204 250" stroke="#b9ae92" strokeWidth={5} fill="none" strokeLinecap="round" />
+					</g>
+				) : null}
+				{a.state === 'beard' ? (
+					<g>
+						<path d="M 140 360 Q 150 470 220 520 Q 240 760 300 900 Q 360 760 380 520 Q 450 470 460 360 Q 430 460 300 470 Q 170 460 140 360 Z" fill={P.hair} stroke={OUT} strokeWidth={9} strokeLinejoin="round" />
+						<path d="M 250 560 Q 270 700 300 820 M 350 560 Q 330 700 300 820" stroke={P.hairHi} strokeWidth={7} fill="none" strokeLinecap="round" />
+						<path d="M 236 408 Q 300 388 364 408" stroke={OUT} strokeWidth={10} fill="none" strokeLinecap="round" />
+					</g>
+				) : null}
+				{a.state === 'snow' ? (
+					<g>
+						<path d="M 110 170 Q 130 40 300 30 Q 470 40 490 170 Q 440 120 380 150 Q 330 110 280 140 Q 220 110 170 150 Q 140 140 110 170 Z" fill="#fff" stroke={OUT} strokeWidth={8} strokeLinejoin="round" />
+						<path d="M 120 340 Q 100 400 118 440 M 480 340 Q 500 400 482 440" stroke="#bfe9ff" strokeWidth={10} strokeLinecap="round" fill="none" />
+					</g>
+				) : null}
 				{spec.sweat ? (
 					<g fill="#8fdcff" stroke={OUT} strokeWidth={6}>
 						<path d={`M 462 ${150 + ((f * 3) % 60)} q -18 30 0 42 q 18 -12 0 -42 Z`} />

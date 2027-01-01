@@ -443,6 +443,7 @@ def compile_episode(ep, work):
     t = 0                                              # frames
     said = []
     plan = ep.get("plan")
+    look_state = None
     for i, b in enumerate(ep["beats"]):
         shot = {"from": t}
         speech, dur = None, 0
@@ -489,12 +490,21 @@ def compile_episode(ep, work):
             silent.append((t / FPS, (t + burn_at) / FPS))
             events.append(("blink", t / FPS + 0.5, 1.0))
             events.append(("blink", t / FPS + 1.1, 1.0))
+        elif "card" in b:                              # a paper title card: DAY 4, 40 MINUTES LATER
+            dur = int(round(float(b.get("dur", 1.2)) * FPS))
+            shot.update(kind="card", dur=dur, text=b["card"])
+            events.append(("thump", t / FPS, 0.7))
+            silent.append((t / FPS, (t + dur) / FPS))
         elif b.get("react"):
             dur = int(round(float(b.get("dur", 1.0)) * FPS))
             shot.update(kind="two" if b.get("two") else "solo", dur=dur, who=b["who"], face=b.get("face", "neutral"), pose=b.get("pose", "idle"),
                         set=b.get("set") or ep.get("set") or ("wide" if b.get("two") else "door" if b["who"] == "scout" else "dorm"))
             if b.get("two"):
                 shot["left"], shot["right"] = (ep.get("cast") or ["milo", "scout"])[:2]
+                shot["other"] = {"face": b.get("face", "deadpan"), "pose": b.get("pose", "idle"), "look": "cam" if b.get("pic") else "left"}
+            if b.get("pic"):                           # the picture punchline: skeleton, beard, snow...
+                look_state = (b["pic"], b.get("pic_who"))
+                shot["look"] = "cam"
             if b.get("quiet", True):
                 silent.append((t / FPS, (t + dur) / FPS))
         elif "map" in b:
@@ -532,6 +542,10 @@ def compile_episode(ep, work):
                 shot["fx"] = b["fx"]
                 if "shake" in b["fx"]:
                     events.append(("thump", t / FPS, 0.55))
+        if look_state and shot.get("kind") in ("solo", "two") and shot.get("who") != "scout":
+            shot["state"], who_only = look_state       # the changed look stays for the rest of the episode
+            if who_only:
+                shot["stateWho"] = who_only
         if speech is not None:
             shot["mouth"] = mouth_shape(speak(b["who"], re.sub(r"[*]", "", line), work, ep["id"], raw=True), shot["dur"], LEAD)
             if shot["kind"] != "map":
@@ -607,14 +621,19 @@ def lint(ep, built=None):
     if not any(b.get("chip") for b in beats):
         P.append("the site's name is never shown on screen with a line (chip)")
     words = sum(len(b["say"].split()) for b in lines)
-    if not 35 <= words <= 125:
+    if ep.get("format") == "picture":                  # Jan 2027: the picture is the punchline; under 15 s of talk
+        if not 10 <= words <= 45:
+            P.append(f"{words} spoken words; a picture skit runs 10-45")
+        if not any("card" in b or b.get("pic") for b in beats):
+            P.append("a picture skit needs its picture: a CARD or PIC beat")
+    elif not 35 <= words <= 125:
         P.append(f"{words} spoken words; an episode runs 35-125 (about 18-45 seconds)")
     if any("read" in b or b.get("insert") == "plan" for b in beats) and not ep.get("plan"):
         P.append("a beat uses the plan but the episode has no \"plan\"")
     if built:
         sec = built["total"] / FPS
-        if not 15 <= sec <= 50:
-            P.append(f"runs {sec:.1f} s; the show runs 15-50 s")
+        if not (8 if ep.get("format") == "picture" else 15) <= sec <= 50:
+            P.append(f"runs {sec:.1f} s; the show runs 15-50 s (a picture skit 8-50)")
         if ep.get("format") == "mascot" and sec > 30:
             P.append(f"runs {sec:.1f} s; a mascot skit runs 30 s at most")
         if built["shots"][0]["dur"] > 4.0 * FPS:
@@ -705,6 +724,18 @@ def bank_episode(sc, campus=None):
         text = re.sub(r"\s*\bhold=[\d.]+", "", text)
         act = " ".join(re.findall(r"\[[^\]]+\]", text))
         text = re.sub(r"\s*\[[^\]]+\]", "", text).strip()
+        if tok[0] == "CARD":                                # CARD DAY 4 1.2   a full-frame paper title card (Jan 2027)
+            secs = tok[-1] if re.fullmatch(r"[\d.]+", tok[-1]) else "1.2"
+            words = tok[1:-1] if secs == tok[-1] else tok[1:]
+            beats.append({"card": " ".join(words), "dur": float(secs)})
+            continue
+        if tok[0] == "PIC":                                 # PIC skeleton 1.6   the cast, silent, in a changed look
+            secs = float(tok[2]) if len(tok) > 2 and re.fullmatch(r"[\d.]+", tok[2]) else 1.6
+            pic = {"who": sc["cast"][0], "react": True, "two": True, "pic": tok[1], "face": "deadpan", "dur": secs}
+            if tok[-1] in WHO:                              # PIC beard 1.6 T   only Theo changes
+                pic["pic_who"] = WHO[tok[-1]]
+            beats.append(pic)
+            continue
         if tok[0] == "!":                                   # ! S deadpan 1.2   a silent reaction
             beats.append({"who": WHO[tok[1]], "react": True, "face": next((t for t in tok if t in FACES), "deadpan"), "dur": float(next((t for t in tok if re.fullmatch(r"[\d.]+", t)), 1.2))})
             continue

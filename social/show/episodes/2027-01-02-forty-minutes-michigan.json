@@ -1,0 +1,71 @@
+{
+ "id": "forty-minutes-michigan",
+ "format": "picture",
+ "bank": "forty-minutes",
+ "cast": [
+  "theo",
+  "june"
+ ],
+ "music": "cozy",
+ "caption": "when your friend reads the whole menu and orders the first thing\n\n#michigan #collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "You ready to order?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true,
+   "title": "he's still reading the menu",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "theo",
+   "say": "One sec.",
+   "face": "neutral",
+   "pose": "chin",
+   "two": true
+  },
+  {
+   "card": "40 MINUTES LATER",
+   "dur": 1.2
+  },
+  {
+   "who": "theo",
+   "react": true,
+   "two": true,
+   "pic": "beard",
+   "face": "deadpan",
+   "dur": 1.6,
+   "pic_who": "theo"
+  },
+  {
+   "who": "theo",
+   "say": "I'll get the burger.",
+   "face": "happy",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "react": true,
+   "face": "deadpan",
+   "dur": 1.2
+  },
+  {
+   "who": "scout",
+   "say": "Savor Scout dot net. Read it in bed next time.",
+   "face": "deadpan",
+   "pose": "idle",
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true
+  }
+ ],
+ "track": "lofi-107",
+ "set": "booth",
+ "campus": "university-of-michigan-ann-arbor"
+}

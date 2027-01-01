@@ -9,8 +9,10 @@ import {OUT} from './Cast';
 //   wide - both of them in the room
 //   spot - a spotlight for close-ups of props (the visual gags)
 //   quad - outside on campus in daylight: June and Theo's bench
+//   car  - seen through the windshield: two friends in the front seats (Day 4, Jan 2027)
+//   booth - a diner booth: a lamp, a window, the table edge in front
 
-export type SetName = 'dorm' | 'door' | 'wide' | 'spot' | 'quad';
+export type SetName = 'dorm' | 'door' | 'wide' | 'spot' | 'quad' | 'car' | 'booth';
 
 const WALL_A = '#6552d6';
 const WALL_B = '#4636a6';
@@ -129,6 +131,37 @@ export const SetBack: React.FC<{set: SetName; f: number; uid: string}> = ({set, 
 			</g>
 		);
 	}
+	if (set === 'car') {
+		return (
+			<g>
+				<rect x={0} y={0} width={1080} height={1920} fill="#2f2750" />
+				<rect x={120} y={400} width={840} height={230} rx={40} fill="#9fd8ff" stroke={OUT} strokeWidth={8} />
+				<path d="M 120 560 L 960 520" stroke="#ffffff" strokeWidth={10} opacity={0.5} />
+				<rect x={150} y={600} width={330} height={560} rx={70} fill="#4a3f78" stroke={OUT} strokeWidth={9} />
+				<rect x={600} y={600} width={330} height={560} rx={70} fill="#4a3f78" stroke={OUT} strokeWidth={9} />
+				<rect x={230} y={540} width={170} height={120} rx={40} fill="#5b4f8f" stroke={OUT} strokeWidth={8} />
+				<rect x={680} y={540} width={170} height={120} rx={40} fill="#5b4f8f" stroke={OUT} strokeWidth={8} />
+			</g>
+		);
+	}
+	if (set === 'booth') {
+		return (
+			<g>
+				<rect x={0} y={0} width={1080} height={1920} fill="#2e9c8f" />
+				<rect x={0} y={0} width={1080} height={760} fill="#3bb3a4" />
+				<rect x={0} y={740} width={1080} height={30} fill="#f4e3c1" stroke={OUT} strokeWidth={6} />
+				<rect x={330} y={170} width={420} height={330} rx={20} fill="#1a1440" stroke={OUT} strokeWidth={9} />
+				<circle cx={640} cy={250} r={36} fill="#fff4c9" />
+				<path d="M 540 0 L 540 120" stroke={OUT} strokeWidth={7} />
+				<path d="M 470 180 Q 540 100 610 180 Z" fill="#ff5f1f" stroke={OUT} strokeWidth={8} strokeLinejoin="round" />
+				<circle cx={540} cy={190} r={60} fill="#ffc857" opacity={0.25 + 0.05 * Math.sin(f / 7)} />
+				<rect x={40} y={560} width={1000} height={700} rx={60} fill="#d9443a" stroke={OUT} strokeWidth={9} />
+				{[160, 360, 560, 760, 960].map((x) => (
+					<path key={x} d={`M ${x} 600 L ${x} 1240`} stroke="#b83229" strokeWidth={12} />
+				))}
+			</g>
+		);
+	}
 	if (set === 'quad') {
 		const drift = (f * 0.6) % 1400;
 		return (
@@ -195,6 +228,31 @@ export const SetBack: React.FC<{set: SetName; f: number; uid: string}> = ({set, 
 export const SetFront: React.FC<{set: SetName}> = ({set}) => {
 	if (set === 'spot') {
 		return null;
+	}
+	if (set === 'car') {
+		return (
+			<g>
+				<path fillRule="evenodd" d="M -20 -20 H 1100 V 1940 H -20 Z M 96 330 Q 100 280 160 276 L 920 276 Q 980 280 984 330 L 1010 1330 L 70 1330 Z" fill="#e24a3b" stroke={OUT} strokeWidth={10} />
+				<path d="M 96 330 Q 100 280 160 276 L 920 276 Q 980 280 984 330 L 1010 1330 L 70 1330 Z" fill="none" stroke="#2a2036" strokeWidth={26} />
+				<path d="M 200 1300 L 520 1180 M 560 1300 L 880 1180" stroke="#1d1830" strokeWidth={14} strokeLinecap="round" />
+				<rect x={-10} y={1360} width={1100} height={600} fill="#c93a2e" stroke={OUT} strokeWidth={9} />
+				<ellipse cx={170} cy={1560} rx={110} ry={70} fill="#fff4c9" stroke={OUT} strokeWidth={9} />
+				<ellipse cx={910} cy={1560} rx={110} ry={70} fill="#fff4c9" stroke={OUT} strokeWidth={9} />
+				<rect x={380} y={1500} width={320} height={120} rx={14} fill="#fff" stroke={OUT} strokeWidth={8} />
+				<path d="M 420 1560 L 660 1560" stroke="#b8a9d9" strokeWidth={14} strokeLinecap="round" />
+			</g>
+		);
+	}
+	if (set === 'booth') {
+		return (
+			<g>
+				<rect x={-10} y={1400} width={1100} height={560} fill="#f4e3c1" stroke={OUT} strokeWidth={9} />
+				<rect x={-10} y={1400} width={1100} height={30} fill="#fff6e2" />
+				<ellipse cx={540} cy={1530} rx={190} ry={60} fill="#fff" stroke={OUT} strokeWidth={8} />
+				<rect x={120} y={1470} width={70} height={130} rx={12} fill="#d9443a" stroke={OUT} strokeWidth={7} />
+				<rect x={880} y={1480} width={90} height={120} rx={16} fill="#bfe9ff" stroke={OUT} strokeWidth={7} opacity={0.9} />
+			</g>
+		);
 	}
 	if (set === 'quad') {
 		return (

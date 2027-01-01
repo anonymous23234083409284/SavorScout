@@ -22,7 +22,10 @@ export type Prop =
 export type Shot = {
 	from: number;
 	dur: number;
-	kind: 'solo' | 'two' | 'insert' | 'map' | 'end' | 'meme';
+	kind: 'solo' | 'two' | 'insert' | 'map' | 'end' | 'meme' | 'card';
+	text?: string;
+	state?: string;
+	stateWho?: string;
 	meme?: {src: string; video: boolean; w: number; h: number; top?: string; credit?: string; bg?: string};
 	set?: SetName;
 	who?: string;
@@ -119,9 +122,14 @@ const BrandChip: React.FC<{site: string}> = ({site}) => {
 	);
 };
 
-const acting = (face: Face, pose: Pose, look: Look, mouth: number, f: number, uid: string, who?: string) => ({face, pose, look, mouth, f, uid, who});
+const acting = (face: Face, pose: Pose, look: Look, mouth: number, f: number, uid: string, who?: string, state?: string) => ({face, pose, look, mouth, f, uid, who, state});
 // Scout is the flame; everyone else is a person (Cast.tsx PEOPLE).
-const Char: React.FC<{name: string; a: ReturnType<typeof acting>}> = ({name, a}) => (name === 'scout' ? <Scout a={a} /> : <Milo a={{...a, who: name}} />);
+const Char: React.FC<{name: string; a: ReturnType<typeof acting>}> = ({name, a}) => {
+	// "beard@theo": only Theo wears the changed look
+	const [st, only] = (a.state ?? '').split('@');
+	const state = st && (!only || only === name) ? st : undefined;
+	return name === 'scout' ? <Scout a={a} /> : <Milo a={{...a, who: name, state}} />;
+};
 
 // Where a character stands, by shot. Milo sits a little left and looks right; Scout floats a little
 // right and looks left, so cutting between them reads as two people facing each other.
@@ -167,22 +175,22 @@ const Stage: React.FC<{s: Shot; uid: string}> = ({s, uid}) => {
 					<SetBack set={s.kind === 'insert' ? 'spot' : set} f={f} uid={uid} />
 					{s.kind === 'solo' && who !== 'scout' ? (
 						<g transform={PLACE.solo.milo} filter={cutF}>
-							<Char name={who} a={acting(face, pose, look, m, f, `${uid}a`)} />
+							<Char name={who} a={acting(face, pose, look, m, f, `${uid}a`, undefined, s.stateWho ? `${s.state}@${s.stateWho}` : s.state)} />
 						</g>
 					) : null}
 					{s.kind === 'solo' && who === 'scout' ? (
 						<g transform={s.prop ? 'translate(330 60) scale(1.3)' : PLACE.solo.scout} filter={cutF}>
-							<Scout a={acting(face, s.prop ? 'paper' : pose, look, m, f, `${uid}a`)} />
+							<Scout a={acting(face, s.prop ? 'paper' : pose, look, m, f, `${uid}a`, undefined, s.stateWho ? `${s.state}@${s.stateWho}` : s.state)} />
 						</g>
 					) : null}
 					{s.kind === 'two' ? (
 						<g>
 							<g transform={PLACE.two.milo} filter={cutF}>
-								<Char name={s.left ?? 'milo'} a={who === (s.left ?? 'milo') ? acting(face, pose, look, m, f, `${uid}a`) : acting(other.face, other.pose, other.look, 0, f, `${uid}a`)} />
+								<Char name={s.left ?? 'milo'} a={who === (s.left ?? 'milo') ? acting(face, pose, look, m, f, `${uid}a`, undefined, s.stateWho ? `${s.state}@${s.stateWho}` : s.state) : acting(other.face, other.pose, other.look, 0, f, `${uid}a`, undefined, s.stateWho ? `${s.state}@${s.stateWho}` : s.state)} />
 							</g>
 							<g transform={`translate(${(1 - enter) * 700} ${(1 - enter) * -120})`}>
 								<g transform={(s.right ?? 'scout') === 'scout' ? PLACE.two.scout : PLACE.two.person2} filter={cutF}>
-									<Char name={s.right ?? 'scout'} a={who === (s.right ?? 'scout') ? acting(face, pose, look, m, f, `${uid}b`) : acting(other.face, other.pose, other.look, 0, f, `${uid}b`)} />
+									<Char name={s.right ?? 'scout'} a={who === (s.right ?? 'scout') ? acting(face, pose, look, m, f, `${uid}b`, undefined, s.stateWho ? `${s.state}@${s.stateWho}` : s.state) : acting(other.face, other.pose, other.look, 0, f, `${uid}b`, undefined, s.stateWho ? `${s.state}@${s.stateWho}` : s.state)} />
 								</g>
 							</g>
 							{s.enterAt !== undefined && f >= s.enterAt && f < s.enterAt + 16
@@ -213,12 +221,54 @@ const Stage: React.FC<{s: Shot; uid: string}> = ({s, uid}) => {
 					) : null}
 				</g>
 			</svg>
+			{s.state === 'snow' ? <Snow f={f} /> : null}
+			{s.state === 'skeleton' ? <Dust f={f} /> : null}
 			<Img src={staticFile('skit-paper.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, mixBlendMode: 'multiply', opacity: 0.9}} />
 			{s.title ? <TitleChip text={s.title} dur={s.dur} /> : null}
 			{s.caps ? <Captions caps={s.caps} y={s.kind === 'insert' ? 1380 : s.kind === 'two' ? 1190 : 1236} /> : null}
 		</AbsoluteFill>
 	);
 };
+
+// A paper title card, full-frame: the time jump that sets up a picture punchline (DAY 4).
+const CardShot: React.FC<{s: Shot}> = ({s}) => {
+	const f = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const pop = spring({frame: f, fps, config: {damping: 9, stiffness: 240, mass: 0.6}});
+	const text = s.text ?? '';
+	const big = text.length <= 6;
+	const wob = Math.sin(step(f, 3) * 1.7) * 1.2;
+	return (
+		<AbsoluteFill style={{background: '#150c26', alignItems: 'center', justifyContent: 'center'}}>
+			<div style={{background: '#fff8e7', border: `10px solid ${INK}`, borderRadius: 18, boxShadow: `0 18px 0 ${INK}`, padding: big ? '70px 90px 80px' : '60px 60px 70px', maxWidth: 940, transform: `rotate(${-3 + wob}deg) scale(${0.6 + 0.4 * pop})`, textAlign: 'center'}}>
+				<div style={{fontFamily: CAPTION, fontSize: big ? 230 : 130, lineHeight: 1.0, color: INK, letterSpacing: 2}}>{text}</div>
+			</div>
+			<Img src={staticFile('skit-paper.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, mixBlendMode: 'multiply', opacity: 0.9}} />
+		</AbsoluteFill>
+	);
+};
+
+const Snow: React.FC<{f: number}> = ({f}) => (
+	<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
+		{Array.from({length: 46}).map((_, i) => {
+			const x = (i * 211) % 1080 + Math.sin(f / 12 + i) * 18;
+			const y = ((i * 137 + f * (5 + (i % 4))) % 2000) - 40;
+			return <circle key={i} cx={x} cy={y} r={8 + (i % 3) * 5} fill="#fff" stroke={OUT} strokeWidth={3} />;
+		})}
+	</svg>
+);
+
+const Dust: React.FC<{f: number}> = ({f}) => (
+	<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
+		<g stroke="#e9e3f5" strokeWidth={4} fill="none" opacity={0.85}>
+			<path d="M 0 0 L 260 260 M 0 90 L 190 260 M 90 0 L 260 190 M 60 60 Q 120 40 150 100 Q 100 140 60 60 M 110 110 Q 200 80 220 170 Q 150 210 110 110" />
+			<path d="M 1080 0 L 830 250 M 1080 90 L 900 250 M 990 0 L 830 170 M 1020 60 Q 960 40 930 100 Q 980 140 1020 60" />
+		</g>
+		{Array.from({length: 24}).map((_, i) => (
+			<circle key={i} cx={(i * 97) % 1080} cy={(i * 331 + f * 0.6) % 1920} r={3 + (i % 3)} fill="#f4eedd" opacity={0.6} />
+		))}
+	</svg>
+);
 
 // A meme: a reaction clip or picture cut in full-frame, like a photo taped to the page, with an
 // optional line above it. The spoken line's captions run underneath.
@@ -321,7 +371,7 @@ export const Skit: React.FC<SkitProps> = ({shots, audio, site, credits, tagline}
 	<AbsoluteFill style={{background: C.base}}>
 		{shots.map((s, i) => (
 			<Sequence key={i} from={s.from} durationInFrames={s.dur}>
-				{s.kind === 'map' ? <MapShot s={s} uid={`k${i}`} /> : s.kind === 'meme' ? <MemeShot s={s} /> : s.kind === 'end' ? <EndShot site={site} tagline={tagline ?? 'every place to eat near your campus'} credits={credits} /> : <Stage s={s} uid={`k${i}`} />}
+				{s.kind === 'map' ? <MapShot s={s} uid={`k${i}`} /> : s.kind === 'meme' ? <MemeShot s={s} /> : s.kind === 'end' ? <EndShot site={site} tagline={tagline ?? 'every place to eat near your campus'} credits={credits} /> : s.kind === 'card' ? <CardShot s={s} /> : <Stage s={s} uid={`k${i}`} />}
 				{s.chip ? <BrandChip site={site} /> : null}
 			</Sequence>
 		))}

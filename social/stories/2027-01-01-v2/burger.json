@@ -1,0 +1,70 @@
+{
+ "track": "/tmp/sounds/disco-108.m4a",
+ "beats": [
+  {
+   "dur": 1.9,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/burger.jpg",
+   "text": "No bun. No ketchup. Since 1900.",
+   "hi": [
+    "No"
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 1.6,
+   "bg": "base",
+   "text": "New Haven. A lunch wagon. 1900.",
+   "hi": [
+    "1900."
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "saffron",
+   "text": "Louis Lassen puts ground steak between two slices of toast.",
+   "hi": [
+    "toast."
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "base",
+   "text": "In 2000, the Library of Congress honored it.",
+   "hi": [
+    "Library",
+    "of",
+    "Congress"
+   ],
+   "sub": "As a \"Connecticut Legacy.\" Other places claim the first burger too."
+  },
+  {
+   "dur": 1.9,
+   "bg": "ember",
+   "text": "Louis' Lunch still cooks in broilers from 1898.",
+   "hi": [
+    "1898."
+   ]
+  },
+  {
+   "dur": 1.5,
+   "bg": "saffron",
+   "text": "Ask for ketchup?",
+   "hi": [
+    "ketchup?"
+   ],
+   "size": 170
+  },
+  {
+   "dur": 2.3,
+   "bg": "base",
+   "style": "reveal",
+   "text": "\"We don't offer any condiments.\"",
+   "hi": [
+    "don't"
+   ],
+   "size": 150,
+   "sub": "Louis' Lunch, on its own site."
+  }
+ ]
+}

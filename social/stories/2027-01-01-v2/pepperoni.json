@@ -1,0 +1,62 @@
+{
+ "track": "/tmp/sounds/house-103.m4a",
+ "beats": [
+  {
+   "dur": 1.8,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/pizza.jpg",
+   "text": "Don't order pepperoni in Italy.",
+   "hi": [
+    "Don't"
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 1.7,
+   "bg": "base",
+   "text": "The salami isn't Italian at all.",
+   "hi": [
+    "isn't"
+   ]
+  },
+  {
+   "dur": 1.9,
+   "bg": "ember",
+   "text": "It's American. Sold in New York City by 1919.",
+   "hi": [
+    "American."
+   ]
+  },
+  {
+   "dur": 1.9,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/pizza.jpg",
+   "text": "Now America's favorite pizza topping.",
+   "hi": [
+    "favorite"
+   ],
+   "sub": "YouGov poll, 2023",
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 1.9,
+   "bg": "saffron",
+   "text": "So what do you get if you order it in Italy?",
+   "hi": [
+    "Italy?"
+   ]
+  },
+  {
+   "dur": 2.4,
+   "bg": "base",
+   "style": "reveal",
+   "text": "Bell peppers.",
+   "hi": [
+    "Bell",
+    "peppers."
+   ],
+   "size": 190,
+   "sub": "\"Peperoni\" is Italian for peppers."
+  }
+ ]
+}

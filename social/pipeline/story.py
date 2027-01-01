@@ -85,6 +85,20 @@ def ease(t):
     return 1 - (1 - t) ** 3
 
 
+def watermark():
+    f = font(BOLD, 34)
+    d = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tw = d.textlength("savorscout.net", font=f)
+    im = Image.new("RGBA", (int(tw) + 48, 56), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle((0, 0, im.width - 1, 55), 28, fill=(12, 9, 18, 150))
+    dr.text((24, 8), "savorscout.net", font=f, fill=(255, 200, 87, 235))
+    return im
+
+
+WATERMARK = None
+
+
 def scene_frames(beat, n):
     bg_kind = beat.get("bg", "photo")
     if bg_kind == "photo":
@@ -116,6 +130,8 @@ def scene_frames(beat, n):
         fr = bg.copy()
         if bg_kind == "photo":
             z = 1.0 + 0.09 * t  # slow push-in the whole scene
+            if beat.get("nopop"):  # the hook: starts punched in and snaps out, so something moves on frame 0
+                z = 1.0 + 0.2 * (1 - ease(min(1.0, i / 9))) + 0.06 * t
             zi = cover(ph, int(cw * z), int(ch * z))
             zi = zi.crop(((zi.width - cw) // 2, (zi.height - ch) // 2, (zi.width - cw) // 2 + cw, (zi.height - ch) // 2 + ch))
             card = rounded(zi, 36)
@@ -132,12 +148,16 @@ def scene_frames(beat, n):
                 d.text((x, card_y + ch - 58), txt, font=f, fill=(235, 230, 240))
         # text pops in over the first 5 frames
         p = 1.0 if beat.get("nopop") else ease(min(1.0, i / 5))
-        s = 0.9 + 0.1 * p
-        tli = tl.resize((int(tl.width * s), int(tl.height * s)), Image.LANCZOS) if s < 0.999 else tl
+        s = (0.9 + 0.1 * p) * (1 + 0.035 * t)
+        if beat.get("style") == "reveal":
+            s = (1.35 - 0.35 * ease(min(1.0, i / 6))) * (1 + 0.03 * t)
+        tli = tl.resize((int(tl.width * s), int(tl.height * s)), Image.LANCZOS) if abs(s - 1) > 0.001 else tl.copy()
         if p < 1:
             a = tli.getchannel("A").point(lambda v: int(v * p))
             tli.putalpha(a)
-        fr.alpha_composite(tli, ((W - tli.width) // 2, ty + (tl.height - tli.height) // 2))
+        jx = (6 if (i // 2) % 2 else -6) if beat.get("style") == "reveal" and i < 8 else 0
+        fr.alpha_composite(tli, ((W - tli.width) // 2 + jx, ty + (tl.height - tli.height) // 2))
+        fr.alpha_composite(WATERMARK, ((W - WATERMARK.width) // 2, 196))
         if sub is not None:
             sy = ty + tl.height + 10 if bg_kind != "photo" else card_y + 800 + 40
             fr.alpha_composite(sub, (0, sy))
@@ -174,9 +194,11 @@ def main():
     spec = json.load(open(sys.argv[1]))
     out = sys.argv[2]
     frames_dir = sys.argv[4] if len(sys.argv) > 4 and sys.argv[3] == "--frames" else None
+    global WATERMARK
+    WATERMARK = watermark()
     beats = spec["beats"]
     beats[0]["nopop"] = True  # the hook is on screen from the very first frame
-    total = sum(round(b["dur"] * FPS) for b in beats) + round(spec["end"]["dur"] * FPS)
+    total = sum(round(b["dur"] * FPS) for b in beats) + (round(spec["end"]["dur"] * FPS) if spec.get("end") else 0)
     dur = total / FPS
     silent = out + ".video.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -184,7 +206,9 @@ def main():
                            "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
     k = 0
     marks = []
-    gens = [(scene_frames, b, round(b["dur"] * FPS)) for b in beats] + [(end_frames, spec["end"], round(spec["end"]["dur"] * FPS))]
+    gens = [(scene_frames, b, round(b["dur"] * FPS)) for b in beats]
+    if spec.get("end"):  # no end card by default: a video that loops back to its hook is watched again (lab: x3.28 views)
+        gens.append((end_frames, spec["end"], round(spec["end"]["dur"] * FPS)))
     for fn, b, n in gens:
         marks.append(k)
         for j, fr in enumerate(fn(b, n)):
@@ -195,9 +219,9 @@ def main():
             k += 1
     ff.stdin.close(); ff.wait()
     # soundtrack: owned track, trimmed, levelled for a music-only short, faded out
-    fade = max(0, dur - 1.2)
+    fade = max(0, dur - (1.2 if spec.get("end") else 0.15))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-ss", str(spec.get("track_offset", 0)), "-i", spec["track"],
-                    "-filter_complex", f"[1:a]atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={fade:.3f}:d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+                    "-filter_complex", f"[1:a]atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st={fade:.3f}:d={dur - fade:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", out], check=True)
     os.remove(silent)
     print(f"{out}: {dur:.1f} s, {k} frames")

@@ -1,0 +1,69 @@
+{
+ "track": "/tmp/sounds/lofi-104.m4a",
+ "beats": [
+  {
+   "dur": 1.9,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/indian.jpg",
+   "text": "The secret ingredient came from a can.",
+   "hi": [
+    "can."
+   ],
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 1.5,
+   "bg": "base",
+   "text": "Glasgow. The 1970s.",
+   "hi": [
+    "Glasgow."
+   ]
+  },
+  {
+   "dur": 2.0,
+   "bg": "saffron",
+   "text": "A customer sends back his chicken tikka. \"Too dry.\"",
+   "hi": [
+    "Too",
+    "dry.\""
+   ]
+  },
+  {
+   "dur": 1.9,
+   "bg": "base",
+   "text": "Chef Ali Ahmed Aslam needs a sauce. Fast.",
+   "hi": [
+    "Fast."
+   ]
+  },
+  {
+   "dur": 1.6,
+   "bg": "ember",
+   "text": "He opens a can of...",
+   "hi": []
+  },
+  {
+   "dur": 2.2,
+   "bg": "photo",
+   "photo": "/mnt/project-files/savorscout-carousels/photos/indian.jpg",
+   "style": "reveal",
+   "text": "tomato soup.",
+   "hi": [
+    "tomato",
+    "soup."
+   ],
+   "size": 170,
+   "sub": "Chicken tikka masala, as Aslam told it.",
+   "credit": "Photo: Pexels, for illustration"
+  },
+  {
+   "dur": 2.2,
+   "bg": "base",
+   "text": "Nobody can prove he was first.",
+   "hi": [
+    "prove"
+   ],
+   "sub": "His restaurant, Shish Mahal, opened in Glasgow in 1964."
+  }
+ ]
+}

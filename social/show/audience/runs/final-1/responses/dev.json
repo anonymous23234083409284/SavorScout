@@ -1,0 +1,194 @@
+{
+ "viewer": "dev",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "slow orderer bit, seen it; caption says menu, no menu"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "caption says reading the menu, he's holding nothing. Confusing."
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'One sec.' Called it from the caption."
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "time card, okay, show me something weird"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "beard is a decent visual, forty minutes undersells it though"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for a burger, the basic pick is the joke"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "June's deadpan is the real laugh, should end here"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "'actually one sec' button steps on June's stare, saw it coming"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forty minutes to pick a menu and lands on the most basic item, then still isn't done.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: the callback is the obvious button and it kills June's deadpan laugh",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "End on June's deadpan after 'the burger', and make the time jump absurd (the waiter is a skeleton, or 40 YEARS LATER) instead of a beard at forty minutes."
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, sunny sky, relatable POV"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow hats are a good image, but caption spoils the ending"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "the classic question, fine, it's what the caption promised"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'Wherever.' Exactly what the POV told me she'd say"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "one suggestion only? no escalation at all"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "'Not there.' The caption already told me this punchline word for word"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "over already, logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "She says anywhere is fine, then shoots down the first idea, and they've been stuck so long it's snowed on them.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: the POV caption said 'says no to everything', so 'Not there' is zero surprise, and it's one no, not everything",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Keep the setup caption but make it not give away the punchline (just 'POV: your friend who says anywhere is fine'), and end on a twist, like after rejecting everything she suggests the exact taco place he said first."
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "'Friday, 5 p.m.' stamp means a time-jump bit is coming"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "stock opener, but the timestamp buys me a few seconds"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'I don't care' we all know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'I don't care' into 'not pizza', the flat delivery works"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "same rhythm again, getting close to the edge"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "'not tacos', okay I get it, go somewhere"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "DAY 4, fine, now pay it off"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "skeletons in the seatbelts, didn't expect that, good hard cut"
+    },
+    {
+     "beat": 9,
+     "feel": "smile",
+     "note": "skeleton still says not pizza, nice callback, logo tag crowds it"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "logo, whatever"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The 'I don't care' friend rejects everything so long that they both die in the car and he's still saying not pizza.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 6: second identical suggest-reject exchange, the middle sags before Day 4",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "the 'not pizza' from the skeleton got me",
+   "one_change": "Cut the tacos exchange to get to the skeletons faster, and keep the logo tag off the frame of the last line so the callback lands clean."
+  }
+ ]
+}

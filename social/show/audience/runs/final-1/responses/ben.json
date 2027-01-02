@@ -1,0 +1,194 @@
+{
+ "viewer": "ben",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "clean cartoon style, menu-waiting thing, gave it a sec"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "says he's reading the menu but there's no menu"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin pose is fine, I know where this is going"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "spongebob time card, seen it a thousand times"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "giant beard is a good cartoon-logic visual"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for the burger, at a diner, ok"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her deadpan close-up kinda just sits there"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec is the right button, expected though"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, swiping"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forty minutes to pick the most basic thing, the burger, then still wants another second.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 3: the 'X minutes later' card is the most worn-out bit on the internet",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "actually put a menu in his hands and have it get huge or the beard grow while she watches, instead of a title card"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, that's a funny image"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow hats are good but caption already told me the joke"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "ok so they've been standing there, got it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, exactly what the caption said she'd say"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "only one option? thought there'd be a list"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "her deadpan to camera is fine, small nose laugh"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "over already"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "She says anywhere is fine, then shoots down the first thing, and they've been there so long they're snowed on.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 3: the caption spoiled it so 'wherever' lands on nothing",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start clean, have snow pile up more with every 'not there', end buried; also why is the sun out"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "Friday 5pm in a car, I know this pain"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm timestamp, I can tell something's coming"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care, classic"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, standard"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "flat 'not pizza' is kinda relatable"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, same rhythm"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "yeah yeah, pattern"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "day 4 ok where is this going"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "SKELETONS in the same seats lmao, that's cartoon logic"
+    },
+    {
+     "beat": 9,
+     "feel": "laugh",
+     "note": "skeleton still saying not pizza is the real punchline"
+    },
+    {
+     "beat": 10,
+     "feel": "bored",
+     "note": "logo, fine"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick where to eat so they sit in the car until they die, and he's still vetoing pizza as a skeleton.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 5: the pizza/tacos back and forth is the same every one of these does",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, almost sent to my discord for the skeleton"
+   },
+   "comment": "the skeleton still saying not pizza 💀",
+   "one_change": "make the skeleton jaw clack with a bone sound on 'not pizza', and cut one of the pizza/tacos lines so we get there faster"
+  }
+ ]
+}

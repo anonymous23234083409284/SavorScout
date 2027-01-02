@@ -1,0 +1,62 @@
+{
+ "id": "six-hours-r4",
+ "format": "picture",
+ "bank": "six-hours-r4",
+ "cast": [
+  "june",
+  "theo"
+ ],
+ "music": "cozy",
+ "caption": "when your friend says they're fine with anywhere but says no to everything\n\n#collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "react": true,
+   "two": true,
+   "pic": "snow",
+   "face": "deadpan",
+   "dur": 1.2,
+   "title": "POV: your friend says \"anywhere is fine\" but says no to everything"
+  },
+  {
+   "who": "theo",
+   "say": "So where do you wanna eat?",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true,
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "june",
+   "say": "Wherever.",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Tacos?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Not there.",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true,
+   "hold": 0.5,
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true,
+   "dur": 0.7
+  }
+ ],
+ "track": "lofi-104",
+ "set": "quad"
+}

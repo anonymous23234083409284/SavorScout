@@ -351,6 +351,15 @@
    "reason": "test audience rewrite, not posted",
    "joke": "They've stood there so long they're snowed in, and the one who said 'wherever' still vetoes the first place named.",
    "from": "six-hours"
+  },
+  "six-hours-r4": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite with the owner's POV label, not posted",
+   "from": "six-hours",
+   "joke": "Your friend says anywhere is fine but vetoes everything, so you've stood there until you're snowed in, and she still says no to the first place named."
   }
  }
 }

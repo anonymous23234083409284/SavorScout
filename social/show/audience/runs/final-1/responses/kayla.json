@@ -1,0 +1,98 @@
+{
+ "viewer": "kayla",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "that POV caption is literally my friend group"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok the caption got me, why are they snowy though"},
+    {"beat": 2, "feel": "meh", "note": "standard question, waiting for the bit"},
+    {"beat": 3, "feel": "smile", "note": "wherever. yep that's exactly what they say"},
+    {"beat": 4, "feel": "meh", "note": "tacos, fine"},
+    {"beat": 5, "feel": "smile", "note": "not there lol, but it's over already?"},
+    {"beat": 6, "feel": "meh", "note": "near your campus? I graduated, not for me"}
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "Friend says anywhere is fine then shoots down the first idea, and I guess the snow means they've been standing there forever, but the snow was there from the start so it just looked like weather.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: only one rejection, it ends before it builds",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Have them reject like three places, then cut to them buried in snow, so the snow is the punchline not the opening."
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "slow menu reader, I know one"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "confused", "note": "still reading? they just sat down, caption reads weird"},
+    {"beat": 2, "feel": "meh", "note": "one sec, classic, ok"},
+    {"beat": 3, "feel": "curious", "note": "oh here we go, time skip"},
+    {"beat": 4, "feel": "smile", "note": "the giant beard lmao"},
+    {"beat": 5, "feel": "smile", "note": "forty minutes for the burger. of course"},
+    {"beat": 6, "feel": "smile", "note": "her face is me every time"},
+    {"beat": 7, "feel": "laugh", "note": "ACTUALLY ONE SEC no. this is so real"},
+    {"beat": 8, "feel": "meh", "note": "campus end card again, whatever"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forty minutes to pick the most basic thing on the menu and then still changes his mind.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 1: the 'still reading' caption doesn't make sense before any time has passed",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my boyfriend, he does this every single time"
+   },
+   "comment": "the burger after 40 minutes 💀",
+   "one_change": "Caption should be something like 'POV: your friend who reads the entire menu', and hold on her face a beat longer after 'actually one sec'."
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, I'll give it a sec"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "meh", "note": "seen this setup a hundred times"},
+    {"beat": 2, "feel": "meh", "note": "i don't care, yeah yeah"},
+    {"beat": 3, "feel": "meh", "note": "pizza"},
+    {"beat": 4, "feel": "smile", "note": "not pizza, the deadpan is kinda good"},
+    {"beat": 5, "feel": "bored", "note": "tacos, I know where this goes"},
+    {"beat": 6, "feel": "bored", "note": "dragging a little, almost swiped"},
+    {"beat": 7, "feel": "curious", "note": "wait day 4??"},
+    {"beat": 8, "feel": "laugh", "note": "SKELETONS still in the car lol"},
+    {"beat": 9, "feel": "laugh", "note": "skeleton still saying not pizza, ok that got me"},
+    {"beat": 10, "feel": "meh", "note": "logo, fine"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick a place so long that they die in the car, and he's still vetoing pizza as a skeleton.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 6: the pizza-tacos back and forth is too familiar and takes too long",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, though maybe the group chat if I saw it right before dinner plans"
+   },
+   "comment": "none",
+   "one_change": "Cut one round of the back and forth so you hit DAY 4 faster, the skeleton part is the whole video."
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "viewer": "sofia",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "brand cartoon, indecisive orderer bit, seen it"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "the menu reader guy, ok, i know where this goes"
+    },
+    {
+     "beat": 2,
+     "feel": "bored",
+     "note": "one sec. yep called it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'x minutes later' card, spongebob did this first"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "ok the giant beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "he picked burger after 40 min? lame payoff"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her deadpan stare is the best part"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "actually one sec, saw that coming from beat 2"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "and there's the ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "he takes forever to order, grows a beard, finally picks the burger, then wants another minute again.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 5: burger is the most boring answer possible, no twist",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "lead with the beard reveal, make his final order absurdly specific or tiny"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "where do you wanna eat / i don't care, oldest bit ever"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "where do you wanna eat. ive seen this 900 times"
+    },
+    {
+     "beat": 2,
+     "feel": "bored",
+     "note": "i don't care. yeah obviously"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "not pizza, the expected no"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, same rhythm again"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "not tacos, get to the point"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "day 4 card, ok something's coming"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "skeleton waiting meme, that's literally from 2019"
+    },
+    {
+     "beat": 9,
+     "feel": "smile",
+     "note": "skeleton still saying not pizza is lowkey funny"
+    },
+    {
+     "beat": 10,
+     "feel": "bored",
+     "note": "ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they're so bad at picking food they die in the car and he's still saying not pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 1: the opener is the most worn out food meme there is",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "the skeleton meme in 2027 is crazy",
+   "one_change": "drop the skeletons, find a fresher way to show four days passing"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "POV caption plus snow on heads, i want the story"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "POV is so real and why are they snowed in lol"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "he's still asking, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "wherever. the caption literally warned us"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not there, straight to camera, she's so that friend"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "ad but at least it was quick"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they've been standing there so long they're covered in snow because she says wherever but rejects everything.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: tacos is too normal, needed a wild suggestion she still rejects",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "😭 literally my roommate",
+   "one_change": "one more escalating no, like rejecting the place she suggested herself"
+  }
+ ]
+}

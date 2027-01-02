@@ -76,6 +76,23 @@
     "beat 5 (polish)",
     "punchline"
    ]
+  },
+  {
+   "version": "forty-minutes-r3-render",
+   "session": "final-1",
+   "day": "2027-01-02",
+   "changed": "rendered r3",
+   "score": 63.1,
+   "laugh_rate": 0.7,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "beat 1",
+    "beat 2 (polish)",
+    "beat 3 (polish)",
+    "beat 6 (polish)",
+    "punchline"
+   ]
   }
  ]
 }

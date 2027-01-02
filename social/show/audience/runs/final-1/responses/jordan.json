@@ -1,0 +1,194 @@
+{
+ "viewer": "jordan",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "two dead-eyed people covered in snow, kinda weird"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow guys are good. caption just told me the whole joke though"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "ok so it's the where do you wanna eat thing"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. yeah. caption already said that"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "one suggestion, that's it?"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "one no isn't 'no to everything'. also why is it sunny"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "and it's an ad. cool"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "partly",
+   "joke_in_my_words": "They've been standing there so long they got snowed on because she shoots down every option, I think.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: caption promised 'no to everything' and I get one no",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "kill the POV caption, let the snow explain it, and stack like five fast no's so it earns the snow"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "seen this car bit a thousand times"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "friday 5pm where do you wanna eat. I know this one"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care. yep, script as expected"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "his flat face on not pizza is fine actually"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, same rhythm again"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "not tacos. ok, where's this going"
+    },
+    {
+     "beat": 7,
+     "feel": "bored",
+     "note": "black card sitting there, this is the dead spot"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "skeletons lol. it's the skeleton meme but it works"
+    },
+    {
+     "beat": 9,
+     "feel": "smile",
+     "note": "skeleton still going not pizza is the best part"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "logo. fine, it's quick at least"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick a place so they sit in the car until they die, and he's still vetoing pizza as a skeleton.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 7: day 4 card just sits there, I'd be gone",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on something weirder than the same car argument, and cut the day 4 card shorter or just hard-cut to skeletons"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "menu guy, I know that guy"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "'still reading' before anything happened kinda gives it away"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, chin hand, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, little slow"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "giant beard is dumb but 40 minutes doesn't grow that"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "burger. finally. happy face is fine"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her just staring at camera, that silence is good"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "actually one sec. yeah that got me a little"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forever to order, finally picks, then takes it back right after her dead stare.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 3: title card is dead air, the beard already tells me time passed",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop the 'still reading the menu' caption and the 40 min card, just cut to beard, and hold her stare a bit longer"
+  }
+ ]
+}

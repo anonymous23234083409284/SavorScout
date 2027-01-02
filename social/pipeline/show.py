@@ -582,6 +582,10 @@ def lint(ep, built=None):
     if not lines:
         return ["no spoken lines"]
     first = beats[0]
+    if first.get("pic") and first.get("title") and len(beats) > 1:
+        # a cold open on the changed look, with the label setting up the joke (the test audience, Jan 2 2027:
+        # Six hours kept 1-2 of 10 viewers past the first second until it opened on the snow); the line follows
+        first = beats[1]
     if not first.get("say") or len(first["say"].split()) > 9:
         P.append("the opening must be a spoken line of 9 words or fewer that states the problem (the hook is the problem)")
     for b in lines:
@@ -597,8 +601,12 @@ def lint(ep, built=None):
     if any(b.get("who") == "narrator" and not ("meme" in b or "insert" in b or "map" in b) for b in lines):
         P.append("a narrator line needs something on screen: put it on a meme, an insert or the map")
     text = " ".join((b["say"] + " " + b.get("cap", "")) for b in lines).lower()
-    if len(re.findall(r"savor\s?scout", text)) < 1:
-        P.append("the site's real name is never said")
+    # the owner, Jan 2 2027: "don't say it, it saves time for more jokes or other details". The site's name is shown
+    # (the tag on the last line and the end card), never read out.
+    if len(re.findall(r"savor\s?scout\s*(dot|\.)\s*net", text)) and ep.get("format") == "picture":
+        P.append("the site's name is read out: the owner wants it on screen only (Jan 2)")
+    if not any(b.get("chip") for b in ep["beats"]) and not any(b.get("end") for b in ep["beats"]):
+        P.append("the site's name is never shown")
     for b in lines:                                       # the owner (Dec 13): there is no team, so no skit implies one
         low = (b["say"] + " " + b.get("cap", "")).lower()
         hit = next((t for t in TEAM if re.search(r"\b" + re.escape(t) + r"\b", low)), None)
@@ -635,8 +643,8 @@ def lint(ep, built=None):
         P.append("a beat uses the plan but the episode has no \"plan\"")
     if built:
         sec = built["total"] / FPS
-        if not (8 if ep.get("format") == "picture" else 15) <= sec <= 50:
-            P.append(f"runs {sec:.1f} s; the show runs 15-50 s (a picture skit 8-50)")
+        if not (5 if ep.get("format") == "picture" else 15) <= sec <= 50:
+            P.append(f"runs {sec:.1f} s; the show runs 15-50 s (a picture skit 5-50: the owner asked for 10 s at most, Jan 1)")
         if ep.get("format") == "mascot" and sec > 30:
             P.append(f"runs {sec:.1f} s; a mascot skit runs 30 s at most")
         if built["shots"][0]["dur"] > 4.0 * FPS:
@@ -783,7 +791,9 @@ def bank_episode(sc, campus=None):
         beats.append(b)
     spoken = [b for b in beats if b.get("say")]
     if spoken:
-        spoken[0]["title"] = sc["title"]
+        # the label sets up the joke (the owner, Jan 2 2027: "say POV: your friend says they're fine with eating
+        # anywhere..."), so when the script opens on a picture the label is on that first frame
+        (beats[0] if beats[0].get("pic") else spoken[0])["title"] = sc["title"]
         spoken[0].setdefault("fx", []).append("cold")
         spoken[-1]["chip"] = True
         if spoken[-1].get("who") != "narrator":

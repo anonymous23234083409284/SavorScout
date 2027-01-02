@@ -191,6 +191,7 @@ def describe(b, ep):
     extra = "; ".join(x for x in (b.get("crowd"), b.get("note")) if x)
     if b.get("react"):
         s = f"SHOWN (silent, music only): {shot}" + (f", and {look}" if look else f", {who} {b.get('face', 'stares')}")
+        s += f". On-screen label at the top: \"{b['title']}\"" if b.get("title") else ""
         return s + (f" ({extra})" if extra else "") + "."
     s = f"SHOWN: {shot}" + (f" ({where})" if where and b is ep['beats'][0] else "")
     if b.get("face") and b["face"] not in ("neutral",):
@@ -448,7 +449,8 @@ def packet(arg, video=None, mode=None, name_as=None, out_root=None):
     first = next((b for b in ep["beats"] if b.get("say")), {})
     meta = {"id": pid, "skit": ep.get("skit"), "mode": mode, "video": video, "seconds": round(tl[-1][0] + tl[-1][1], 1),
             "beats": [[round(s, 2), round(dd, 2)] for s, dd, _ in tl], "joke": joke(ep),
-            "hook_heard": f"{name(first.get('who'))}: \"{first.get('say', '')}\"" if first else "",
+            "hook_heard": ((f"music only until {next(st for st, _, bb in tl if bb is first):.1f}s, then " if next(st for st, _, bb in tl if bb is first) > 0.3 else "")
+                           + f"{name(first.get('who'))}: \"{first.get('say', '')}\"") if first else "",
             "hook_shown": describe(ep["beats"][0], ep), "made": dt.datetime.now().isoformat(timespec="seconds")}
     json.dump(meta, open(os.path.join(d, "meta.json"), "w"), indent=1)
     print(f"{pid}: {mode}, {meta['seconds']} s, {len(tl)} beats -> {d}")

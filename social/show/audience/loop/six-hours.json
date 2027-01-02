@@ -82,6 +82,23 @@
     "nobody would send it",
     "sounds like an ad"
    ]
+  },
+  {
+   "version": "six-hours-r4-render",
+   "session": "final-1",
+   "day": "2027-01-02",
+   "changed": "rendered r4: r3 plus the owner's POV label",
+   "score": 55.2,
+   "laugh_rate": 0.1,
+   "got": 0.85,
+   "verdict": "fix",
+   "problems": [
+    "beat 2 (polish)",
+    "beat 4 (polish)",
+    "beat 3 (polish)",
+    "punchline",
+    "nobody would send it"
+   ]
   }
  ]
 }

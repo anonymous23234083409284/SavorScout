@@ -1,0 +1,194 @@
+{
+ "viewer": "marcus",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "they're covered in snow, caption is literally my friend"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow piled on their heads lol, caption tells me everything"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "ok here we go, classic question"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "WHEREVER. yeah that's him every time"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, fine"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not there bro you said wherever. deadpan stare helps"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "logo, already swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been standing there so long it snowed on them because the friend says wherever and then shoots down every option.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: tacos is one ask, it's over before it builds",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my roommate who does exactly this"
+   },
+   "comment": "@jalen this is you every single friday",
+   "one_change": "more rejections fast, snow piling higher each no"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons in a car asking where to eat, seen it"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "generic car, generic question, thumb already moving"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care, yeah we know"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza, ok that's accurate"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "same thing again"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "not tacos, pattern's clear already"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "day 4?? wait what"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "SKELETONS in the car lmao"
+    },
+    {
+     "beat": 9,
+     "feel": "smile",
+     "note": "skeleton still saying not pizza, good"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "app logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They couldn't pick a place so long they died in the car and he's still saying not pizza.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 1: nothing weird on screen, just a question i've heard 100 times",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "the skeletons are the joke, show something weird up front"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "barely, i have a friend who reads menus forever"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "menu guy, i know this guy"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, sure"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "title card, come on move"
+    },
+    {
+     "beat": 4,
+     "feel": "laugh",
+     "note": "the beard lmaooo down to the table"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "40 minutes for a burger. brother."
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "just her staring, dead air"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec, he's not done, good ending"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy takes so long on the menu he grows a beard, orders the most basic burger, then takes it back.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 6: silent close-up on her kills the momentum",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "cut the quiet stare, go straight to actually one sec"
+  }
+ ]
+}

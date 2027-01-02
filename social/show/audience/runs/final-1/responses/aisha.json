@@ -1,0 +1,98 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "me and my friends literally every Friday"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok this is so real, everyone asks this"},
+    {"beat": 2, "feel": "smile", "note": "the classic i don't care, i know where this goes"},
+    {"beat": 3, "feel": "meh", "note": "pizza, fine"},
+    {"beat": 4, "feel": "smile", "note": "his face, he does care, liar"},
+    {"beat": 5, "feel": "meh", "note": "same thing again, i get it already"},
+    {"beat": 6, "feel": "meh", "note": "little repetitive, waiting for something new"},
+    {"beat": 7, "feel": "curious", "note": "day 4?? wait what happened"},
+    {"beat": 8, "feel": "laugh", "note": "SKELETONS lol they died in the car"},
+    {"beat": 9, "feel": "smile", "note": "still not pizza even dead, ok that's good"},
+    {"beat": 10, "feel": "meh", "note": "oh it's an app ad"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can never decide where to eat so they sit in the car until they die and he still says no to pizza.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 5: tacos is just pizza again, nothing new",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "cut the tacos part so we get to skeletons faster"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "caption tells me the situation, relatable"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "confused", "note": "why snowing with the sun out? they're covered"},
+    {"beat": 2, "feel": "meh", "note": "ok same question again"},
+    {"beat": 3, "feel": "smile", "note": "wherever, yes my friend says this"},
+    {"beat": 4, "feel": "meh", "note": "tacos"},
+    {"beat": 5, "feel": "smile", "note": "not there, ha, but it ended already?"},
+    {"beat": 6, "feel": "meh", "note": "ad again"}
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "The friend says anywhere is fine then says no, and I think the snow means they waited forever, but not sure.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 1: snow and sunshine at same time confused me, no payoff",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "show the snow piling up during more nos, it's over too fast"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "i know someone who does exactly this"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "he's still reading, lol my roommate"},
+    {"beat": 2, "feel": "smile", "note": "one sec, classic"},
+    {"beat": 3, "feel": "curious", "note": "40 minutes later, ok"},
+    {"beat": 4, "feel": "laugh", "note": "the beard lmao so long"},
+    {"beat": 5, "feel": "smile", "note": "finally, burger, after all that"},
+    {"beat": 6, "feel": "smile", "note": "her face, so done"},
+    {"beat": 7, "feel": "laugh", "note": "ACTUALLY ONE SEC no way haha"},
+    {"beat": 8, "feel": "meh", "note": "logo, fine"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long to order he grows a huge beard, finally picks the burger, then changes his mind again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 8: just the logo, energy drops",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my friend from class who always takes forever ordering"
+   },
+   "comment": "this is literally you @",
+   "one_change": "hold on her face a bit longer after one sec"
+  }
+ ]
+}

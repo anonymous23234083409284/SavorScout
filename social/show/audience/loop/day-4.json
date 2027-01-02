@@ -63,6 +63,24 @@
     "beat 5 (polish)",
     "sounds like an ad"
    ]
+  },
+  {
+   "version": "day-4-r1-render",
+   "session": "final-1",
+   "day": "2027-01-02",
+   "changed": "rendered r1",
+   "score": 61.8,
+   "laugh_rate": 0.8,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "beat 6 (polish)",
+    "beat 1",
+    "beat 2 (polish)",
+    "punchline"
+   ]
   }
  ]
 }

@@ -1,0 +1,87 @@
+{
+ "id": "day-4-r1",
+ "format": "picture",
+ "bank": "day-4-r1",
+ "cast": [
+  "june",
+  "theo"
+ ],
+ "music": "cozy",
+ "caption": "when nobody in the car will pick where to eat\n\n#collegelife #collegefood #relatable #skit",
+ "beats": [
+  {
+   "who": "june",
+   "say": "Where do you wanna eat?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true,
+   "title": "Friday, 5 p.m.",
+   "fx": [
+    "cold"
+   ]
+  },
+  {
+   "who": "theo",
+   "say": "I don't care.",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Pizza?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Not pizza.",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "june",
+   "say": "Tacos?",
+   "face": "neutral",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "who": "theo",
+   "say": "Not tacos.",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true
+  },
+  {
+   "card": "DAY 4",
+   "dur": 0.8
+  },
+  {
+   "who": "june",
+   "react": true,
+   "two": true,
+   "pic": "skeleton",
+   "face": "deadpan",
+   "dur": 1.4
+  },
+  {
+   "who": "theo",
+   "say": "Not pizza.",
+   "face": "deadpan",
+   "pose": "idle",
+   "two": true,
+   "hold": 0.5,
+   "chip": true,
+   "look": "cam"
+  },
+  {
+   "end": true,
+   "dur": 0.7
+  }
+ ],
+ "track": "lofi-134",
+ "set": "car"
+}

@@ -1,0 +1,194 @@
+{
+ "viewer": "priya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "caption tells me instantly, friend who takes forever"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "ok I know this guy. but where's the menu?"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, yeah, expected that"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "40 minutes later, ok where's this going"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard lol, that's the best part"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for a BURGER. classic"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her stare is fine, little long"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec, ok that's him exactly"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long to order he grows a beard, picks the most basic thing, then changes his mind again.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 6: just a stare, I already got it, nothing new",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe if it was a real person"
+   },
+   "comment": "none",
+   "one_change": "end on the beard guy saying 'one sec' and cut, skip her stare. also the website is for picking where to eat, not what to order, so the logo felt random"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "POV caption is so real, snow on heads is cute"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "literally my friend. snow piled on them, ok"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "where do you wanna eat, yeah"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, exactly what the caption said"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, I know she'll say no"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not there. small smile cuz it's true, not surprising"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo already? that was it?"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Friend says anywhere is fine then shoots down the first idea, and they've been standing there so long it snowed on them.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 3: the caption already told me she'd say this, so zero surprise",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "caption gives away the whole joke and then they just act it out. needs a twist or more no's getting worse. also snow with the sun out confused me for a sec"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, I don't care, instantly relatable"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm in the car, we've all been here"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care. the biggest lie ever"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza lmao you said you don't care"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, I see where this goes"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "not tacos, same beat again, bit slow"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "DAY 4?? ok"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "SKELETONS in the same seats omg"
+    },
+    {
+     "beat": 9,
+     "feel": "laugh",
+     "note": "skeleton still saying not pizza, dead"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "logo, fine, quick"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick a place so long they literally die in the car, and he's still saying not pizza as a skeleton.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 6: second rejection is the same as the first, I got it already",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "friends group chat, it's literally us every friday"
+   },
+   "comment": "this is us every single time 💀",
+   "one_change": "cut the tacos round so it gets to the skeletons faster"
+  }
+ ]
+}

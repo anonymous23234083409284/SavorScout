@@ -104,3 +104,14 @@ J deadpan 2 > Wherever.
 T 2 > Tacos?
 J deadpan 2 hold=0.5 > Not there.
 END 0.7
+
+# The owner, Jan 2 2027: "you also have to set up the joke, like say POV: your friend says they're fine with eating
+# anywhere but don't say yes to anything (for the one with the snow)". r4 is r3 with that label on the first frame.
+
+== six-hours-r4 | picture | june,theo | quad | POV: your friend says "anywhere is fine" but says no to everything | when your friend says they're fine with anywhere but says no to everything
+PIC snow 1.2
+T deadpan 2 > So where do you wanna eat?
+J deadpan 2 > Wherever.
+T 2 > Tacos?
+J deadpan 2 hold=0.5 > Not there.
+END 0.7

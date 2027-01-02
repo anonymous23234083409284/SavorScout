@@ -1,0 +1,194 @@
+{
+ "viewer": "tyler",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "menu guy, I deal with him every shift"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "oh this is the table I get every night"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec. yeah. every time."
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, seen that a million times"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "long beard gag is old, kinda expected it"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "40 minutes for the burger lol, that's real"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her face is fine, little long"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec is the real one, nose laugh"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "ad card, swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy takes forever to pick, finally orders the most basic thing, then still says one sec again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 4: beard for time passing is the most used joke ever",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, but would send to coworkers if she was the server"
+   },
+   "comment": "none",
+   "one_change": "make June the server standing at the table with her notepad, then it's every server's life and I send it to the group chat"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "the POV is my friends, and they're covered in snow"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow on them is kinda funny, but caption tells whole joke"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah I know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. called it"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, fine"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not there, small nose laugh, but it's only one no"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "ad card"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Friend says anywhere is fine then shoots down the first idea, and they've been standing there so long it snowed.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 1: the caption already says the punchline before anyone talks",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "caption should just set it up without giving the punchline, and she needs to say no to like three things fast, one no isn't a pattern. also snow with the sun out was confusing"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, I don't care, literally my friends"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday car ride, I know this conversation"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "I don't care, the classic lie"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza, see he does care"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "not tacos, ok same joke twice"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "day 4 lol where's this going"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "skeletons in the car, okay that's good"
+    },
+    {
+     "beat": 9,
+     "feel": "laugh",
+     "note": "skeleton still saying not pizza got me"
+    },
+    {
+     "beat": 10,
+     "feel": "bored",
+     "note": "ad card, fine"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They said I don't care but rejected everything, and four days later they're dead in the car still saying not pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 6: not tacos is the exact same beat as not pizza",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe the friend who always says I don't care"
+   },
+   "comment": "this is literally every friday",
+   "one_change": "cut the day 4 card shorter and get to the skeletons faster, that's the good part"
+  }
+ ]
+}

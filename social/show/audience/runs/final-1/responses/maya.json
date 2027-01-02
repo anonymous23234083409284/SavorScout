@@ -1,0 +1,194 @@
+{
+ "viewer": "maya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "POV text is literally my roommate, cartoon almost made me swipe"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "ok this is my roommate fr. why are they snowy"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah yeah, i know where this is going"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "wherever. classic, i've heard this like yesterday"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "only one option? that's it?"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not there lol. but it's over already?"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "oh it's an app ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been standing there so long deciding that they got snowed on, and she still says no to the only option.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: caption says no to everything but she only gets asked once, no buildup",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "give me like 3 or 4 rejected places getting faster, the snow piling up each time, so the joke actually builds"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "'i don't care' in one second, it's every friday"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm where do you wanna eat, literally my group chat"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care. LIAR"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "here we go"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza lmaooo the face"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "tacos, she's trying"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "this is my roommate word for word"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "DAY 4?? wait"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "skeletons still in the car i'm dead"
+    },
+    {
+     "beat": 9,
+     "feel": "laugh",
+     "note": "skeleton still saying not pizza. unreal"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "ad card, whatever, already laughed"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The friend who says 'I don't care' rejects everything so hard they're still sitting in the car dead four days later, still saying not pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 7: the DAY 4 card sits there a sec too long, i almost get it early",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my roommate, she does this"
+   },
+   "comment": "the skeleton still saying not pizza 💀",
+   "one_change": "cut the day 4 card shorter, and maybe have the skeleton june ask 'pizza?' weakly first so the not pizza hits harder"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "quick diner bit, the 'one sec' guy is real"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "the caption kinda already told me the joke"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec. everyone has this friend"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "40 minutes lol ok"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the BEARD. 40 minutes is not beard time but ok"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "the burger. after all that? kinda expected"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her face is so done, felt that"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec NOOO"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "ad again"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The friend who takes forever to order finally picks the burger after growing a beard, then goes 'actually one sec' again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 1: 'he's still reading the menu' explains it before it happens",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "lose the caption or make it a POV like 'POV: ordering with the friend who says one sec', and make it 3 hours later so the beard makes sense"
+  }
+ ]
+}

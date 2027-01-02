@@ -1,0 +1,199 @@
+{
+ "viewer": "ben",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "cute animation style, but the premise is mega played out"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "the where do you wanna eat bit, seen it 400 times"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yep, i don't care, knew that was coming"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "his deadpan eyes are kinda good, nice face acting"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 card, ok where's this going"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons lol, it's the old meme but the drawing sells it"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "and there's the fire mascot. oh it's an ad"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, already scrolling"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They argue about food so long they literally die in the car, and the app would've saved them.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: mascot just reads the URL, kills the skeleton joke",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "hold on the skeletons longer, let one say 'not pizza' again as a skeleton"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "same two guys, same brand, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "these two again, i know how this goes"
+    },
+    {
+     "beat": 2,
+     "feel": "bored",
+     "note": "yeah for sure, nothing"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "where though, same setup as the car one"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever, the shrug is fine"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "time card again, same structure exactly"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snowing with the sun still out is kinda funny"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "theo closeup, fine face but nothing new"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "mascot just says 'it's been six hours', we saw that"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They stand there not deciding so long it starts snowing on them.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: mascot repeats the title card instead of a punchline",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "lean into the snow with sun out, make the weather go insane"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "the menu caption is relatable, barely stayed"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "everyone has that friend who reads the whole menu"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin rub, one sec, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "another time card, this channel has one trick"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is funny, goes down into the booth"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "40 minutes for 'burger' lmao, that's the real joke"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "june's dead stare works"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "read it in bed is ok but fire guy again"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He reads the menu so long he grows a beard and then just orders a burger.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: mascot explains instead of letting burger land",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "the burger after 40 min 💀",
+   "one_change": "end on june's stare after burger, cut the mascot talking"
+  }
+ ]
+}

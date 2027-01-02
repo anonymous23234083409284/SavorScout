@@ -1,0 +1,90 @@
+{
+ "viewer": "sofia",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "generic cartoon, nothing happening, screams brand"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "kids show art style, zero hook, already swiping"},
+    {"beat": 2, "feel": "bored", "note": "ok and"},
+    {"beat": 3, "feel": "meh", "note": "i know exactly where this is going"},
+    {"beat": 4, "feel": "meh", "note": "'wherever' we've all seen this a million times"},
+    {"beat": 5, "feel": "bored", "note": "'6 hours later' card, spongebob did it better"},
+    {"beat": 6, "feel": "smile", "note": "snow is kinda random, tiny bit funny"},
+    {"beat": 7, "feel": "meh", "note": "deadpan zoom, fine i guess"},
+    {"beat": 8, "feel": "cringe", "note": "mascot saying the url out loud, instant ad"},
+    {"beat": 9, "feel": "bored", "note": "end card, gone"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't decide where to eat so they stand there until they're snowed in, and the flame says use the site.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: flame reading the website out loud kills it",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "make them do something unhinged while waiting instead of just standing, drop the url voiceover"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "'where do you wanna eat' 'i don't care' is ancient"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "same two cartoon kids again, this format is so old"},
+    {"beat": 2, "feel": "bored", "note": "'i don't care' literally every couple meme ever"},
+    {"beat": 3, "feel": "meh", "note": "pizza, predictable"},
+    {"beat": 4, "feel": "smile", "note": "'not pizza' deadpan is the only real line"},
+    {"beat": 5, "feel": "meh", "note": "day 4 card, saw the twist coming"},
+    {"beat": 6, "feel": "meh", "note": "skeleton waiting meme is from 2019 bro"},
+    {"beat": 7, "feel": "cringe", "note": "'i literally have a list' is the brand talking"},
+    {"beat": 8, "feel": "bored", "note": "logo, swiped"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't pick a place for so long they die in the car, and the flame has a list.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 6: skeleton payoff is a dead meme, no twist on it",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "the skeleton meme is older than me at this point",
+   "one_change": "twist the skeleton thing, like the skeletons still arguing 'not pizza', or lean way harder into the 'not pizza' guy"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "'he's still reading the menu' is lowkey relatable"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok the menu caption is actually a real thing"},
+    {"beat": 2, "feel": "smile", "note": "the chin hand 'one sec' is so accurate"},
+    {"beat": 3, "feel": "meh", "note": "another 'x later' card, third one today"},
+    {"beat": 4, "feel": "smile", "note": "the beard is kinda funny ngl"},
+    {"beat": 5, "feel": "smile", "note": "40 minutes for 'the burger' lmao that's my friend"},
+    {"beat": 6, "feel": "meh", "note": "june deadpan, fine, could've been funnier"},
+    {"beat": 7, "feel": "cringe", "note": "flame again saying the url, i'm out"},
+    {"beat": 8, "feel": "bored", "note": "already gone"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "he takes forty minutes reading the menu to order the most basic thing, the burger.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: mascot ad read kills the burger punchline",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "the burger 😭",
+   "one_change": "end on 'i'll get the burger' and june's face, no flame, put the site in the caption"
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "viewer": "ben",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "cartoon, barely; caption says menu but nobody's holding one"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "two smiling guys frozen, zero motion, where's the menu though"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin hand pops in, no animation between poses"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "spongebob time card, ok i see where this goes"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "giant beard is the best visual here, lowkey"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "sheet says happy, he looks dead inside, burger line flat"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "june deadpan close-up, nice timing pause"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec, ok that's the button, decent"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy takes forty minutes to pick, grows a beard, orders, then asks for another sec anyway.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 1: static frame, no menu, nothing to look at for a full second",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start on the beard already grown, waiter aging into a skeleton while he says one sec"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads under sunshine, cartoon logic"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow hats on heads lol, why's the sun out"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "oh it's the where do you wanna eat thing"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. yeah i've seen this exact bit a thousand times"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "tacos, not there, I can call it already"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "called it. mouths don't even move"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been stuck deciding so long they got snowed on and still do the wherever-not-there loop.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: the punchline is the most predictable line in couple-indecision memes",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "keep the snow, ditch the wherever/not there script, give the snow a payoff"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "two skeletons in a car, instantly get it"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "smile",
+     "note": "skeletons still buckled in, ok that's funny"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "day 4 plus the tired dots, nice"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "skeleton saying i don't care hits"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza, yeah i know where this is going"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not pizza from a skeleton, dead but picky, lol"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They died in the car arguing about food and are still arguing as skeletons.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: pizza line just sets up the obvious answer",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe discord if jaws actually clacked"
+   },
+   "comment": "they'd still be there on day 40",
+   "one_change": "animate the jaws, have a bone fall off on not pizza"
+  }
+ ]
+}

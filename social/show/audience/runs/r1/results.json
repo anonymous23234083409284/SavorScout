@@ -1,0 +1,862 @@
+{
+ "session": "r1",
+ "tallied": "2027-01-02T02:14:32",
+ "bar": {
+  "got": 0.7,
+  "score": 74.9,
+  "share": 0.45,
+  "stay": 0.5,
+  "weak_beat": 0.4,
+  "ad": 1.5,
+  "score_video": 66.4,
+  "share_video": 0.2
+ },
+ "results": [
+  {
+   "id": "day-4-r1",
+   "skit": "day-4-r1",
+   "mode": "board",
+   "viewers": 10,
+   "score": 71.0,
+   "laugh": 1.8,
+   "laugh_rate": 0.8,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 1.0,
+   "watched": 0.97,
+   "share": 0.3,
+   "ad": 1.2,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.2,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: where do you wanna eat, ok you have me for a sec",
+      "jordan: ok the classic question, I'll give it a second",
+      "priya: car, friday, where to eat, yes i know this",
+      "marcus: lmao this is every friday with the boys",
+      "sofia: literally me and my roommate every night",
+      "tyler: where do you wanna eat, classic",
+      "aisha: ok relatable, everyone asks this question",
+      "ben: framing them through the windshield is a nice shot",
+      "kayla: friday 5pm in the car, we have this fight weekly",
+      "dev: the car framing's different, and this question is universal"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.17,
+     "weak": 0.4,
+     "hit": 0.6,
+     "left": 0,
+     "notes": [
+      "maya: i don't care is so real",
+      "jordan: 'I don't care' and then he'll care. I know.",
+      "priya: i don't care. LIES. everyone says this",
+      "marcus: i don't care guy, we all have one",
+      "sofia: 'i don't care' the biggest lie ever told",
+      "tyler: i don't care, yep",
+      "aisha: classic i don't care, I know where this goes",
+      "ben: i don't care, we all know that's a lie",
+      "kayla: 'I don't care' which means they very much care",
+      "dev: 'I don't care' — the lie we all tell"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.1,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: pizza?",
+      "jordan: pizza",
+      "priya: pizza? here we go",
+      "marcus: pizza, sure",
+      "sofia: pizza, ok",
+      "tyler: pizza",
+      "aisha: pizza, yes predictable",
+      "ben: pizza",
+      "kayla: pizza, ok",
+      "dev: pizza, okay"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.87,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: not pizza. my roommate does this every single time",
+      "jordan: his flat 'not pizza' face is the best part so far",
+      "priya: not pizza lol 'i don't care' guy",
+      "marcus: that deadpan face, says he doesnt care but",
+      "sofia: his face going flat is accurate lol",
+      "tyler: not pizza deadpan, that's literally my roommate",
+      "aisha: his flat face is kind of funny",
+      "ben: the instant not pizza after i don't care, relatable",
+      "kayla: the deadpan 'not pizza' is so accurate",
+      "dev: the instant 'not pizza' deadpan after 'I don't care,' nice"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 3.73,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: tacos, same beat again",
+      "jordan: tacos, same beat again",
+      "priya: tacos?",
+      "marcus: tacos, same beat again",
+      "sofia: tacos, same beat again",
+      "tyler: tacos",
+      "aisha: same pattern again",
+      "ben: tacos, same rhythm",
+      "kayla: tacos, I see the pattern",
+      "dev: tacos, same rhythm, fine"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 4.49,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: ok i get it, it's the same joke twice",
+      "jordan: not tacos. one round too many.",
+      "priya: his face is so done. this is my roommate",
+      "marcus: ok i get it, speed up",
+      "sofia: ok i get it, pattern's done",
+      "tyler: same beat again, kinda dragging",
+      "aisha: ok I get it, move faster",
+      "ben: rhythm's a little repetitive, get to it",
+      "kayla: not tacos, same beat twice",
+      "dev: second rejection, rule of three wants a twist on third"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 5.35,
+     "weak": 0.2,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: day 4 card, felt that pause",
+      "jordan: day 4, ok where's this going",
+      "priya: day 4 ok what happened",
+      "marcus: day 4 lol where's this going",
+      "sofia: day 4 card, i know it's skeletons",
+      "tyler: day 4 ok where's this going",
+      "aisha: day 4? wait what happens",
+      "ben: day 4 is a bigger jump, ok now i'm in",
+      "kayla: day 4?? ok where is this going",
+      "dev: 'Day 4' in a car is a funnier scale than minutes"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 6.15,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 1,
+     "notes": [
+      "maya: skeletons, classic, kinda expected it",
+      "jordan: skeletons. seen the waiting skeleton before but it lands",
+      "priya: SKELETONS in the car lmao",
+      "marcus: SKELETONS in the car bro",
+      "sofia: skeleton waiting meme is from 2019 bestie",
+      "tyler: skeletons lol, they died in the car",
+      "aisha: skeletons lol they died in the car",
+      "ben: skeletons in the same seats with cobwebs, good",
+      "kayla: skeletons still in the car with seatbelts on lol",
+      "dev: skeletons in the same hoodies, seatbelts on, got me"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 7.55,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: skeleton still saying not pizza got me a little",
+      "jordan: skeleton still saying not pizza is the joke. good.",
+      "priya: still saying not pizza as a skeleton, dead",
+      "marcus: skeleton still saying not pizza is crazy",
+      "sofia: skeleton still saying not pizza is the only twist",
+      "tyler: skeleton still saying not pizza got me a little",
+      "aisha: still saying not pizza as skeleton, cute",
+      "ben: skeleton still says not pizza, that's the joke",
+      "kayla: skeleton still saying not pizza, commit to the bit",
+      "dev: 'not pizza' callback works, but it steps on the skeleton laugh"
+     ]
+    },
+    {
+     "beat": 10,
+     "from": 8.91,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: ad logo, whatever",
+      "jordan: logo, whatever",
+      "priya: logo. fine, it's short",
+      "marcus: logo, whatever, already got my laugh",
+      "sofia: logo. fine",
+      "tyler: logo",
+      "aisha: oh it's an app ad",
+      "ben: ad card, whatever, at least it was short",
+      "kayla: campus again, I'm not in college",
+      "dev: logo card, expected"
+     ]
+    }
+   ],
+   "joke": "He vetoes everything, they sit in the car until they die, and even as a skeleton he still says 'Not pizza.'",
+   "per_viewer": {
+    "maya": 70.0,
+    "jordan": 55.0,
+    "priya": 85.0,
+    "marcus": 85.0,
+    "sofia": 51.2,
+    "tyler": 70.0,
+    "aisha": 68.3,
+    "ben": 70.0,
+    "kayla": 85.0,
+    "dev": 70.0
+   },
+   "explained": [
+    "maya (yes): the 'i don't care' friend vetoes everything for so long they die in the car and he's still saying not pizza.",
+    "jordan (yes): The guy who 'doesn't care' shoots down everything, they sit in the car until they die, and he's still vetoing pizza as a skeleton.",
+    "priya (yes): he says he doesn't care, rejects everything, and they starve to skeletons still arguing.",
+    "marcus (yes): the guy who says 'i don't care' shoots down everything until they literally die in the car.",
+    "sofia (yes): they can't pick where to eat so long they die, and he's still vetoing pizza.",
+    "tyler (yes): guy says he doesn't care but shoots down everything, they starve to death and he's still saying not pizza.",
+    "aisha (yes): They can't decide where to eat for so long that they die in the car and he still says not pizza.",
+    "ben (yes): he says he doesn't care then vetoes everything, and even dead as a skeleton he's still vetoing pizza.",
+    "kayla (yes): The 'I don't care' friend vetoes everything until they both die in the car, and still says not pizza.",
+    "dev (yes): Theo says he doesn't care but vetoes everything, so they sit in the car until they're skeletons, and he's still vetoing."
+   ],
+   "comments": [
+    "maya: this is literally my roommate",
+    "priya: the 'i don't care' friend when you suggest literally anything 💀",
+    "marcus: @ tyler this is literally you",
+    "sofia: the 'i don't care' 💀",
+    "ben: the skeleton still saying not pizza 💀",
+    "kayla: the 'I don't care' friend is always the pickiest",
+    "dev: this is literally me and my roommate every friday"
+   ],
+   "changes": [
+    "maya: make the veto list longer and faster, and cut straight to skeletons",
+    "jordan: cut tacos, go straight from 'not pizza' to skeletons and let the skeleton line sit silent longer",
+    "priya: cut the tacos beat shorter so the skeletons hit sooner",
+    "marcus: cut tacos, get to the skeletons faster",
+    "sofia: keep the 'i don't care' bit but give the ending an actual new twist, not skeletons",
+    "tyler: cut tacos, get to skeletons faster, and have the skeleton reject something dumber",
+    "aisha: cut the tacos round and get to skeletons faster",
+    "ben: animate the skeleton jaw clacking on 'not pizza' and cut the tacos beat so the jump comes faster",
+    "kayla: one more wildly specific veto before day 4, like 'not that pizza place'",
+    "dev: hold the silent skeletons longer, then skeleton June asks 'pizza?' so the veto lands as the answer"
+   ],
+   "flattest": [
+    "maya: beat 7: the black day 4 card kills the momentum",
+    "jordan: beat 6: second veto is the same as the first, pace sags",
+    "priya: beat 5: tacos beat is just a repeat, could be faster",
+    "marcus: beat 5-6: tacos is the same joke as pizza, drags",
+    "sofia: beat 8: skeletons-waiting is a dead meme, you can see it coming",
+    "tyler: beat 6: not tacos is the same as not pizza, just repeating",
+    "aisha: beat 6: second round of food names felt like repeating",
+    "ben: beat 5: tacos/not tacos is just a repeat of the pizza beat, nothing new",
+    "kayla: beat 6: second veto is just the first one again",
+    "dev: beat 6: 'not tacos' is the same beat as 'not pizza,' a third different option would've built it"
+   ],
+   "funniest": [
+    "maya: beat 9",
+    "jordan: beat 9",
+    "priya: beat 9",
+    "marcus: beat 9",
+    "sofia: beat 9",
+    "tyler: beat 9",
+    "aisha: beat 8",
+    "ben: beat 9",
+    "kayla: beat 8",
+    "dev: beat 8"
+   ],
+   "verdict": "pass",
+   "problems": [
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: pizza? | jordan: pizza | priya: pizza? here we go | marcus: pizza, sure | sofia: pizza, ok"
+    ],
+    [
+     "beat 5 (polish)",
+     "90% flat, 0 left here: maya: tacos, same beat again | jordan: tacos, same beat again | priya: tacos? | marcus: tacos, same beat again | sofia: tacos, same beat again"
+    ],
+    [
+     "beat 6 (polish)",
+     "90% flat, 0 left here: maya: ok i get it, it's the same joke twice | jordan: not tacos. one round too many. | priya: his face is so done. this is my roommate | marcus: ok i get it, speed up | sofia: ok i get it, pattern's done"
+    ],
+    [
+     "beat 2 (polish)",
+     "40% flat, 0 left here: maya: i don't care is so real | jordan: 'I don't care' and then he'll care. I know. | priya: i don't care. LIES. everyone says this | marcus: i don't care guy, we all have one | sofia: 'i don't care' the biggest lie ever told"
+    ]
+   ]
+  },
+  {
+   "id": "forty-minutes-r1",
+   "skit": "forty-minutes-r1",
+   "mode": "board",
+   "viewers": 10,
+   "score": 42.9,
+   "laugh": 1.3,
+   "laugh_rate": 0.3,
+   "lol": 0.0,
+   "got": 0.9,
+   "stay": 0.4,
+   "watched": 0.47,
+   "share": 0.1,
+   "ad": 1.7,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.8,
+     "hit": 0.0,
+     "left": 6,
+     "notes": [
+      "maya: kids cartoon diner, nothing happening",
+      "jordan: 'you ready to order' is not a hook",
+      "priya: two cartoons in a booth. ok and?",
+      "marcus: cartoon diner, slow, swiping",
+      "sofia: cartoon brand skit energy, already swiping",
+      "tyler: wait she's sitting with him, who's the waiter here",
+      "aisha: ok diner, who is slow here",
+      "ben: cute style but nobody's moving, just talking heads",
+      "kayla: friday 7pm at a booth, this is literally my weekend",
+      "dev: two stiff cartoons, 'you ready to order,' nothing to hold me"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.08,
+     "weak": 0.7,
+     "hit": 0.2,
+     "left": 0,
+     "notes": [
+      "maya: one sec, ok the slow orderer",
+      "jordan: one sec, chin hand, ok indecisive guy",
+      "priya: one sec, i already know where this goes",
+      "marcus: one sec guy, ok",
+      "sofia: one sec, ok i know where this goes",
+      "tyler: ok the one sec guy, i know this guy",
+      "aisha: one sec, my friend says this every time",
+      "ben: ok i see where this is going already",
+      "kayla: 'one sec' is my friend Dani every single time",
+      "dev: 'one sec' so I already know the time-skip is coming"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 1.89,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: another black title card",
+      "jordan: 40 minutes later card",
+      "priya: 40 minutes later, yep called it",
+      "marcus: 40 minutes later card again",
+      "sofia: the 'x minutes later' card is so spongebob 2012",
+      "tyler: 40 minutes later card, seen it",
+      "aisha: 40 minutes, came fast, good",
+      "ben: spongebob time card, seen it a million times",
+      "kayla: the 'later' card again, I know where this goes",
+      "dev: yep, 'X minutes later' card, called it"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.79,
+     "weak": 0.4,
+     "hit": 0.6,
+     "left": 0,
+     "notes": [
+      "maya: a beard in 40 minutes? feels like a boomer joke",
+      "jordan: beard in 40 minutes? doesn't add up, kind of sloppy",
+      "priya: is that a beard? looks like his hair melted into hoodie",
+      "marcus: the beard is kinda dumb funny",
+      "sofia: ok the beard is kinda dumb in a good way",
+      "tyler: beard is kinda dumb but ok",
+      "aisha: the beard lol, so long",
+      "ben: beard is a decent gag, 40 minutes is too small though",
+      "kayla: the beard is dumb but ok it got me",
+      "dev: giant beard in forty minutes? scale's off, reads like forty years"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 4.09,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: burger, finally",
+      "jordan: he's happy, picks burger. fine, resolution.",
+      "priya: burger. 40 minutes for a burger, fine",
+      "marcus: just the burger after all that, fine",
+      "sofia: he doesn't even look happy, same face",
+      "tyler: 40 minutes for a burger, expected",
+      "aisha: 40 minutes for just burger haha",
+      "ben: says he looks happy, face looks exactly the same",
+      "kayla: 40 minutes for a burger, the most boring order",
+      "dev: burger after forty minutes is a fine payoff, small though"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 5.19,
+     "weak": 0.5,
+     "hit": 0.4,
+     "left": 0,
+     "notes": [
+      "maya: her face is fine but it just sits there",
+      "jordan: her dead close-up stare is the right kind of awkward",
+      "priya: her face is kinda the best part honestly",
+      "marcus: zoom on her face, nothing, dead air",
+      "sofia: her deadpan stare is the one decent moment",
+      "tyler: her face is fine i guess",
+      "aisha: her face is exactly how I look",
+      "ben: june's deadpan closeup is the best drawing here",
+      "kayla: June's face is me across the table",
+      "dev: June's deadpan close-up is the best thing here"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 6.19,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: actually one sec is a little funny, i've done that",
+      "jordan: 'actually, one sec' is a real turn. got me a little.",
+      "priya: actually one sec, ok that's a little relatable",
+      "marcus: actually one sec, ok that's him fr",
+      "sofia: saw that coming from frame one tbh",
+      "tyler: actually one sec, yeah that's real, i hate that",
+      "aisha: actually one sec, noo he is the worst",
+      "ben: actually one sec callback, saw it coming but fine",
+      "kayla: 'actually, one sec' NO. that's so real",
+      "dev: 'actually, one sec' saw it coming, button steps on June's stare"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 7.64,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: ad again",
+      "jordan: logo card",
+      "priya: logo. gone",
+      "marcus: logo",
+      "sofia: and it's an ad. figured",
+      "tyler: logo, gone",
+      "aisha: app ad, fine",
+      "ben: and it's an ad. figured",
+      "kayla: wait how does a campus food site fix ordering a burger",
+      "dev: logo card, and the app doesn't help pick off a menu anyway"
+     ]
+    }
+   ],
+   "joke": "He reads the menu for forty minutes, grows a beard, orders a burger, then asks for one more second.",
+   "per_viewer": {
+    "maya": 27.4,
+    "jordan": 40.7,
+    "priya": 21.6,
+    "marcus": 27.4,
+    "sofia": 27.4,
+    "tyler": 47.5,
+    "aisha": 85.0,
+    "ben": 55.0,
+    "kayla": 70.0,
+    "dev": 27.4
+   },
+   "explained": [
+    "maya (yes): he takes forever to order, grows a beard, picks, and then takes it back.",
+    "jordan (yes): He takes forever to order, finally picks the burger, and then after her stare he restarts the whole thing with 'actually, one sec'.",
+    "priya (partly): he takes forever to order, grows a beard, picks burger, then still wants another sec.",
+    "marcus (yes): he takes forever to order, grows a beard, picks the burger, then changes his mind again.",
+    "sofia (yes): he takes so long to order he grows a beard, then still wants another sec.",
+    "tyler (partly): guy takes forever to order, finally picks a burger, then takes it back again.",
+    "aisha (yes): He takes so long to order he grows a huge beard, picks the basic burger, then changes his mind again.",
+    "ben (yes): theo takes so long to order he grows a beard and then still isn't ready.",
+    "kayla (yes): The friend who takes forever to order finally picks the burger, then takes it back.",
+    "dev (yes): Theo takes so long to order he grows a beard, finally picks the burger, then takes it back."
+   ],
+   "comments": [
+    "aisha: this is literally you @"
+   ],
+   "changes": [
+    "maya: lose the beard and title card, show the waiter giving up or leaving",
+    "jordan: lose the beard and the time card, just hold her stare then 'actually, one sec', end it hard",
+    "priya: make the beard obviously a beard and open on the waiter already dying, not 'ready to order'",
+    "marcus: open on the waiter with a beard, skip the setup",
+    "sofia: start on the beard guy ordering, skip the setup, make the waiter snap instead",
+    "tyler: make her the actual server standing there with a notepad, aging into a skeleton while he says one sec",
+    "aisha: nothing, maybe waiter also has a beard",
+    "ben: make the time jump absurd like 40 years, waiter is a skeleton or the diner is ruins, and actually animate the beard growing",
+    "kayla: the waiter should be in it and visibly aging, and it should end off the app logo",
+    "dev: end on June's deadpan, or have the waiter be a skeleton instead of the beard"
+   ],
+   "flattest": [
+    "maya: beat 4: the beard gag is old and 40 minutes doesn't fit it",
+    "jordan: beat 4: a huge beard for 40 minutes makes no sense, pulls me out",
+    "priya: beat 4: the beard doesn't read as a beard on my phone, it blends in",
+    "marcus: beat 6: silent close-up on her, nothing happens",
+    "sofia: beat 7: the 'actually one sec' ending is the most predictable possible punchline",
+    "tyler: beat 1: she's at the table so the setup doesn't read as a server asking",
+    "aisha: beat 8: end card, nothing funny there",
+    "ben: beat 5: nothing changes on his face or body, the animation is basically a slideshow",
+    "kayla: beat 8: the app doesn't fit, they're already at the restaurant",
+    "dev: beat 7: the reversal is the most predictable possible button and kills June's deadpan"
+   ],
+   "funniest": [
+    "maya: beat 7",
+    "jordan: beat 7",
+    "priya: beat 7",
+    "marcus: beat 7",
+    "sofia: beat 4",
+    "tyler: beat 7",
+    "aisha: beat 7",
+    "ben: beat 4",
+    "kayla: beat 7",
+    "dev: beat 6"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "60% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "80% flat, 6 left here: maya: kids cartoon diner, nothing happening | jordan: 'you ready to order' is not a hook | priya: two cartoons in a booth. ok and? | marcus: cartoon diner, slow, swiping | sofia: cartoon brand skit energy, already swiping"
+    ],
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: another black title card | jordan: 40 minutes later card | priya: 40 minutes later, yep called it | marcus: 40 minutes later card again | sofia: the 'x minutes later' card is so spongebob 2012"
+    ],
+    [
+     "beat 5 (polish)",
+     "90% flat, 0 left here: maya: burger, finally | jordan: he's happy, picks burger. fine, resolution. | priya: burger. 40 minutes for a burger, fine | marcus: just the burger after all that, fine | sofia: he doesn't even look happy, same face"
+    ],
+    [
+     "beat 2 (polish)",
+     "70% flat, 0 left here: maya: one sec, ok the slow orderer | jordan: one sec, chin hand, ok indecisive guy | priya: one sec, i already know where this goes | marcus: one sec guy, ok | sofia: one sec, ok i know where this goes"
+    ],
+    [
+     "beat 6 (polish)",
+     "50% flat, 0 left here: maya: her face is fine but it just sits there | jordan: her dead close-up stare is the right kind of awkward | priya: her face is kinda the best part honestly | marcus: zoom on her face, nothing, dead air | sofia: her deadpan stare is the one decent moment"
+    ],
+    [
+     "beat 4 (polish)",
+     "40% flat, 0 left here: maya: a beard in 40 minutes? feels like a boomer joke | jordan: beard in 40 minutes? doesn't add up, kind of sloppy | priya: is that a beard? looks like his hair melted into hoodie | marcus: the beard is kinda dumb funny | sofia: ok the beard is kinda dumb in a good way"
+    ],
+    [
+     "punchline",
+     "score 43 under the bar 66: 0% laughed out loud, 30% smiled; funniest moments: maya: beat 7 | jordan: beat 7 | priya: beat 7 | marcus: beat 7"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 20%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 1.7 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "six-hours-r1",
+   "skit": "six-hours-r1",
+   "mode": "board",
+   "viewers": 10,
+   "score": 30.6,
+   "laugh": 1.0,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.1,
+   "watched": 0.21,
+   "share": 0.0,
+   "ad": 1.8,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: cartoon on a sunny quad, looks like a kids show",
+      "jordan: clip art people saying I'm starving. I know where this goes.",
+      "priya: after class starving, same",
+      "marcus: static cartoon people, already swiping",
+      "sofia: 'i'm starving' ok and",
+      "tyler: generic cartoon, swiping",
+      "aisha: generic cartoon, I'd swipe",
+      "ben: static characters on a quad, no reason to stay",
+      "kayla: 'after class' label, ok this is for college kids",
+      "dev: flat opener, they're just standing there smiling"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 0.93,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 9,
+     "notes": [
+      "maya: ok the where do we eat thing, i know",
+      "jordan: yep, the where do you want to eat thing",
+      "priya: the eternal where question",
+      "marcus: ok i know exactly where this is going",
+      "sofia: same. where. yeah i've seen this",
+      "tyler: where, yeah i know where this goes",
+      "aisha: same where question",
+      "ben: yeah this is the where do you wanna eat thing",
+      "kayla: yeah yeah, same, where",
+      "dev: 'where?' okay, this is the you-pick bit"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 1.84,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: you pick, yeah that's me and my roommate",
+      "jordan: you pick. called it.",
+      "priya: you pick lol the worst answer",
+      "marcus: you pick, classic, heard it a million times",
+      "sofia: you pick, classic",
+      "tyler: you pick, oldest joke ever",
+      "aisha: you pick, yeah yeah",
+      "ben: you pick, oldest bit on the internet",
+      "kayla: the you pick thing, seen it a thousand times",
+      "dev: 'you pick,' literally every couple ever, I know this one"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.68,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: i know exactly where this is going",
+      "jordan: no you pick. this is every couple joke ever.",
+      "priya: no you pick, yeah i've seen this one",
+      "marcus: no you pick. yeah yeah",
+      "sofia: no you pick, zero surprise",
+      "tyler: no you pick, called it",
+      "aisha: I know this argument already",
+      "ben: no you pick. yep",
+      "kayla: exactly the line I expected",
+      "dev: 'no, you pick,' no specificity, no escalation"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 3.61,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: title card just slows it down",
+      "jordan: six hours later card, fine, at least it cuts",
+      "priya: 6 hours later, predictable",
+      "marcus: 6 hours later card, old meme format",
+      "sofia: another 'hours later' card, the format is tired",
+      "tyler: 6 hours later, sure",
+      "aisha: 6 hours later, ok some twist",
+      "ben: another time card",
+      "kayla: '6 hours later' card, old format",
+      "dev: time-skip card, expected"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 4.51,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: snow after six hours? it was sunny lol",
+      "jordan: snow on them is kind of good actually",
+      "priya: snowed on them lol. but the sun's still out?",
+      "marcus: snow on them is kinda funny ngl",
+      "sofia: snowed on while the sun's still out is lowkey funny",
+      "tyler: snow on them is a little funny",
+      "aisha: snow? but sun is still there, weird",
+      "ben: snow piled on them is good cartoon logic, sun still out lol",
+      "kayla: covered in snow is kinda cute, sunny to snowing lol",
+      "dev: snowed on while the sun's still out, that detail's kinda funny"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 5.91,
+     "weak": 0.7,
+     "hit": 0.3,
+     "left": 0,
+     "notes": [
+      "maya: deadpan you pick is kinda the only good part",
+      "jordan: tired '...you pick' works, but the website tag shows up",
+      "priya: ...you pick again, expected more after the snow",
+      "marcus: weak ending, just says it again quietly",
+      "sofia: '...you pick' again, i called it",
+      "tyler: ...you pick, ok it ended how i guessed",
+      "aisha: tired you pick is a little funny",
+      "ben: frozen you pick is ok, expected it",
+      "kayla: '...you pick' is just the same line again",
+      "dev: '...you pick' is exactly what I'd guess, no surprise"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 7.32,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: oh it's an ad, figured",
+      "jordan: logo card. ok it's an ad.",
+      "priya: logo, swipe",
+      "marcus: logo. ad confirmed",
+      "sofia: logo",
+      "tyler: ad",
+      "aisha: ad again",
+      "ben: ad card",
+      "kayla: near your campus, not for me then",
+      "dev: logo card"
+     ]
+    }
+   ],
+   "joke": "Both keep telling the other to pick, six hours pass until they're snowed on, and she still says 'you pick.'",
+   "per_viewer": {
+    "maya": 27.5,
+    "jordan": 27.5,
+    "priya": 56.7,
+    "marcus": 27.5,
+    "sofia": 29.2,
+    "tyler": 27.5,
+    "aisha": 27.5,
+    "ben": 27.5,
+    "kayla": 27.5,
+    "dev": 27.5
+   },
+   "explained": [
+    "maya (yes): they can't decide where to eat for so long they get snowed on and still say you pick.",
+    "jordan (yes): They can't decide where to eat so long they're still standing there in the snow, still passing the choice back.",
+    "priya (yes): nobody will pick a place so they stand there until they're buried in snow.",
+    "marcus (yes): they can't decide where to eat so long they get snowed on.",
+    "sofia (yes): they keep telling each other to pick until it snows on them, and they still won't.",
+    "tyler (yes): they can't decide where to eat so long that winter shows up.",
+    "aisha (yes): They argue about who picks for so long that it snows on them and they still say you pick.",
+    "ben (yes): neither of them will pick a place so they stand there until they're buried in snow.",
+    "kayla (yes): Two friends keep saying 'you pick' so long they get snowed in standing there.",
+    "dev (yes): Neither friend will pick a place, so they stand there until they're buried in snow, still saying 'you pick.'"
+   ],
+   "comments": [],
+   "changes": [
+    "maya: start on them already covered in snow saying you pick, skip the setup",
+    "jordan: open on them already in the snow and play the '...you pick' cold, no setup",
+    "priya: the last line needs a twist, like one finally picks and it's somewhere closed",
+    "marcus: start on them already buried in snow, then rewind",
+    "sofia: lean into the sunny snow nonsense, make it weirder, drop the time card",
+    "tyler: open on the snow shot first so i'm like wait why are they frozen",
+    "aisha: make the time jump look crazier, night or they look old",
+    "ben: open on them already buried in snow and cut back, the snow is the only hook you've got",
+    "kayla: a real twist at the end, like one finally picks and it's somewhere awful",
+    "dev: give them escalating specific excuses before the skip, and end on a surprise, not the same line"
+   ],
+   "flattest": [
+    "maya: beat 5: black screen title card, i'm already gone by then",
+    "jordan: beat 1: 'I'm starving' on a cartoon gives me nothing to stay for",
+    "priya: beat 7: ending just repeats 'you pick', no twist after the snow",
+    "marcus: beat 1: nothing moves, no reason to stay",
+    "sofia: beat 7: repeating 'you pick' as the punchline, the callback is the obvious one",
+    "tyler: beat 3: you pick no you pick, everyone's done this a million times",
+    "aisha: beat 6: snow with sunny sky looks like a mistake, not a joke",
+    "ben: beat 3: 'you pick / no you pick' is the most overdone couple joke ever, zero twist",
+    "kayla: beat 7: the ending is just the setup repeated, no twist",
+    "dev: beat 7: repeating the setup line word for word is the least surprising ending"
+   ],
+   "funniest": [
+    "maya: beat 7",
+    "jordan: beat 7",
+    "priya: beat 6",
+    "marcus: beat 6",
+    "sofia: beat 6",
+    "tyler: beat 6",
+    "aisha: beat 7",
+    "ben: beat 6",
+    "kayla: beat 6",
+    "dev: beat 6"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "90% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 2",
+     "90% flat, 9 left here: maya: ok the where do we eat thing, i know | jordan: yep, the where do you want to eat thing | priya: the eternal where question | marcus: ok i know exactly where this is going | sofia: same. where. yeah i've seen this"
+    ],
+    [
+     "beat 4 (polish)",
+     "100% flat, 0 left here: maya: i know exactly where this is going | jordan: no you pick. this is every couple joke ever. | priya: no you pick, yeah i've seen this one | marcus: no you pick. yeah yeah | sofia: no you pick, zero surprise"
+    ],
+    [
+     "beat 1 (polish)",
+     "90% flat, 0 left here: maya: cartoon on a sunny quad, looks like a kids show | jordan: clip art people saying I'm starving. I know where this goes. | priya: after class starving, same | marcus: static cartoon people, already swiping | sofia: 'i'm starving' ok and"
+    ],
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: you pick, yeah that's me and my roommate | jordan: you pick. called it. | priya: you pick lol the worst answer | marcus: you pick, classic, heard it a million times | sofia: you pick, classic"
+    ],
+    [
+     "beat 5 (polish)",
+     "90% flat, 0 left here: maya: title card just slows it down | jordan: six hours later card, fine, at least it cuts | priya: 6 hours later, predictable | marcus: 6 hours later card, old meme format | sofia: another 'hours later' card, the format is tired"
+    ],
+    [
+     "beat 7 (polish)",
+     "70% flat, 0 left here: maya: deadpan you pick is kinda the only good part | jordan: tired '...you pick' works, but the website tag shows up | priya: ...you pick again, expected more after the snow | marcus: weak ending, just says it again quietly | sofia: '...you pick' again, i called it"
+    ],
+    [
+     "punchline",
+     "score 31 under the bar 66: 0% laughed out loud, 0% smiled; funniest moments: maya: beat 7 | jordan: beat 7 | priya: beat 6 | marcus: beat 6"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 20%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 1.8 of 3: the Scout line or the end card"
+    ]
+   ]
+  }
+ ]
+}

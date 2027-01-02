@@ -1,0 +1,174 @@
+{
+ "viewer": "priya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "menu guy is my friend, but barely stayed"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "says reading the menu but there's no menu?"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "ok he's slow, I know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, very expected"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny, 40 min is not beard though"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "just a burger, he doesn't even look happy"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her deadpan close-up, nothing written, lost me a bit"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec lol, that's the real joke"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Friend takes forever to order, finally picks a burger, then changes his mind again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 5: burger is a boring payoff and it drags",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "show him holding a giant menu and cut straight from the beard to 'actually one sec'"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, instantly curious"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why are they covered in snow when it's sunny"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "6 hours after let's get food, oh that's us"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "wherever. classic"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "can't tell who's talking, captions are in the middle"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not there, yep that's literally my friend"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "short end card, fine"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Someone says 'wherever' and then shoots down the first suggestion, so they've been stuck for six hours.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: tacos line is just setup and I lost who said it",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, almost sent to the group chat but I've seen this joke"
+   },
+   "comment": "none",
+   "one_change": "make the 6 hours label bigger and show who's talking, then one more rejected option"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "two skeletons in a car, what"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "skeletons driving, I need to know"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "day 4 and they're still asking, dead"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "I don't care, from a skeleton, ok"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza, setup"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "not pizza. they literally died over this"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "logo, fine"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been stuck in the car so long deciding where to eat that they died, and they still can't agree.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: pizza is just the setup line",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "friends group chat, we do this every friday"
+   },
+   "comment": "this is us every weekend 💀",
+   "one_change": "DAY 4 is tiny, make it huge so I get it instantly"
+  }
+ ]
+}

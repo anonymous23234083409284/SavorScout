@@ -1,0 +1,91 @@
+{
+ "viewer": "marcus",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons standing still, 'im starving', nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "static cartoon people, already swiping"},
+    {"beat": 2, "feel": "meh", "note": "ok i know exactly where this is going"},
+    {"beat": 3, "feel": "meh", "note": "you pick, classic, heard it a million times"},
+    {"beat": 4, "feel": "bored", "note": "no you pick. yeah yeah"},
+    {"beat": 5, "feel": "meh", "note": "6 hours later card, old meme format"},
+    {"beat": 6, "feel": "smile", "note": "snow on them is kinda funny ngl"},
+    {"beat": 7, "feel": "meh", "note": "weak ending, just says it again quietly"},
+    {"beat": 8, "feel": "bored", "note": "logo. ad confirmed"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't decide where to eat so long they get snowed on.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing moves, no reason to stay",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "start on them already buried in snow, then rewind"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat is literally my group chat"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "lmao this is every friday with the boys"},
+    {"beat": 2, "feel": "smile", "note": "i don't care guy, we all have one"},
+    {"beat": 3, "feel": "meh", "note": "pizza, sure"},
+    {"beat": 4, "feel": "smile", "note": "that deadpan face, says he doesnt care but"},
+    {"beat": 5, "feel": "meh", "note": "tacos, same beat again"},
+    {"beat": 6, "feel": "meh", "note": "ok i get it, speed up"},
+    {"beat": 7, "feel": "curious", "note": "day 4 lol where's this going"},
+    {"beat": 8, "feel": "laugh", "note": "SKELETONS in the car bro"},
+    {"beat": 9, "feel": "laugh", "note": "skeleton still saying not pizza is crazy"},
+    {"beat": 10, "feel": "meh", "note": "logo, whatever, already got my laugh"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "the guy who says 'i don't care' shoots down everything until they literally die in the car.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 5-6: tacos is the same joke as pizza, drags",
+   "felt_like_an_ad": 1,
+   "share": {"would": true, "to": "the group chat, tagging the friend who always says i don't care"},
+   "comment": "@ tyler this is literally you",
+   "one_change": "cut tacos, get to the skeletons faster"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "diner, someone asking to order, still nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "cartoon diner, slow, swiping"},
+    {"beat": 2, "feel": "meh", "note": "one sec guy, ok"},
+    {"beat": 3, "feel": "meh", "note": "40 minutes later card again"},
+    {"beat": 4, "feel": "smile", "note": "the beard is kinda dumb funny"},
+    {"beat": 5, "feel": "meh", "note": "just the burger after all that, fine"},
+    {"beat": 6, "feel": "bored", "note": "zoom on her face, nothing, dead air"},
+    {"beat": 7, "feel": "smile", "note": "actually one sec, ok that's him fr"},
+    {"beat": 8, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "he takes forever to order, grows a beard, picks the burger, then changes his mind again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 6: silent close-up on her, nothing happens",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "open on the waiter with a beard, skip the setup"
+  }
+ ]
+}

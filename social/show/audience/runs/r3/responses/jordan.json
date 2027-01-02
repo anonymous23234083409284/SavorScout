@@ -1,0 +1,174 @@
+{
+ "viewer": "jordan",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "two people silently covered in snow, deadpan, ok"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow piled on their heads, nobody moving. good start"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "the label explains the snow. I already got it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. yeah, everyone's heard this one"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, fine"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "flat 'not there' to camera is the best part"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo. gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been stuck deciding where to eat so long they're snowed in, and she still shoots down the one suggestion.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 2: the '6 hours after' label says the snow joke out loud",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "kill the label, and why is the sun out. let the snow keep falling in silence longer"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "two skeletons in a car. I need to know"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "skeletons still buckled in. funny image, zero explanation"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "the '...' before where do you wanna eat sells it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "i don't care, expected"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "dead for days and still vetoing pizza. ok that's good"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo card, swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They died in the car waiting to decide and they're still having the exact same argument as skeletons.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 3: 'I don't care' is the line everyone uses, no twist",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop 'DAY 4', skeletons already say it. longer silence before anyone talks"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "two smiling cartoons in a booth, label does the work"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "label tells me he's reading a menu I can't see"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec. sure"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "full-screen 40 MINUTES LATER card, dead air, would've left"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "giant beard is a decent visual, shows the time passing"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "burger, finally. he looks weirdly proud"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her silent stare is the good awkward kind"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "'actually, one sec' is the real joke, good turn"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long ordering he grows a beard, finally picks, then takes it back.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 3: the 40 minutes later card, then the beard shows it again anyway",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on the beard already there and her staring. no label, no title card"
+  }
+ ]
+}

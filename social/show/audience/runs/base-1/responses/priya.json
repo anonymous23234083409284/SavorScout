@@ -1,0 +1,199 @@
+{
+ "viewer": "priya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "indecisive menu friend, I know that guy"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "label tells me the setup instantly, ok"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'one sec' yeah obviously, I see where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, very expected"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "40 min for a burger lol, caption just says BURGER"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her face is fine, nothing new"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "oh it's an ad. flame mascot. 'read it in bed'?"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, already gone mentally"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy takes 40 minutes to pick from the menu, grows a beard, then just orders a burger.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: turns into an ad and 'read it in bed' makes no sense reading it",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on the beard + burger, the mascot pitch kills it"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "literally my group chat every Friday"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "same cartoon people again hm, but relatable question"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'I don't care' classic"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'not pizza' after 'I don't care' is so real"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "another time-skip card, same format as last one"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons in the car lmao, better than the beard"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "flame again. 'I literally have a list' is at least clear"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Friend says 'I don't care' then vetoes everything, so they sit in the car until they're skeletons.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the ad part, and I'd already seen this exact structure",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, almost the group chat but the ad ending stopped me"
+   },
+   "comment": "none",
+   "one_change": "more vetoes, faster, before the skeletons; cut the flame talking"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "same cartoon duo third time, nothing happening yet"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "label just repeats the caption, I know this brand now"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'yeah for sure' nothing"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "where though, ok same joke again"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "'wherever' is basically 'I don't care' again"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "third 'X later' card. I get it"
+    },
+    {
+     "beat": 6,
+     "feel": "confused",
+     "note": "snow? but the sun's still out, six hours isn't winter"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "his face, fine"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "'it's been six hours' just repeats the card"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "partly",
+   "joke_in_my_words": "They can't pick a place so they stand there so long they get snowed on, I think.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 8: punchline is just the title card said out loud",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "different format entirely, this is the same video a third time"
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two cartoon faces in a car, nothing happening yet"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "relatable question but looks like a company cartoon"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah, my friends say this every time"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, okay"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "his face going flat is kind of cute"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4? oh they are still in the car"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons in the same hoodies, lol, this I get"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "she is still asking pizza as a skeleton"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "not pizza again, consistent, I like him"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "logo, fine, quick at least"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat for so long they die in the car and still argue about pizza.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing visual happens, I swiped before the skeletons",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if I had stayed"
+   },
+   "comment": "none",
+   "one_change": "show the skeletons or something weird in the first second so I don't swipe"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, looks weird"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why is there snow on them and sun is out"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "oh they waited after class forever, very true"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, expected"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not there, ha, classic, but it ended so fast"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "logo already? wait that's it"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They said let's get food after class and have been standing outside deciding so long they got snowed on, and still nobody will pick.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 3: wherever is just the normal line, no surprise",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe class group chat if it was a bit longer"
+   },
+   "comment": "none",
+   "one_change": "one more round or a bigger visual payoff, it ends before I laugh"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "he has a giant beard, I want to know why"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "huge beard, okay what happened"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec forty minutes ago, the label is tiny though"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "he finally ordered, good for him"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "her tired face close-up is the real joke"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "actually one sec, no! this is my friend"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "logo, but this is about a menu not finding places"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "partly",
+   "joke_in_my_words": "He takes so long to order his beard grew, and when he finally decides he says one sec again; but forty minutes plus a huge beard didn't totally match for me.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 3: ordering burger is normal, nothing funny yet",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my classmate who always does this at lunch"
+   },
+   "comment": "this is literally my friend at every restaurant",
+   "one_change": "make the 40 minutes bigger, like 40 days, so the beard makes sense"
+  }
+ ]
+}

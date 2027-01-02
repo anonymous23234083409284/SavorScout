@@ -1,0 +1,174 @@
+{
+ "viewer": "ben",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "south park cutout look, deadpan stare, gave it a sec"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "confused",
+     "note": "didn't clock that as a beard, looked like long hair"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "40 minutes ago label is tiny, barely read it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "he doesn't look happy, same face, no mouth moving"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "zoom on her dead stare is the best part honestly"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "actually one sec, ok i saw it coming but fair"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "oh it's an app ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He's been 'one sec' on ordering for so long he grew a beard, and he still isn't ready.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 3: nothing moves, no happy face, he just says burger",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the beard the joke: it should visibly grow down onto the table or into the plate, and cut back to him saying one sec with it even longer"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on heads with the sun out, weird"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow hats with a sunny sky is a good dumb image"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "label doesn't say how long, so snow means nothing yet"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, heard this a thousand times"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "not where? nobody named a place. wrong guy said it?"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "ended before it landed, straight to logo"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "partly",
+   "joke_in_my_words": "I think they've been standing there deciding so long it snowed on them, but the 'not there' line made no sense since nobody suggested anywhere.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 4: 'not there' with no 'there', and it's the asker saying it",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "actually have someone suggest a place and get vetoed, then show snow piling up more each time, and drop the sun or make it a season-change gag"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "two smiley people in a car, where do you wanna eat, seen it"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "the most overdone opener ever, nothing weird to look at"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care, yep"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "his face dropping to deadpan is a nice little switch"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 card, ok where's this going"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons in the same hoodies lmao, good reveal"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "skeleton still asking pizza is good"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "not pizza again, stubborn even dead, nice"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "logo, whatever"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They argue about where to eat so long they literally die in the car, and he still says not pizza.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: opener looks like every other relatable couple skit, i'd have swiped",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "discord maybe if it opened with the skeletons"
+   },
+   "comment": "the not pizza as a skeleton got me",
+   "one_change": "open on the skeletons first, then flash back to friday 5pm, because the first second is the weakest part and the skeletons are the best"
+  }
+ ]
+}

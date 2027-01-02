@@ -1,0 +1,199 @@
+{
+ "viewer": "dev",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "window went dark mid-line, barely kept me"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "label already tells me the joke. brand cartoon, I can tell."
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "night outside the window already, okay, small nice touch"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "the SpongeBob 'later' card. saw this coming from the label."
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "beard is dumb but the silent hold kind of works"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for 'the burger.' that's the actual joke. good."
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "June deadpan is the right reaction. should end here."
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "flame mascot explains the joke and sells me. gone."
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "already swiped"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long on the menu he grows a beard, and then orders the most basic thing possible.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: mascot steps on June's deadpan and turns it into an ad",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "kill the top label and end on June's face after 'burger', or have the waiter be a skeleton too"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "same two cartoon kids, same brand, swiped"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "same characters as last one, I know the format now"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "real, everyone says this, but nothing surprising yet"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "here comes the time card, I'd bet money"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "'wherever' is accurate. zero spin on it though."
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "yep. second 'X later' card in a row."
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snowing with the sun still out is actually a funny detail"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "deadpan close again, same rhythm as video one"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "'it's been six hours' just reads the card back to me"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "end card"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Nobody picks a place so they stand there until they're snowed in.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: the button is literally the title card repeated, no new info",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "don't reuse the same template; a third friend walks up six hours later holding food"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "'where do you wanna eat / I don't care', third one"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "most overdone couple joke on the internet, same cartoon kids"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah I know the next line"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'not pizza' with that face is the one specific thing"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "DAY 4 is a bigger jump, better than forty minutes"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons still buckled in. meme-y but the best image here."
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "'I literally have a list' is the best Scout line, still kills it"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "end card"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't agree on where to eat and sit in the car until they die.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: mascot talks over the skeleton image, which should've been the ending",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on skeletons, then one skeleton says 'not pizza' again. put the site in the caption, not a mascot."
+  }
+ ]
+}

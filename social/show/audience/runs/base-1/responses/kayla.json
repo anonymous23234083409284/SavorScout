@@ -1,0 +1,199 @@
+{
+ "viewer": "kayla",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "literally me and my friends every friday"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "ok the friday 5pm car thing, i know this"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "the 'i don't care' guy, every group has one"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, yeah"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "NOT PIZZA lol the deadpan face, this is so real"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "day 4 card is kinda long, i get it"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons, cute, seen this meme a lot though"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "oh it's an ad. the flame mascot lost me"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "already gone, also 'near your campus' isn't me"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Nobody can decide where to eat so they sit in the car until they die, and the app is the fix.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: the mascot saying the url kills the joke",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe if it ended on the skeletons"
+   },
+   "comment": "none",
+   "one_change": "more back and forth vetoing before the skeleton, and end on the skeletons, not a mascot"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "menu friend is real, barely stayed"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "the label already tells me the joke"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'one sec' with the chin hand, yes i know him"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later, saw that coming"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "and he gets a burger. classic"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her deadpan is fine, drags a little"
+    },
+    {
+     "beat": 7,
+     "feel": "confused",
+     "note": "read what in bed? a list of restaurants? swiped"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "Your friend takes forever with the menu then orders the most basic thing, and I think the app wants you to look at menus beforehand, not sure.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: 'read it in bed' doesn't connect to a restaurant list",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop the label, let me find out he's slow, and make the burger line the ending"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "same cartoon ad again, campus stuff"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "third time seeing these two, i know it's an ad"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah for sure, everyone says that"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "where though, same setup as the car one"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever, ok"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "another 'later' card, it's the same joke"
+    },
+    {
+     "beat": 6,
+     "feel": "confused",
+     "note": "snow? it was sunny. kinda cute but random"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "his face is fine"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "'it's been six hours' is just explaining the joke"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "yes",
+   "joke_in_my_words": "You say you'll get food after and never actually pick a place, so you stand there till it snows.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 8: the flame just repeats the title card",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "it's the same joke as the car one, do a different joke or just don't post it"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "viewer": "marcus",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons standing there, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "cartoon kids on grass saying a normal sentence, gone"
+    },
+    {
+     "beat": 2,
+     "feel": "bored",
+     "note": "still nothing"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "ok i see where this is going"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever, classic, but every account has done this"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "full second of black screen, dead air"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snow lol. it doesn't snow in austin but fine"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "the deadpan closeup kinda lands, too slow though"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "talking fire says the website. yeah it's an ad"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo screen, already scrolled"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick a place so they stand there so long they get snowed on.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing moves, nothing weird, no reason to stay",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on them already covered in snow and cut back, and let the flame not talk"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat / i don't care, that's us"
+   },
+   "left_at": 7.5,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "literally my group chat every friday"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care, the biggest lie ever told"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "pizza, here it comes"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza LMAO that's jake every single time"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "black card again, kills the momentum"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons is a meme but it's a good one"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "the fire guy again, swipe"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy says he doesn't care then vetoes everything, so they sit in the car till they're skeletons.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: ad guy kills it right after the skeletons",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "almost the boys chat, but the ad ending stopped me"
+   },
+   "comment": "none",
+   "one_change": "more vetoes, faster, like 5 rapid 'not that' then skeletons and end. no fire guy"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "same two cartoon kids again, i know the format"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "third time seeing these two, swipe"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, yeah we know"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "another black time card, same move as the other two"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "40 minutes for a BURGER. ok that's the joke"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her face is right, hold that"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "read it in bed next time, who talks like that"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forty minutes on the menu, grows a beard, and orders a plain burger.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 1: looks exactly like the last two, slow caption setup",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody, would've sent the burger part to my roommate if it ended there"
+   },
+   "comment": "none",
+   "one_change": "start on the beard guy ordering a burger, end on her face. cut the fire"
+  }
+ ]
+}

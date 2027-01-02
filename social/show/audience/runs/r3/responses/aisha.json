@@ -1,0 +1,174 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "two skeletons in a car, wait why"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "skeletons just sitting in a car, ok what happened"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "day 4, still asking. oh they died deciding, got it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "i don't care, yes, every friend ever"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza, fine"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "not pizza lol, my roommate does this exactly"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "oh it's an app ad"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They argued about where to eat for so long they turned into skeletons, and they still can't pick.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: pizza question is too quick to feel anything",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if I was in a mood"
+   },
+   "comment": "none",
+   "one_change": "show one second of them alive and normal first so skeletons hit harder"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, kinda cute"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "confused",
+     "note": "snowing but sun is out? why are they frozen"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "oh six hours waiting, ok same joke as waiting forever"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, expected"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos"
+    },
+    {
+     "beat": 5,
+     "feel": "confused",
+     "note": "not there? there where, she meant tacos? took a second"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "ad again"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "They stood outside so long deciding food that snow covered them, and she still rejects the idea.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: 'not there' sounds off, 'not tacos' would be clearer",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the snow pile up visibly over time, not already there with the sun"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "two people smiling in a booth, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "he's reading the menu? i don't see any menu"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "40 minutes later, ok now something"
+    },
+    {
+     "beat": 4,
+     "feel": "laugh",
+     "note": "the beard omg, to his knees in forty minutes"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "burger, after all that, basic choice haha"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her face, she is so done"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec, noooo, that's my friend at every restaurant"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "app logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long to order he grows a huge beard, finally picks the burger, then takes it back.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 1: no menu on screen and nothing visual, I'd swipe",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, but close, maybe the slow-orderer friend"
+   },
+   "comment": "none",
+   "one_change": "start with the beard or give him a giant menu so the first second is funny"
+  }
+ ]
+}

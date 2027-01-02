@@ -1,0 +1,199 @@
+{
+ "viewer": "maya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "looks like a kids cartoon, line is boring"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "cartoon people on grass saying nothing. already gone"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "ok and"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "the where though is real at least"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "wherever is literally my roommate every single time"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "six hours later card, i know where this is going"
+    },
+    {
+     "beat": 6,
+     "feel": "confused",
+     "note": "snow?? it was sunny. kinda random, not funny random"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "his face is fine i guess"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "a fire mascot saying a website. yeah it's an ad"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo screen, swiping"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they say they'll get food but neither picks a place so they just stand there forever.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 8: the flame just says the website and 'it's been six hours', that's not a punchline",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the back and forth way longer and more specific, like actually naming places and vetoing them, and lose the flame"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, i don't care. literally us"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm where do you wanna eat, i've heard this 100 times"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care. yep. classic"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "pizza?"
+    },
+    {
+     "beat": 4,
+     "feel": "laugh",
+     "note": "NOT PIZZA. the i don't care then vetoing. that's so real"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "day 4 lol ok"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons in the car, old meme but it works here"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "flame guy 'i literally have a list'. ok mr ad"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "he says he doesn't care where they eat then shoots down the first idea, and they're stuck so long they die in the car.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: the mascot kills it, the joke already ended at the skeletons",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, almost my roommate but the ad ending made me not"
+   },
+   "comment": "the 'i don't care' 'not pizza' pipeline is real",
+   "one_change": "end on the skeletons, or have one skeleton go 'not pizza' again. put the website in the caption not a talking flame"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "he's still reading the menu, i know that friend"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "the friend who reads the whole menu, i know him"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec with the chin thing lol"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, same format every time"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "40 minutes for a BURGER. the most basic thing. so real"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her dead face is me"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "flame again. swiped. read what in bed??"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "didn't see it"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "partly",
+   "joke_in_my_words": "he takes forever reading the menu and then just orders a burger, i'm not sure what the 'read it in bed' part means.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: 'read it in bed next time' is confusing and it's obviously the ad part",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe if it ended on her face"
+   },
+   "comment": "why is it always a burger",
+   "one_change": "end right on her deadpan after 'burger', or have the waiter come back also with a beard. no mascot"
+  }
+ ]
+}

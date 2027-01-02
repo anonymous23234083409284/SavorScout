@@ -1,0 +1,174 @@
+{
+ "viewer": "maya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads is kinda weird, barely stayed"
+   },
+   "left_at": 4,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why are they covered in snow while the sun's out"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "ok they said let's get food hours ago, i get it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. yeah heard this joke a million times"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "not where?? nobody said a place. and he asked"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "logo. already gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "they've been standing there so long deciding where to eat that it snowed on them, but the 'not there' part made no sense because no one suggested anywhere.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 4: 'not there' to nothing, and the guy who asked is the one vetoing",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "she has to actually suggest a place and he says not there, then cut to them frozen. and make the 'after class' label say how long ago, like '6 hours ago'"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "looks like a kids cartoon, just two people in a car"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "cartoon car, friday 5pm, nothing happening. swipe"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care. classic, seen it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza? sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza lol the 'i don't care' person always does this"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4?? ok wait"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "SKELETONS. still in the car. ok that got me"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "skeleton saying pizza again is kinda funny"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "not pizza again, expected it but still"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "the 'i don't care' friend shoots down every option, so they sit in the car deciding until they literally die and still can't pick.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing weird or funny on screen, i'd be gone before the good part",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if it opened on the skeletons"
+   },
+   "comment": "none",
+   "one_change": "start on the skeletons in the car and then flash back to 'day 1'. the best part is hidden at 4.5 seconds"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "'one sec (40 minutes ago)' is literally me ordering"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "confused",
+     "note": "is that a beard or an orange scarf? couldn't tell"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec 40 minutes ago, ok that's so real"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "he finally picked, fine"
+    },
+    {
+     "beat": 4,
+     "feel": "curious",
+     "note": "her face is kinda good, waiting for something"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "actually one sec lmao. i do this. my roommate hates it"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "he's been deciding his order so long he grew a beard, finally picks, then says 'actually one sec' again.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 3: just him ordering, nothing funny, and the beard isn't clear so no payoff",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, almost my roommate because it's her"
+   },
+   "comment": "none",
+   "one_change": "make the beard obvious and crazy long, and have the waiter or her visibly age too. 40 minutes doesn't feel long enough for a beard, say 3 hours"
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "viewer": "priya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons staring, nothing happening, tiny label unreadable"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "didn't even clock the beard, it blends into his hair"
+    },
+    {
+     "beat": 2,
+     "feel": "confused",
+     "note": "ready for what? the 40 minutes label is way too small"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "ok he's ordering a burger. so?"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "her deadpan face is kinda the only good part"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "oh he's the friend who takes forever. ok fair"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo. gone."
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "He took so long ordering he grew a beard, and then still says one sec, I think.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 1: a full silent second of two people staring, and the beard doesn't read as a beard",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the beard obviously ridiculous and put '40 MINUTES LATER' big in the caption from frame one"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, they've waited forever"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why are they covered in snow while it's sunny lol"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'let's get food after class' plus snow, ok I get it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. literally every friend ever"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "wait who said not there? he's the one who asked"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "ends kinda abruptly, then ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been standing there so long deciding that it snowed on them, and it's the 'wherever / not there' thing.",
+   "funniest_moment": "beat 2",
+   "flattest_moment": "beat 4: wherever / not there is an old meme and I can't tell who's saying it with sound off",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "the person who said wherever should be the one rejecting stuff, and add one more twist after not there"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' is literally my group chat"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm in the car, yep, this is us"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care. classic"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "NOT pizza. his face lol"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4?? oh no"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "SKELETONS. still in the car. i'm dead, they're dead"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "'...pizza?' from a skeleton is so sad"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "still not pizza, consistent king"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "ah it's an app ad. fine, at least it fits"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They couldn't decide where to eat for so long they died in the car, and he still says not pizza.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 5: the black DAY 4 screen is a bit of dead air, I almost swiped",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "friends' group chat, the one where we never decide"
+   },
+   "comment": "this is literally us every friday",
+   "one_change": "cut straight to the skeletons with 'DAY 4' as a caption on top, no black screen"
+  }
+ ]
+}

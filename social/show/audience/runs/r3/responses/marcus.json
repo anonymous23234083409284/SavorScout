@@ -1,0 +1,174 @@
+{
+ "viewer": "marcus",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, kinda weird, stayed a sec"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why are they covered in snow lol"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "ok six hours, that's my group fr"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, yeah seen this one a thousand times"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, I know exactly what's coming"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "not there. called it. no twist"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "and there's the ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they've been trying to pick food for so long they got snowed on and still say wherever then shoot it down.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: the wherever not-there bit is the oldest joke ever, no surprise",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "snow's the only funny part, push it: make something crazier happen to them, or end on a twist not 'not there'"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "skeletons in a car, instantly funny"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "smile",
+     "note": "two skeletons in the car lmao"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "DAY 4 got me a little"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "i don't care, classic"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza, yeah i see it coming"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "not pizza, figured. ends kinda flat"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo, swipe"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "they sat in the car deciding where to eat so long they died, and they still can't pick.",
+   "funniest_moment": "beat 2",
+   "flattest_moment": "beat 5: the punchline is the same 'not that' everyone's done",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": true,
+    "to": "tag my roommate, we do this outside chipotle every week"
+   },
+   "comment": "@dre this is us every friday bro",
+   "one_change": "skeletons are the bit, give it a punchline after not pizza, like one of them finally drives off or a third skeleton in the back"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "just two people in a booth, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "normal diner, nothing going on, thumb already moving"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, ok that guy in every group"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "black title card, dead air"
+    },
+    {
+     "beat": 4,
+     "feel": "laugh",
+     "note": "the beard LMAO that's huge"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for a burger bro"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her face is done with him"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "actually one sec, nah that's actually Jalen"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "the friend takes so long with the menu he grows a beard, picks a burger, then takes it back.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 1: nothing weird on screen, I'd never make it to the beard",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, I'd have swiped, but if I saw it I'd tag Jalen"
+   },
+   "comment": "none",
+   "one_change": "open on the beard already there, cut the black 40 minutes card, it's dead time"
+  }
+ ]
+}

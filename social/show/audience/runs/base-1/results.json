@@ -1,0 +1,849 @@
+{
+ "session": "base-1",
+ "tallied": "2027-01-02T02:14:23",
+ "bar": {
+  "got": 0.7,
+  "score": 74.9,
+  "share": 0.45,
+  "stay": 0.5,
+  "weak_beat": 0.4,
+  "ad": 1.5,
+  "score_video": 66.4,
+  "share_video": 0.2
+ },
+ "results": [
+  {
+   "id": "day-4-v0",
+   "skit": "day-4",
+   "mode": "video",
+   "viewers": 10,
+   "score": 50.5,
+   "laugh": 1.4,
+   "laugh_rate": 0.4,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.7,
+   "watched": 0.6,
+   "share": 0.1,
+   "ad": 2.2,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.4,
+     "hit": 0.0,
+     "left": 3,
+     "notes": [
+      "maya: ok cartoon but this question is my whole life",
+      "jordan: friday 5pm, where do you wanna eat. I've seen this.",
+      "priya: same cartoon people again hm, but relatable question",
+      "marcus: literally my group chat every friday",
+      "sofia: same two cartoon kids again, this format is so old",
+      "tyler: ok yeah, this argument, every Friday",
+      "aisha: this question ruins every Friday",
+      "ben: the where do you wanna eat bit, seen it 400 times",
+      "kayla: ok the friday 5pm car thing, i know this",
+      "dev: most overdone couple joke on the internet, same cartoon kids"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.18,
+     "weak": 0.5,
+     "hit": 0.5,
+     "left": 0,
+     "notes": [
+      "maya: the 'i don't care' is so real",
+      "jordan: i don't care. classic. too classic.",
+      "priya: 'I don't care' classic",
+      "marcus: i don't care, the biggest lie ever told",
+      "sofia: 'i don't care' literally every couple meme ever",
+      "tyler: I don't care, classic, seen it a million times",
+      "aisha: I don't care, lie",
+      "ben: yep, i don't care, knew that was coming",
+      "kayla: the 'i don't care' guy, every group has one",
+      "dev: yeah I know the next line"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.12,
+     "weak": 0.8,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: pizza, yeah, obviously",
+      "jordan: pizza. waiting for the turn.",
+      "priya: pizza, sure",
+      "marcus: pizza, here it comes",
+      "sofia: pizza, predictable",
+      "tyler: pizza, sure",
+      "aisha: pizza, of course",
+      "ben: pizza, sure",
+      "kayla: pizza, yeah",
+      "dev: pizza, sure"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.88,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: 'not pizza' deadpan is the best part honestly",
+      "jordan: 'not pizza' after 'I don't care' is honest. small laugh.",
+      "priya: 'not pizza' after 'I don't care' is so real",
+      "marcus: not pizza LMAO that's jake every single time",
+      "sofia: 'not pizza' deadpan is the only real line",
+      "tyler: not pizza lol, that's exactly how it goes",
+      "aisha: not pizza haha, this is exactly my roommate",
+      "ben: his deadpan eyes are kinda good, nice face acting",
+      "kayla: NOT PIZZA lol the deadpan face, this is so real",
+      "dev: 'not pizza' with that face is the one specific thing"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 4.15,
+     "weak": 0.6,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: day 4 card, i know where this is going",
+      "jordan: third title card. full second of dark screen again.",
+      "priya: another time-skip card, same format as last one",
+      "marcus: black card again, kills the momentum",
+      "sofia: day 4 card, saw the twist coming",
+      "tyler: day 4, ok where's this going",
+      "aisha: day 4?? okay",
+      "ben: day 4 card, ok where's this going",
+      "kayla: day 4 card is kinda long, i get it",
+      "dev: DAY 4 is a bigger jump, better than forty minutes"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 5.36,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: skeletons lol, seen that meme a lot though",
+      "jordan: skeletons. it's the snow and the beard again.",
+      "priya: skeletons in the car lmao, better than the beard",
+      "marcus: skeletons is a meme but it's a good one",
+      "sofia: skeleton waiting meme is from 2019 bro",
+      "tyler: skeletons, fine, kinda funny, skeleton meme though",
+      "aisha: skeletons in the car, I get it instantly",
+      "ben: skeletons lol, it's the old meme but the drawing sells it",
+      "kayla: skeletons, cute, seen this meme a lot though",
+      "dev: skeletons still buckled in. meme-y but the best image here."
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 7.17,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 4,
+     "notes": [
+      "maya: oh it's an ad. a fire guy saying a url",
+      "jordan: 'I literally have a list' is the best flame line, still ad.",
+      "priya: flame again. 'I literally have a list' is at least clear",
+      "marcus: the fire guy again, swipe",
+      "sofia: 'i literally have a list' is the brand talking",
+      "tyler: and there's the ad. flame guy talking to me",
+      "aisha: I literally have a list, fine, at least it's sassy",
+      "ben: and there's the fire mascot. oh it's an ad",
+      "kayla: oh it's an ad. the flame mascot lost me",
+      "dev: 'I literally have a list' is the best Scout line, still kills it"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 10.01,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: already gone",
+      "jordan: logo card.",
+      "priya: logo again",
+      "marcus: gone",
+      "sofia: logo, swiped",
+      "tyler: already swiping",
+      "aisha: logo, swipe",
+      "ben: logo card, already scrolling",
+      "kayla: already gone, also 'near your campus' isn't me",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 48.9,
+    "jordan": 25.1,
+    "priya": 68.3,
+    "marcus": 61.4,
+    "sofia": 25.1,
+    "tyler": 48.9,
+    "aisha": 83.3,
+    "ben": 55.0,
+    "kayla": 48.9,
+    "dev": 40.1
+   },
+   "explained": [
+    "maya (yes): they can't pick where to eat so long that they literally die in the car, then the flame says use their site.",
+    "jordan (yes): They say they don't care, reject everything, and die in the car still deciding.",
+    "priya (yes): Friend says 'I don't care' then vetoes everything, so they sit in the car until they're skeletons.",
+    "marcus (yes): Guy says he doesn't care then vetoes everything, so they sit in the car till they're skeletons.",
+    "sofia (yes): they can't pick a place for so long they die in the car, and the flame has a list.",
+    "tyler (yes): They can't decide where to eat so long they die in the car.",
+    "aisha (yes): They say they don't care but reject everything, so they never decide and die in the car.",
+    "ben (yes): They argue about food so long they literally die in the car, and the app would've saved them.",
+    "kayla (yes): Nobody can decide where to eat so they sit in the car until they die, and the app is the fix.",
+    "dev (yes): They can't agree on where to eat and sit in the car until they die."
+   ],
+   "comments": [
+    "sofia: the skeleton meme is older than me at this point",
+    "aisha: this is us every friday"
+   ],
+   "changes": [
+    "maya: end on the skeletons, or have one skeleton still say 'i don't care', and drop the flame talking",
+    "jordan: keep going with vetoes past the awkward point, skip the time-skip gag",
+    "priya: more vetoes, faster, before the skeletons; cut the flame talking",
+    "marcus: more vetoes, faster, like 5 rapid 'not that' then skeletons and end. no fire guy",
+    "sofia: twist the skeleton thing, like the skeletons still arguing 'not pizza', or lean way harder into the 'not pizza' guy",
+    "tyler: end on the skeletons, or have one skeleton still go 'not pizza'",
+    "aisha: make the skeletons last a second longer and cut the end card shorter",
+    "ben: hold on the skeletons longer, let one say 'not pizza' again as a skeleton",
+    "kayla: more back and forth vetoing before the skeleton, and end on the skeletons, not a mascot",
+    "dev: end on skeletons, then one skeleton says 'not pizza' again. put the site in the caption, not a mascot."
+   ],
+   "flattest": [
+    "maya: beat 7: the moment the mascot talks it's just a commercial",
+    "jordan: beat 5: dead title card, the one slow beat that loses me",
+    "priya: beat 7: the ad part, and I'd already seen this exact structure",
+    "marcus: beat 7: ad guy kills it right after the skeletons",
+    "sofia: beat 6: skeleton payoff is a dead meme, no twist on it",
+    "tyler: beat 7: the flame reading out a website kills it",
+    "aisha: beat 8: end card is just dead time",
+    "ben: beat 7: mascot just reads the URL, kills the skeleton joke",
+    "kayla: beat 7: the mascot saying the url kills the joke",
+    "dev: beat 7: mascot talks over the skeleton image, which should've been the ending"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 4",
+    "priya: beat 6",
+    "marcus: beat 4",
+    "sofia: beat 4",
+    "tyler: beat 4",
+    "aisha: beat 6",
+    "ben: beat 6",
+    "kayla: beat 4",
+    "dev: beat 6"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 7",
+     "90% flat, 4 left here: maya: oh it's an ad. a fire guy saying a url | jordan: 'I literally have a list' is the best flame line, still ad. | priya: flame again. 'I literally have a list' is at least clear | marcus: the fire guy again, swipe | sofia: 'i literally have a list' is the brand talking"
+    ],
+    [
+     "beat 3 (polish)",
+     "80% flat, 0 left here: maya: pizza, yeah, obviously | jordan: pizza. waiting for the turn. | priya: pizza, sure | marcus: pizza, here it comes | sofia: pizza, predictable"
+    ],
+    [
+     "beat 1",
+     "40% flat, 3 left here: maya: ok cartoon but this question is my whole life | jordan: friday 5pm, where do you wanna eat. I've seen this. | priya: same cartoon people again hm, but relatable question | marcus: literally my group chat every friday | sofia: same two cartoon kids again, this format is so old"
+    ],
+    [
+     "beat 5 (polish)",
+     "60% flat, 0 left here: maya: day 4 card, i know where this is going | jordan: third title card. full second of dark screen again. | priya: another time-skip card, same format as last one | marcus: black card again, kills the momentum | sofia: day 4 card, saw the twist coming"
+    ],
+    [
+     "beat 2 (polish)",
+     "50% flat, 0 left here: maya: the 'i don't care' is so real | jordan: i don't care. classic. too classic. | priya: 'I don't care' classic | marcus: i don't care, the biggest lie ever told | sofia: 'i don't care' literally every couple meme ever"
+    ],
+    [
+     "punchline",
+     "score 50 under the bar 66: 0% laughed out loud, 40% smiled; funniest moments: maya: beat 4 | jordan: beat 4 | priya: beat 6 | marcus: beat 4"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 20%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.2 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "forty-minutes-v0",
+   "skit": "forty-minutes",
+   "mode": "video",
+   "viewers": 10,
+   "score": 47.3,
+   "laugh": 1.5,
+   "laugh_rate": 0.5,
+   "lol": 0.0,
+   "got": 0.85,
+   "stay": 0.7,
+   "watched": 0.57,
+   "share": 0.0,
+   "ad": 2.3,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.5,
+     "hit": 0.0,
+     "left": 3,
+     "notes": [
+      "maya: 'he's still reading the menu' is a real thing",
+      "jordan: top text already told me the joke. why watch.",
+      "priya: label tells me the setup instantly, ok",
+      "marcus: third time seeing these two, swipe",
+      "sofia: ok the menu caption is actually a real thing",
+      "tyler: he's still reading the menu. I live this",
+      "aisha: the label makes me want to see",
+      "ben: everyone has that friend who reads the whole menu",
+      "kayla: the label already tells me the joke",
+      "dev: label already tells me the joke. brand cartoon, I can tell."
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.09,
+     "weak": 0.5,
+     "hit": 0.4,
+     "left": 0,
+     "notes": [
+      "maya: one sec, yeah my friend does this",
+      "jordan: one sec. sure.",
+      "priya: 'one sec' yeah obviously, I see where this goes",
+      "marcus: one sec, yeah we know",
+      "sofia: the chin hand 'one sec' is so accurate",
+      "tyler: one sec. that's never one sec",
+      "aisha: one sec, everyone says this",
+      "ben: chin rub, one sec, ok",
+      "kayla: 'one sec' with the chin hand, yes i know him",
+      "dev: night outside the window already, okay, small nice touch"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 1.92,
+     "weak": 0.8,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: another 'later' card, it's every video",
+      "jordan: another 'later' card. same format as last one.",
+      "priya: 40 minutes later card, very expected",
+      "marcus: another black time card, same move as the other two",
+      "sofia: another 'x later' card, third one today",
+      "tyler: 40 minutes, honestly not even exaggerating",
+      "aisha: 40 minutes, okay",
+      "ben: another time card, this channel has one trick",
+      "kayla: 40 minutes later, saw that coming",
+      "dev: the SpongeBob 'later' card. saw this coming from the label."
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 3.14,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: the beard is kinda funny ok",
+      "jordan: beard. it's the snow again but a beard.",
+      "priya: the beard is kinda funny ngl",
+      "marcus: the beard is kinda funny ngl",
+      "sofia: the beard is kinda funny ngl",
+      "tyler: the beard is dumb but ok it got me",
+      "aisha: the giant beard haha, I like this",
+      "ben: the beard is funny, goes down into the booth",
+      "kayla: the beard is kinda funny ngl",
+      "dev: beard is dumb but the silent hold kind of works"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 4.76,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: burger after 40 minutes, expected",
+      "jordan: forty minutes for the burger. that's kind of real.",
+      "priya: 40 min for a burger lol, caption just says BURGER",
+      "marcus: 40 minutes for a BURGER. ok that's the joke",
+      "sofia: 40 minutes for 'the burger' lmao that's my friend",
+      "tyler: the burger. 40 minutes for the burger. every time",
+      "aisha: after all that, just burger, classic",
+      "ben: 40 minutes for 'burger' lmao, that's the real joke",
+      "kayla: and he gets a burger. classic",
+      "dev: forty minutes for 'the burger.' that's the actual joke. good."
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 5.88,
+     "weak": 0.5,
+     "hit": 0.5,
+     "left": 4,
+     "notes": [
+      "maya: her stare is fine",
+      "jordan: her flat face after burger is the actual joke.",
+      "priya: her face is fine, nothing new",
+      "marcus: her face is right, hold that",
+      "sofia: june deadpan, fine, could've been funnier",
+      "tyler: her face is me at table six",
+      "aisha: her face is okay, a bit long",
+      "ben: june's dead stare works",
+      "kayla: her deadpan is fine, drags a little",
+      "dev: June deadpan is the right reaction. should end here."
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 7.1,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: read it in bed? like read the menu online?",
+      "jordan: read it in bed next time. mascot scolding me. pass.",
+      "priya: oh it's an ad. flame mascot. 'read it in bed'?",
+      "marcus: read it in bed next time, who talks like that",
+      "sofia: flame again saying the url, i'm out",
+      "tyler: read it in bed? who reads menus in bed",
+      "aisha: read it in bed? read what, the menu? not sure",
+      "ben: read it in bed is ok but fire guy again",
+      "kayla: read what in bed? a list of restaurants? swiped",
+      "dev: flame mascot explains the joke and sells me. gone."
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 10.02,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo again",
+      "jordan: logo.",
+      "priya: logo card, already gone mentally",
+      "marcus: logo",
+      "sofia: already gone",
+      "tyler: gone",
+      "aisha: logo again",
+      "ben: logo, gone",
+      "kayla: gone",
+      "dev: already swiped"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 17.6,
+    "jordan": 25.1,
+    "priya": 55.0,
+    "marcus": 38.4,
+    "sofia": 60.5,
+    "tyler": 60.5,
+    "aisha": 60.8,
+    "ben": 68.3,
+    "kayla": 39.7,
+    "dev": 47.2
+   },
+   "explained": [
+    "maya (partly): he takes forever on the menu and just gets a burger, and i think the flame is saying look at menus on the site first but not sure.",
+    "jordan (yes): He takes forever on the menu and then just orders a burger.",
+    "priya (yes): Guy takes 40 minutes to pick from the menu, grows a beard, then just orders a burger.",
+    "marcus (yes): He takes forty minutes on the menu, grows a beard, and orders a plain burger.",
+    "sofia (yes): he takes forty minutes reading the menu to order the most basic thing, the burger.",
+    "tyler (yes): Guy takes forever reading the menu then just orders the most basic thing, the burger.",
+    "aisha (partly): He takes forever with the menu, grows a beard, then orders the most basic burger; the flame part I think means look at menus before, but not sure.",
+    "ben (yes): He reads the menu so long he grows a beard and then just orders a burger.",
+    "kayla (partly): Your friend takes forever with the menu then orders the most basic thing, and I think the app wants you to look at menus beforehand, not sure.",
+    "dev (yes): He takes so long on the menu he grows a beard, and then orders the most basic thing possible."
+   ],
+   "comments": [
+    "sofia: the burger 😭",
+    "tyler: every single table",
+    "ben: the burger after 40 min 💀"
+   ],
+   "changes": [
+    "maya: make the waiter or the friend react, like the restaurant closing around them, and cut the flame",
+    "jordan: no label, no time card, let the waiter stand there in silence, end on her face",
+    "priya: end on the beard + burger, the mascot pitch kills it",
+    "marcus: start on the beard guy ordering a burger, end on her face. cut the fire",
+    "sofia: end on 'i'll get the burger' and june's face, no flame, put the site in the caption",
+    "tyler: make the waiter the one staring, end on 'the burger', no flame",
+    "aisha: end on June's face after 'burger', or make the flame line clearer, like 'check the menu before you come'",
+    "ben: end on june's stare after burger, cut the mascot talking",
+    "kayla: drop the label, let me find out he's slow, and make the burger line the ending",
+    "dev: kill the top label and end on June's face after 'burger', or have the waiter be a skeleton too"
+   ],
+   "flattest": [
+    "maya: beat 7: the line doesn't land and it's the ad part again",
+    "jordan: beat 1: the label says he's still reading the menu before anything happens",
+    "priya: beat 7: turns into an ad and 'read it in bed' makes no sense reading it",
+    "marcus: beat 1: looks exactly like the last two, slow caption setup",
+    "sofia: beat 7: mascot ad read kills the burger punchline",
+    "tyler: beat 7: flame line is weird and stops the burger joke dead",
+    "aisha: beat 7: 'read it in bed next time' I didn't really get, and it's the ad part",
+    "ben: beat 7: mascot explains instead of letting burger land",
+    "kayla: beat 7: 'read it in bed' doesn't connect to a restaurant list",
+    "dev: beat 7: mascot steps on June's deadpan and turns it into an ad"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 6",
+    "priya: beat 4",
+    "marcus: beat 5",
+    "sofia: beat 5",
+    "tyler: beat 5",
+    "aisha: beat 5",
+    "ben: beat 5",
+    "kayla: beat 5",
+    "dev: beat 5"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 7 (polish)",
+     "100% flat, 0 left here: maya: read it in bed? like read the menu online? | jordan: read it in bed next time. mascot scolding me. pass. | priya: oh it's an ad. flame mascot. 'read it in bed'? | marcus: read it in bed next time, who talks like that | sofia: flame again saying the url, i'm out"
+    ],
+    [
+     "beat 6",
+     "50% flat, 4 left here: maya: her stare is fine | jordan: her flat face after burger is the actual joke. | priya: her face is fine, nothing new | marcus: her face is right, hold that | sofia: june deadpan, fine, could've been funnier"
+    ],
+    [
+     "beat 1",
+     "50% flat, 3 left here: maya: 'he's still reading the menu' is a real thing | jordan: top text already told me the joke. why watch. | priya: label tells me the setup instantly, ok | marcus: third time seeing these two, swipe | sofia: ok the menu caption is actually a real thing"
+    ],
+    [
+     "beat 3 (polish)",
+     "80% flat, 0 left here: maya: another 'later' card, it's every video | jordan: another 'later' card. same format as last one. | priya: 40 minutes later card, very expected | marcus: another black time card, same move as the other two | sofia: another 'x later' card, third one today"
+    ],
+    [
+     "beat 2 (polish)",
+     "50% flat, 0 left here: maya: one sec, yeah my friend does this | jordan: one sec. sure. | priya: 'one sec' yeah obviously, I see where this goes | marcus: one sec, yeah we know | sofia: the chin hand 'one sec' is so accurate"
+    ],
+    [
+     "punchline",
+     "score 47 under the bar 66: 0% laughed out loud, 50% smiled; funniest moments: maya: beat 4 | jordan: beat 6 | priya: beat 4 | marcus: beat 5"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 20%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.3 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "six-hours-v0",
+   "skit": "six-hours",
+   "mode": "video",
+   "viewers": 10,
+   "score": 20.2,
+   "laugh": 0.7,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 0.95,
+   "stay": 0.0,
+   "watched": 0.08,
+   "share": 0.0,
+   "ad": 3.0,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 10,
+     "notes": [
+      "maya: these two again, already swiping",
+      "jordan: corporate cartoon people. already thumb moving.",
+      "priya: label just repeats the caption, I know this brand now",
+      "marcus: cartoon kids on grass saying a normal sentence, gone",
+      "sofia: kids show art style, zero hook, already swiping",
+      "tyler: these two again, just standing there",
+      "aisha: two cartoon people on grass, normal sentence, swipe",
+      "ben: these two again, i know how this goes",
+      "kayla: third time seeing these two, i know it's an ad",
+      "dev: same characters as last one, I know the format now"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.24,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: 'yeah for sure' is kinda real ngl",
+      "jordan: normal sentence said normally. nothing here.",
+      "priya: 'yeah for sure' nothing",
+      "marcus: still nothing",
+      "sofia: ok and",
+      "tyler: yeah for sure, nothing",
+      "aisha: okay, normal conversation",
+      "ben: yeah for sure, nothing",
+      "kayla: yeah for sure, everyone says that",
+      "dev: real, everyone says this, but nothing surprising yet"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.24,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: same convo as the last one",
+      "jordan: ok, the where-to-eat thing. seen it a thousand times.",
+      "priya: where though, ok same joke again",
+      "marcus: ok i see where this is going",
+      "sofia: i know exactly where this is going",
+      "tyler: where though, same setup as the car one",
+      "aisha: yes this is always the question",
+      "ben: where though, same setup as the car one",
+      "kayla: where though, same setup as the car one",
+      "dev: here comes the time card, I'd bet money"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 3.19,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: wherever. ok",
+      "jordan: wherever. yeah. I know where this goes.",
+      "priya: 'wherever' is basically 'I don't care' again",
+      "marcus: wherever, classic, but every account has done this",
+      "sofia: 'wherever' we've all seen this a million times",
+      "tyler: wherever. I know where this goes",
+      "aisha: wherever, I know where this goes",
+      "ben: wherever, the shrug is fine",
+      "kayla: wherever, ok",
+      "dev: 'wherever' is accurate. zero spin on it though."
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 4.04,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: six hours later, literally the same structure",
+      "jordan: a title card. a full second of nothing. dead.",
+      "priya: third 'X later' card. I get it",
+      "marcus: full second of black screen, dead air",
+      "sofia: '6 hours later' card, spongebob did it better",
+      "tyler: 6 hours later, same card trick again",
+      "aisha: six hours later, okay what happened",
+      "ben: time card again, same structure exactly",
+      "kayla: another 'later' card, it's the same joke",
+      "dev: yep. second 'X later' card in a row."
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 5.26,
+     "weak": 0.3,
+     "hit": 0.7,
+     "left": 0,
+     "notes": [
+      "maya: snow on them is a little funny, it was sunny",
+      "jordan: snow on them is kind of good, actually.",
+      "priya: snow? but the sun's still out, six hours isn't winter",
+      "marcus: snow lol. it doesn't snow in austin but fine",
+      "sofia: snow is kinda random, tiny bit funny",
+      "tyler: snow? it was sunny. six hours isn't snow long",
+      "aisha: covered in snow lol, that picture is good",
+      "ben: snowing with the sun still out is kinda funny",
+      "kayla: snow? it was sunny. kinda cute but random",
+      "dev: snowing with the sun still out is actually a funny detail"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 6.89,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: his face is fine i guess",
+      "jordan: the blank stare is the best part. hold it longer.",
+      "priya: his face, fine",
+      "marcus: the deadpan closeup kinda lands, too slow though",
+      "sofia: deadpan zoom, fine i guess",
+      "tyler: guy staring, ok",
+      "aisha: his face is fine but nothing new",
+      "ben: theo closeup, fine face but nothing new",
+      "kayla: his face is fine",
+      "dev: deadpan close again, same rhythm as video one"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 7.91,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: fire guy again saying the url, no",
+      "jordan: flame says the URL then explains the joke. no.",
+      "priya: 'it's been six hours' just repeats the card",
+      "marcus: talking fire says the website. yeah it's an ad",
+      "sofia: mascot saying the url out loud, instant ad",
+      "tyler: flame again. it's been six hours, yeah I saw",
+      "aisha: the fire just says the website, oh it's an ad",
+      "ben: mascot just says 'it's been six hours', we saw that",
+      "kayla: 'it's been six hours' is just explaining the joke",
+      "dev: 'it's been six hours' just reads the card back to me"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 10.59,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo card. gone.",
+      "priya: logo",
+      "marcus: logo screen, already scrolled",
+      "sofia: end card, gone",
+      "tyler: logo",
+      "aisha: logo, gone",
+      "ben: logo again",
+      "kayla: logo again",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 25.0,
+    "jordan": 25.0,
+    "priya": 4.2,
+    "marcus": 25.0,
+    "sofia": 25.0,
+    "tyler": 11.7,
+    "aisha": 25.0,
+    "ben": 25.0,
+    "kayla": 11.7,
+    "dev": 25.0
+   },
+   "explained": [
+    "maya (yes): they say they'll get food but never decide where, so they stand there till it snows.",
+    "jordan (yes): They couldn't decide where to eat so long they got snowed in standing there.",
+    "priya (partly): They can't pick a place so they stand there so long they get snowed on, I think.",
+    "marcus (yes): They can't pick a place so they stand there so long they get snowed on.",
+    "sofia (yes): they can't decide where to eat so they stand there until they're snowed in, and the flame says use the site.",
+    "tyler (yes): They said they'd get food but never picked a place so they got snowed on.",
+    "aisha (yes): They say wherever and then stand there so long it snows on them because nobody decides.",
+    "ben (yes): They stand there not deciding so long it starts snowing on them.",
+    "kayla (yes): You say you'll get food after and never actually pick a place, so you stand there till it snows.",
+    "dev (yes): Nobody picks a place so they stand there until they're snowed in."
+   ],
+   "comments": [],
+   "changes": [
+    "maya: the 'we should get food after' and then nobody ever does is real, show that instead, like group chat dying",
+    "jordan: cut the flame talking, just end on the snowy stare in silence",
+    "priya: different format entirely, this is the same video a third time",
+    "marcus: open on them already covered in snow and cut back, and let the flame not talk",
+    "sofia: make them do something unhinged while waiting instead of just standing, drop the url voiceover",
+    "tyler: nothing, it's the car one again but worse",
+    "aisha: start with the snow picture or something weird, the first second is too normal for me to stay",
+    "ben: lean into the snow with sun out, make the weather go insane",
+    "kayla: it's the same joke as the car one, do a different joke or just don't post it",
+    "dev: don't reuse the same template; a third friend walks up six hours later holding food"
+   ],
+   "flattest": [
+    "maya: beat 1: nothing happens and it's the same two characters i just saw",
+    "jordan: beat 8: it's been six hours, yes, the card literally said that",
+    "priya: beat 8: punchline is just the title card said out loud",
+    "marcus: beat 1: nothing moves, nothing weird, no reason to stay",
+    "sofia: beat 8: flame reading the website out loud kills it",
+    "tyler: beat 8: flame just repeats the title card back to me",
+    "aisha: beat 8: the flame just repeats six hours, no joke, only the site name",
+    "ben: beat 8: mascot repeats the title card instead of a punchline",
+    "kayla: beat 8: the flame just repeats the title card",
+    "dev: beat 8: the button is literally the title card repeated, no new info"
+   ],
+   "funniest": [
+    "maya: beat 6",
+    "jordan: beat 6",
+    "marcus: beat 6",
+    "sofia: beat 6",
+    "aisha: beat 6",
+    "ben: beat 6",
+    "dev: beat 6"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "100% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "100% flat, 10 left here: maya: these two again, already swiping | jordan: corporate cartoon people. already thumb moving. | priya: label just repeats the caption, I know this brand now | marcus: cartoon kids on grass saying a normal sentence, gone | sofia: kids show art style, zero hook, already swiping"
+    ],
+    [
+     "beat 2 (polish)",
+     "100% flat, 0 left here: maya: 'yeah for sure' is kinda real ngl | jordan: normal sentence said normally. nothing here. | priya: 'yeah for sure' nothing | marcus: still nothing | sofia: ok and"
+    ],
+    [
+     "beat 3 (polish)",
+     "100% flat, 0 left here: maya: same convo as the last one | jordan: ok, the where-to-eat thing. seen it a thousand times. | priya: where though, ok same joke again | marcus: ok i see where this is going | sofia: i know exactly where this is going"
+    ],
+    [
+     "beat 8 (polish)",
+     "100% flat, 0 left here: maya: fire guy again saying the url, no | jordan: flame says the URL then explains the joke. no. | priya: 'it's been six hours' just repeats the card | marcus: talking fire says the website. yeah it's an ad | sofia: mascot saying the url out loud, instant ad"
+    ],
+    [
+     "beat 4 (polish)",
+     "90% flat, 0 left here: maya: wherever. ok | jordan: wherever. yeah. I know where this goes. | priya: 'wherever' is basically 'I don't care' again | marcus: wherever, classic, but every account has done this | sofia: 'wherever' we've all seen this a million times"
+    ],
+    [
+     "beat 5 (polish)",
+     "90% flat, 0 left here: maya: six hours later, literally the same structure | jordan: a title card. a full second of nothing. dead. | priya: third 'X later' card. I get it | marcus: full second of black screen, dead air | sofia: '6 hours later' card, spongebob did it better"
+    ],
+    [
+     "beat 7 (polish)",
+     "90% flat, 0 left here: maya: his face is fine i guess | jordan: the blank stare is the best part. hold it longer. | priya: his face, fine | marcus: the deadpan closeup kinda lands, too slow though | sofia: deadpan zoom, fine i guess"
+    ],
+    [
+     "punchline",
+     "score 20 under the bar 66: 0% laughed out loud, 0% smiled; funniest moments: maya: beat 6 | jordan: beat 6 | marcus: beat 6 | sofia: beat 6"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 20%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 3.0 of 3: the Scout line or the end card"
+    ]
+   ]
+  }
+ ]
+}

@@ -5,6 +5,7 @@
     python skitlab.py brief            # what the day's writer reads before writing: keeps, kills, taste, quota
     python skitlab.py taste <script> good|bad "why, in the owner's words"   # record the owner's verdict
     python skitlab.py check <bank file> # a new script against the taste rules (run after show.py bank lint)
+    python skitlab.py screen <script id>...   # put new scripts in front of the test audience (show/audience/SCREENING.md)
 
 Why (the owner, Jan 1 2027): "can you just iterate based on what works and stop what doesn't in terms of skit
 scripts?" He called "Day 4" decent (friends can't decide where to eat; cut to DAY 4, same car, all skeletons;
@@ -168,8 +169,12 @@ def brief():
         print("\n## Resting shapes: " + ", ".join(f"{k} until {v}" for k, v in rest.items()))
     if reruns:
         print("\n## One more post on a new campus: " + ", ".join(reruns))
+    lessons = os.path.join(SHOW, "audience", "lessons.md")
+    if os.path.exists(lessons):
+        print("\n" + open(lessons).read())
     print("\n## Today: write 8 premises in one line each, drop any that fail the taste rules, build the best 2"
-          " (one in a keep shape, one new shape). Put each new script in the ledger with its shape before building.")
+          " (one in a keep shape, one new shape). Put each new script in the ledger with its shape and its joke in one"
+          " sentence before building, then screen both (skitlab.py screen) and rewrite until they pass, 3 rounds at most.")
 
 
 def taste(sid, verdict, why):
@@ -195,7 +200,7 @@ def check(path):
         spoken = [l.split(">", 1)[1] for l in lines if ">" in l and not l.startswith("#")]
         words = sum(len(WORD.findall(l)) for l in spoken)
         scout = [l for l in lines if l.startswith("S ") and ">" in l and not l.startswith("S deadpan > Savor")]
-        picture = any(l.startswith(("!", "MEME", "CARD", "TITLE")) for l in lines)
+        picture = any(l.startswith(("!", "MEME", "CARD", "TITLE", "PIC")) for l in lines)
         first = len(WORD.findall(spoken[0])) if spoken else 0
         problems = []
         if words > 45:
@@ -214,9 +219,25 @@ def check(path):
     sys.exit(1 if bad else 0)
 
 
+def screen(ids):
+    """Every new skit goes to the test audience before it can post (show/audience/SCREENING.md)."""
+    import audience
+    packets = []
+    for sid in ids:
+        mp4 = os.path.join(SOCIAL, "out", "show", sid, sid + ".mp4")
+        ep_file = os.path.join(SHOW, "episodes")
+        ep = next((os.path.join(ep_file, f) for f in sorted(os.listdir(ep_file)) if f.endswith(".json")
+                   and (jload(os.path.join(ep_file, f), {}).get("bank") == sid or f[11:-5] == sid)), None) if os.path.isdir(ep_file) else None
+        vid = (jload(ep, {}) or {}).get("id") if ep else None
+        mp4 = next((p for p in (mp4, os.path.join(SOCIAL, "out", "show", vid or "-", (vid or "-") + ".mp4")) if os.path.exists(p)), None)
+        packets.append(audience.packet(ep or sid, video=mp4, mode=None if mp4 else "board", name_as=sid))
+    name = f"{dt.date.today().isoformat()}-{'-'.join(ids)[:40]}"
+    audience.session(name, packets)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if not a or a[0] not in ("score", "brief", "taste", "check"):
+    if not a or a[0] not in ("score", "brief", "taste", "check", "screen"):
         print(__doc__); sys.exit(2)
     {"score": lambda: score(), "brief": lambda: brief(), "taste": lambda: taste(a[1], a[2], a[3]),
-     "check": lambda: check(a[1])}[a[0]]()
+     "check": lambda: check(a[1]), "screen": lambda: screen(a[1:])}[a[0]]()

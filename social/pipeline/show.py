@@ -6,11 +6,14 @@
     python show.py cast                             the cast and their voices
     python show.py bank [list|lint]                 the script bank (social/show/bank/*.txt): list it, or check every script
     python show.py bank make <script id> [campus slug] [date]   turn a bank script into an episode file
-    python show.py batch <batch id> <episode.json>... [--day YYYY-MM-DD] [--times 13:51,19:50|auto]
+    python show.py batch <batch id> <episode.json>... [--day YYYY-MM-DD] [--times 13:51,19:50|auto] [--unscreened]
                                                     put built episodes in a batch that make_day.py
                                                     publish/verify can post. From Dec 14 the day's skits
                                                     are its b batch (2026-12-22b), at the b slot times, so
-                                                    make_day.py topup schedules them like any other day
+                                                    make_day.py topup schedules them like any other day.
+                                                    From Jan 2 2027 a skit goes in a batch only once the test
+                                                    audience has passed it (audience.py latest <script>) or the
+                                                    owner called it good; --unscreened overrides
 
 WHAT AN EPISODE IS. A script (social/show/gold/*.json for the hand-written ones) is a campus and
 a list of beats. social/show/BIBLE.md says how to write one; this file turns it into a video:
@@ -716,10 +719,13 @@ def bank_scripts():
 
 def bank_episode(sc, campus=None):
     """A bank script as an episode (the same thing a hand-written gold script is)."""
-    beats = []
+    beats, end_dur = [], None
     for line in sc["lines"]:
         head, _, text = line.partition(">")
         tok, text = head.split(), text.strip()
+        if tok[0] == "END":                                 # END 0.7   a shorter end card (the test audience, Jan 2027)
+            end_dur = float(tok[1])
+            continue
         holds = re.findall(r"\bhold=[\d.]+", line)          # hold=0.6 may sit anywhere on the line
         text = re.sub(r"\s*\bhold=[\d.]+", "", text)
         act = " ".join(re.findall(r"\[[^\]]+\]", text))
@@ -789,7 +795,7 @@ def bank_episode(sc, campus=None):
             seen.add(w)
             if len(seen) == 2 and w in sc["cast"][:2]:
                 b["two"] = True
-    beats.append({"end": True})
+    beats.append({"end": True, "dur": end_dur} if end_dur else {"end": True})
     ep = {"id": sc["id"], "format": sc["format"], "bank": sc["id"], "cast": sc["cast"], "music": "cozy",
           "caption": sc["caption"] + "\n\n#collegelife #collegefood #relatable " + ("#skit" if "narrator" not in sc["cast"] else "#fyp"), "beats": beats}
     # every episode gets its own soundtrack (the owner's rule: no two videos in a day share one);
@@ -902,7 +908,7 @@ def b_slots(day, n, tz):
     return [m.strftime("%H:%M") for m in pick]   # spread over the day: the first gap and the last
 
 
-def batch(batch_id, paths, day=None, slots=None):
+def batch(batch_id, paths, day=None, slots=None, unscreened=False):
     """Hand built episodes to the publisher: batches/<id>/ (videos.json, posts.json) and
     out/batches/<id>/ (reels.json, the videos), the layout make_day.py publish and verify read.
     The batch id is the day plus a letter (2026-11-16s) so it sits beside that day's other batch.
@@ -921,8 +927,16 @@ def batch(batch_id, paths, day=None, slots=None):
     times = slots or (cfg.get("slots") or {}).get("tiktok") or ["12:15", "15:15", "18:15", "21:15"]
     rng = random.Random(batch_id)
     reels, shows, tiktok = [], [], []
+    import audience                                    # the test audience (Jan 2 2027): no skit posts without a pass
     for k, path in enumerate(paths):
         ep = jload(path)
+        skit = ep.get("bank") or ep["id"]
+        seen = audience.latest(skit)
+        if not unscreened and not audience.owner_good(skit) and not (seen and seen["verdict"] == "pass"):
+            sys.exit(f"{ep['id']}: the test audience hasn't passed {skit} ("
+                     + (f"{seen['verdict']}, {seen['score']} in {seen['session']}" if seen else "never screened")
+                     + "). Screen it (python skitlab.py screen " + skit + ", show/audience/SCREENING.md), rewrite it, "
+                     "or pass --unscreened if the owner asked for it as it is")
         rec = jload(os.path.join(OUT, ep["id"], "episode.json"))
         mp4 = os.path.join(OUT, ep["id"], ep["id"] + ".mp4")
         if not rec or not os.path.exists(mp4):
@@ -969,7 +983,8 @@ if __name__ == "__main__":
         day = a[a.index("--day") + 1] if "--day" in a else None
         slots = a[a.index("--times") + 1].split(",") if "--times" in a else None
         flags = {"--day", "--times"}
-        batch(a[1], [x for i, x in enumerate(a[2:]) if x not in flags and (i == 0 or a[2:][i - 1] not in flags)], day, slots)
+        batch(a[1], [x for i, x in enumerate(a[2:]) if x not in flags | {"--unscreened"} and (i == 0 or a[2:][i - 1] not in flags)],
+              day, slots, unscreened="--unscreened" in a)
     elif a[0] == "cast":
         for k, c in cast().items():
             print(f"{c['name']:<6} {c['role']:<40} voice {c['voice']} x{c['speed']} pitch {c['pitch']}\n       {c['persona']}")

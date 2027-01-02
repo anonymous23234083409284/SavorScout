@@ -1,0 +1,174 @@
+{
+ "viewer": "marcus",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two cartoon faces just standing there, nothing moving, silent"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "snow on their heads but sun's out? nothing happening, gone"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'where do you wanna eat' heard this exact bit a million times"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. yeah. predictable"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "wait he asked then said not there? not where? nobody named anywhere"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "logo. ok so it was an ad"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "partly",
+   "joke_in_my_words": "They've been stuck deciding so long snow piled on them, I think, but the 'not there' makes no sense since nobody suggested a place.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 4: 'not there' to a place nobody said, punchline just doesn't land",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on them already frozen with someone yelling a place and getting shut down, snow falling fast, no silent first second"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "talking right away, car on friday, that's literally my friends"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm in the car, yeah this is us every week"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care, classic"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'not pizza' after 'i don't care' lol that's jake"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4?? ok where's this going"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons lmao ok but it sits there kinda long silent"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "skeleton still asking pizza, good"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "not pizza again, expected it but it works"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "logo, swiped"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The guy who 'doesn't care' shoots down pizza so hard they sit in the car till they die and he's still saying no.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 6: skeleton reveal is good but the silent hold drags too long",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "cut the day 4 card and the silent skeleton hold, smash straight to skeletons mid-'...pizza?', make it faster"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "silent, nobody talking, static booth shot"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "dude has a giant beard? kinda funny but nothing's happening"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "oh 40 minutes, the beard is from waiting, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "finally picks burger, fine"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "zoom on her face, dead air"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "'actually one sec' yeah that's the guy, decent"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He took so long ordering he grew a beard, then finally picks and immediately backs out again.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: silent zoom on her killed the momentum before the punchline",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start with her saying 'ready?' at second zero, drop the silent zoom, and have the waiter or her actually react to 'one sec'"
+  }
+ ]
+}

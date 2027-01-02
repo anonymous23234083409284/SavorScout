@@ -1,0 +1,204 @@
+{
+ "viewer": "ben",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "south park-ish cutout style, gave it a sec"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "cute style but nobody's moving, just talking heads"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "ok i see where this is going already"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "spongebob time card, seen it a million times"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "beard is a decent gag, 40 minutes is too small though"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "says he looks happy, face looks exactly the same"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "june's deadpan closeup is the best drawing here"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec callback, saw it coming but fine"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "and it's an ad. figured"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "theo takes so long to order he grows a beard and then still isn't ready.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 5: nothing changes on his face or body, the animation is basically a slideshow",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the time jump absurd like 40 years, waiter is a skeleton or the diner is ruins, and actually animate the beard growing"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two people saying i'm starving, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "static characters on a quad, no reason to stay"
+    },
+    {
+     "beat": 2,
+     "feel": "bored",
+     "note": "yeah this is the where do you wanna eat thing"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "you pick, oldest bit on the internet"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "no you pick. yep"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "another time card"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snow piled on them is good cartoon logic, sun still out lol"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "frozen you pick is ok, expected it"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "ad card"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "neither of them will pick a place so they stand there until they're buried in snow.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 3: 'you pick / no you pick' is the most overdone couple joke ever, zero twist",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on them already buried in snow and cut back, the snow is the only hook you've got"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "car front framing looks kinda cool"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "framing them through the windshield is a nice shot"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care, we all know that's a lie"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the instant not pizza after i don't care, relatable"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, same rhythm"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "rhythm's a little repetitive, get to it"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "day 4 is a bigger jump, ok now i'm in"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "skeletons in the same seats with cobwebs, good"
+    },
+    {
+     "beat": 9,
+     "feel": "laugh",
+     "note": "skeleton still says not pizza, that's the joke"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "ad card, whatever, at least it was short"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "he says he doesn't care then vetoes everything, and even dead as a skeleton he's still vetoing pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 5: tacos/not tacos is just a repeat of the pizza beat, nothing new",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "the skeleton still saying not pizza 💀",
+   "one_change": "animate the skeleton jaw clacking on 'not pizza' and cut the tacos beat so the jump comes faster"
+  }
+ ]
+}

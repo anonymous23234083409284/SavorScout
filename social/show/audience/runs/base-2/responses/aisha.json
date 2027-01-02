@@ -1,0 +1,199 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "this is literally me and my friends every friday"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "oh no, the forever question. i know this pain"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "he always says i don't care, then cares"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, ok, i can guess what comes next"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the deadpan face sells it. so true"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4?? wait where is this going"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons still in the car lol, still buckled in"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "ah it's an app ad. the flame is kinda cute though"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo screen, already swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat for so long that they die in the car, and the app says it has the list.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the flame talking just kills the moment, it's a sales pitch",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": true,
+    "to": "my roommate, we do this every weekend"
+   },
+   "comment": "none",
+   "one_change": "hold on the skeletons longer, maybe one skeleton finally says pizza again"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "nothing happening, just two people saying food"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "normal sentence, no reason to stay"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah for sure, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "i see, the where-to-eat thing again"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "wherever is the worst answer, a little true"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "six hours later, ok show me"
+    },
+    {
+     "beat": 6,
+     "feel": "confused",
+     "note": "snow? but the sun is still out. funny but weird"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "his tired face with snow on head is cute"
+    },
+    {
+     "beat": 8,
+     "feel": "confused",
+     "note": "why is the flame saying it's been six hours? to who?"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "They wait so long deciding that it starts snowing on them, but I'm not sure what the flame's line was supposed to add.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 1: nothing to hook me, i'd be gone before the snow",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start with them already covered in snow, then flash back to wherever"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "the menu label, i know someone exactly like him"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "still reading the menu, i already know this guy"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec with the chin hand, very accurate"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "40 minutes, ok let's see"
+    },
+    {
+     "beat": 4,
+     "feel": "laugh",
+     "note": "the giant beard lol, and her face"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "burger. after forty minutes. of course it's burger"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her dead stare is so relatable"
+    },
+    {
+     "beat": 7,
+     "feel": "confused",
+     "note": "read it in bed? read what? the menu is on the site?"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forty minutes with the menu, grows a beard, and then just orders a burger like nothing.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: i didn't get 'read it in bed', felt like an ad line",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": true,
+    "to": "my friend from my program who takes forever ordering"
+   },
+   "comment": "this is literally my friend at every restaurant",
+   "one_change": "end on her face after burger, skip the flame talking or make it one word"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "viewer": "kayla",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "cartoon on a quad, 'after class', not my life"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "'after class' label, ok this is for college kids"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah yeah, same, where"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "the you pick thing, seen it a thousand times"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "exactly the line I expected"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "'6 hours later' card, old format"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "covered in snow is kinda cute, sunny to snowing lol"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "'...you pick' is just the same line again"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "near your campus, not for me then"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Two friends keep saying 'you pick' so long they get snowed in standing there.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the ending is just the setup repeated, no twist",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "a real twist at the end, like one finally picks and it's somewhere awful"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "friday night diner booth, I'm curious"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 7pm at a booth, this is literally my weekend"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'one sec' is my friend Dani every single time"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "the 'later' card again, I know where this goes"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is dumb but ok it got me"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "40 minutes for a burger, the most boring order"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "June's face is me across the table"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "'actually, one sec' NO. that's so real"
+    },
+    {
+     "beat": 8,
+     "feel": "confused",
+     "note": "wait how does a campus food site fix ordering a burger"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The friend who takes forever to order finally picks the burger, then takes it back.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 8: the app doesn't fit, they're already at the restaurant",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my group chat to call out Dani if it were funnier"
+   },
+   "comment": "none",
+   "one_change": "the waiter should be in it and visibly aging, and it should end off the app logo"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' in a car, that's us"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm in the car, we have this fight weekly"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'I don't care' which means they very much care"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, ok"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the deadpan 'not pizza' is so accurate"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, I see the pattern"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "not tacos, same beat twice"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "day 4?? ok where is this going"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "skeletons still in the car with seatbelts on lol"
+    },
+    {
+     "beat": 9,
+     "feel": "smile",
+     "note": "skeleton still saying not pizza, commit to the bit"
+    },
+    {
+     "beat": 10,
+     "feel": "meh",
+     "note": "campus again, I'm not in college"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The 'I don't care' friend vetoes everything until they both die in the car, and still says not pizza.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 6: second veto is just the first one again",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my roommate, we do this exact thing every friday"
+   },
+   "comment": "the 'I don't care' friend is always the pickiest",
+   "one_change": "one more wildly specific veto before day 4, like 'not that pizza place'"
+  }
+ ]
+}

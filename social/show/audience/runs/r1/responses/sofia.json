@@ -1,0 +1,91 @@
+{
+ "viewer": "sofia",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "flat cartoon diner, 'ready to order' isn't a hook"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "cartoon brand skit energy, already swiping"},
+    {"beat": 2, "feel": "meh", "note": "one sec, ok i know where this goes"},
+    {"beat": 3, "feel": "bored", "note": "the 'x minutes later' card is so spongebob 2012"},
+    {"beat": 4, "feel": "smile", "note": "ok the beard is kinda dumb in a good way"},
+    {"beat": 5, "feel": "meh", "note": "he doesn't even look happy, same face"},
+    {"beat": 6, "feel": "meh", "note": "her deadpan stare is the one decent moment"},
+    {"beat": 7, "feel": "meh", "note": "saw that coming from frame one tbh"},
+    {"beat": 8, "feel": "cringe", "note": "and it's an ad. figured"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "he takes so long to order he grows a beard, then still wants another sec.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: the 'actually one sec' ending is the most predictable possible punchline",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "start on the beard guy ordering, skip the setup, make the waiter snap instead"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' is painfully relatable"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "literally me and my roommate every night"},
+    {"beat": 2, "feel": "smile", "note": "'i don't care' the biggest lie ever told"},
+    {"beat": 3, "feel": "meh", "note": "pizza, ok"},
+    {"beat": 4, "feel": "smile", "note": "his face going flat is accurate lol"},
+    {"beat": 5, "feel": "meh", "note": "tacos, same beat again"},
+    {"beat": 6, "feel": "meh", "note": "ok i get it, pattern's done"},
+    {"beat": 7, "feel": "bored", "note": "day 4 card, i know it's skeletons"},
+    {"beat": 8, "feel": "cringe", "note": "skeleton waiting meme is from 2019 bestie"},
+    {"beat": 9, "feel": "smile", "note": "skeleton still saying not pizza is the only twist"},
+    {"beat": 10, "feel": "meh", "note": "logo. fine"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't pick where to eat so long they die, and he's still vetoing pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 8: skeletons-waiting is a dead meme, you can see it coming",
+   "felt_like_an_ad": 1,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "the 'i don't care' 💀",
+   "one_change": "keep the 'i don't care' bit but give the ending an actual new twist, not skeletons"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons standing there, nothing's happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "'i'm starving' ok and"},
+    {"beat": 2, "feel": "meh", "note": "same. where. yeah i've seen this"},
+    {"beat": 3, "feel": "meh", "note": "you pick, classic"},
+    {"beat": 4, "feel": "meh", "note": "no you pick, zero surprise"},
+    {"beat": 5, "feel": "bored", "note": "another 'hours later' card, the format is tired"},
+    {"beat": 6, "feel": "smile", "note": "snowed on while the sun's still out is lowkey funny"},
+    {"beat": 7, "feel": "meh", "note": "'...you pick' again, i called it"},
+    {"beat": 8, "feel": "meh", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they keep telling each other to pick until it snows on them, and they still won't.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: repeating 'you pick' as the punchline, the callback is the obvious one",
+   "felt_like_an_ad": 1,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "lean into the sunny snow nonsense, make it weirder, drop the time card"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "_why": "The four scripts the owner judged on Jan 1 2027, as he saw them in the main chat (text only, not rendered). They are the panel's calibration set: a panel that doesn't rank Day 4 above the other three can't be trusted to judge a new skit. 'verdict' is his word; 'joke' is what each script meant to be funny, so the panel's 'what was the joke' answers can be graded.",
+ "anchors": [
+  {"id": "day-4-as-shown", "verdict": "good", "said": "the second one is decent", "cast": ["june", "theo"], "set": "car",
+   "joke": "Four friends are so unable to pick a place to eat that they sit in the car until they die (DAY 4, skeletons); Scout's dry 'I literally have a list' is the button.",
+   "beats": [
+    {"who": "june", "say": "Where do you wanna eat?", "two": true, "crowd": "four friends in the car", "face": "neutral"},
+    {"who": "theo", "say": "I don't care.", "two": true, "face": "neutral"},
+    {"who": "june", "say": "Pizza?", "two": true, "face": "neutral"},
+    {"who": "theo", "say": "Not pizza.", "two": true, "face": "deadpan"},
+    {"card": "DAY 4", "dur": 1.2},
+    {"who": "june", "react": true, "two": true, "pic": "skeleton", "dur": 1.8, "crowd": "same car, same seats, all four friends are skeletons"},
+    {"who": "scout", "say": "I literally have a list.", "face": "deadpan", "note": "Scout knocks on the car window"},
+    {"end": true}]},
+  {"id": "nani-video-call", "verdict": "bad", "said": "terrible", "cast": ["nani", "arjun"], "set": "dorm",
+   "joke": "He tells his grandmother he's eating properly, but he's eating dry cereal with a fork, and she notices the fork.",
+   "beats": [
+    {"who": "nani", "say": "Beta, are you eating?", "note": "Nani is on a phone screen, video call"},
+    {"who": "arjun", "say": "Yes, Nani.", "face": "happy"},
+    {"who": "arjun", "react": true, "dur": 1.2, "note": "cut to him eating dry cereal with a fork"},
+    {"who": "nani", "say": "Why is there a fork.", "face": "squint", "note": "long squint"},
+    {"who": "scout", "say": "Dal and rice, six minutes from your dorm.", "note": "Scout's flame flares"},
+    {"end": true}]},
+  {"id": "meal-plan", "verdict": "bad", "said": "terrible", "cast": ["milo", "scout"], "set": "dorm",
+   "joke": "Milo's money is so low his meal plan is absurd (one stale peanut, the smell of someone else's pizza, warm water), and he never noticed the taco truck outside his window.",
+   "beats": [
+    {"who": "milo", "say": "Four dollars. Until Friday.", "face": "panic"},
+    {"insert": "plan", "rows": [["Breakfast", "one stale peanut"], ["Lunch", "the smell of someone else's pizza"], ["Dinner", "warm water"]], "dur": 2.4},
+    {"who": "scout", "say": "Milo. There's a taco truck outside your window."},
+    {"who": "milo", "say": "Has that always been there?", "face": "shock", "note": "slowly turns to the window"},
+    {"end": true}]},
+  {"id": "laundromat-tacos", "verdict": "bad", "said": "that's not good. It's not funny", "cast": ["priya", "scout"], "set": "dorm",
+   "joke": "The 'laundromat' she walks past every day was a taco place all along.",
+   "beats": [
+    {"who": "priya", "say": "We have one lemon and a sense of regret.", "note": "dorm kitchen, 2 AM, she opens an empty fridge", "title": "2 AM"},
+    {"who": "scout", "say": "There's a taco place you walk past every day.", "note": "Scout pops out of the fridge, flame flares"},
+    {"who": "priya", "say": "The laundromat?"},
+    {"who": "scout", "say": "It was never a laundromat."},
+    {"end": true}]}
+ ],
+ "retention": {
+  "_why": "Skits that posted on TikTok with enough views to count, and how much of each people watched on average (stats.json via ledger.json). The panel's 'where I'd have left' should rank these the same way real viewers did. Under 100 views is left out as noise.",
+  "min_views": 100
+ }
+}

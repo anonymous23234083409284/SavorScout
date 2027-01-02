@@ -1,0 +1,91 @@
+{
+ "viewer": "jordan",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "cartoon brand guys saying 'I'm starving', instantly gone"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "clip art people saying I'm starving. I know where this goes."},
+    {"beat": 2, "feel": "meh", "note": "yep, the where do you want to eat thing"},
+    {"beat": 3, "feel": "meh", "note": "you pick. called it."},
+    {"beat": 4, "feel": "bored", "note": "no you pick. this is every couple joke ever."},
+    {"beat": 5, "feel": "meh", "note": "six hours later card, fine, at least it cuts"},
+    {"beat": 6, "feel": "smile", "note": "snow on them is kind of good actually"},
+    {"beat": 7, "feel": "smile", "note": "tired '...you pick' works, but the website tag shows up"},
+    {"beat": 8, "feel": "meh", "note": "logo card. ok it's an ad."}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat so long they're still standing there in the snow, still passing the choice back.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 1: 'I'm starving' on a cartoon gives me nothing to stay for",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "open on them already in the snow and play the '...you pick' cold, no setup"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "barely. car, Friday 5pm, felt like a setup"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "meh", "note": "ok the classic question, I'll give it a second"},
+    {"beat": 2, "feel": "meh", "note": "'I don't care' and then he'll care. I know."},
+    {"beat": 3, "feel": "meh", "note": "pizza"},
+    {"beat": 4, "feel": "smile", "note": "his flat 'not pizza' face is the best part so far"},
+    {"beat": 5, "feel": "bored", "note": "tacos, same beat again"},
+    {"beat": 6, "feel": "bored", "note": "not tacos. one round too many."},
+    {"beat": 7, "feel": "curious", "note": "day 4, ok where's this going"},
+    {"beat": 8, "feel": "smile", "note": "skeletons. seen the waiting skeleton before but it lands"},
+    {"beat": 9, "feel": "smile", "note": "skeleton still saying not pizza is the joke. good."},
+    {"beat": 10, "feel": "meh", "note": "logo, whatever"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "The guy who 'doesn't care' shoots down everything, they sit in the car until they die, and he's still vetoing pizza as a skeleton.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 6: second veto is the same as the first, pace sags",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "cut tacos, go straight from 'not pizza' to skeletons and let the skeleton line sit silent longer"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "diner cartoon, 'you ready to order', nothing to it"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "'you ready to order' is not a hook"},
+    {"beat": 2, "feel": "meh", "note": "one sec, chin hand, ok indecisive guy"},
+    {"beat": 3, "feel": "meh", "note": "40 minutes later card"},
+    {"beat": 4, "feel": "confused", "note": "beard in 40 minutes? doesn't add up, kind of sloppy"},
+    {"beat": 5, "feel": "meh", "note": "he's happy, picks burger. fine, resolution."},
+    {"beat": 6, "feel": "curious", "note": "her dead close-up stare is the right kind of awkward"},
+    {"beat": 7, "feel": "smile", "note": "'actually, one sec' is a real turn. got me a little."},
+    {"beat": 8, "feel": "meh", "note": "logo card"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forever to order, finally picks the burger, and then after her stare he restarts the whole thing with 'actually, one sec'.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 4: a huge beard for 40 minutes makes no sense, pulls me out",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "lose the beard and the time card, just hold her stare then 'actually, one sec', end it hard"
+  }
+ ]
+}

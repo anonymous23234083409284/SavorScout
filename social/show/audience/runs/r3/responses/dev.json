@@ -1,0 +1,174 @@
+{
+ "viewer": "dev",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "menu caption is a premise, barely kept me"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "caption already tells me the whole joke. no menu in his hands?"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'one sec', yeah I know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "'40 minutes later' card, oldest cut there is. dead screen"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "ok the giant beard is a good dumb image"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "forty minutes for a burger, the most default order. saw it"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "June's deadpan close-up is the best acting in it"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "'actually one sec' is the right button, but telegraphed"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, swiping"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forty minutes, grows a beard, orders the most basic thing, then still wants another second.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 5: burger is the expected answer, a weird specific order would've hit",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Cut the top caption and the title card, hard-cut straight to the beard; make the order absurdly specific, or have the waiter be a skeleton."
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, weird image"
+   },
+   "left_at": 4,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow on their heads but the sun is out? kinda funny"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "six hours after let's get food, relatable, okay"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'wherever', I can finish this script myself now"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "tacos? and she'll say no. I'm gone"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "'not there', exactly what I guessed. the website tag sits on it"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've stood there so long they're snowed in and still do the 'wherever / not there' thing.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: 'wherever, not there' is a meme from 2016, zero surprise",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "The snow is the joke, the dialogue isn't; end on a twist instead of 'not there', like one of them just says 'the place we're standing in front of' and it's been open the whole time."
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "two skeletons seatbelted in, I need context"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "smile",
+     "note": "skeletons still buckled in, good image, but reveal's spent immediately"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'Day 4' plus the weary ellipsis on 'where do you'. nice"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'I don't care', standard"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza? I know the answer"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "'not pizza', same shape as every version of this joke"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo card"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They literally died of starvation in the car because they couldn't pick a place, and they're still arguing.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: 'not pizza' is predictable, the skeletons deserve a better last line",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Open on them alive asking 'where do you wanna eat', hard-cut to skeletons; the death should be the punchline, not the setup."
+  }
+ ]
+}

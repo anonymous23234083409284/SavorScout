@@ -1,0 +1,174 @@
+{
+ "viewer": "tyler",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "booth, 'ready?', feels like my shift"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "two bored cartoon faces, didn't even notice the beard"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "'ready?' got me, label's too tiny to read though"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "ok he ordered, the burger, that's it?"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "zoom on her face, waiting for something"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "'actually one sec' lol every table I've ever had"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo, swiping"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "Guy took 40 minutes to pick, finally orders, then goes 'actually one sec' again.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 1: the beard's the setup and I just read it as a guy",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make her the server with a notepad, then I'd send it to coworkers"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "snow and a sun? seen this bit"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "confused",
+     "note": "snowing with a sun out, why are they white"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'where do you wanna eat' again, heard it a million times"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'wherever', yeah, knew it"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "wait he asked, why is he saying not there"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "logo already? that was nothing"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "partly",
+   "joke_in_my_words": "I think they've stood there since class deciding food so long it snowed on them, but the guy vetoing his own question lost me.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 4: wrong person says 'not there', and there's no payoff",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "she says 'not there', and show it getting to winter or something"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "Friday food debate, everyone does this"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "classic, fine, let's see"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'I don't care', yeah obviously"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the deadpan 'not pizza' is kinda real"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 lol ok where's this going"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons in the car, ok that got me"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "skeleton still asking pizza, nice"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "'not pizza' again, same energy, good"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "logo, fine, whatever"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick food for so long they die in the car and still say 'not pizza'.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: same opener as every couple video, almost swiped",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if I was bored"
+   },
+   "comment": "none",
+   "one_change": "cut the day 4 black screen shorter, get to skeletons faster"
+  }
+ ]
+}

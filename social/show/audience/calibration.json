@@ -1,0 +1,34 @@
+{
+ "session": "cal-1",
+ "made": "2027-01-02",
+ "agrees_with_owner": true,
+ "retention_rho": -0.3939393939393939,
+ "retention_n": 10,
+ "viewer_agrees": {
+  "maya": true,
+  "jordan": true,
+  "priya": true,
+  "marcus": true,
+  "sofia": false,
+  "tyler": false,
+  "aisha": true,
+  "ben": true,
+  "kayla": true,
+  "dev": true
+ },
+ "bar": {
+  "got": 0.7,
+  "score": 74.9,
+  "share": 0.45,
+  "stay": 0.5,
+  "weak_beat": 0.4,
+  "ad": 1.5,
+  "score_video": 66.4,
+  "share_video": 0.2
+ },
+ "usable": true,
+ "note": "usable=false: fix the panel's instructions before it passes or fails anything",
+ "note_video": "Scores from frames (a render or a storyboard) run about 15 points under scores from a script alone: the Day 4 script the owner called decent scored 83 as text (cal-1) and its render 66 (base-2). So a rendered or storyboarded skit passes on 'score_video' and 'share_video' (the rendered Day 4's own numbers), a script on 'score' and 'share'.",
+ "noise": "Same first four beats in day-4-r1 and day-4-r2, two sessions: 100% and 60% stayed past the first 1.5 s. Treat a difference under about 10 points, or fewer than 6 of 10 viewers moving the same way, as noise.",
+ "retention_note": "On 10 older posted skits (text sheets, Nov-Dec), the panel's 'where I'd leave' did not match real TikTok watch time (rank correlation -0.39). Two of those sheets had a bug (identical sample numbers, a meme with no caption) that made viewers leave early; fixed since, not re-run. Don't use the panel to predict watch time."
+}

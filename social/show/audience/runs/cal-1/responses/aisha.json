@@ -1,0 +1,394 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "random dog stock clip, vague voice"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "dog walking, deep voice. feels like a real estate ad"},
+    {"beat": 2, "feel": "meh", "note": "cat at a window, okay, still no point yet"},
+    {"beat": 3, "feel": "smile", "note": "the next time thing is true, I do that"},
+    {"beat": 4, "feel": "meh", "note": "kind of sad actually, not funny"},
+    {"beat": 5, "feel": "meh", "note": "same sandwich, yeah. the cat doesn't add anything"},
+    {"beat": 6, "feel": "bored", "note": "map with a number, now I know it's an ad"},
+    {"beat": 7, "feel": "meh", "note": "today is next time is a bit cute"},
+    {"beat": 8, "feel": "bored", "note": "logo. gone"}
+   ],
+   "laugh": 0,
+   "got_it": "yes",
+   "joke_in_my_words": "You keep saying you'll try that place next time and never do.",
+   "funniest_moment": "beat 3",
+   "flattest_moment": "beat 1: dog video tells me nothing, I'm already gone",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "show the actual person walking past the actual place, not random animals"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "simple question, captions, I'm curious"
+   },
+   "left_at": 16,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "not my school but okay, what's the answer"},
+    {"beat": 2, "feel": "meh", "note": "two years, fine"},
+    {"beat": 3, "feel": "curious", "note": "I can guess where this goes"},
+    {"beat": 4, "feel": "smile", "note": "the other noodle place and gas station, yes lol"},
+    {"beat": 5, "feel": "smile", "note": "her deadpan 'three' works"},
+    {"beat": 6, "feel": "bored", "note": "map, number, the ad starts. swiping soon"},
+    {"beat": 7, "feel": "bored", "note": "silent shock face, too long"},
+    {"beat": 8, "feel": "meh", "note": "why did nobody tell us, predictable"},
+    {"beat": 9, "feel": "cringe", "note": "the flame saying the website, ok it's an ad"},
+    {"beat": 10, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've lived there two years and only eat at the same three places, one is a gas station.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: nothing happens, just a face, I leave here",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "end on 'Three.' or one more weird place, cut the map part shorter"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "grandma asking if I'm eating, so real"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {"beat": 1, "feel": "smile", "note": "this is literally my halmeoni every call"},
+    {"beat": 2, "feel": "smile", "note": "yes nani, the lie, I know it"},
+    {"beat": 3, "feel": "laugh", "note": "dry cereal with a fork, I laughed"},
+    {"beat": 4, "feel": "laugh", "note": "her long squint, she knows. grandmas always know"},
+    {"beat": 5, "feel": "meh", "note": "flame pops in, kind of breaks it but short"},
+    {"beat": 6, "feel": "meh", "note": "logo, fine, it was quick"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He lies to grandma that he's eating well but he's eating dry cereal with a fork, and she can tell.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 5: the ad voice comes right after the best part",
+   "felt_like_an_ad": 1,
+   "share": {"would": true, "to": "my Korean friend from undergrad, her grandma is exactly like this"},
+   "comment": "the squint 😭 every grandma",
+   "one_change": "let the squint hold one more second before Scout shows up"
+  },
+  {
+   "video": "Video 4",
+   "hook": {
+    "stay": false,
+    "why": "not my school, a list ad"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "UT Austin, I don't live there. swipe"},
+    {"beat": 2, "feel": "bored", "note": "just a number"},
+    {"beat": 3, "feel": "bored", "note": "street name means nothing to me"},
+    {"beat": 4, "feel": "bored", "note": "pizza count"},
+    {"beat": 5, "feel": "bored", "note": "coffee count"},
+    {"beat": 6, "feel": "meh", "note": "happy dog, still an ad"},
+    {"beat": 7, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 0,
+   "got_it": "yes",
+   "joke_in_my_words": "There's no joke, it's just a list of how many places are near UT Austin.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 1: it's for another city, nothing for me",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "it's information, not a video. maybe okay for Austin people only"
+  },
+  {
+   "video": "Video 5",
+   "hook": {
+    "stay": true,
+    "why": "fridge tour, kind of curious"
+   },
+   "left_at": 6,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "confused", "note": "label says Scout's fridge but he says his? and outside?"},
+    {"beat": 2, "feel": "meh", "note": "the flame talking, okay it's the brand guy"},
+    {"beat": 3, "feel": "bored", "note": "silent face. nothing. I'm swiping here"},
+    {"beat": 4, "feel": "meh", "note": "what the hell is this, a bit loud"},
+    {"beat": 5, "feel": "smile", "note": "a burrito named Gerald, okay that's funny"},
+    {"beat": 6, "feel": "meh", "note": "why does it have a name, fair"},
+    {"beat": 7, "feel": "smile", "note": "he's been through a lot, cute"},
+    {"beat": 8, "feel": "bored", "note": "map again"},
+    {"beat": 9, "feel": "smile", "note": "leave Gerald, go. okay"},
+    {"beat": 10, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "His fridge is just mustard and an old burrito he named Gerald.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 3: two seconds of silent staring, I leave before Gerald",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "open the fridge and show Gerald right away, in the first second"
+  },
+  {
+   "video": "Video 6",
+   "hook": {
+    "stay": false,
+    "why": "chihuahua meme, freshman thing isn't mine"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "I never had an American dining hall freshman year"},
+    {"beat": 2, "feel": "meh", "note": "waffle with ice cream at noon, okay kind of cute"},
+    {"beat": 3, "feel": "meh", "note": "old dog, same chicken"},
+    {"beat": 4, "feel": "smile", "note": "the chicken looks back, that's a little funny"},
+    {"beat": 5, "feel": "smile", "note": "out of loyalty, okay"},
+    {"beat": 6, "feel": "meh", "note": "not that chicken, the ad part again"},
+    {"beat": 7, "feel": "meh", "note": "leave the chicken"},
+    {"beat": 8, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "As a freshman dining hall food is exciting, by senior year you're loyal to the same sad chicken.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 1: dog meme plus a word, no reason to stay",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "actually show the chicken staring back, not a random black cat"
+  },
+  {
+   "video": "Video 7",
+   "hook": {
+    "stay": false,
+    "why": "same video as before, different school"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "wait this is the Austin one again"},
+    {"beat": 2, "feel": "bored", "note": "143 again, same number? suspicious"},
+    {"beat": 3, "feel": "bored", "note": "also 61 places, same as Austin"},
+    {"beat": 4, "feel": "bored", "note": "27 pizza again"},
+    {"beat": 5, "feel": "bored", "note": "34 coffee again. feels fake now"},
+    {"beat": 6, "feel": "bored", "note": "same dog"},
+    {"beat": 7, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 0,
+   "got_it": "yes",
+   "joke_in_my_words": "No joke, a list of numbers for Ohio State.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 2: every number is the same as the Austin video",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "if every school has the same numbers I stop believing any of it"
+  },
+  {
+   "video": "Video 8",
+   "hook": {
+    "stay": true,
+    "why": "POV vending machine is weird enough"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "I'm the vending machine? okay, strange, continue"},
+    {"beat": 2, "feel": "confused", "note": "raccoon is him? him again, okay"},
+    {"beat": 3, "feel": "smile", "note": "rejecting the dollar for fun, yes machines do that"},
+    {"beat": 4, "feel": "meh", "note": "smoothing it on his leg, I know this"},
+    {"beat": 5, "feel": "confused", "note": "cat pushing stuff? the animals don't match the story"},
+    {"beat": 6, "feel": "meh", "note": "thank you anyway, a bit sad"},
+    {"beat": 7, "feel": "confused", "note": "free him from you? I don't get it"},
+    {"beat": 8, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "The vending machine is mean to a sad student at 2 am, I think.",
+   "funniest_moment": "beat 3",
+   "flattest_moment": "beat 5: random animals, I lose who is who",
+   "felt_like_an_ad": 1,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "show an actual vending machine with a face, not random cats and dogs"
+  },
+  {
+   "video": "Video 9",
+   "hook": {
+    "stay": true,
+    "why": "a flame in his room, a bit funny"
+   },
+   "left_at": 11,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "left on read by an app mascot, okay"},
+    {"beat": 2, "feel": "smile", "note": "how are you in my room, fair question"},
+    {"beat": 3, "feel": "meh", "note": "like those language app notifications, yes annoying"},
+    {"beat": 4, "feel": "meh", "note": "I was busy"},
+    {"beat": 5, "feel": "smile", "note": "dry cereal over the sink, the cereal again lol"},
+    {"beat": 6, "feel": "bored", "note": "silent beat, I'm leaving"},
+    {"beat": 7, "feel": "bored", "note": "map, 'of that sink' is a little cute"},
+    {"beat": 8, "feel": "smile", "note": "can you leave, I'd say that too"},
+    {"beat": 9, "feel": "smile", "note": "I don't leave, I glow. okay that's good"},
+    {"beat": 10, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "The app is like a clingy ex who shows up in your room because you ignored its notifications.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 6: silent stare kills it right after a good line",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "cut the silent pause and the map, go straight to 'I don't leave, I glow'"
+  },
+  {
+   "video": "Video 10",
+   "hook": {
+    "stay": true,
+    "why": "four dollars until Friday, too real"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "this is me before stipend day"},
+    {"beat": 2, "feel": "laugh", "note": "smell of someone else's pizza, warm water, I laughed"},
+    {"beat": 3, "feel": "meh", "note": "the flame again, expected"},
+    {"beat": 4, "feel": "smile", "note": "slowly turning to the window, nice"},
+    {"beat": 5, "feel": "meh", "note": "logo, short enough"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He's broke and planning to eat nothing, and there was a cheap taco truck outside the whole time.",
+   "funniest_moment": "beat 2",
+   "flattest_moment": "beat 3: Scout just tells him the answer, a bit flat",
+   "felt_like_an_ad": 1,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "lunch: the smell of someone else's pizza is grad school",
+   "one_change": "hold the meal plan card longer, I had to pause to read it"
+  },
+  {
+   "video": "Video 11",
+   "hook": {
+    "stay": true,
+    "why": "one lemon and regret, good line"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "smile", "note": "one lemon and a sense of regret, yes"},
+    {"beat": 2, "feel": "smile", "note": "flame jumping out of the fridge, funny visual"},
+    {"beat": 3, "feel": "curious", "note": "the laundromat? wait"},
+    {"beat": 4, "feel": "confused", "note": "never a laundromat? it looked like one? not sure"},
+    {"beat": 5, "feel": "meh", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "She thought the taco place was a laundromat, I think, but I'm not sure why.",
+   "funniest_moment": "beat 2",
+   "flattest_moment": "beat 4: I didn't get the ending, needed to see the place",
+   "felt_like_an_ad": 1,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "show the shop with washing machines in the window and people eating tacos inside"
+  },
+  {
+   "video": "Video 12",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, every single time"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "my friends every friday"},
+    {"beat": 2, "feel": "smile", "note": "I don't care, the classic"},
+    {"beat": 3, "feel": "smile", "note": "pizza?"},
+    {"beat": 4, "feel": "smile", "note": "not pizza, exactly how it goes"},
+    {"beat": 5, "feel": "curious", "note": "DAY 4 lol oh no"},
+    {"beat": 6, "feel": "laugh", "note": "SKELETONS in the same seats, I laughed out loud"},
+    {"beat": 7, "feel": "smile", "note": "knocking on the window, I literally have a list"},
+    {"beat": 8, "feel": "meh", "note": "logo, fine, it was fast"}
+   ],
+   "laugh": 3,
+   "got_it": "yes",
+   "joke_in_my_words": "Friends can't decide where to eat for so long that they die in the car.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: nothing, it's just the end",
+   "felt_like_an_ad": 1,
+   "share": {"would": true, "to": "my classmates group chat, we do this every week"},
+   "comment": "this is literally us tagging everyone",
+   "one_change": "nothing, maybe one skeleton still saying not pizza"
+  },
+  {
+   "video": "Video 13",
+   "hook": {
+    "stay": false,
+    "why": "chipmunk meme I don't know, long narration"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "chipmunk staring, don't know this meme"},
+    {"beat": 2, "feel": "meh", "note": "I'm not picky, okay"},
+    {"beat": 3, "feel": "smile", "note": "anything is fine, it is not fine. true"},
+    {"beat": 4, "feel": "smile", "note": "forty minutes on the phone, yes that's me"},
+    {"beat": 5, "feel": "meh", "note": "cereal again. every video has cereal"},
+    {"beat": 6, "feel": "bored", "note": "stage five is the ad, I saw it coming"},
+    {"beat": 7, "feel": "meh", "note": "this whole time, shocked cat"},
+    {"beat": 8, "feel": "meh", "note": "stages optional, a little clever"},
+    {"beat": 9, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Deciding where to eat is like grieving, and it ends with the app.",
+   "funniest_moment": "beat 3",
+   "flattest_moment": "beat 1: nothing visual happens, just a voice over a meme",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "act it out with friends like the car one instead of animal clips"
+  },
+  {
+   "video": "Video 14",
+   "hook": {
+    "stay": true,
+    "why": "delivery fees, I'm mad about this too"
+   },
+   "left_at": 17,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "cat doing math, okay stay with you"},
+    {"beat": 2, "feel": "meh", "note": "nine dollars burrito, in New York? cute"},
+    {"beat": 3, "feel": "confused", "note": "service of fees? wordplay, I half get it"},
+    {"beat": 4, "feel": "smile", "note": "three dollars for 'other', yes this happens"},
+    {"beat": 5, "feel": "confused", "note": "that's cold, the burrito is cold? or mean?"},
+    {"beat": 6, "feel": "bored", "note": "map, I'm out"},
+    {"beat": 7, "feel": "smile", "note": "legs are free, okay that's good"},
+    {"beat": 8, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Delivery fees turn a nine dollar burrito into twenty-four, so just walk.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 6: the map ends the fun, and I leave before legs are free",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "show a real checkout screen with fees piling up, skip the puns"
+  }
+ ]
+}

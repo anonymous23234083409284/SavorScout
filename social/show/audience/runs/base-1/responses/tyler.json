@@ -1,0 +1,90 @@
+{
+ "viewer": "tyler",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, everyone's had this fight"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok yeah, this argument, every Friday"},
+    {"beat": 2, "feel": "meh", "note": "I don't care, classic, seen it a million times"},
+    {"beat": 3, "feel": "meh", "note": "pizza, sure"},
+    {"beat": 4, "feel": "smile", "note": "not pizza lol, that's exactly how it goes"},
+    {"beat": 5, "feel": "curious", "note": "day 4, ok where's this going"},
+    {"beat": 6, "feel": "smile", "note": "skeletons, fine, kinda funny, skeleton meme though"},
+    {"beat": 7, "feel": "cringe", "note": "and there's the ad. flame guy talking to me"},
+    {"beat": 8, "feel": "bored", "note": "already swiping"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat so long they die in the car.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: the flame reading out a website kills it",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "end on the skeletons, or have one skeleton still go 'not pizza'"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "same two again, nothing's happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "these two again, just standing there"},
+    {"beat": 2, "feel": "bored", "note": "yeah for sure, nothing"},
+    {"beat": 3, "feel": "meh", "note": "where though, same setup as the car one"},
+    {"beat": 4, "feel": "meh", "note": "wherever. I know where this goes"},
+    {"beat": 5, "feel": "meh", "note": "6 hours later, same card trick again"},
+    {"beat": 6, "feel": "confused", "note": "snow? it was sunny. six hours isn't snow long"},
+    {"beat": 7, "feel": "meh", "note": "guy staring, ok"},
+    {"beat": 8, "feel": "cringe", "note": "flame again. it's been six hours, yeah I saw"},
+    {"beat": 9, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 0,
+   "got_it": "yes",
+   "joke_in_my_words": "They said they'd get food but never picked a place so they got snowed on.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 8: flame just repeats the title card back to me",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "nothing, it's the car one again but worse"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "that's every table I serve"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "he's still reading the menu. I live this"},
+    {"beat": 2, "feel": "smile", "note": "one sec. that's never one sec"},
+    {"beat": 3, "feel": "smile", "note": "40 minutes, honestly not even exaggerating"},
+    {"beat": 4, "feel": "smile", "note": "the beard is dumb but ok it got me"},
+    {"beat": 5, "feel": "laugh", "note": "the burger. 40 minutes for the burger. every time"},
+    {"beat": 6, "feel": "smile", "note": "her face is me at table six"},
+    {"beat": 7, "feel": "cringe", "note": "read it in bed? who reads menus in bed"},
+    {"beat": 8, "feel": "bored", "note": "gone"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy takes forever reading the menu then just orders the most basic thing, the burger.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: flame line is weird and stops the burger joke dead",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "coworkers if it ended on the burger"},
+   "comment": "every single table",
+   "one_change": "make the waiter the one staring, end on 'the burger', no flame"
+  }
+ ]
+}

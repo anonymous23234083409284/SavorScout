@@ -1,0 +1,81 @@
+{
+ "skit": "forty-minutes",
+ "rounds": [
+  {
+   "version": "forty-minutes-v0",
+   "session": "base-2",
+   "day": "2027-01-02",
+   "changed": "rendered original (Jan 1)",
+   "score": 52.3,
+   "laugh_rate": 0.6,
+   "got": 0.75,
+   "verdict": "fix",
+   "problems": [
+    "beat 7",
+    "beat 3 (polish)",
+    "beat 1",
+    "beat 6",
+    "beat 2 (polish)",
+    "punchline",
+    "sounds like an ad"
+   ]
+  },
+  {
+   "version": "forty-minutes-r1",
+   "session": "r1",
+   "day": "2027-01-02",
+   "changed": "Scout line cut; label changed to 'Friday, 7 p.m.'; ends on 'Actually, one sec.'",
+   "score": 42.9,
+   "laugh_rate": 0.3,
+   "got": 0.9,
+   "verdict": "fix",
+   "problems": [
+    "hook",
+    "beat 1",
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "beat 2 (polish)",
+    "beat 6 (polish)",
+    "beat 4 (polish)",
+    "punchline",
+    "nobody would send it",
+    "sounds like an ad"
+   ]
+  },
+  {
+   "version": "forty-minutes-r2",
+   "session": "r2",
+   "day": "2027-01-02",
+   "changed": "cold open on the beard, label '\"one sec\" (40 minutes ago)', no time card",
+   "score": 49.0,
+   "laugh_rate": 0.4,
+   "got": 0.8,
+   "verdict": "fix",
+   "problems": [
+    "beat 1",
+    "beat 3 (polish)",
+    "beat 2",
+    "beat 4 (polish)",
+    "punchline",
+    "nobody would send it"
+   ]
+  },
+  {
+   "version": "forty-minutes-r3",
+   "session": "r3",
+   "day": "2027-01-02",
+   "changed": "r1 with the original 'he's still reading the menu' label back",
+   "score": 52.0,
+   "laugh_rate": 0.5,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "beat 1",
+    "beat 2 (polish)",
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "punchline"
+   ]
+  }
+ ]
+}

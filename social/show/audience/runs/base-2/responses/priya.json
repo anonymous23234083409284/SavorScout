@@ -1,0 +1,199 @@
+{
+ "viewer": "priya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "menu label told me the bit instantly"
+   },
+   "left_at": 7,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "ok my friend who takes forever at diners, i get it"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, yeah i know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, predictable but fine"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard lol, works without sound"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "40 min for a burger, that's the actual joke"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her deadpan is fine but the joke already landed"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "oh it's an ad. flame mascot. swiping"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "already gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "he took 40 minutes to read the menu and just got a burger; not sure what 'read it in bed' means, like look at the menu beforehand on the site?",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: the flame talking kills it, and 'read it in bed next time' took me a sec to parse",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on the burger, or have June order for him, skip the flame pitch"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons saying food after, nothing's happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "label just repeats the caption, no reason to stay"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah for sure, standard"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "where though, ok the classic"
+    },
+    {
+     "beat": 4,
+     "feel": "curious",
+     "note": "wherever, lol that is literally my friends"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "six hours later card, saw this format already"
+    },
+    {
+     "beat": 6,
+     "feel": "confused",
+     "note": "snow? but the sun is still out. kinda funny kinda weird"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "close on him, nothing new"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "flame ad again, 'it's been six hours' adds nothing"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they couldn't decide where to eat so they stood there until it snowed on them.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing tells me there's a joke coming, I'm gone",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on the 'wherever' part and make the snow obvious, not with the sun out"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, i don't care. me"
+   },
+   "left_at": 10,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm where do you wanna eat, instantly my groupchat"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care, every single time"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "pizza? waiting for it"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza lol, the 'i don't care' person always does this"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "day 4 card, a little long"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons still in the car lmao"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "flame ad but 'i literally have a list' is kinda ok"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "he says he doesn't care then vetoes pizza, and they're so stuck they die in the car.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: it's obviously an ad once the flame talks",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "almost the group chat, but it's an ad"
+   },
+   "comment": "none",
+   "one_change": "more vetoes before day 4, and cut the flame to one line"
+  }
+ ]
+}

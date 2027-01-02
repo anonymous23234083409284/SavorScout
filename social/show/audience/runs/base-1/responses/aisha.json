@@ -1,0 +1,199 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "cartoon, nothing happening, feels like a kids ad"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "two cartoon people on grass, normal sentence, swipe"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "okay, normal conversation"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "yes this is always the question"
+    },
+    {
+     "beat": 4,
+     "feel": "curious",
+     "note": "wherever, I know where this goes"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "six hours later, okay what happened"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "covered in snow lol, that picture is good"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "his face is fine but nothing new"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "the fire just says the website, oh it's an ad"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They say wherever and then stand there so long it snows on them because nobody decides.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: the flame just repeats six hours, no joke, only the site name",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start with the snow picture or something weird, the first second is too normal for me to stay"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "he's still reading the menu, that's my friend"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "the label makes me want to see"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec, everyone says this"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "40 minutes, okay"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the giant beard haha, I like this"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "after all that, just burger, classic"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her face is okay, a bit long"
+    },
+    {
+     "beat": 7,
+     "feel": "confused",
+     "note": "read it in bed? read what, the menu? not sure"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "partly",
+   "joke_in_my_words": "He takes forever with the menu, grows a beard, then orders the most basic burger; the flame part I think means look at menus before, but not sure.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: 'read it in bed next time' I didn't really get, and it's the ad part",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my slow-ordering friend if it ended at the burger"
+   },
+   "comment": "none",
+   "one_change": "end on June's face after 'burger', or make the flame line clearer, like 'check the menu before you come'"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, I don't care, so true"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "this question ruins every Friday"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "I don't care, lie"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "pizza, of course"
+    },
+    {
+     "beat": 4,
+     "feel": "laugh",
+     "note": "not pizza haha, this is exactly my roommate"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4?? okay"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons in the car, I get it instantly"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "I literally have a list, fine, at least it's sassy"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, swipe"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They say they don't care but reject everything, so they never decide and die in the car.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: end card is just dead time",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": true,
+    "to": "my roommate, we do this every weekend"
+   },
+   "comment": "this is us every friday",
+   "one_change": "make the skeletons last a second longer and cut the end card shorter"
+  }
+ ]
+}

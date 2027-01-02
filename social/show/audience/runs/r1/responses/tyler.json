@@ -1,0 +1,100 @@
+{
+ "viewer": "tyler",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "i say that line 200 times a shift"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "confused", "note": "wait she's sitting with him, who's the waiter here"},
+    {"beat": 2, "feel": "curious", "note": "ok the one sec guy, i know this guy"},
+    {"beat": 3, "feel": "meh", "note": "40 minutes later card, seen it"},
+    {"beat": 4, "feel": "smile", "note": "beard is kinda dumb but ok"},
+    {"beat": 5, "feel": "meh", "note": "40 minutes for a burger, expected"},
+    {"beat": 6, "feel": "meh", "note": "her face is fine i guess"},
+    {"beat": 7, "feel": "smile", "note": "actually one sec, yeah that's real, i hate that"},
+    {"beat": 8, "feel": "bored", "note": "logo, gone"}
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "guy takes forever to order, finally picks a burger, then takes it back again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 1: she's at the table so the setup doesn't read as a server asking",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make her the actual server standing there with a notepad, aging into a skeleton while he says one sec"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two cartoons saying im starving, company vibe"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "generic cartoon, swiping"},
+    {"beat": 2, "feel": "meh", "note": "where, yeah i know where this goes"},
+    {"beat": 3, "feel": "meh", "note": "you pick, oldest joke ever"},
+    {"beat": 4, "feel": "bored", "note": "no you pick, called it"},
+    {"beat": 5, "feel": "meh", "note": "6 hours later, sure"},
+    {"beat": 6, "feel": "smile", "note": "snow on them is a little funny"},
+    {"beat": 7, "feel": "meh", "note": "...you pick, ok it ended how i guessed"},
+    {"beat": 8, "feel": "bored", "note": "ad"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't decide where to eat so long that winter shows up.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 3: you pick no you pick, everyone's done this a million times",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on the snow shot first so i'm like wait why are they frozen"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "in a car, short, food, fine i'll see"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "meh", "note": "where do you wanna eat, classic"},
+    {"beat": 2, "feel": "meh", "note": "i don't care, yep"},
+    {"beat": 3, "feel": "meh", "note": "pizza"},
+    {"beat": 4, "feel": "smile", "note": "not pizza deadpan, that's literally my roommate"},
+    {"beat": 5, "feel": "meh", "note": "tacos"},
+    {"beat": 6, "feel": "meh", "note": "same beat again, kinda dragging"},
+    {"beat": 7, "feel": "curious", "note": "day 4 ok where's this going"},
+    {"beat": 8, "feel": "smile", "note": "skeletons lol, they died in the car"},
+    {"beat": 9, "feel": "laugh", "note": "skeleton still saying not pizza got me a little"},
+    {"beat": 10, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "guy says he doesn't care but shoots down everything, they starve to death and he's still saying not pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 6: not tacos is the same as not pizza, just repeating",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if it was a little better"
+   },
+   "comment": "none",
+   "one_change": "cut tacos, get to skeletons faster, and have the skeleton reject something dumber"
+  }
+ ]
+}

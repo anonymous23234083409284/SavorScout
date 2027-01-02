@@ -1,0 +1,99 @@
+{
+ "viewer": "maya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' 'i don't care' is literally me and my roommate"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok cartoon but this question is my whole life"},
+    {"beat": 2, "feel": "smile", "note": "the 'i don't care' is so real"},
+    {"beat": 3, "feel": "meh", "note": "pizza, yeah, obviously"},
+    {"beat": 4, "feel": "smile", "note": "'not pizza' deadpan is the best part honestly"},
+    {"beat": 5, "feel": "meh", "note": "day 4 card, i know where this is going"},
+    {"beat": 6, "feel": "smile", "note": "skeletons lol, seen that meme a lot though"},
+    {"beat": 7, "feel": "cringe", "note": "oh it's an ad. a fire guy saying a url"},
+    {"beat": 8, "feel": "bored", "note": "already gone"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't pick where to eat so long that they literally die in the car, then the flame says use their site.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: the moment the mascot talks it's just a commercial",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on the skeletons, or have one skeleton still say 'i don't care', and drop the flame talking"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "same cartoon people again, nothing's happening, i know it's the brand"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "these two again, already swiping"},
+    {"beat": 2, "feel": "meh", "note": "'yeah for sure' is kinda real ngl"},
+    {"beat": 3, "feel": "meh", "note": "same convo as the last one"},
+    {"beat": 4, "feel": "meh", "note": "wherever. ok"},
+    {"beat": 5, "feel": "bored", "note": "six hours later, literally the same structure"},
+    {"beat": 6, "feel": "smile", "note": "snow on them is a little funny, it was sunny"},
+    {"beat": 7, "feel": "meh", "note": "his face is fine i guess"},
+    {"beat": 8, "feel": "cringe", "note": "fire guy again saying the url, no"},
+    {"beat": 9, "feel": "bored", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they say they'll get food but never decide where, so they stand there till it snows.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing happens and it's the same two characters i just saw",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "the 'we should get food after' and then nobody ever does is real, show that instead, like group chat dying"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "third time seeing these two, i know it's an ad now"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "meh", "note": "'he's still reading the menu' is a real thing"},
+    {"beat": 2, "feel": "meh", "note": "one sec, yeah my friend does this"},
+    {"beat": 3, "feel": "bored", "note": "another 'later' card, it's every video"},
+    {"beat": 4, "feel": "smile", "note": "the beard is kinda funny ok"},
+    {"beat": 5, "feel": "meh", "note": "burger after 40 minutes, expected"},
+    {"beat": 6, "feel": "meh", "note": "her stare is fine"},
+    {"beat": 7, "feel": "confused", "note": "read it in bed? like read the menu online?"},
+    {"beat": 8, "feel": "bored", "note": "logo again"}
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "he takes forever on the menu and just gets a burger, and i think the flame is saying look at menus on the site first but not sure.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: the line doesn't land and it's the ad part again",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the waiter or the friend react, like the restaurant closing around them, and cut the flame"
+  }
+ ]
+}

@@ -1,0 +1,716 @@
+{
+ "session": "r2",
+ "tallied": "2027-01-02T02:14:23",
+ "bar": {
+  "got": 0.7,
+  "score": 74.9,
+  "share": 0.45,
+  "stay": 0.5,
+  "weak_beat": 0.4,
+  "ad": 1.5,
+  "score_video": 66.4,
+  "share_video": 0.2
+ },
+ "results": [
+  {
+   "id": "day-4-r2",
+   "skit": "day-4-r2",
+   "mode": "board",
+   "viewers": 10,
+   "score": 59.1,
+   "laugh": 1.9,
+   "laugh_rate": 0.9,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.6,
+   "watched": 0.59,
+   "share": 0.2,
+   "ad": 1.2,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.5,
+     "hit": 0.0,
+     "left": 4,
+     "notes": [
+      "maya: cartoon car, friday 5pm, nothing happening. swipe",
+      "jordan: generic smiley cartoon, friday 5pm. swipe",
+      "priya: friday 5pm in the car, yep, this is us",
+      "marcus: friday 5pm in the car, yeah this is us every week",
+      "sofia: ok this is me and my roommate every day",
+      "tyler: classic, fine, let's see",
+      "aisha: relatable question but looks like a company cartoon",
+      "ben: the most overdone opener ever, nothing weird to look at",
+      "kayla: friday 5pm in the car, exactly our group chat",
+      "dev: timestamp means something's gonna jump, I'm in"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.17,
+     "weak": 0.7,
+     "hit": 0.3,
+     "left": 0,
+     "notes": [
+      "maya: i don't care. classic, seen it",
+      "jordan: i don't care. sure",
+      "priya: i don't care. classic",
+      "marcus: i don't care, classic",
+      "sofia: 'i don't care' the classic lie",
+      "tyler: 'I don't care', yeah obviously",
+      "aisha: yeah, my friends say this every time",
+      "ben: i don't care, yep",
+      "kayla: i don't care, the biggest lie ever told",
+      "dev: 'I don't care', standard"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.1,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: pizza? sure",
+      "jordan: pizza",
+      "priya: pizza, sure",
+      "marcus: pizza, sure",
+      "sofia: pizza, sure",
+      "tyler: pizza, sure",
+      "aisha: pizza, okay",
+      "ben: pizza, sure",
+      "kayla: pizza, fair",
+      "dev: pizza, fine"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.87,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: not pizza lol the 'i don't care' person always does this",
+      "jordan: his face going flat is the first good thing",
+      "priya: NOT pizza. his face lol",
+      "marcus: 'not pizza' after 'i don't care' lol that's jake",
+      "sofia: his face going flat is good actually",
+      "tyler: the deadpan 'not pizza' is kinda real",
+      "aisha: his face going flat is kind of cute",
+      "ben: his face dropping to deadpan is a nice little switch",
+      "kayla: not pizza. of course",
+      "dev: flat 'not pizza' after 'I don't care' is honest"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 3.73,
+     "weak": 0.1,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: day 4?? ok wait",
+      "jordan: day 4 card, ok something's happening",
+      "priya: day 4?? oh no",
+      "marcus: day 4?? ok where's this going",
+      "sofia: DAY 4 card... oh no i know where this goes",
+      "tyler: day 4 lol ok where's this going",
+      "aisha: day 4? oh they are still in the car",
+      "ben: day 4 card, ok where's this going",
+      "kayla: day 4 omg",
+      "dev: big DAY 4 card kind of tells me the twist"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 4.53,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 1,
+     "notes": [
+      "maya: SKELETONS. still in the car. ok that got me",
+      "jordan: skeletons in the same seats, just sitting there. good",
+      "priya: SKELETONS. still in the car. i'm dead, they're dead",
+      "marcus: skeletons lmao ok but it sits there kinda long silent",
+      "sofia: skeleton waiting meme is from 2019, swiped",
+      "tyler: skeletons in the car, ok that got me",
+      "aisha: skeletons in the same hoodies, lol, this I get",
+      "ben: skeletons in the same hoodies lmao, good reveal",
+      "kayla: skeletons in the same seats, I laughed",
+      "dev: skeletons, same hoodies, still in the car. good"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 6.13,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: skeleton saying pizza again is kinda funny",
+      "jordan: skeleton saying pizza again, quietly. nice",
+      "priya: '...pizza?' from a skeleton is so sad",
+      "marcus: skeleton still asking pizza, good",
+      "sofia: '...pizza?' as skeletons is kinda cute ngl",
+      "tyler: skeleton still asking pizza, nice",
+      "aisha: she is still asking pizza as a skeleton",
+      "ben: skeleton still asking pizza is good",
+      "kayla: still trying pizza as a skeleton",
+      "dev: skeleton still hopefully offering pizza is the real laugh"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 6.96,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 1,
+     "notes": [
+      "maya: not pizza again, expected it but still",
+      "jordan: said it already, skeletons already showed it",
+      "priya: still not pizza, consistent king",
+      "marcus: not pizza again, expected it but it works",
+      "sofia: still not pizza even dead, ok that part's fine",
+      "tyler: 'not pizza' again, same energy, good",
+      "aisha: not pizza again, consistent, I like him",
+      "ben: not pizza again, stubborn even dead, nice",
+      "kayla: not pizza again, good but I knew it was coming",
+      "dev: repeating 'not pizza' steps on it, I said it in my head"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 8.32,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: ah it's an app ad. fine, at least it fits",
+      "marcus: logo, swiped",
+      "sofia: logo",
+      "tyler: logo, fine, whatever",
+      "aisha: logo, fine, quick at least",
+      "ben: logo, whatever",
+      "kayla: near your campus, I'm not in college",
+      "dev: logo"
+     ]
+    }
+   ],
+   "joke": "They can't pick where to eat until they die in the car, and as skeletons she asks 'Pizza?' and he still says 'Not pizza.'",
+   "per_viewer": {
+    "maya": 40.6,
+    "jordan": 40.6,
+    "priya": 85.0,
+    "marcus": 67.8,
+    "sofia": 47.8,
+    "tyler": 70.0,
+    "aisha": 42.2,
+    "ben": 42.2,
+    "kayla": 85.0,
+    "dev": 70.0
+   },
+   "explained": [
+    "maya (yes): the 'i don't care' friend shoots down every option, so they sit in the car deciding until they literally die and still can't pick.",
+    "jordan (yes): they're so bad at picking food that they starve to skeletons and are still doing pizza/not pizza.",
+    "priya (yes): They couldn't decide where to eat for so long they died in the car, and he still says not pizza.",
+    "marcus (yes): The guy who 'doesn't care' shoots down pizza so hard they sit in the car till they die and he's still saying no.",
+    "sofia (yes): they argue so long about where to eat they die in the car and he still says not pizza.",
+    "tyler (yes): They can't pick food for so long they die in the car and still say 'not pizza'.",
+    "aisha (yes): They can't decide where to eat for so long they die in the car and still argue about pizza.",
+    "ben (yes): They argue about where to eat so long they literally die in the car, and he still says not pizza.",
+    "kayla (yes): They never agree on where to eat so they literally die in the car, and he's still saying not pizza.",
+    "dev (yes): They argue about where to eat so long they die in the car, and they're still doing it as skeletons."
+   ],
+   "comments": [
+    "priya: this is literally us every friday",
+    "ben: the not pizza as a skeleton got me",
+    "kayla: this is literally us every friday",
+    "dev: day 4 and already skeletons is crazy"
+   ],
+   "changes": [
+    "maya: start on the skeletons in the car and then flash back to 'day 1'. the best part is hidden at 4.5 seconds",
+    "jordan: open on the skeletons, then cut back; or end on skeleton silence instead of 'not pizza'",
+    "priya: cut straight to the skeletons with 'DAY 4' as a caption on top, no black screen",
+    "marcus: cut the day 4 card and the silent skeleton hold, smash straight to skeletons mid-'...pizza?', make it faster",
+    "sofia: drop the skeletons, give the time-skip a new twist nobody's done",
+    "tyler: cut the day 4 black screen shorter, get to skeletons faster",
+    "aisha: show the skeletons or something weird in the first second so I don't swipe",
+    "ben: open on the skeletons first, then flash back to friday 5pm, because the first second is the weakest part and the skeletons are the best",
+    "kayla: the skeleton line should flip, like skeleton Theo says 'pizza?' and June says 'not pizza'",
+    "dev: Cut the DAY 4 card to a tiny corner stamp so the skeletons are a real surprise, and end on June's '...Pizza?' with a beat of silence, or give Theo a new last line instead of the repeat."
+   ],
+   "flattest": [
+    "maya: beat 1: nothing weird or funny on screen, i'd be gone before the good part",
+    "jordan: beat 1: nothing weird on screen, i'm gone before the skeletons",
+    "priya: beat 5: the black DAY 4 screen is a bit of dead air, I almost swiped",
+    "marcus: beat 6: skeleton reveal is good but the silent hold drags too long",
+    "sofia: beat 6: skeleton meme is so old, i've seen it a thousand times",
+    "tyler: beat 1: same opener as every couple video, almost swiped",
+    "aisha: beat 1: nothing visual happens, I swiped before the skeletons",
+    "ben: beat 1: opener looks like every other relatable couple skit, i'd have swiped",
+    "kayla: beat 9: end card says campus, makes it feel like an ad for students",
+    "dev: beat 8: the exact repeat is the line I already predicted, it kills the skeleton laugh"
+   ],
+   "funniest": [
+    "maya: beat 6",
+    "jordan: beat 6",
+    "priya: beat 6",
+    "marcus: beat 6",
+    "sofia: beat 8",
+    "tyler: beat 6",
+    "aisha: beat 6",
+    "ben: beat 6",
+    "kayla: beat 7",
+    "dev: beat 7"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 3 (polish)",
+     "100% flat, 0 left here: maya: pizza? sure | jordan: pizza | priya: pizza, sure | marcus: pizza, sure | sofia: pizza, sure"
+    ],
+    [
+     "beat 1",
+     "50% flat, 4 left here: maya: cartoon car, friday 5pm, nothing happening. swipe | jordan: generic smiley cartoon, friday 5pm. swipe | priya: friday 5pm in the car, yep, this is us | marcus: friday 5pm in the car, yeah this is us every week | sofia: ok this is me and my roommate every day"
+    ],
+    [
+     "beat 2 (polish)",
+     "70% flat, 0 left here: maya: i don't care. classic, seen it | jordan: i don't care. sure | priya: i don't care. classic | marcus: i don't care, classic | sofia: 'i don't care' the classic lie"
+    ],
+    [
+     "punchline",
+     "score 59 under the bar 66: 0% laughed out loud, 90% smiled; funniest moments: maya: beat 6 | jordan: beat 6 | priya: beat 6 | marcus: beat 6"
+    ]
+   ]
+  },
+  {
+   "id": "forty-minutes-r2",
+   "skit": "forty-minutes-r2",
+   "mode": "board",
+   "viewers": 10,
+   "score": 49.0,
+   "laugh": 1.4,
+   "laugh_rate": 0.4,
+   "lol": 0.0,
+   "got": 0.8,
+   "stay": 0.6,
+   "watched": 0.67,
+   "share": 0.1,
+   "ad": 1.5,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.7,
+     "hit": 0.0,
+     "left": 4,
+     "notes": [
+      "maya: is that a beard or an orange scarf? couldn't tell",
+      "jordan: huge beard, no explanation, good start",
+      "priya: didn't even clock the beard, it blends into his hair",
+      "marcus: dude has a giant beard? kinda funny but nothing's happening",
+      "sofia: long beard is kinda cute but barely noticed it",
+      "tyler: two bored cartoon faces, didn't even notice the beard",
+      "aisha: huge beard, okay what happened",
+      "ben: didn't clock that as a beard, looked like long hair",
+      "kayla: why does he have a beard to the table",
+      "dev: didn't clock it's a beard, thought it was long hair"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.0,
+     "weak": 0.3,
+     "hit": 0.3,
+     "left": 4,
+     "notes": [
+      "maya: one sec 40 minutes ago, ok that's so real",
+      "jordan: label spells out the joke, and it's too small",
+      "priya: ready for what? the 40 minutes label is way too small",
+      "marcus: oh 40 minutes, the beard is from waiting, ok",
+      "sofia: label is tiny, couldn't read it without squinting",
+      "tyler: 'ready?' got me, label's too tiny to read though",
+      "aisha: one sec forty minutes ago, the label is tiny though",
+      "ben: 40 minutes ago label is tiny, barely read it",
+      "kayla: one sec 40 minutes ago, literally my friend Dana",
+      "dev: oh, 40 minutes ago, it's a beard. ok. label's too small"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 1.76,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: he finally picked, fine",
+      "jordan: oh he's finally ordering. burger. ok",
+      "priya: ok he's ordering a burger. so?",
+      "marcus: finally picks burger, fine",
+      "sofia: he does not look happy lol same face",
+      "tyler: ok he ordered, the burger, that's it?",
+      "aisha: he finally ordered, good for him",
+      "ben: he doesn't look happy, same face, no mouth moving",
+      "kayla: 40 minutes for a burger, ok",
+      "dev: says 'happy' but his face is identical, nothing changed"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.86,
+     "weak": 0.4,
+     "hit": 0.5,
+     "left": 0,
+     "notes": [
+      "maya: her face is kinda good, waiting for something",
+      "jordan: close on her dead stare. this is the best part",
+      "priya: her deadpan face is kinda the only good part",
+      "marcus: zoom on her face, dead air",
+      "sofia: zoom on her stare, ok, the 'bro' face",
+      "tyler: zoom on her face, waiting for something",
+      "aisha: her tired face close-up is the real joke",
+      "ben: zoom on her dead stare is the best part honestly",
+      "kayla: her dead stare is the best part",
+      "dev: June's dead stare close-up is the best bit"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 3.76,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: actually one sec lmao. i do this. my roommate hates it",
+      "jordan: actually one sec. of course he does",
+      "priya: oh he's the friend who takes forever. ok fair",
+      "marcus: 'actually one sec' yeah that's the guy, decent",
+      "sofia: 'actually one sec' is the only real joke, relatable",
+      "tyler: 'actually one sec' lol every table I've ever had",
+      "aisha: actually one sec, no! this is my friend",
+      "ben: actually one sec, ok i saw it coming but fair",
+      "kayla: actually one sec, yeah I saw it coming",
+      "dev: saw 'actually one sec' coming the second he ordered"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 5.22,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo again",
+      "jordan: logo, fine, at least it's fast",
+      "priya: logo. gone.",
+      "marcus: logo",
+      "sofia: logo. yeah figured",
+      "tyler: logo, swiping",
+      "aisha: logo, but this is about a menu not finding places",
+      "ben: oh it's an app ad",
+      "kayla: campus again",
+      "dev: logo, gone"
+     ]
+    }
+   ],
+   "joke": "He's been 'one sec' for forty minutes (beard), finally orders the most basic burger, then asks for one more second.",
+   "per_viewer": {
+    "maya": 70.0,
+    "jordan": 62.5,
+    "priya": 20.9,
+    "marcus": 30.1,
+    "sofia": 28.4,
+    "tyler": 47.5,
+    "aisha": 77.5,
+    "ben": 55.0,
+    "kayla": 70.0,
+    "dev": 28.4
+   },
+   "explained": [
+    "maya (yes): he's been deciding his order so long he grew a beard, finally picks, then says 'actually one sec' again.",
+    "jordan (partly): he's taken so long to order he grew a beard, picks, then stalls again; not sure why he has the beard and not her.",
+    "priya (partly): He took so long ordering he grew a beard, and then still says one sec, I think.",
+    "marcus (yes): He took so long ordering he grew a beard, then finally picks and immediately backs out again.",
+    "sofia (yes): he's taken so long to order he grew a beard and he still isn't ready.",
+    "tyler (partly): Guy took 40 minutes to pick, finally orders, then goes 'actually one sec' again.",
+    "aisha (partly): He takes so long to order his beard grew, and when he finally decides he says one sec again; but forty minutes plus a huge beard didn't totally match for me.",
+    "ben (yes): He's been 'one sec' on ordering for so long he grew a beard, and he still isn't ready.",
+    "kayla (yes): He took so long ordering he grew a beard, finally picks the burger, then takes it back again.",
+    "dev (yes): He's taken so long to order he grew a beard, finally picks, then says 'one sec' again."
+   ],
+   "comments": [
+    "aisha: this is literally my friend at every restaurant"
+   ],
+   "changes": [
+    "maya: make the beard obvious and crazy long, and have the waiter or her visibly age too. 40 minutes doesn't feel long enough for a beard, say 3 hours",
+    "jordan: hold her stare a beat longer and cut the label; maybe the waiter or she has the beard",
+    "priya: make the beard obviously ridiculous and put '40 MINUTES LATER' big in the caption from frame one",
+    "marcus: start with her saying 'ready?' at second zero, drop the silent zoom, and have the waiter or her actually react to 'one sec'",
+    "sofia: open on the beard being ridiculous, like waiter aging too, make it escalate",
+    "tyler: make her the server with a notepad, then I'd send it to coworkers",
+    "aisha: make the 40 minutes bigger, like 40 days, so the beard makes sense",
+    "ben: make the beard the joke: it should visibly grow down onto the table or into the plate, and cut back to him saying one sec with it even longer",
+    "kayla: hold on her face longer after 'actually one sec', or have the waiter walk away forever",
+    "dev: Open on him clean-shaven saying 'one sec', hard cut to the huge beard so the beard IS the reveal, and end on a button I can't guess, like the waiter has a beard too."
+   ],
+   "flattest": [
+    "maya: beat 3: just him ordering, nothing funny, and the beard isn't clear so no payoff",
+    "jordan: beat 2: the '40 minutes ago' label explains what the beard already showed",
+    "priya: beat 1: a full silent second of two people staring, and the beard doesn't read as a beard",
+    "marcus: beat 4: silent zoom on her killed the momentum before the punchline",
+    "sofia: beat 3: no reaction, face doesn't change, nothing happens",
+    "tyler: beat 1: the beard's the setup and I just read it as a guy",
+    "aisha: beat 3: ordering burger is normal, nothing funny yet",
+    "ben: beat 3: nothing moves, no happy face, he just says burger",
+    "kayla: beat 3: burger is the most obvious order, a weird pick would be funnier",
+    "dev: beat 5: the reversal is the most predictable possible button"
+   ],
+   "funniest": [
+    "maya: beat 5",
+    "jordan: beat 4",
+    "priya: beat 5",
+    "marcus: beat 5",
+    "sofia: beat 5",
+    "tyler: beat 5",
+    "aisha: beat 5",
+    "ben: beat 4",
+    "kayla: beat 4",
+    "dev: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 1",
+     "70% flat, 4 left here: maya: is that a beard or an orange scarf? couldn't tell | jordan: huge beard, no explanation, good start | priya: didn't even clock the beard, it blends into his hair | marcus: dude has a giant beard? kinda funny but nothing's happening | sofia: long beard is kinda cute but barely noticed it"
+    ],
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: he finally picked, fine | jordan: oh he's finally ordering. burger. ok | priya: ok he's ordering a burger. so? | marcus: finally picks burger, fine | sofia: he does not look happy lol same face"
+    ],
+    [
+     "beat 2",
+     "30% flat, 4 left here: maya: one sec 40 minutes ago, ok that's so real | jordan: label spells out the joke, and it's too small | priya: ready for what? the 40 minutes label is way too small | marcus: oh 40 minutes, the beard is from waiting, ok | sofia: label is tiny, couldn't read it without squinting"
+    ],
+    [
+     "beat 4 (polish)",
+     "40% flat, 0 left here: maya: her face is kinda good, waiting for something | jordan: close on her dead stare. this is the best part | priya: her deadpan face is kinda the only good part | marcus: zoom on her face, dead air | sofia: zoom on her stare, ok, the 'bro' face"
+    ],
+    [
+     "punchline",
+     "score 49 under the bar 66: 0% laughed out loud, 40% smiled; funniest moments: maya: beat 5 | jordan: beat 4 | priya: beat 5 | marcus: beat 5"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 20%)"
+    ]
+   ]
+  },
+  {
+   "id": "six-hours-r2",
+   "skit": "six-hours-r2",
+   "mode": "board",
+   "viewers": 10,
+   "score": 39.8,
+   "laugh": 0.6,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 0.7,
+   "stay": 0.8,
+   "watched": 0.8,
+   "share": 0.0,
+   "ad": 1.6,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.3,
+     "hit": 0.0,
+     "left": 2,
+     "notes": [
+      "maya: why are they covered in snow while the sun's out",
+      "jordan: why are they snowed on in sunshine. ok i'll wait",
+      "priya: why are they covered in snow while it's sunny lol",
+      "marcus: snow on their heads but sun's out? nothing happening, gone",
+      "sofia: why are they snowed in with the sun out lol",
+      "tyler: snowing with a sun out, why are they white",
+      "aisha: why is there snow on them and sun is out",
+      "ben: snow hats with a sunny sky is a good dumb image",
+      "kayla: why is it snowing with the sun out? oh, they're waiting",
+      "dev: snow on heads but sunny and green grass? confusing"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.0,
+     "weak": 0.6,
+     "hit": 0.4,
+     "left": 2,
+     "notes": [
+      "maya: ok they said let's get food hours ago, i get it",
+      "jordan: the tiny label explains it, couldn't even read it",
+      "priya: 'let's get food after class' plus snow, ok I get it",
+      "marcus: 'where do you wanna eat' heard this exact bit a million times",
+      "sofia: oh they've been standing there since class, got it",
+      "tyler: 'where do you wanna eat' again, heard it a million times",
+      "aisha: oh they waited after class forever, very true",
+      "ben: label doesn't say how long, so snow means nothing yet",
+      "kayla: after class, ok so this is a college thing",
+      "dev: label doesn't say how long, so snow doesn't read as time"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.24,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: wherever. yeah heard this joke a million times",
+      "jordan: wherever. yeah, heard that one",
+      "priya: wherever. literally every friend ever",
+      "marcus: wherever. yeah. predictable",
+      "sofia: 'wherever' expected",
+      "tyler: 'wherever', yeah, knew it",
+      "aisha: wherever, expected",
+      "ben: wherever, heard this a thousand times",
+      "kayla: wherever, classic, waiting for the veto",
+      "dev: 'wherever', the setup I've seen a thousand times"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 3.08,
+     "weak": 0.6,
+     "hit": 0.4,
+     "left": 2,
+     "notes": [
+      "maya: not where?? nobody said a place. and he asked",
+      "jordan: he asked, she said wherever, he vetoes. kinda dumb-good",
+      "priya: wait who said not there? he's the one who asked",
+      "marcus: wait he asked then said not there? not where? nobody named anywhere",
+      "sofia: 'not there' is real, my friend does that",
+      "tyler: wait he asked, why is he saying not there",
+      "aisha: not there, ha, classic, but it ended so fast",
+      "ben: not where? nobody named a place. wrong guy said it?",
+      "kayla: not there lol, but the same guy asked, kinda backwards",
+      "dev: wait, nobody suggested anything. 'not there' where? wrong guy says it"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 4.44,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo. already gone",
+      "jordan: and it's an ad. figured",
+      "priya: ends kinda abruptly, then ad",
+      "marcus: logo. ok so it was an ad",
+      "sofia: logo already? that was fast",
+      "tyler: logo already? that was nothing",
+      "aisha: logo already? wait that's it",
+      "ben: ended before it landed, straight to logo",
+      "kayla: campus app, not for me",
+      "dev: logo"
+     ]
+    }
+   ],
+   "joke": "They've stood there so long they're snowed in, still can't pick, and he vetoes 'wherever'.",
+   "per_viewer": {
+    "maya": 43.2,
+    "jordan": 55.0,
+    "priya": 56.7,
+    "marcus": 8.1,
+    "sofia": 56.7,
+    "tyler": 8.1,
+    "aisha": 56.7,
+    "ben": 34.2,
+    "kayla": 49.2,
+    "dev": 29.9
+   },
+   "explained": [
+    "maya (partly): they've been standing there so long deciding where to eat that it snowed on them, but the 'not there' part made no sense because no one suggested anywhere.",
+    "jordan (yes): they've been stuck deciding where to eat so long they got snowed on, and it's still the wherever/not-there loop.",
+    "priya (yes): They've been standing there so long deciding that it snowed on them, and it's the 'wherever / not there' thing.",
+    "marcus (partly): They've been stuck deciding so long snow piled on them, I think, but the 'not there' makes no sense since nobody suggested a place.",
+    "sofia (yes): they said let's get food after class and stood there so long it snowed on them, still undecided.",
+    "tyler (partly): I think they've stood there since class deciding food so long it snowed on them, but the guy vetoing his own question lost me.",
+    "aisha (yes): They said let's get food after class and have been standing outside deciding so long they got snowed on, and still nobody will pick.",
+    "ben (partly): I think they've been standing there deciding so long it snowed on them, but the 'not there' line made no sense since nobody suggested anywhere.",
+    "kayla (partly): They've been standing there so long deciding that they're covered in snow, and they still veto each other.",
+    "dev (partly): I think they've stood there so long deciding it snowed on them, and the 'wherever / not there' thing, but the lines are in the wrong order so it doesn't work."
+   ],
+   "comments": [
+    "sofia: the sun is out why is it snowing 😭"
+   ],
+   "changes": [
+    "maya: she has to actually suggest a place and he says not there, then cut to them frozen. and make the 'after class' label say how long ago, like '6 hours ago'",
+    "jordan: drop the label, let the snow do it, and hold an awkward silence before 'not there'",
+    "priya: the person who said wherever should be the one rejecting stuff, and add one more twist after not there",
+    "marcus: open on them already frozen with someone yelling a place and getting shut down, snow falling fast, no silent first second",
+    "sofia: one more unexpected beat after 'not there', it ends right when it gets going",
+    "tyler: she says 'not there', and show it getting to winter or something",
+    "aisha: one more round or a bigger visual payoff, it ends before I laugh",
+    "ben: actually have someone suggest a place and get vetoed, then show snow piling up more each time, and drop the sun or make it a season-change gag",
+    "kayla: the person who said wherever should be the one who says not there, and make it clearly hours later, like dark out",
+    "dev: Fix the logic: one says 'wherever', other names a place, first says 'not there'. And make the world actually winter (grey sky, no sun, snow drifts) with a time stamp so the snow reads as hours passing."
+   ],
+   "flattest": [
+    "maya: beat 4: 'not there' to nothing, and the guy who asked is the one vetoing",
+    "jordan: beat 3: 'wherever' is the most predictable line possible",
+    "priya: beat 4: wherever / not there is an old meme and I can't tell who's saying it with sound off",
+    "marcus: beat 4: 'not there' to a place nobody said, punchline just doesn't land",
+    "sofia: beat 3: 'wherever' is the line everyone's heard",
+    "tyler: beat 4: wrong person says 'not there', and there's no payoff",
+    "aisha: beat 3: wherever is just the normal line, no surprise",
+    "ben: beat 4: 'not there' with no 'there', and it's the asker saying it",
+    "kayla: beat 1: snow plus bright sun, took me a sec to get they'd been waiting",
+    "dev: beat 4: 'not there' has no 'there', and the person who asked says it, so the joke is broken"
+   ],
+   "funniest": [
+    "maya: beat 1",
+    "jordan: beat 4",
+    "priya: beat 2",
+    "sofia: beat 4",
+    "aisha: beat 4",
+    "ben: beat 1",
+    "kayla: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: wherever. yeah heard this joke a million times | jordan: wherever. yeah, heard that one | priya: wherever. literally every friend ever | marcus: wherever. yeah. predictable | sofia: 'wherever' expected"
+    ],
+    [
+     "beat 2",
+     "60% flat, 2 left here: maya: ok they said let's get food hours ago, i get it | jordan: the tiny label explains it, couldn't even read it | priya: 'let's get food after class' plus snow, ok I get it | marcus: 'where do you wanna eat' heard this exact bit a million times | sofia: oh they've been standing there since class, got it"
+    ],
+    [
+     "beat 4",
+     "60% flat, 2 left here: maya: not where?? nobody said a place. and he asked | jordan: he asked, she said wherever, he vetoes. kinda dumb-good | priya: wait who said not there? he's the one who asked | marcus: wait he asked then said not there? not where? nobody named anywhere | sofia: 'not there' is real, my friend does that"
+    ],
+    [
+     "beat 1",
+     "30% flat, 2 left here: maya: why are they covered in snow while the sun's out | jordan: why are they snowed on in sunshine. ok i'll wait | priya: why are they covered in snow while it's sunny lol | marcus: snow on their heads but sun's out? nothing happening, gone | sofia: why are they snowed in with the sun out lol"
+    ],
+    [
+     "punchline",
+     "score 40 under the bar 66: 0% laughed out loud, 0% smiled; funniest moments: maya: beat 1 | jordan: beat 4 | priya: beat 2 | sofia: beat 4"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 20%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 1.6 of 3: the Scout line or the end card"
+    ]
+   ]
+  }
+ ]
+}

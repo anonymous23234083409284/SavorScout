@@ -1,0 +1,174 @@
+{
+ "viewer": "kayla",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "deadpan faces, '6 hours after' label is relatable"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "confused",
+     "note": "are those white hats? snow but it's sunny?"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "ok snow, 6 hours, i see it. literally my friends"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "'wherever' is exactly what everyone says"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, sure"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "the wherever-then-not-there thing, classic, kinda tired though"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "campus app, i'm not in college anymore"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been standing outside so long deciding they got snowed on, and she says 'wherever' then shoots down the first idea.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 1: snow reads like white beanies, took me a sec",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "one more round of 'not there' getting faster and more snow piling up each time"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two smiling cartoons at a table, nothing happening yet"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "no menu in his hands? label's doing all the work"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, yeah that friend exists"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, saw it coming"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is actually funny lol"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "40 minutes for a burger, ok"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her face is so done, relatable"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "'actually one sec' is the real ending, that's the guy"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "campus again, not for me"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Your friend takes forever with the menu, grows a beard, orders the most basic thing, then changes his mind again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 1: nothing visual, no menu, just a label and two smiles",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe the group chat if it opened on the beard"
+   },
+   "comment": "none",
+   "one_change": "open on the beard and 'you ready to order?', then flash back, and give him an actual giant menu"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "two skeletons in a car, instantly got me"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "skeletons in the car lmao what happened"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "day 4, oh no, this is my friends"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "'i don't care' from a skeleton is funny"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza, fine"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "starved to death and still 'not pizza' lol"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "campus app, whatever, over fast at least"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They couldn't pick a place for so long they died in the car, and he still says 'I don't care' then 'not pizza'.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 4: pizza line is just filler before the punch",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my friends group chat when we're stuck picking dinner"
+   },
+   "comment": "this is literally us every friday",
+   "one_change": "make the skeletons move a little, like a jaw clack on 'not pizza'"
+  }
+ ]
+}

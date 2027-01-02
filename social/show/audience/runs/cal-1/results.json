@@ -1,0 +1,3698 @@
+{
+ "session": "cal-1",
+ "tallied": "2027-01-02T02:14:32",
+ "bar": {
+  "got": 0.7,
+  "score": 74.9,
+  "share": 0.45,
+  "stay": 0.5,
+  "weak_beat": 0.4,
+  "ad": 1.5,
+  "score_video": 66.4,
+  "share_video": 0.2
+ },
+ "results": [
+  {
+   "id": "day-4-as-shown",
+   "skit": "day-4-as-shown",
+   "mode": "text",
+   "viewers": 10,
+   "score": 83.0,
+   "laugh": 2.2,
+   "laugh_rate": 0.9,
+   "lol": 0.3,
+   "got": 1.0,
+   "stay": 1.0,
+   "watched": 1.0,
+   "share": 0.7,
+   "ad": 1.1,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.1,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: literally every night",
+      "jordan: every single night in my apartment",
+      "priya: oh no it's my friends",
+      "marcus: oh no it's us",
+      "sofia: where do you wanna eat, ok",
+      "tyler: every table I serve, literally",
+      "aisha: my friends every friday",
+      "ben: the eternal question",
+      "kayla: oh no, it's us",
+      "dev: everyone has had this exact car conversation"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.17,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: the i don't care guy",
+      "jordan: I don't care, classic",
+      "priya: I don't care, always",
+      "marcus: i don't care, that's Jake every time",
+      "sofia: i don't care, we know",
+      "tyler: I don't care, classic",
+      "aisha: I don't care, the classic",
+      "ben: I don't care, classic",
+      "kayla: I don't care, every single time",
+      "dev: 'I don't care' is the classic, fast"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.1,
+     "weak": 0.5,
+     "hit": 0.4,
+     "left": 0,
+     "notes": [
+      "maya: pizza",
+      "jordan: pizza, quick, good pace",
+      "priya: pizza?",
+      "marcus: pizza, classic",
+      "sofia: pizza",
+      "tyler: pizza",
+      "aisha: pizza?",
+      "ben: pizza?",
+      "kayla: pizza, yep",
+      "dev: quick, good pace"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 2.87,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: not pizza. it's always not pizza",
+      "jordan: not pizza. deadpan. yes.",
+      "priya: not pizza. every single time",
+      "marcus: NOT PIZZA lmao the deadpan",
+      "sofia: not pizza, deadpan is kinda good",
+      "tyler: not pizza, yeah that's how it goes",
+      "aisha: not pizza, exactly how it goes",
+      "ben: not pizza, yep every time",
+      "kayla: not pizza, this is so real",
+      "dev: 'not pizza' deadpan, that's the guy"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 3.73,
+     "weak": 0.1,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: day 4 lol",
+      "jordan: DAY 4 card out of nowhere",
+      "priya: DAY 4 lol",
+      "marcus: day 4 ??",
+      "sofia: day 4 card, i see where this goes",
+      "tyler: day 4 lol where's this going",
+      "aisha: DAY 4 lol oh no",
+      "ben: DAY 4 lol oh no",
+      "kayla: day 4, ok I see where this goes",
+      "dev: DAY 4, good hard cut"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 4.93,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: skeletons, old meme but it works",
+      "jordan: skeletons, same seats. shown, not said. great.",
+      "priya: skeletons in the same seats, I'm dead",
+      "marcus: SKELETONS bro they died in the car",
+      "sofia: skeleton waiting meme is from 2019 bro",
+      "tyler: skeletons, ok that got me a little",
+      "aisha: SKELETONS in the same seats, I laughed out loud",
+      "ben: skeletons in the same seats, cartoon logic, love it",
+      "kayla: skeletons lol, old meme but it fits",
+      "dev: skeletons same seats, I laughed. seen the meme though"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 6.73,
+     "weak": 0.5,
+     "hit": 0.5,
+     "left": 0,
+     "notes": [
+      "maya: i literally have a list is fine",
+      "jordan: I literally have a list, fine, a bit much",
+      "priya: I literally have a list, knocking on window, cute",
+      "marcus: flame knocking is whatever, kinda kills it",
+      "sofia: i literally have a list, ok that's kinda funny",
+      "tyler: flame guy with the pitch, knew it was coming",
+      "aisha: knocking on the window, I literally have a list",
+      "ben: knocks on window, I literally have a list, ok",
+      "kayla: the flame knocking kind of deflates it",
+      "dev: 'I literally have a list' is weaker than the skeletons"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 8.52,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo, short enough",
+      "priya: logo, fine, it earned it",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo, fine, it was fast",
+      "ben: logo, fine, it was 10 seconds",
+      "kayla: near your campus, wait this isn't for me",
+      "dev: end card, short enough I don't mind"
+     ]
+    }
+   ],
+   "joke": "Four friends are so unable to pick a place to eat that they sit in the car until they die (DAY 4, skeletons); Scout's dry 'I literally have a list' is the button.",
+   "per_viewer": {
+    "maya": 85.0,
+    "jordan": 98.3,
+    "priya": 98.3,
+    "marcus": 85.0,
+    "sofia": 56.7,
+    "tyler": 68.3,
+    "aisha": 98.3,
+    "ben": 85.0,
+    "kayla": 70.0,
+    "dev": 85.0
+   },
+   "explained": [
+    "maya (yes): friends who can't pick a place take so long they die in the car.",
+    "jordan (yes): The friends can't pick a place to eat for so long they die in the car.",
+    "priya (yes): Friends can't decide where to eat for so long they die in the car, and Scout had a list the whole time.",
+    "marcus (yes): friends argue so long about where to eat they literally die in the car.",
+    "sofia (yes): Friends can't decide where to eat for so long they die.",
+    "tyler (yes): Friends can't pick a place to eat so long they die in the car.",
+    "aisha (yes): Friends can't decide where to eat for so long that they die in the car.",
+    "ben (yes): Friends can't pick a place to eat for so long they die in the car.",
+    "kayla (yes): Nobody can pick where to eat so they sit in the car until they die.",
+    "dev (yes): They're so incapable of picking a restaurant that they die in the car."
+   ],
+   "comments": [
+    "maya: this is my roommate every single night",
+    "priya: this is literally us every friday",
+    "marcus: @jake @dre this is literally us at 9pm",
+    "aisha: this is literally us tagging everyone",
+    "ben: this is us every friday",
+    "kayla: this is my friends and me every friday",
+    "dev: the 'not pizza' guy is in every friend group"
+   ],
+   "changes": [
+    "maya: make it a dorm hallway not a car, nobody i know has a car",
+    "jordan: Scout just knocks and holds up a list, no line",
+    "priya: nothing, maybe skeleton still says not pizza",
+    "marcus: end on the skeletons, or have a skeleton still say not pizza",
+    "sofia: twist the skeleton thing, like they're still arguing as skeletons",
+    "tyler: end on the skeletons, or have a skeleton still say not pizza",
+    "aisha: nothing, maybe one skeleton still saying not pizza",
+    "ben: have one skeleton still croak out 'not pizza' before Scout knocks",
+    "kayla: end on skeletons, then one quick funnier Scout line",
+    "dev: skeleton Theo says 'not pizza' as the button instead of Scout"
+   ],
+   "flattest": [
+    "maya: beat 7: the flame knocking is kind of expected",
+    "jordan: beat 7: literally is a little brand-voice, the knock alone was enough",
+    "priya: beat 8: end card, but it's only a second",
+    "marcus: beat 7: flame line is soft after the skeletons, should end there",
+    "sofia: beat 6: skeletons, saw it coming a mile away",
+    "tyler: beat 7: mascot line is weaker than the skeletons",
+    "aisha: beat 8: nothing, it's just the end",
+    "ben: beat 7: mascot line is a little weak after the skeletons",
+    "kayla: beat 7: mascot line is weaker than the skeletons",
+    "dev: beat 7: brand line steps on the skeleton laugh"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 6",
+    "priya: beat 6",
+    "marcus: beat 6",
+    "sofia: beat 7",
+    "tyler: beat 6",
+    "aisha: beat 6",
+    "ben: beat 6",
+    "kayla: beat 6",
+    "dev: beat 6"
+   ],
+   "verdict": "pass",
+   "problems": [
+    [
+     "beat 3 (polish)",
+     "50% flat, 0 left here: maya: pizza | jordan: pizza, quick, good pace | priya: pizza? | marcus: pizza, classic | sofia: pizza"
+    ],
+    [
+     "beat 7 (polish)",
+     "50% flat, 0 left here: maya: i literally have a list is fine | jordan: I literally have a list, fine, a bit much | priya: I literally have a list, knocking on window, cute | marcus: flame knocking is whatever, kinda kills it | sofia: i literally have a list, ok that's kinda funny"
+    ]
+   ]
+  },
+  {
+   "id": "nani-video-call",
+   "skit": "nani-video-call",
+   "mode": "text",
+   "viewers": 10,
+   "score": 66.8,
+   "laugh": 2.0,
+   "laugh_rate": 0.9,
+   "lol": 0.1,
+   "got": 1.0,
+   "stay": 0.8,
+   "watched": 0.82,
+   "share": 0.2,
+   "ad": 1.4,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.1,
+     "hit": 0.2,
+     "left": 2,
+     "notes": [
+      "maya: every parent call ever",
+      "jordan: every brown kid has had this call",
+      "priya: every grandma ever, I'm in",
+      "marcus: grandma call, ok i'm in",
+      "sofia: beta are you eating, every grandma ever",
+      "tyler: grandma on facetime, ok",
+      "aisha: this is literally my halmeoni every call",
+      "ben: grandma check-in, everyone gets this call",
+      "kayla: grandma call, I know this energy",
+      "dev: every desi kid has had this call"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.12,
+     "weak": 0.1,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: the fake happy yes",
+      "jordan: yes nani, the lie voice",
+      "priya: the lying yes, classic",
+      "marcus: yes nani, lying already",
+      "sofia: yes nani, the lie",
+      "tyler: yes nani, obviously lying",
+      "aisha: yes nani, the lie, I know it",
+      "ben: yes Nani, obvious lie",
+      "kayla: yes Nani, lying immediately",
+      "dev: 'yes nani' the lie, perfect"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 1.98,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: dry cereal with a fork i've done this",
+      "jordan: dry cereal with a fork, shown not said, nice",
+      "priya: dry cereal with a fork, I can see it muted",
+      "marcus: dry cereal WITH A FORK bro",
+      "sofia: dry cereal WITH A FORK why",
+      "tyler: dry cereal with a fork, that's funny",
+      "aisha: dry cereal with a fork, I laughed",
+      "ben: dry cereal with a fork, cereal again though",
+      "kayla: dry cereal with a fork, lol",
+      "dev: dry cereal with a fork, the fork is genius"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 3.18,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: the squint lmao why is there a fork",
+      "jordan: why is there a fork. flat, no question. perfect.",
+      "priya: the squint, nani knows",
+      "marcus: why is there a fork, the squint",
+      "sofia: why is there a fork, the squint 😭",
+      "tyler: why is there a fork, good squint",
+      "aisha: her long squint, she knows. grandmas always know",
+      "ben: why is there a fork, the squint sells it",
+      "kayla: why is there a fork, best line of the batch",
+      "dev: 'why is there a fork.' long squint, yes"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 4.28,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: flame guy ruins it, who asked",
+      "jordan: flame pops in with dal. ad breaks the moment.",
+      "priya: dal and rice is actually a sweet payoff",
+      "marcus: flame ad, but dal and rice is specific",
+      "sofia: flame guy pops in, ok ad",
+      "tyler: dal and rice, flame shows up, ad",
+      "aisha: flame pops in, kind of breaks it but short",
+      "ben: mascot butts in with a dal ad, killed it",
+      "kayla: flame pitches dal, ending fizzles",
+      "dev: dal and rice is sweet but the ad arrives"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 6.91,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo, over fast at least",
+      "priya: logo, fine, it was short",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo, fine, it was quick",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "He tells his grandmother he's eating properly, but he's eating dry cereal with a fork, and she notices the fork.",
+   "per_viewer": {
+    "maya": 68.3,
+    "jordan": 70.0,
+    "priya": 70.0,
+    "marcus": 70.0,
+    "sofia": 85.0,
+    "tyler": 27.4,
+    "aisha": 85.0,
+    "ben": 68.3,
+    "kayla": 42.4,
+    "dev": 81.7
+   },
+   "explained": [
+    "maya (yes): he says he's eating but he's eating dry cereal with a fork and nani catches it.",
+    "jordan (yes): He says he's eating but he's eating dry cereal with a fork and his grandma clocks it instantly.",
+    "priya (yes): He lies to his grandma that he's eating but he's eating dry cereal with a fork, and she catches it.",
+    "marcus (yes): he tells his grandma he's eating but it's dry cereal with a fork and she clocks it.",
+    "sofia (yes): He lies to his grandma about eating and she clocks the fork instantly.",
+    "tyler (yes): Kid says he's eating fine but he's eating cereal with a fork and grandma clocks it.",
+    "aisha (yes): He lies to grandma that he's eating well but he's eating dry cereal with a fork, and she can tell.",
+    "ben (yes): He tells his grandma he's eating but he's eating dry cereal with a fork.",
+    "kayla (yes): He tells grandma he's eating but it's dry cereal with a fork and she clocks it.",
+    "dev (yes): He lies to Nani that he's eating, and she catches him eating cereal with a fork."
+   ],
+   "comments": [
+    "maya: the fork 😭",
+    "priya: the fork 😭",
+    "marcus: the fork is a cry for help",
+    "sofia: why is there a fork 😭😭",
+    "aisha: the squint 😭 every grandma",
+    "ben: the fork is a cry for help",
+    "kayla: the squint is every grandma",
+    "dev: the fork. my nani would see the fork through the phone"
+   ],
+   "changes": [
+    "maya: end on the squint, or nani answers with the place herself",
+    "jordan: hold the nani squint an extra beat and cut to black, put the url in the caption",
+    "priya: let nani react to the dal suggestion, like she approves",
+    "marcus: let nani do the last line, not the flame",
+    "sofia: let nani get one more line before the flame shows up",
+    "tyler: open on the fork, that's the hook, not the call",
+    "aisha: let the squint hold one more second before Scout shows up",
+    "ben: end on Nani's reaction or her threatening to fly over, not Scout",
+    "kayla: open on the fork squint, end on Nani not the flame",
+    "dev: give Nani one more line after the fork before Scout shows up"
+   ],
+   "flattest": [
+    "maya: beat 5: mascot pops in with a sales line",
+    "jordan: beat 5: Scout kills the squint, should've ended on nani",
+    "priya: beat 6: end card, but it's short so whatever",
+    "marcus: beat 5: flame jumps in and steals nani's moment",
+    "sofia: beat 5: mascot interrupts right after the best part",
+    "tyler: beat 5: flame selling dal kills the grandma moment",
+    "aisha: beat 5: the ad voice comes right after the best part",
+    "ben: beat 5: Scout interrupting ends the joke on an ad",
+    "kayla: beat 5: mascot answer is not a punchline",
+    "dev: beat 5: Scout interrupts right when Nani should get the last word"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 4",
+    "priya: beat 3",
+    "marcus: beat 4",
+    "sofia: beat 4",
+    "tyler: beat 4",
+    "aisha: beat 4",
+    "ben: beat 4",
+    "kayla: beat 4",
+    "dev: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 5 (polish)",
+     "90% flat, 0 left here: maya: flame guy ruins it, who asked | jordan: flame pops in with dal. ad breaks the moment. | priya: dal and rice is actually a sweet payoff | marcus: flame ad, but dal and rice is specific | sofia: flame guy pops in, ok ad"
+    ],
+    [
+     "beat 1",
+     "10% flat, 2 left here: maya: every parent call ever | jordan: every brown kid has had this call | priya: every grandma ever, I'm in | marcus: grandma call, ok i'm in | sofia: beta are you eating, every grandma ever"
+    ],
+    [
+     "punchline",
+     "score 67 under the bar 75: 10% laughed out loud, 90% smiled; funniest moments: maya: beat 4 | jordan: beat 4 | priya: beat 3 | marcus: beat 4"
+    ],
+    [
+     "nobody would send it",
+     "20% would send it to someone (bar 45%)"
+    ]
+   ]
+  },
+  {
+   "id": "meal-plan",
+   "skit": "meal-plan",
+   "mode": "text",
+   "viewers": 10,
+   "score": 62.5,
+   "laugh": 1.6,
+   "laugh_rate": 0.6,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.9,
+   "watched": 0.91,
+   "share": 0.1,
+   "ad": 1.5,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.1,
+     "hit": 0.3,
+     "left": 1,
+     "notes": [
+      "maya: literally my dining dollars",
+      "jordan: fast, I know this feeling",
+      "priya: panic face and broke, relatable immediately",
+      "marcus: bro same, four dollars is my whole net worth",
+      "sofia: four dollars until friday, i felt that",
+      "tyler: been there",
+      "aisha: this is me before stipend day",
+      "ben: four dollars until Friday, too real",
+      "kayla: four dollars till Friday, college broke joke",
+      "dev: good stakes, fast"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.27,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: the smell of someone else's pizza lmao, fast to read",
+      "jordan: the smell of someone else's pizza. warm water. good.",
+      "priya: smell of someone else's pizza, warm water, lol",
+      "marcus: smell of someone else's pizza lmao, warm water is dark",
+      "sofia: the smell of someone else's pizza LMAO",
+      "tyler: smell of someone else's pizza, lol",
+      "aisha: smell of someone else's pizza, warm water, I laughed",
+      "ben: smell of someone else's pizza lol, had to pause to read",
+      "kayla: smell of someone else's pizza is actually funny",
+      "dev: smell of someone else's pizza is funny, card flies by"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 3.67,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: flame again",
+      "jordan: oh, a talking flame. brand mascot. okay.",
+      "priya: taco truck, but he has four dollars though",
+      "marcus: oh it's the flame thing, it's an ad",
+      "sofia: flame knows his name, ok",
+      "tyler: flame again",
+      "aisha: the flame again, expected",
+      "ben: mascot shows up with the answer, meh",
+      "kayla: the flame mascot, so it's an ad",
+      "dev: scout line is just information"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 6.59,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: has that always been there",
+      "jordan: has that always been there, slow turn works",
+      "priya: never noticed it, same joke as the laundromat one",
+      "marcus: has that always been there, ok kinda",
+      "sofia: has that always been there, slow turn lol",
+      "tyler: has that always been there, slow turn is good",
+      "aisha: slowly turning to the window, nice",
+      "ben: slow turn to window, has that always been there",
+      "kayla: has that always been there, fair",
+      "dev: slow turn is ok, 'always been there' fine"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 7.86,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo, at least it's short",
+      "priya: logo",
+      "marcus: logo, gone",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo, short enough",
+      "ben: logo, short enough",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "Milo's money is so low his meal plan is absurd (one stale peanut, the smell of someone else's pizza, warm water), and he never noticed the taco truck outside his window.",
+   "per_viewer": {
+    "maya": 70.0,
+    "jordan": 55.0,
+    "priya": 70.0,
+    "marcus": 55.0,
+    "sofia": 85.0,
+    "tyler": 70.0,
+    "aisha": 70.0,
+    "ben": 68.3,
+    "kayla": 27.1,
+    "dev": 55.0
+   },
+   "explained": [
+    "maya (yes): he's broke and planning to eat air and there's been a taco truck outside the whole time.",
+    "jordan (yes): He's broke and starving and never noticed the taco truck right outside his window.",
+    "priya (yes): He's so broke his meal plan is a peanut and warm water, and he never noticed the taco truck outside.",
+    "marcus (yes): he's broke and starving and there was a taco truck right outside the whole time.",
+    "sofia (yes): He's broke and rationing smells, and there's been a taco truck right outside.",
+    "tyler (yes): Guy's broke and starving and never noticed the taco truck right outside.",
+    "aisha (yes): He's broke and planning to eat nothing, and there was a cheap taco truck outside the whole time.",
+    "ben (yes): Broke kid plans to eat a peanut and warm water while a taco truck sits outside his window.",
+    "kayla (yes): He's starving on four dollars and never noticed the taco truck right outside.",
+    "dev (yes): He's planned a starvation menu when there's been a taco truck outside his window all along."
+   ],
+   "comments": [
+    "maya: lunch: the smell of someone else's pizza is my whole week",
+    "priya: lunch: the smell of someone else's pizza is me",
+    "sofia: dinner: warm water 😭",
+    "aisha: lunch: the smell of someone else's pizza is grad school",
+    "ben: lunch: the smell of someone else's pizza is my whole semester"
+   ],
+   "changes": [
+    "maya: hold the meal plan card longer, i had to read fast",
+    "jordan: no Scout line, just cut to the truck in the window, then his line",
+    "priya: keep the card up longer, and make the fix something actually cheap",
+    "marcus: make the meal plan card louder and longer, that's the joke, not the flame",
+    "sofia: give the meal plan card one more second, I had to pause to read it",
+    "tyler: make it a cheap taco, like 'two dollar tacos', so the four bucks pays off",
+    "aisha: hold the meal plan card longer, I had to pause to read it",
+    "ben: hold the meal plan card longer, I couldn't read it all in time",
+    "kayla: lead with the meal plan card, that's the hook",
+    "dev: hold the meal plan card longer, it's the joke and I can't read it"
+   ],
+   "flattest": [
+    "maya: beat 3: the flame just tells him, no joke there",
+    "jordan: beat 3: the mascot just explains the ending for me",
+    "priya: beat 3: taco truck doesn't fix having four dollars",
+    "marcus: beat 3: the flame just tells him, no punch, just the ad",
+    "sofia: beat 3: mascot line is just info",
+    "tyler: beat 3: he has four bucks, a truck doesn't fix that",
+    "aisha: beat 3: Scout just tells him the answer, a bit flat",
+    "ben: beat 3: Scout just announces the solution, no joke in it",
+    "kayla: beat 3: mascot shows up and just pitches",
+    "dev: beat 3: no joke in Scout's line, and second taco reveal in my feed"
+   ],
+   "funniest": [
+    "maya: beat 2",
+    "jordan: beat 2",
+    "priya: beat 2",
+    "marcus: beat 2",
+    "sofia: beat 2",
+    "tyler: beat 2",
+    "aisha: beat 2",
+    "ben: beat 2",
+    "kayla: beat 2",
+    "dev: beat 2"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 3 (polish)",
+     "100% flat, 0 left here: maya: flame again | jordan: oh, a talking flame. brand mascot. okay. | priya: taco truck, but he has four dollars though | marcus: oh it's the flame thing, it's an ad | sofia: flame knows his name, ok"
+    ],
+    [
+     "punchline",
+     "score 62 under the bar 75: 0% laughed out loud, 60% smiled; funniest moments: maya: beat 2 | jordan: beat 2 | priya: beat 2 | marcus: beat 2"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 45%)"
+    ]
+   ]
+  },
+  {
+   "id": "laundromat-tacos",
+   "skit": "laundromat-tacos",
+   "mode": "text",
+   "viewers": 10,
+   "score": 47.8,
+   "laugh": 1.3,
+   "laugh_rate": 0.3,
+   "lol": 0.0,
+   "got": 0.65,
+   "stay": 0.7,
+   "watched": 0.73,
+   "share": 0.1,
+   "ad": 1.5,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 3,
+     "notes": [
+      "maya: sense of regret is a little too written but ok",
+      "jordan: sense of regret is a writer's line, not a person's",
+      "priya: one lemon and a sense of regret, that's good. also my name lol",
+      "marcus: sense of regret is a decent line tbh",
+      "sofia: a sense of regret, try hard but ok",
+      "tyler: nobody talks like that",
+      "aisha: one lemon and a sense of regret, yes",
+      "ben: lemon and regret, that's my fridge",
+      "kayla: one lemon and a sense of regret is a good line",
+      "dev: good opening line, I'm in"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.58,
+     "weak": 0.7,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: flame jumps out of the fridge, kids show vibes",
+      "jordan: flame in the fridge, okay",
+      "priya: flame in the fridge, ok",
+      "marcus: flame pops out of the fridge, random",
+      "sofia: why is a flame in the fridge",
+      "tyler: flame in the fridge, whatever",
+      "aisha: flame jumping out of the fridge, funny visual",
+      "ben: oh it's the brand mascot, fire guy",
+      "kayla: flame popping out of fridge, weird",
+      "dev: flame out of the fridge, weird, I like weird"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 4.41,
+     "weak": 0.1,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: the laundromat?",
+      "jordan: the laundromat? wait",
+      "priya: the laundromat? wait what",
+      "marcus: the laundromat?",
+      "sofia: the laundromat?",
+      "tyler: the laundromat? wait what",
+      "aisha: the laundromat? wait",
+      "ben: wait what laundromat",
+      "kayla: the laundromat?",
+      "dev: wait, the laundromat?"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 5.38,
+     "weak": 0.4,
+     "hit": 0.6,
+     "left": 0,
+     "notes": [
+      "maya: wait so it was tacos the whole time? i think?",
+      "jordan: it was never a laundromat. good, weird, stops there.",
+      "priya: oh it was tacos the whole time, kinda clever",
+      "marcus: never a laundromat? like a front? i don't get it",
+      "sofia: IT WAS NEVER A LAUNDROMAT omg",
+      "tyler: never a laundromat, kinda funny actually",
+      "aisha: never a laundromat? it looked like one? not sure",
+      "ben: never a laundromat, lol ok that's weird, I like it",
+      "kayla: never a laundromat? so what was it",
+      "dev: 'it was never a laundromat.' didn't see it coming"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 7.28,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo, whatever, it earned it",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo, fine, it was short",
+      "kayla: end card",
+      "dev: end card fast, good, doesn't overstay"
+     ]
+    }
+   ],
+   "joke": "The 'laundromat' she walks past every day was a taco place all along.",
+   "per_viewer": {
+    "maya": 47.5,
+    "jordan": 70.0,
+    "priya": 49.2,
+    "marcus": 19.8,
+    "sofia": 85.0,
+    "tyler": 19.8,
+    "aisha": 49.2,
+    "ben": 47.5,
+    "kayla": 19.8,
+    "dev": 70.0
+   },
+   "explained": [
+    "maya (partly): i think the place she thought was a laundromat is actually a taco place, not sure.",
+    "jordan (yes): The place she thought was a laundromat for years was always a taco place.",
+    "priya (partly): I think the place she thought was a laundromat was secretly a taco spot all along, not totally sure.",
+    "marcus (partly): the place she thought was a laundromat was a taco spot the whole time, i think.",
+    "sofia (yes): The place she thought was a laundromat was secretly tacos the whole time.",
+    "tyler (partly): The place she thought was a laundromat is a taco spot, I think.",
+    "aisha (partly): She thought the taco place was a laundromat, I think, but I'm not sure why.",
+    "ben (partly): She's been walking past a taco place thinking it's a laundromat, I think?",
+    "kayla (partly): I think the taco place looked like a laundromat so she never knew, not sure.",
+    "dev (yes): She's walked past a taco place every day thinking it was a laundromat."
+   ],
+   "comments": [
+    "sofia: it was never a laundromat 💀",
+    "dev: what else have I been walking past"
+   ],
+   "changes": [
+    "maya: show the laundromat sign with tacos inside so i get it instantly",
+    "jordan: her first line should be nothing, just staring at the lemon",
+    "priya: show the laundromat sign falling off to reveal tacos, visual not words",
+    "marcus: show her walking past tacos in a laundromat sign every day first",
+    "sofia: hold on her face after the last line, it lands harder",
+    "tyler: open with 'the laundromat?' and make the twist the whole thing",
+    "aisha: show the shop with washing machines in the window and people eating tacos inside",
+    "ben: show the laundromat being obviously tacos, like a guy eating tacos in a dryer",
+    "kayla: show the laundromat sign and the tacos, make the reveal visual",
+    "dev: hold one more beat on her face after the reveal, no rush to end card"
+   ],
+   "flattest": [
+    "maya: beat 4: the punchline went over my head",
+    "jordan: beat 1: one lemon and a sense of regret is trying too hard",
+    "priya: beat 3: took me a second to get why laundromat",
+    "marcus: beat 4: the twist lands weird, not sure what it means",
+    "sofia: beat 2: flame in fridge is random, not funny",
+    "tyler: beat 1: line sounds written, not said",
+    "aisha: beat 4: I didn't get the ending, needed to see the place",
+    "ben: beat 2: mascot pops out and just reads the ad line",
+    "kayla: beat 4: punchline didn't land, I didn't get it",
+    "dev: beat 2: 'walk past every day' is a bit wordy"
+   ],
+   "funniest": [
+    "maya: beat 1",
+    "jordan: beat 4",
+    "priya: beat 1",
+    "marcus: beat 1",
+    "sofia: beat 4",
+    "tyler: beat 4",
+    "aisha: beat 2",
+    "ben: beat 4",
+    "kayla: beat 1",
+    "dev: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "joke doesn't read",
+     "only 65% got the joke; compare their explanations with the intent: The 'laundromat' she walks past every day was a taco place all along."
+    ],
+    [
+     "beat 2 (polish)",
+     "70% flat, 0 left here: maya: flame jumps out of the fridge, kids show vibes | jordan: flame in the fridge, okay | priya: flame in the fridge, ok | marcus: flame pops out of the fridge, random | sofia: why is a flame in the fridge"
+    ],
+    [
+     "beat 1",
+     "20% flat, 3 left here: maya: sense of regret is a little too written but ok | jordan: sense of regret is a writer's line, not a person's | priya: one lemon and a sense of regret, that's good. also my name lol | marcus: sense of regret is a decent line tbh | sofia: a sense of regret, try hard but ok"
+    ],
+    [
+     "beat 4 (polish)",
+     "40% flat, 0 left here: maya: wait so it was tacos the whole time? i think? | jordan: it was never a laundromat. good, weird, stops there. | priya: oh it was tacos the whole time, kinda clever | marcus: never a laundromat? like a front? i don't get it | sofia: IT WAS NEVER A LAUNDROMAT omg"
+    ],
+    [
+     "punchline",
+     "score 48 under the bar 75: 0% laughed out loud, 30% smiled; funniest moments: maya: beat 1 | jordan: beat 4 | priya: beat 1 | marcus: beat 1"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 45%)"
+    ]
+   ]
+  },
+  {
+   "id": "the-read-fridge",
+   "skit": "the-read-fridge",
+   "mode": "text",
+   "viewers": 10,
+   "score": 46.0,
+   "laugh": 1.8,
+   "laugh_rate": 0.8,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.5,
+   "watched": 0.25,
+   "share": 0.0,
+   "ad": 1.8,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 5,
+     "notes": [
+      "maya: welcome to my fridge... on the quad?",
+      "jordan: fridge on a sunny quad? label doesn't match",
+      "priya: his fridge is on the quad? and whose fridge",
+      "marcus: why is he on the quad showing a fridge",
+      "sofia: label says scout's fridge, it's his fridge? outside?",
+      "tyler: why is the fridge on the quad",
+      "aisha: label says Scout's fridge but he says his? and outside?",
+      "ben: says Scout's fridge but it's Theo, and we're outside?",
+      "kayla: why is there a fridge on the quad",
+      "dev: whose fridge? why is he outside? label contradicts the line"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.17,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: ok",
+      "jordan: let's see, okay",
+      "priya: ok let's see",
+      "marcus: ok let's see",
+      "sofia: let's see",
+      "tyler: ok flame's looking",
+      "aisha: the flame talking, okay it's the brand guy",
+      "ben: ok",
+      "kayla: let's see",
+      "dev: filler line, nothing happening yet"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 4.13,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 2,
+     "notes": [
+      "maya: silent staring, speed it up",
+      "jordan: the pause is fine",
+      "priya: silent stare again, nothing to read",
+      "marcus: silence, i'm gone",
+      "sofia: two seconds of nothing, swiped here",
+      "tyler: pause",
+      "aisha: silent face. nothing. I'm swiping here",
+      "ben: two seconds of nothing, dead air",
+      "kayla: long silent pause, I'd be gone",
+      "dev: two seconds of silent flame, dead air this early"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 6.36,
+     "weak": 0.8,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: what the hell is this, ok",
+      "jordan: what the hell is this, yelling kills it",
+      "priya: yelling what the hell feels forced",
+      "marcus: ok what's in there",
+      "sofia: what the hell is this, fake shock",
+      "tyler: yelling what the hell, too loud",
+      "aisha: what the hell is this, a bit loud",
+      "ben: yelling isn't a joke",
+      "kayla: what the hell is this, loud",
+      "dev: shock reaction before I've even seen the fridge"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 8.8,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: an older mustard and a burrito named gerald lmao",
+      "jordan: an older mustard. and gerald. good.",
+      "priya: an older mustard and a burrito named Gerald, lol",
+      "marcus: an older mustard and a burrito named Gerald LMAO",
+      "sofia: a burrito named gerald LMAO",
+      "tyler: older mustard and a burrito named Gerald, ok",
+      "aisha: a burrito named Gerald, okay that's funny",
+      "ben: older mustard and a burrito named Gerald, good",
+      "kayla: a burrito named Gerald, ok that got me",
+      "dev: an older mustard is great. gerald is great"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 11.47,
+     "weak": 0.3,
+     "hit": 0.6,
+     "left": 0,
+     "notes": [
+      "maya: why does it have a name",
+      "jordan: why does it have a name, obvious question",
+      "priya: why does it have a name",
+      "marcus: why does it have a name",
+      "sofia: why does it have a name",
+      "tyler: why does it have a name",
+      "aisha: why does it have a name, fair",
+      "ben: yeah why",
+      "kayla: why does it have a name",
+      "dev: fine straight-man line, asks what I'm asking"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 13.98,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: he's been through a lot 😭",
+      "jordan: he's been through a lot, nice",
+      "priya: he's been through a lot, poor Gerald",
+      "marcus: he's been through a lot, rip Gerald",
+      "sofia: he's been through a lot 😭",
+      "tyler: he's been through a lot, that's the joke",
+      "aisha: he's been through a lot, cute",
+      "ben: he's been through a lot, lmao",
+      "kayla: he's been through a lot, lol",
+      "dev: he's been through a lot. best line. let it breathe"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 15.65,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 3,
+     "notes": [
+      "maya: 143 map again, gone",
+      "jordan: five seconds of 143 map. lost me.",
+      "priya: 143 map, gone",
+      "marcus: map again, killed Gerald's vibe",
+      "sofia: 143 map, killed gerald's momentum",
+      "tyler: 143, heard it",
+      "aisha: map again",
+      "ben: map again, gone",
+      "kayla: stat map again",
+      "dev: 143 stat kills the gerald momentum instantly"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 20.54,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: leave gerald go is good, didn't see it",
+      "jordan: leave gerald, go. fine tag.",
+      "priya: leave Gerald, would've been nice if I stayed",
+      "marcus: leave Gerald go, ok fair",
+      "sofia: leave gerald. go. ok cute",
+      "tyler: leave Gerald, fine",
+      "aisha: leave Gerald, go. okay",
+      "ben: leave Gerald is fine but I'm gone",
+      "kayla: leave Gerald, go, fine",
+      "dev: leave gerald, go is a decent callback"
+     ]
+    },
+    {
+     "beat": 10,
+     "from": 24.01,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 60.6,
+    "jordan": 39.1,
+    "priya": 62.3,
+    "marcus": 39.1,
+    "sofia": 41.3,
+    "tyler": 39.1,
+    "aisha": 39.6,
+    "ben": 60.6,
+    "kayla": 39.1,
+    "dev": 39.1
+   },
+   "explained": [
+    "maya (yes): his restocked fridge is two mustards and a burrito he named gerald.",
+    "jordan (yes): His restocked fridge is two mustards and a burrito he's named Gerald.",
+    "priya (yes): His restocked fridge is just mustard and a sad old burrito he named Gerald.",
+    "marcus (yes): his restocked fridge is two mustards and an ancient burrito he named Gerald.",
+    "sofia (yes): His fridge is just old mustard and a burrito he's emotionally attached to.",
+    "tyler (yes): Guy's fridge is just old mustard and an ancient burrito he's named.",
+    "aisha (yes): His fridge is just mustard and an old burrito he named Gerald.",
+    "ben (yes): His restocked fridge is just mustard and a sad burrito he's named Gerald.",
+    "kayla (yes): His restocked fridge is two mustards and an old burrito he named Gerald.",
+    "dev (yes): His fridge is so bad he's named the ancient burrito and is emotionally attached to it."
+   ],
+   "comments": [
+    "maya: justice for gerald",
+    "priya: justice for Gerald",
+    "ben: justice for gerald",
+    "kayla: justice for gerald",
+    "dev: justice for gerald"
+   ],
+   "changes": [
+    "maya: cut the pause and the map, go gerald straight to leave gerald go",
+    "jordan: open on the fridge door, Scout says nothing, just stares, end on Gerald",
+    "priya: get to Gerald in 3 seconds, cut the stare and the yelling",
+    "marcus: open on 'burrito named Gerald', cut the silence, lose the map",
+    "sofia: start on 'and a burrito named Gerald', cut the silent part",
+    "tyler: open on Gerald right away, show the fridge in the first second",
+    "aisha: open the fridge and show Gerald right away, in the first second",
+    "ben: cut the dead pause, put them in a kitchen, end on Gerald not the map",
+    "kayla: start on Gerald, put the fridge actually in a kitchen",
+    "dev: open on 'an older mustard' in the first second, cut the quad and the silent beat"
+   ],
+   "flattest": [
+    "maya: beat 3: two seconds of nothing, i almost left",
+    "jordan: beat 8: the map stat is a long dead stretch right after the best line",
+    "priya: beat 3: two seconds of silent staring, I almost left",
+    "marcus: beat 3: dead silence before anything happens",
+    "sofia: beat 3: dead silence before anything happens, I left",
+    "tyler: beat 1: label says fridge, screen shows outside, confused",
+    "aisha: beat 3: two seconds of silent staring, I leave before Gerald",
+    "ben: beat 3: silent pause too long, I'd have swiped right there",
+    "kayla: beat 3: dead air before anything happens",
+    "dev: beat 3: silent flame staring before any joke exists, I'm gone"
+   ],
+   "funniest": [
+    "maya: beat 7",
+    "jordan: beat 5",
+    "priya: beat 5",
+    "marcus: beat 7",
+    "sofia: beat 7",
+    "tyler: beat 7",
+    "aisha: beat 5",
+    "ben: beat 7",
+    "kayla: beat 7",
+    "dev: beat 7"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 1",
+     "100% flat, 5 left here: maya: welcome to my fridge... on the quad? | jordan: fridge on a sunny quad? label doesn't match | priya: his fridge is on the quad? and whose fridge | marcus: why is he on the quad showing a fridge | sofia: label says scout's fridge, it's his fridge? outside?"
+    ],
+    [
+     "beat 8",
+     "100% flat, 3 left here: maya: 143 map again, gone | jordan: five seconds of 143 map. lost me. | priya: 143 map, gone | marcus: map again, killed Gerald's vibe | sofia: 143 map, killed gerald's momentum"
+    ],
+    [
+     "beat 3",
+     "90% flat, 2 left here: maya: silent staring, speed it up | jordan: the pause is fine | priya: silent stare again, nothing to read | marcus: silence, i'm gone | sofia: two seconds of nothing, swiped here"
+    ],
+    [
+     "beat 2 (polish)",
+     "100% flat, 0 left here: maya: ok | jordan: let's see, okay | priya: ok let's see | marcus: ok let's see | sofia: let's see"
+    ],
+    [
+     "beat 4 (polish)",
+     "80% flat, 0 left here: maya: what the hell is this, ok | jordan: what the hell is this, yelling kills it | priya: yelling what the hell feels forced | marcus: ok what's in there | sofia: what the hell is this, fake shock"
+    ],
+    [
+     "punchline",
+     "score 46 under the bar 75: 0% laughed out loud, 80% smiled; funniest moments: maya: beat 7 | jordan: beat 5 | priya: beat 5 | marcus: beat 7"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 1.8 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "five-stages-hungry",
+   "skit": "five-stages-hungry",
+   "mode": "text",
+   "viewers": 10,
+   "score": 24.6,
+   "laugh": 0.7,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.2,
+   "watched": 0.11,
+   "share": 0.0,
+   "ad": 2.4,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 8,
+     "notes": [
+      "maya: five stages of, seen a million",
+      "jordan: dramatic chipmunk. five stages. listicle energy.",
+      "priya: old chipmunk meme, nothing written, swipe",
+      "marcus: dramatic chipmunk is from like 2008",
+      "sofia: dramatic chipmunk is older than me lol",
+      "tyler: dramatic chipmunk, old",
+      "aisha: chipmunk staring, don't know this meme",
+      "ben: dramatic chipmunk in 2027, come on",
+      "kayla: five stages, ok I'll give it a sec",
+      "dev: dramatic chipmunk in 2027, really"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.75,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: i'm not picky ok",
+      "jordan: I'm not picky, everyone says it",
+      "priya: stage 1 text, ok a stages thing",
+      "marcus: i'm not picky, ok",
+      "sofia: five stages format is so done",
+      "tyler: I'm not picky, sure",
+      "aisha: I'm not picky, okay",
+      "ben: I'm not picky, sure",
+      "kayla: I'm not picky, everyone says that",
+      "dev: predictable"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 5.34,
+     "weak": 0.3,
+     "hit": 0.7,
+     "left": 0,
+     "notes": [
+      "maya: it is not fine, true",
+      "jordan: it is not fine, heard it before",
+      "priya: anything is fine, it is not fine, true",
+      "marcus: anything is fine, it is not fine, true",
+      "sofia: anything is fine, it is not fine. heard it",
+      "tyler: anything is fine, it is not fine, true",
+      "aisha: anything is fine, it is not fine. true",
+      "ben: it is not fine, small exhale",
+      "kayla: anything is fine, it is not fine, true",
+      "dev: 'it is not fine' saw it coming"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 8.75,
+     "weak": 0.7,
+     "hit": 0.3,
+     "left": 1,
+     "notes": [
+      "maya: forty minutes, yeah, too slow",
+      "jordan: forty minutes on the phone, true, not funny",
+      "priya: forty minutes on your phone, accurate",
+      "marcus: forty minutes on phone, yeah",
+      "sofia: ok forty minutes scrolling is real tho",
+      "tyler: forty minutes on phone, yeah",
+      "aisha: forty minutes on the phone, yes that's me",
+      "ben: true but not funny",
+      "kayla: forty minutes and nothing looks good, me",
+      "dev: forty minutes, relatable but expected"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 12.32,
+     "weak": 0.8,
+     "hit": 0.2,
+     "left": 0,
+     "notes": [
+      "maya: cereal again, third cereal video tonight",
+      "jordan: cereal for dinner again, third cereal joke in my feed",
+      "priya: cereal for dinner again, third cereal video today",
+      "marcus: cereal for dinner again, the cereal guy exists",
+      "sofia: cereal for dinner again is kinda me",
+      "tyler: cereal again, third cereal video today",
+      "aisha: cereal again. every video has cereal",
+      "ben: cereal for dinner, heard it",
+      "kayla: cereal again, everyone's eating cereal in these",
+      "dev: cereal for dinner again, third cereal video in feed"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 15.57,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 1,
+     "notes": [
+      "maya: 143, of course",
+      "jordan: 143. again. every single video.",
+      "priya: 143 map. knew it",
+      "marcus: stage five is an ad, saw that coming",
+      "sofia: and here's the ad part",
+      "tyler: 143 again",
+      "aisha: stage five is the ad, I saw it coming",
+      "ben: stage five is an ad, saw it coming",
+      "kayla: stage five is the ad, swiping",
+      "dev: stage five is the ad, obvious"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 20.05,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: this whole time",
+      "jordan: this whole time, no",
+      "priya: shocked cat, filler",
+      "marcus: this whole time, eh",
+      "sofia: shocked cat, sure",
+      "tyler: this whole time",
+      "aisha: this whole time, shocked cat",
+      "ben: shocked cat",
+      "kayla: this whole time, eh",
+      "dev: dead beat"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 22.97,
+     "weak": 0.4,
+     "hit": 0.6,
+     "left": 0,
+     "notes": [
+      "maya: stages one through four are optional is decent",
+      "jordan: stages one through four optional, a tagline",
+      "priya: stages one through four are optional, decent line",
+      "marcus: stages one through four optional, decent line",
+      "sofia: stages optional line is fine i guess",
+      "tyler: stages one through four optional, decent closer",
+      "aisha: stages optional, a little clever",
+      "ben: optional line is ok I guess",
+      "kayla: stages one through four are optional, decent",
+      "dev: 'stages one through four are optional' is ok"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 26.43,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 41.2,
+    "jordan": 10.7,
+    "priya": 25.7,
+    "marcus": 25.7,
+    "sofia": 10.7,
+    "tyler": 25.7,
+    "aisha": 25.7,
+    "ben": 10.7,
+    "kayla": 46.0,
+    "dev": 24.0
+   },
+   "explained": [
+    "maya (yes): deciding where to eat goes from confident to grief and ends in cereal.",
+    "jordan (yes): Picking where to eat is like grief, and the last stage is the app.",
+    "priya (yes): Deciding where to eat is like the stages of grief, and the app skips to the end.",
+    "marcus (yes): deciding where to eat is like grieving and it ends with the website.",
+    "sofia (yes): Picking food is so hard it's like grieving, and the app skips that.",
+    "tyler (yes): Picking where to eat goes through stages like grief.",
+    "aisha (yes): Deciding where to eat is like grieving, and it ends with the app.",
+    "ben (yes): Picking where to eat is a grief process and the last stage is the website.",
+    "kayla (yes): Picking where to eat goes from confident to hopeless and you end up with cereal.",
+    "dev (yes): Picking where to eat is like grief, and the last stage is the app."
+   ],
+   "comments": [
+    "kayla: stage 3 is a personal attack"
+   ],
+   "changes": [
+    "maya: act it out with two friends instead of meme animals, faster",
+    "jordan: make stage five something dumb and real, not the website",
+    "priya: open on the STAGE 2 anything is fine text, the best bit",
+    "marcus: half as long, and stage five should be something dumb, not the ad",
+    "sofia: ditch the stock meme slideshow, show a real person spiraling",
+    "tyler: shorter, and a real stage five like ending up at McDonald's",
+    "aisha: act it out with friends like the car one instead of animal clips",
+    "ben: drop the format, nobody stays for a numbered list",
+    "kayla: make it friends in a group chat, funnier stage five",
+    "dev: make one stage totally unexpected, and cut it to 15 seconds"
+   ],
+   "flattest": [
+    "maya: beat 4: the stages are predictable, i know where it's going",
+    "jordan: beat 6: stage five is just the ad, the format promised a punchline",
+    "priya: beat 1: silent chipmunk with no words loses me before it starts",
+    "marcus: beat 6: the punchline is a stat, not a joke",
+    "sofia: beat 1: ancient meme, told me to swipe instantly",
+    "tyler: beat 6: stage five is just the ad",
+    "aisha: beat 1: nothing visual happens, just a voice over a meme",
+    "ben: beat 6: obvious the whole list was leading to the plug",
+    "kayla: beat 6: stage five is just a stat, not a joke",
+    "dev: beat 6: everyone knows stage five is the plug"
+   ],
+   "funniest": [
+    "maya: beat 3",
+    "priya: beat 3",
+    "marcus: beat 3",
+    "sofia: beat 5",
+    "tyler: beat 3",
+    "aisha: beat 3",
+    "ben: beat 3",
+    "kayla: beat 3",
+    "dev: beat 8"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "80% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "90% flat, 8 left here: maya: five stages of, seen a million | jordan: dramatic chipmunk. five stages. listicle energy. | priya: old chipmunk meme, nothing written, swipe | marcus: dramatic chipmunk is from like 2008 | sofia: dramatic chipmunk is older than me lol"
+    ],
+    [
+     "beat 6 (polish)",
+     "100% flat, 1 left here: maya: 143, of course | jordan: 143. again. every single video. | priya: 143 map. knew it | marcus: stage five is an ad, saw that coming | sofia: and here's the ad part"
+    ],
+    [
+     "beat 7 (polish)",
+     "100% flat, 0 left here: maya: this whole time | jordan: this whole time, no | priya: shocked cat, filler | marcus: this whole time, eh | sofia: shocked cat, sure"
+    ],
+    [
+     "beat 2 (polish)",
+     "90% flat, 0 left here: maya: i'm not picky ok | jordan: I'm not picky, everyone says it | priya: stage 1 text, ok a stages thing | marcus: i'm not picky, ok | sofia: five stages format is so done"
+    ],
+    [
+     "beat 5 (polish)",
+     "80% flat, 0 left here: maya: cereal again, third cereal video tonight | jordan: cereal for dinner again, third cereal joke in my feed | priya: cereal for dinner again, third cereal video today | marcus: cereal for dinner again, the cereal guy exists | sofia: cereal for dinner again is kinda me"
+    ],
+    [
+     "beat 4 (polish)",
+     "70% flat, 1 left here: maya: forty minutes, yeah, too slow | jordan: forty minutes on the phone, true, not funny | priya: forty minutes on your phone, accurate | marcus: forty minutes on phone, yeah | sofia: ok forty minutes scrolling is real tho"
+    ],
+    [
+     "beat 8 (polish)",
+     "40% flat, 0 left here: maya: stages one through four are optional is decent | jordan: stages one through four optional, a tagline | priya: stages one through four are optional, decent line | marcus: stages one through four optional, decent line | sofia: stages optional line is fine i guess"
+    ],
+    [
+     "punchline",
+     "score 25 under the bar 75: 0% laughed out loud, 0% smiled; funniest moments: maya: beat 3 | priya: beat 3 | marcus: beat 3 | sofia: beat 5"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.4 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "pov-vending-machine",
+   "skit": "pov-vending-machine",
+   "mode": "text",
+   "viewers": 10,
+   "score": 51.2,
+   "laugh": 1.7,
+   "laugh_rate": 0.6,
+   "lol": 0.1,
+   "got": 0.75,
+   "stay": 0.7,
+   "watched": 0.58,
+   "share": 0.1,
+   "ad": 1.7,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.3,
+     "hit": 0.0,
+     "left": 3,
+     "notes": [
+      "maya: pov vending machine ok i'm in",
+      "jordan: okay, vending machine POV, I'm in",
+      "priya: dark cat, silent, swipe",
+      "marcus: pov vending machine, kinda random",
+      "sofia: ok a vending machine pov, i'll bite",
+      "tyler: ok I'm the machine",
+      "aisha: I'm the vending machine? okay, strange, continue",
+      "ben: I'm the vending machine? ok go",
+      "kayla: I'm the vending machine? ok",
+      "dev: ok, object POV, I'll give it a second"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.49,
+     "weak": 0.1,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: him again lmao",
+      "jordan: him again, third night, raccoon fits",
+      "priya: HIM AGAIN is kinda funny",
+      "marcus: him again, raccoon is fitting",
+      "sofia: him again lmao third night",
+      "tyler: him again, that's every regular I have",
+      "aisha: raccoon is him? him again, okay",
+      "ben: him again, raccoon is a good pick",
+      "kayla: raccoon, him again, kinda cute",
+      "dev: 'him again' on a raccoon is pretty good"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 4.62,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: you reject it for fun, evil machine",
+      "jordan: you reject it. for fun. that's the one.",
+      "priya: rejecting the dollar for fun, vending machines are evil",
+      "marcus: reject it for fun, evil machine lol",
+      "sofia: you reject it. for fun. villain behavior",
+      "tyler: reject it for fun, machines absolutely do",
+      "aisha: rejecting the dollar for fun, yes machines do that",
+      "ben: you reject it for fun, evil machine lol",
+      "kayla: reject it for fun, petty, I like that",
+      "dev: 'you reject it. for fun.' yes, that's the machine"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 7.21,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 1,
+     "notes": [
+      "maya: smoothing the dollar on your leg i do this EVERY time",
+      "jordan: smooths it on his leg, too real",
+      "priya: smoothing the dollar on his leg, so real",
+      "marcus: smooths it on his leg, everyone's done that",
+      "sofia: smoothing the dollar on his leg is SO real",
+      "tyler: smoothing it on his leg, so real",
+      "aisha: smoothing it on his leg, I know this",
+      "ben: smooths it on his leg, whispers please, too real",
+      "kayla: smooths it on his leg, yep",
+      "dev: smoothing the dollar on his leg is real, specific"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 9.66,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: pretzels he didn't pick, it always drops the wrong one",
+      "jordan: pretzels he didn't pick, petty machine, good",
+      "priya: wrong pretzels, ok",
+      "marcus: pretzels he didn't pick, villain",
+      "sofia: pretzels he didn't pick, evil",
+      "tyler: pretzels he didn't pick, classic",
+      "aisha: cat pushing stuff? the animals don't match the story",
+      "ben: pretzels he didn't pick, pure evil",
+      "kayla: the pretzels he didn't pick, lol",
+      "dev: pretzels he didn't pick, evil, good"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 12.43,
+     "weak": 0.5,
+     "hit": 0.5,
+     "left": 2,
+     "notes": [
+      "maya: thank you anyway, too real",
+      "jordan: thank you anyway, kind of sad, I like it",
+      "priya: thank you anyway, little sad",
+      "marcus: thank you anyway, kinda sad not funny",
+      "sofia: thank you anyway, aw poor guy",
+      "tyler: thank you anyway, poor guy",
+      "aisha: thank you anyway, a bit sad",
+      "ben: thank you anyway, poor guy",
+      "kayla: kind of sad now",
+      "dev: sweet but no turn, energy drops"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 15.19,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 1,
+     "notes": [
+      "maya: free him from you? the machine is advertising now?",
+      "jordan: free him from you? the machine is advertising now?",
+      "priya: free him from you? who's freeing who",
+      "marcus: free him from you? what does that mean",
+      "sofia: free him from you? wait it's an ad?",
+      "tyler: free him from you? the machine is selling this?",
+      "aisha: free him from you? I don't get it",
+      "ben: free him from you? who's talking to who",
+      "kayla: free him from you? what does that mean",
+      "dev: the machine plugs a website? 'free him from you' is clunky"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 17.44,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: gone",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo, vibe dies",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 98.3,
+    "jordan": 65.3,
+    "priya": 18.5,
+    "marcus": 18.5,
+    "sofia": 68.3,
+    "tyler": 57.2,
+    "aisha": 37.3,
+    "ben": 68.3,
+    "kayla": 18.5,
+    "dev": 61.6
+   },
+   "explained": [
+    "maya (yes): the vending machine is a villain who messes with a broke kid at 2 am and he still thanks it.",
+    "jordan (yes): The vending machine is quietly cruel to the same broke kid every night just because it can.",
+    "priya (partly): The vending machine is a petty villain bullying a 2 AM student, I think.",
+    "marcus (partly): the vending machine bullies a broke kid at 2am, then it's an ad somehow.",
+    "sofia (yes): The vending machine is a petty villain who messes with the same sad kid every night.",
+    "tyler (partly): The vending machine messes with the same broke guy every night, then the ending lost me.",
+    "aisha (partly): The vending machine is mean to a sad student at 2 am, I think.",
+    "ben (yes): The vending machine is a petty villain torturing a broke kid at 2am.",
+    "kayla (partly): The vending machine bullies a broke kid at 2am, and the ad says go eat real food.",
+    "dev (yes): The vending machine is a petty villain that messes with a broke student at 2am."
+   ],
+   "comments": [
+    "maya: the leg smoothing is so real 😭",
+    "sofia: the dollar smoothing on the leg 😭",
+    "ben: the dollar smoothing on the leg is a documentary",
+    "dev: the vending machine in my dorm is exactly this petty"
+   ],
+   "changes": [
+    "maya: end on thank you anyway, or the machine eats his second dollar too",
+    "jordan: lose the random animal memes, show the actual machine, end on thank you anyway",
+    "priya: show an actual vending machine eating the dollar with POV text on top",
+    "marcus: faster, and end on the machine being evil, not the website",
+    "sofia: lose the random pet memes, let the machine keep being evil at the end",
+    "tyler: end on the machine eating his dollar again, skip the pitch line",
+    "aisha: show an actual vending machine with a face, not random cats and dogs",
+    "ben: animate an actual smug vending machine, the stock cats/dogs kill it",
+    "kayla: make the hook clearer, start on the dollar getting rejected",
+    "dev: keep the machine evil to the end, let him eat the wrong pretzels"
+   ],
+   "flattest": [
+    "maya: beat 7: the ending line is weird and turns into an ad",
+    "jordan: beat 7: switching to an ad line from the machine's POV makes no sense",
+    "priya: beat 7: free him from you is confusing wordplay",
+    "marcus: beat 7: ending makes no sense, lost me",
+    "sofia: beat 7: the ad line kills the villain bit",
+    "tyler: beat 7: machine pitching the site makes no sense",
+    "aisha: beat 5: random animals, I lose who is who",
+    "ben: beat 7: tagline doesn't make sense from the machine's POV",
+    "kayla: beat 7: tagline is confusing, who is free from who",
+    "dev: beat 7: the villain suddenly recommending restaurants breaks the character"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 3",
+    "priya: beat 4",
+    "marcus: beat 3",
+    "sofia: beat 3",
+    "tyler: beat 3",
+    "aisha: beat 3",
+    "ben: beat 4",
+    "kayla: beat 5",
+    "dev: beat 3"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 7 (polish)",
+     "100% flat, 1 left here: maya: free him from you? the machine is advertising now? | jordan: free him from you? the machine is advertising now? | priya: free him from you? who's freeing who | marcus: free him from you? what does that mean | sofia: free him from you? wait it's an ad?"
+    ],
+    [
+     "beat 6",
+     "50% flat, 2 left here: maya: thank you anyway, too real | jordan: thank you anyway, kind of sad, I like it | priya: thank you anyway, little sad | marcus: thank you anyway, kinda sad not funny | sofia: thank you anyway, aw poor guy"
+    ],
+    [
+     "beat 1",
+     "30% flat, 3 left here: maya: pov vending machine ok i'm in | jordan: okay, vending machine POV, I'm in | priya: dark cat, silent, swipe | marcus: pov vending machine, kinda random | sofia: ok a vending machine pov, i'll bite"
+    ],
+    [
+     "punchline",
+     "score 51 under the bar 75: 10% laughed out loud, 60% smiled; funniest moments: maya: beat 4 | jordan: beat 3 | priya: beat 4 | marcus: beat 3"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 1.7 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "delivery-math",
+   "skit": "delivery-math",
+   "mode": "text",
+   "viewers": 10,
+   "score": 50.9,
+   "laugh": 1.4,
+   "laugh_rate": 0.4,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.7,
+   "watched": 0.51,
+   "share": 0.2,
+   "ad": 1.8,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.4,
+     "hit": 0.0,
+     "left": 3,
+     "notes": [
+      "maya: ok math cat, i'm listening",
+      "jordan: stay with me, okay, I'll stay",
+      "priya: math cat, silent, swiped",
+      "marcus: math cat meme and stay with me, no",
+      "sofia: math lady meme but a cat, 2019",
+      "tyler: ok I'll stay with you",
+      "aisha: cat doing math, okay stay with you",
+      "ben: math cat, old meme",
+      "kayla: ok, delivery math, I'm listening",
+      "dev: ok, I hate delivery fees, go"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.35,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: nine dollars fine",
+      "jordan: nine dollars, setup",
+      "priya: $9 burrito, ok I see where this goes",
+      "marcus: nine bucks, ok",
+      "sofia: nine dollar burrito",
+      "tyler: nine dollar burrito, sure",
+      "aisha: nine dollars burrito, in New York? cute",
+      "ben: nine dollars, ok",
+      "kayla: nine dollar burrito, sure",
+      "dev: setup, fine"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 5.72,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: service of fees lol",
+      "jordan: for the service of fees, decent",
+      "priya: +$4 service, the service of fees, lol true",
+      "marcus: service of fees lol",
+      "sofia: for the service of fees, ok that's good",
+      "tyler: service of fees, lol",
+      "aisha: service of fees? wordplay, I half get it",
+      "ben: for the service of fees, nice",
+      "kayla: for the service of fees, lol",
+      "dev: 'for the service of fees' nice"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 8.85,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: something called other is so real",
+      "jordan: three dollars for something called other. true and funny.",
+      "priya: three dollars for OTHER. this is my DoorDash",
+      "marcus: three dollars for 'other' is real",
+      "sofia: three dollars for other, so real",
+      "tyler: three dollars for 'other', so real",
+      "aisha: three dollars for 'other', yes this happens",
+      "ben: something called other, that's real",
+      "kayla: three dollars for other, so real",
+      "dev: three dollars for 'other', true and funny"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 12.38,
+     "weak": 0.5,
+     "hit": 0.5,
+     "left": 6,
+     "notes": [
+      "maya: yeah we all know, fee jokes are everywhere",
+      "jordan: that's cold, the pun is weak",
+      "priya: $24 burrito and it's cold, pain",
+      "marcus: twenty four and cold, pain",
+      "sofia: twenty four and it's cold, pain",
+      "tyler: don't drag the tip, driver's not the problem",
+      "aisha: that's cold, the burrito is cold? or mean?",
+      "ben: that's cold, weak pun",
+      "kayla: twenty-four and it's cold, painful",
+      "dev: 'that's cold' double meaning works"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 17.13,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: oh it's a map. it's an ad. bye",
+      "jordan: 143 map again, gone",
+      "priya: 143 map again",
+      "marcus: map again",
+      "sofia: 143 map",
+      "tyler: 143, fifth time today",
+      "aisha: map, I'm out",
+      "ben: map, same number, swiped",
+      "kayla: map and stats, this is where I swipe",
+      "dev: 143 for the fifth time today, I'm out"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 20.58,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: legs are free is kinda funny, missed it",
+      "jordan: legs are free is honestly good",
+      "priya: legs are free, ha, good line",
+      "marcus: legs are free, ha ok",
+      "sofia: legs are free lol",
+      "tyler: legs are free, that's good",
+      "aisha: legs are free, okay that's good",
+      "ben: legs are free is actually good",
+      "kayla: legs are free is decent, I'd miss it",
+      "dev: 'legs are free' would've landed if I stayed"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 23.06,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 48.3,
+    "jordan": 61.6,
+    "priya": 55.8,
+    "marcus": 25.8,
+    "sofia": 25.8,
+    "tyler": 85.0,
+    "aisha": 48.3,
+    "ben": 48.3,
+    "kayla": 61.6,
+    "dev": 48.3
+   },
+   "explained": [
+    "maya (yes): delivery fees turn a nine dollar burrito into twenty-four so just walk somewhere.",
+    "jordan (yes): A nine dollar burrito becomes twenty-four dollars through fees that don't mean anything.",
+    "priya (yes): A $9 burrito turns into $24 cold with delivery fees, so just walk.",
+    "marcus (yes): delivery fees turn a nine dollar burrito into twenty four, just walk.",
+    "sofia (yes): Delivery fees turn a nine dollar burrito into a twenty four dollar cold one.",
+    "tyler (yes): A nine dollar burrito turns into twenty-four dollars once the app adds its fees.",
+    "aisha (yes): Delivery fees turn a nine dollar burrito into twenty-four, so just walk.",
+    "ben (yes): Delivery fees turn a nine dollar burrito into twenty-four, so just walk.",
+    "kayla (yes): Delivery apps turn a nine dollar burrito into a cold twenty-four dollar one.",
+    "dev (yes): A nine dollar burrito becomes twenty-four dollars through absurd delivery fees."
+   ],
+   "comments": [
+    "priya: the $3 OTHER fee is so real",
+    "tyler: leave the tip out of it lol",
+    "ben: the 'other' fee is so real",
+    "kayla: the 'other' fee is personal",
+    "dev: the 'other' fee is so real"
+   ],
+   "changes": [
+    "maya: show the fees on an actual app screen, get to legs are free faster",
+    "jordan: skip the map, go straight from twenty-four dollars to legs are free",
+    "priya: open on $9 → $24 in big text at second zero",
+    "marcus: open on the $24 receipt, then rewind the fees fast",
+    "sofia: open on the $24 receipt, writing is good, format isn't",
+    "tyler: cut the tip jab, add a fee like 'small order fee' on a big order",
+    "aisha: show a real checkout screen with fees piling up, skip the puns",
+    "ben: skip the map, go straight from $24 to legs are free",
+    "kayla: skip the map, go straight from $24 to legs are free",
+    "dev: cut the map, go straight from $24 to 'legs are free'"
+   ],
+   "flattest": [
+    "maya: beat 6: the map kills it, it turns into a commercial",
+    "jordan: beat 6: the map stat again, I've seen 143 four times now",
+    "priya: beat 1: no text, I never saw the good part",
+    "marcus: beat 1: slow opener begging me to stay",
+    "sofia: beat 1: stale meme, gave me no reason to stay",
+    "tyler: beat 5: blaming the tip annoys anyone who works for tips",
+    "aisha: beat 6: the map ends the fun, and I leave before legs are free",
+    "ben: beat 6: map stops the momentum right before the best line",
+    "kayla: beat 6: stat map kills the momentum right after the payoff",
+    "dev: beat 6: the stat map kills it right before the best button"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 4",
+    "priya: beat 4",
+    "marcus: beat 7",
+    "sofia: beat 3",
+    "tyler: beat 4",
+    "aisha: beat 4",
+    "ben: beat 7",
+    "kayla: beat 4",
+    "dev: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 5",
+     "50% flat, 6 left here: maya: yeah we all know, fee jokes are everywhere | jordan: that's cold, the pun is weak | priya: $24 burrito and it's cold, pain | marcus: twenty four and cold, pain | sofia: twenty four and it's cold, pain"
+    ],
+    [
+     "beat 6 (polish)",
+     "100% flat, 0 left here: maya: oh it's a map. it's an ad. bye | jordan: 143 map again, gone | priya: 143 map again | marcus: map again | sofia: 143 map"
+    ],
+    [
+     "beat 2 (polish)",
+     "90% flat, 0 left here: maya: nine dollars fine | jordan: nine dollars, setup | priya: $9 burrito, ok I see where this goes | marcus: nine bucks, ok | sofia: nine dollar burrito"
+    ],
+    [
+     "beat 1",
+     "40% flat, 3 left here: maya: ok math cat, i'm listening | jordan: stay with me, okay, I'll stay | priya: math cat, silent, swiped | marcus: math cat meme and stay with me, no | sofia: math lady meme but a cat, 2019"
+    ],
+    [
+     "punchline",
+     "score 51 under the bar 75: 0% laughed out loud, 40% smiled; funniest moments: maya: beat 4 | jordan: beat 4 | priya: beat 4 | marcus: beat 7"
+    ],
+    [
+     "nobody would send it",
+     "20% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 1.8 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "three-places",
+   "skit": "three-places",
+   "mode": "text",
+   "viewers": 10,
+   "score": 41.3,
+   "laugh": 1.2,
+   "laugh_rate": 0.2,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.7,
+   "watched": 0.35,
+   "share": 0.0,
+   "ad": 2.2,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.5,
+     "hit": 0.0,
+     "left": 3,
+     "notes": [
+      "maya: michigan, two years, not me",
+      "jordan: michigan. okay. but the label already says 3 restaurants.",
+      "priya: 2 years, 3 restaurants, I feel attacked",
+      "marcus: michigan, don't care",
+      "sofia: label already told me the joke",
+      "tyler: ok where's this going",
+      "aisha: not my school but okay, what's the answer",
+      "ben: Michigan, not my school, static shot",
+      "kayla: how long have we lived here, slow start",
+      "dev: label gives away the punchline but the premise is relatable"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.77,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: two years",
+      "jordan: two years, fine",
+      "priya: ok",
+      "marcus: two years",
+      "sofia: two years",
+      "tyler: two years",
+      "aisha: two years, fine",
+      "ben: ok",
+      "kayla: two years",
+      "dev: fine"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.95,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: setup is slow",
+      "jordan: I already know the answer, the label told me",
+      "priya: setting it up",
+      "marcus: slow setup",
+      "sofia: i know the answer, it's on screen",
+      "tyler: how many places",
+      "aisha: I can guess where this goes",
+      "ben: setup is slow",
+      "kayla: still setting up",
+      "dev: setup line, I already know the answer from the label"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 5.02,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: the other noodle place and the gas station lol",
+      "jordan: the other noodle place and the gas station. real.",
+      "priya: the other noodle place and the gas station, yes",
+      "marcus: the other noodle place and the gas station lol",
+      "sofia: the other noodle place and the gas station lol",
+      "tyler: and the gas station, lol that's real",
+      "aisha: the other noodle place and gas station, yes lol",
+      "ben: and the gas station, lol",
+      "kayla: the other noodle place and the gas station, lol",
+      "dev: the other noodle place and the gas station, good list"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 8.47,
+     "weak": 0.3,
+     "hit": 0.7,
+     "left": 0,
+     "notes": [
+      "maya: three.",
+      "jordan: three. I read three at the top already.",
+      "priya: deadpan three, nice",
+      "marcus: three, deadpan works",
+      "sofia: three. yeah, label said",
+      "tyler: three, deadpan works",
+      "aisha: her deadpan 'three' works",
+      "ben: three, good deadpan",
+      "kayla: three. deadpan works",
+      "dev: 'three' is dead, the label already said it"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 10.75,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 6,
+     "notes": [
+      "maya: 143 AGAIN, i've heard this number like five times",
+      "jordan: five seconds of 143 map, swiped",
+      "priya: map and 143 again, I've seen this number five times",
+      "marcus: 143 again, long",
+      "sofia: 143 map again, gone",
+      "tyler: 143 again, swiping",
+      "aisha: map, number, the ad starts. swiping soon",
+      "ben: map, 143 again",
+      "kayla: stat dump, lost me here",
+      "dev: 143 again, same stat as the fridge one"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 15.57,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 1,
+     "notes": [
+      "maya: gone",
+      "jordan: shock face, predictable",
+      "priya: silent shock, nothing to read",
+      "marcus: silence",
+      "sofia: shock face",
+      "tyler: shock face",
+      "aisha: silent shock face, too long",
+      "ben: silent shock, nothing",
+      "kayla: shock face held too long",
+      "dev: silent shock take, too long"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 17.49,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: why did nobody tell us",
+      "jordan: why did nobody tell us, that's an ad read",
+      "priya: why did nobody tell us, fine",
+      "marcus: why did nobody tell us, eh",
+      "sofia: why did nobody tell us, eh",
+      "tyler: why did nobody tell us",
+      "aisha: why did nobody tell us, predictable",
+      "ben: why did nobody tell us, flat",
+      "kayla: why did nobody tell us, meh",
+      "dev: nobody talks like this"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 19.1,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: i've been telling people, it's an ad",
+      "jordan: I've been telling people, smug mascot",
+      "priya: website plug",
+      "marcus: flame plug",
+      "sofia: i've been telling people, mild",
+      "tyler: I've been telling people, eh",
+      "aisha: the flame saying the website, ok it's an ad",
+      "ben: mascot says I've been telling people, ad",
+      "kayla: I've been telling people, pure ad read",
+      "dev: i've been telling people is soft, no bite"
+     ]
+    },
+    {
+     "beat": 10,
+     "from": 23.04,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 57.1,
+    "jordan": 42.1,
+    "priya": 44.6,
+    "marcus": 25.8,
+    "sofia": 43.8,
+    "tyler": 57.9,
+    "aisha": 47.7,
+    "ben": 25.8,
+    "kayla": 24.1,
+    "dev": 43.8
+   },
+   "explained": [
+    "maya (yes): they've lived there two years and only eaten at two noodle places and a gas station.",
+    "jordan (yes): Two years living here and they've only eaten at two noodle places and a gas station.",
+    "priya (yes): They've lived there two years and only ever eat at the same three places, one being a gas station.",
+    "marcus (yes): they've lived there two years and eaten at three places, one is a gas station.",
+    "sofia (yes): They've lived there two years and only eaten at three places, one a gas station.",
+    "tyler (yes): Two years in and they've only eaten at two noodle places and a gas station.",
+    "aisha (yes): They've lived there two years and only eat at the same three places, one is a gas station.",
+    "ben (yes): Two years at school and they've only eaten at three places, one a gas station.",
+    "kayla (yes): They've lived there two years and only eat at three places, one being a gas station.",
+    "dev (yes): They've lived there two years and eaten at three places, one being a gas station."
+   ],
+   "comments": [
+    "maya: the gas station counts",
+    "sofia: the gas station counting as a restaurant is so real",
+    "dev: the gas station is carrying"
+   ],
+   "changes": [
+    "maya: start on the gas station line, end right after three",
+    "jordan: kill the label, end on the gas station, no map, no why did nobody tell us",
+    "priya: end right after three, it's half as long and twice as good",
+    "marcus: end on 'and the gas station', whole thing under ten seconds",
+    "sofia: drop the label, end on gas station",
+    "tyler: say what they get at the gas station, then end there",
+    "aisha: end on 'Three.' or one more weird place, cut the map part shorter",
+    "ben: open on the gas station line, end on three, under 10 seconds",
+    "kayla: cut it at Three, it's twice as long as it should be",
+    "dev: lose the label so 'and the gas station' is the surprise, end there"
+   ],
+   "flattest": [
+    "maya: beat 6: same map same number every time",
+    "jordan: beat 5: the top label gave away three, so saying it lands dead",
+    "priya: beat 6: the 143 map kills it every time",
+    "marcus: beat 6: five seconds of a stat after the best line",
+    "sofia: beat 1: the label spoils the only punchline",
+    "tyler: beat 6: the number again, joke already landed",
+    "aisha: beat 7: nothing happens, just a face, I leave here",
+    "ben: beat 7: silent shock after the map is dead air",
+    "kayla: beat 6: joke's over and it keeps going into an ad",
+    "dev: beat 5: the label stepped on the 'three', punchline already spent"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 4",
+    "priya: beat 4",
+    "marcus: beat 4",
+    "sofia: beat 4",
+    "tyler: beat 4",
+    "aisha: beat 4",
+    "ben: beat 4",
+    "kayla: beat 4",
+    "dev: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 6",
+     "100% flat, 6 left here: maya: 143 AGAIN, i've heard this number like five times | jordan: five seconds of 143 map, swiped | priya: map and 143 again, I've seen this number five times | marcus: 143 again, long | sofia: 143 map again, gone"
+    ],
+    [
+     "beat 7 (polish)",
+     "100% flat, 1 left here: maya: gone | jordan: shock face, predictable | priya: silent shock, nothing to read | marcus: silence | sofia: shock face"
+    ],
+    [
+     "beat 2 (polish)",
+     "100% flat, 0 left here: maya: two years | jordan: two years, fine | priya: ok | marcus: two years | sofia: two years"
+    ],
+    [
+     "beat 8 (polish)",
+     "100% flat, 0 left here: maya: why did nobody tell us | jordan: why did nobody tell us, that's an ad read | priya: why did nobody tell us, fine | marcus: why did nobody tell us, eh | sofia: why did nobody tell us, eh"
+    ],
+    [
+     "beat 9 (polish)",
+     "100% flat, 0 left here: maya: i've been telling people, it's an ad | jordan: I've been telling people, smug mascot | priya: website plug | marcus: flame plug | sofia: i've been telling people, mild"
+    ],
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: setup is slow | jordan: I already know the answer, the label told me | priya: setting it up | marcus: slow setup | sofia: i know the answer, it's on screen"
+    ],
+    [
+     "beat 1",
+     "50% flat, 3 left here: maya: michigan, two years, not me | jordan: michigan. okay. but the label already says 3 restaurants. | priya: 2 years, 3 restaurants, I feel attacked | marcus: michigan, don't care | sofia: label already told me the joke"
+    ],
+    [
+     "punchline",
+     "score 41 under the bar 75: 0% laughed out loud, 20% smiled; funniest moments: maya: beat 4 | jordan: beat 4 | priya: beat 4 | marcus: beat 4"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.2 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "freshman-senior",
+   "skit": "freshman-senior",
+   "mode": "text",
+   "viewers": 10,
+   "score": 42.2,
+   "laugh": 1.2,
+   "laugh_rate": 0.2,
+   "lol": 0.0,
+   "got": 0.95,
+   "stay": 0.6,
+   "watched": 0.39,
+   "share": 0.1,
+   "ad": 2.0,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.6,
+     "hit": 0.1,
+     "left": 4,
+     "notes": [
+      "maya: unlimited dining hall, yes",
+      "jordan: freshman vs senior format, tired template",
+      "priya: freshman puppy, I know where this is going",
+      "marcus: freshman me fr",
+      "sofia: freshman vs senior format, ok ok",
+      "tyler: freshman dining hall, yeah I remember that",
+      "aisha: I never had an American dining hall freshman year",
+      "ben: freshman senior format, seen it a thousand times",
+      "kayla: chihuahua meme plus freshman, seen this a thousand times",
+      "dev: freshman/senior dog memes, I know where this goes"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.78,
+     "weak": 0.4,
+     "hit": 0.6,
+     "left": 0,
+     "notes": [
+      "maya: waffle with ice cream at noon i did this tuesday",
+      "jordan: waffle at noon is kind of true",
+      "priya: waffle with ice cream at noon, freshman me",
+      "marcus: waffle with ice cream at noon, undefeated",
+      "sofia: waffle with ice cream at noon, guilty",
+      "tyler: waffle with ice cream at noon, that was me",
+      "aisha: waffle with ice cream at noon, okay kind of cute",
+      "ben: waffle with ice cream at noon is accurate",
+      "kayla: waffle at noon, ok sure",
+      "dev: waffle with ice cream at noon is a real freshman"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 6.03,
+     "weak": 0.6,
+     "hit": 0.3,
+     "left": 0,
+     "notes": [
+      "maya: same chicken, already happening",
+      "jordan: the same chicken, okay, I know that chicken",
+      "priya: senior old dog, expected",
+      "marcus: the same chicken, yep",
+      "sofia: same chicken, yeah",
+      "tyler: same chicken, true",
+      "aisha: old dog, same chicken",
+      "ben: same chicken, yeah",
+      "kayla: the same chicken, I kind of remember that",
+      "dev: predictable turn, exactly as expected"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 8.96,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 1,
+     "notes": [
+      "maya: the chicken looks back lmao",
+      "jordan: the chicken looks back is actually good",
+      "priya: the chicken looks back, ok that's funny",
+      "marcus: the chicken looks back, lol",
+      "sofia: the chicken looks back LMAO known each other years",
+      "tyler: the chicken looks back, ok that's decent",
+      "aisha: the chicken looks back, that's a little funny",
+      "ben: the chicken looks back, that's the good part",
+      "kayla: chicken looking back is the only good line",
+      "dev: the chicken looks back, that's actually a good line"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 13.12,
+     "weak": 0.1,
+     "hit": 0.9,
+     "left": 0,
+     "notes": [
+      "maya: out of loyalty 😭",
+      "jordan: out of loyalty, fine, that landed",
+      "priya: out of loyalty, fine",
+      "marcus: out of loyalty, ok that's good",
+      "sofia: out of loyalty is cute",
+      "tyler: out of loyalty, got air out my nose",
+      "aisha: out of loyalty, okay",
+      "ben: out of loyalty lol",
+      "kayla: out of loyalty, lol fine",
+      "dev: 'out of loyalty' is nice"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 16.82,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 5,
+     "notes": [
+      "maya: 143 map again, gone",
+      "jordan: not that chicken, the stat kills the momentum",
+      "priya: 143 that are not that chicken, the map again",
+      "marcus: map, there it is, gone",
+      "sofia: map with numbers, swiping",
+      "tyler: oh it's an ad, swiping",
+      "aisha: not that chicken, the ad part again",
+      "ben: map and a number, swiped",
+      "kayla: and here's the map, it's an ad",
+      "dev: 'not that chicken' at least makes the stat a joke"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 20.59,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: leave the chicken is good, missed it",
+      "jordan: leave the chicken, a slogan, sure",
+      "priya: leave the chicken",
+      "marcus: leave the chicken",
+      "sofia: leave the chicken is an ok tagline",
+      "tyler: leave the chicken, fine I guess",
+      "aisha: leave the chicken",
+      "ben: leave the chicken, fine",
+      "kayla: leave the chicken, cute but whatever",
+      "dev: leave the chicken, fine"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 22.94,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: campus logo, not for me",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 76.8,
+    "jordan": 25.8,
+    "priya": 34.6,
+    "marcus": 48.5,
+    "sofia": 61.8,
+    "tyler": 48.5,
+    "aisha": 25.8,
+    "ben": 48.5,
+    "kayla": 25.8,
+    "dev": 25.8
+   },
+   "explained": [
+    "maya (yes): freshman you loves the dining hall, senior you has a years-long relationship with the same chicken.",
+    "jordan (yes): By senior year you've eaten the same dining hall chicken so long you have a relationship with it.",
+    "priya (partly): Freshman you loves the dining hall, senior you is stuck in a relationship with the same chicken.",
+    "marcus (yes): freshman you loves the dining hall, senior you has a sad loyal relationship with one chicken.",
+    "sofia (yes): By senior year you have a whole relationship with the dining hall chicken.",
+    "tyler (yes): By senior year you're so sick of the dining hall chicken you have a relationship with it.",
+    "aisha (yes): As a freshman dining hall food is exciting, by senior year you're loyal to the same sad chicken.",
+    "ben (yes): By senior year you and the dining hall chicken are in a sad loyal relationship.",
+    "kayla (yes): By senior year you're in a sad long-term relationship with the dining hall chicken.",
+    "dev (yes): By senior year you have a long, sad relationship with the same dining hall chicken."
+   ],
+   "comments": [
+    "maya: the chicken looks back is so real",
+    "sofia: the chicken looks back 💀"
+   ],
+   "changes": [
+    "maya: skip the map, go loyalty straight to leave the chicken",
+    "jordan: open on the chicken staring back, skip the freshman setup entirely",
+    "priya: show the actual chicken staring back, words on screen, not random dogs",
+    "marcus: real people not dog memes, and faster, chicken stare should be a beat",
+    "sofia: make the whole thing about the chicken relationship, no map",
+    "tyler: one more chicken beat before the ad, like the chicken remembering my order",
+    "aisha: actually show the chicken staring back, not a random black cat",
+    "ben: draw the chicken with eyes staring back instead of a stock cat, push it",
+    "kayla: open on the chicken staring back, skip the freshman setup",
+    "dev: open on 'the chicken looks back' and skip the freshman half"
+   ],
+   "flattest": [
+    "maya: beat 6: map again, i know the number by now",
+    "jordan: beat 1: the puppy meme opener made me swipe before the good part",
+    "priya: beat 3: if captions aren't big it's just dogs with labels",
+    "marcus: beat 6: stat kills it right when it was getting good",
+    "sofia: beat 6: stats map, total mood killer",
+    "tyler: beat 6: the number map kills it, joke's over",
+    "aisha: beat 1: dog meme plus a word, no reason to stay",
+    "ben: beat 6: joke stops dead for a stats map",
+    "kayla: beat 1: generic freshman vs senior meme, zero reason to stay",
+    "dev: beat 1: the format announces itself, I swipe before the chicken"
+   ],
+   "funniest": [
+    "maya: beat 5",
+    "jordan: beat 4",
+    "priya: beat 4",
+    "marcus: beat 5",
+    "sofia: beat 4",
+    "tyler: beat 5",
+    "aisha: beat 4",
+    "ben: beat 4",
+    "kayla: beat 4",
+    "dev: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "beat 6",
+     "90% flat, 5 left here: maya: 143 map again, gone | jordan: not that chicken, the stat kills the momentum | priya: 143 that are not that chicken, the map again | marcus: map, there it is, gone | sofia: map with numbers, swiping"
+    ],
+    [
+     "beat 1",
+     "60% flat, 4 left here: maya: unlimited dining hall, yes | jordan: freshman vs senior format, tired template | priya: freshman puppy, I know where this is going | marcus: freshman me fr | sofia: freshman vs senior format, ok ok"
+    ],
+    [
+     "beat 7 (polish)",
+     "90% flat, 0 left here: maya: leave the chicken is good, missed it | jordan: leave the chicken, a slogan, sure | priya: leave the chicken | marcus: leave the chicken | sofia: leave the chicken is an ok tagline"
+    ],
+    [
+     "beat 3 (polish)",
+     "60% flat, 0 left here: maya: same chicken, already happening | jordan: the same chicken, okay, I know that chicken | priya: senior old dog, expected | marcus: the same chicken, yep | sofia: same chicken, yeah"
+    ],
+    [
+     "beat 2 (polish)",
+     "40% flat, 0 left here: maya: waffle with ice cream at noon i did this tuesday | jordan: waffle at noon is kind of true | priya: waffle with ice cream at noon, freshman me | marcus: waffle with ice cream at noon, undefeated | sofia: waffle with ice cream at noon, guilty"
+    ],
+    [
+     "punchline",
+     "score 42 under the bar 75: 0% laughed out loud, 20% smiled; funniest moments: maya: beat 5 | jordan: beat 4 | priya: beat 4 | marcus: beat 5"
+    ],
+    [
+     "nobody would send it",
+     "10% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.0 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "walking-past",
+   "skit": "walking-past",
+   "mode": "text",
+   "viewers": 10,
+   "score": 21.4,
+   "laugh": 0.5,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 0.9,
+   "stay": 0.2,
+   "watched": 0.16,
+   "share": 0.0,
+   "ad": 2.4,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 8,
+     "notes": [
+      "maya: ok a place i walk past",
+      "jordan: there's a place you walk past. ad cadence.",
+      "priya: dog walking, silent, gone",
+      "marcus: slow voice over a dog, swipe",
+      "sofia: narrator voice over a dog, gone",
+      "tyler: ok, a place",
+      "aisha: dog walking, deep voice. feels like a real estate ad",
+      "ben: random dog walking, narrator voice, already gone",
+      "kayla: ok yes, the place by my train stop",
+      "dev: reads like a poetry ad"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.8,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: sounds like a commercial voice",
+      "jordan: cat at a window, fine",
+      "priya: cat at window, a bit sweet",
+      "marcus: cat in a window, ok",
+      "sofia: is this a sad tiktok",
+      "tyler: cat in a window",
+      "aisha: cat at a window, okay, still no point yet",
+      "ben: cat in window doesn't match anything",
+      "kayla: it does smell incredible",
+      "dev: nice but nothing funny"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 6.24,
+     "weak": 0.6,
+     "hit": 0.4,
+     "left": 1,
+     "notes": [
+      "maya: two years? i've been here four months",
+      "jordan: next time for two years, true but soft",
+      "priya: next time for two years, yeah that's me",
+      "marcus: next time, kinda relatable",
+      "sofia: next time for two years, relatable not funny",
+      "tyler: next time for two years, fair",
+      "aisha: the next time thing is true, I do that",
+      "ben: ok the next time thing is kinda real",
+      "kayla: next time, for two years, guilty",
+      "dev: relatable, not a joke"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 8.93,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: they don't know you exist, kinda true, missed it",
+      "jordan: they don't know you exist, that's the best line",
+      "priya: know the staff by face, they don't know you",
+      "marcus: they don't know you exist, lil funny",
+      "sofia: they don't know you exist, lowkey sad lol",
+      "tyler: they don't know you exist, lowkey true",
+      "aisha: kind of sad actually, not funny",
+      "ben: sad line, not a joke",
+      "kayla: know the staff by face, they don't know me, lol",
+      "dev: they don't know you exist, little sting"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 12.8,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: same sandwich ok",
+      "jordan: same sandwich, everyone says this",
+      "priya: same sandwich, ok",
+      "marcus: same sandwich, sure",
+      "sofia: same sandwich",
+      "tyler: same sandwich",
+      "aisha: same sandwich, yeah. the cat doesn't add anything",
+      "ben: same sandwich, sure",
+      "kayla: same sandwich, yeah",
+      "dev: same sandwich, flat"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 16.33,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: 143 again",
+      "jordan: 143 again. every campus has 143 apparently.",
+      "priya: 143 again. you know four, fine",
+      "marcus: the map again, you know four, eh",
+      "sofia: 143 again",
+      "tyler: 143 again, I've heard this number a lot",
+      "aisha: map with a number, now I know it's an ad",
+      "ben: and there's the pitch",
+      "kayla: map again, but you know four is good",
+      "dev: 143 yet again. 'you know four' is better"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 20.17,
+     "weak": 0.8,
+     "hit": 0.2,
+     "left": 0,
+     "notes": [
+      "maya: today is next time, motivational poster",
+      "jordan: today is next time. eye roll. brand voice.",
+      "priya: today is next time is kinda cute actually",
+      "marcus: today is next time, motivational poster vibes",
+      "sofia: today is next time, motivational poster",
+      "tyler: today is next time, motivational poster",
+      "aisha: today is next time is a bit cute",
+      "ben: today is next time, motivational poster energy",
+      "kayla: today is next time, I like that",
+      "dev: 'today is next time' is a good tagline honestly"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 22.7,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo. gone",
+      "ben: logo",
+      "kayla: near your campus, not me anymore",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 26.4,
+    "jordan": 24.1,
+    "priya": 25.8,
+    "marcus": 25.8,
+    "sofia": 3.3,
+    "tyler": 25.8,
+    "aisha": 12.5,
+    "ben": 10.8,
+    "kayla": 56.7,
+    "dev": 3.3
+   },
+   "explained": [
+    "maya (yes): you always say next time about a place and never go. not really a joke.",
+    "jordan (yes): You've walked past a good-looking place for two years and never gone in.",
+    "priya (yes): You walk past the same good-smelling place for years and never go in.",
+    "marcus (yes): you always walk past a good-looking spot and never go in.",
+    "sofia (partly): You keep meaning to try a place and never do, I think that's it.",
+    "tyler (yes): You keep saying you'll try that place next time and never do.",
+    "aisha (yes): You keep saying you'll try that place next time and never do.",
+    "ben (yes): You keep saying next time about a restaurant and never go, so use the site.",
+    "kayla (yes): Everyone has a place they walk past for years and never go in.",
+    "dev (partly): Not really a joke, it's a wistful bit about never trying the place you walk by."
+   ],
+   "comments": [
+    "kayla: the thai place by my LIRR stop"
+   ],
+   "changes": [
+    "maya: it needs an actual joke, not a feeling",
+    "jordan: make it one guy, the staff wave at everyone but him, no narrator",
+    "priya: start with NEXT TIME text and a real storefront, not a random dog",
+    "marcus: more like a sad essay than a joke, needs a real punchline",
+    "sofia: needs an actual punchline, not a feeling",
+    "tyler: start with 'they don't know you exist', that's the only real line",
+    "aisha: show the actual person walking past the actual place, not random animals",
+    "ben: actually animate the guy walking past it, let it get absurd",
+    "kayla: show an actual place, end card not campus-only",
+    "dev: commit to it being funny or sincere, it's stuck in between"
+   ],
+   "flattest": [
+    "maya: beat 3: it's not funny yet and it's for older students",
+    "jordan: beat 7: today is next time sounds like a gym poster",
+    "priya: beat 1: no text, I'm not listening, nothing pulls me in",
+    "marcus: beat 1: nothing happens for three seconds",
+    "sofia: beat 1: no hook, just vibes",
+    "tyler: beat 7: sounds like a gym slogan",
+    "aisha: beat 1: dog video tells me nothing, I'm already gone",
+    "ben: beat 7: slogan pretending to be a punchline",
+    "kayla: beat 6: the 143 map again, I've seen it every video",
+    "dev: beat 1: no tension or weirdness to hold me"
+   ],
+   "funniest": [
+    "maya: beat 4",
+    "jordan: beat 4",
+    "priya: beat 4",
+    "marcus: beat 4",
+    "sofia: beat 4",
+    "tyler: beat 4",
+    "aisha: beat 3",
+    "kayla: beat 4"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "80% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "90% flat, 8 left here: maya: ok a place i walk past | jordan: there's a place you walk past. ad cadence. | priya: dog walking, silent, gone | marcus: slow voice over a dog, swipe | sofia: narrator voice over a dog, gone"
+    ],
+    [
+     "beat 5 (polish)",
+     "100% flat, 0 left here: maya: same sandwich ok | jordan: same sandwich, everyone says this | priya: same sandwich, ok | marcus: same sandwich, sure | sofia: same sandwich"
+    ],
+    [
+     "beat 6 (polish)",
+     "100% flat, 0 left here: maya: 143 again | jordan: 143 again. every campus has 143 apparently. | priya: 143 again. you know four, fine | marcus: the map again, you know four, eh | sofia: 143 again"
+    ],
+    [
+     "beat 2 (polish)",
+     "90% flat, 0 left here: maya: sounds like a commercial voice | jordan: cat at a window, fine | priya: cat at window, a bit sweet | marcus: cat in a window, ok | sofia: is this a sad tiktok"
+    ],
+    [
+     "beat 7 (polish)",
+     "80% flat, 0 left here: maya: today is next time, motivational poster | jordan: today is next time. eye roll. brand voice. | priya: today is next time is kinda cute actually | marcus: today is next time, motivational poster vibes | sofia: today is next time, motivational poster"
+    ],
+    [
+     "beat 3 (polish)",
+     "60% flat, 1 left here: maya: two years? i've been here four months | jordan: next time for two years, true but soft | priya: next time for two years, yeah that's me | marcus: next time, kinda relatable | sofia: next time for two years, relatable not funny"
+    ],
+    [
+     "punchline",
+     "score 21 under the bar 75: 0% laughed out loud, 0% smiled; funniest moments: maya: beat 4 | jordan: beat 4 | priya: beat 4 | marcus: beat 4"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.4 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "near-ohio-state",
+   "skit": "near-ohio-state",
+   "mode": "text",
+   "viewers": 10,
+   "score": 8.1,
+   "laugh": 0.0,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 0.7,
+   "stay": 0.1,
+   "watched": 0.08,
+   "share": 0.0,
+   "ad": 3.0,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 9,
+     "notes": [
+      "maya: ohio state, ok show me",
+      "jordan: ohio state on my feed, no thanks",
+      "priya: random dog looking around, no words on screen, gone",
+      "marcus: ohio state, swipe",
+      "sofia: didn't i just see this",
+      "tyler: didn't I just see this",
+      "aisha: wait this is the Austin one again",
+      "ben: Ohio State, not me",
+      "kayla: didn't I just see this one",
+      "dev: this is video 2 again"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.21,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: 143 again, every video had this number",
+      "jordan: wait, 143 again? same as Austin?",
+      "priya: a map and a number, ok cool",
+      "marcus: 143 again? same as UT??",
+      "sofia: wait also 143??",
+      "tyler: 143 again? same as Texas?",
+      "aisha: 143 again, same number? suspicious",
+      "ben: 143, same as every other video",
+      "kayla: 143 again? same as Austin?",
+      "dev: 143 again? Austin was also 143"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 5.74,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 1,
+     "notes": [
+      "maya: high street yeah i know high street",
+      "jordan: 61 places again. these numbers are fake right",
+      "priya: street name means nothing to me, I'm at Rutgers",
+      "marcus: 61 places again, these numbers are fake",
+      "sofia: also 61 places?? these numbers are fake",
+      "tyler: 61 places again, are these numbers real",
+      "aisha: also 61 places, same as Austin",
+      "ben: High Street, fine if you go there",
+      "kayla: 61 places again, these numbers feel made up",
+      "dev: 61 places, same as Guadalupe. is this made up?"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 9.48,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: 27 pizza places, which ones though",
+      "jordan: 27 pizza again. copy paste.",
+      "priya: pizza count. it's a list read out loud",
+      "marcus: 27 pizza again, copy paste",
+      "sofia: 27 pizza again, ok this is copy paste",
+      "tyler: 27 pizza again",
+      "aisha: 27 pizza again",
+      "ben: stats",
+      "kayla: 27 pizza again",
+      "dev: 27 pizza again. now I don't trust the numbers"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 12.2,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: numbers",
+      "jordan: 34 coffee. yeah it's the same video",
+      "priya: coffee count. still no joke",
+      "marcus: 34 coffee again, cap",
+      "sofia: 34 coffee, same, lol",
+      "tyler: 34 coffee again",
+      "aisha: 34 coffee again. feels fake now",
+      "ben: more stats",
+      "kayla: 34 coffee again, ok it's copy paste",
+      "dev: 34 coffee again, identical"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 15.85,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: ad",
+      "jordan: same dog, same url",
+      "priya: happy dog plus website. it's an ad",
+      "marcus: plug",
+      "sofia: ad line",
+      "tyler: ad",
+      "aisha: same dog",
+      "ben: plug",
+      "kayla: same happy dog",
+      "dev: plug"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 19.19,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo card",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 27.4,
+    "jordan": -4.1,
+    "priya": 10.9,
+    "marcus": -4.1,
+    "sofia": 10.9,
+    "tyler": 10.9,
+    "aisha": 10.9,
+    "ben": 10.9,
+    "kayla": 10.9,
+    "dev": -4.1
+   },
+   "explained": [
+    "maya (yes): no joke, it's counts of restaurants near ohio state.",
+    "jordan (no): No joke, it's the Austin stats video with Ohio State swapped in, and the numbers are identical.",
+    "priya (yes): There's no joke, it's a stats list for Ohio State ending in an ad.",
+    "marcus (no): not a joke, just food stats, and they're the same stats as the UT one.",
+    "sofia (yes): Not a joke, same stats video for Ohio State with the exact same numbers.",
+    "tyler (yes): No joke, same list of numbers with a different school swapped in.",
+    "aisha (yes): No joke, a list of numbers for Ohio State.",
+    "ben (yes): There's no joke, it's a list of restaurant counts near Ohio State.",
+    "kayla (yes): Not a joke, a restaurant count for Ohio State, identical to the Austin one.",
+    "dev (no): No joke, it's a stats list, and the stats match the UT Austin one exactly."
+   ],
+   "comments": [
+    "maya: ok but which one is actually good",
+    "marcus: why is every school 143 lmao",
+    "sofia: why is it 143 at every school 🤨",
+    "kayla: why is it the same numbers as the texas one",
+    "dev: why does every campus have exactly 143 places lol"
+   ],
+   "changes": [
+    "maya: name three real spots on high street i haven't tried",
+    "jordan: if you're doing ohio state, roast ohio state. and use real different numbers.",
+    "priya: put a real surprising food fact in big text at second zero",
+    "marcus: real different numbers per school, and an actual joke",
+    "sofia: use real different numbers, and honestly every video says 143",
+    "tyler: use different real numbers or people will think it's made up",
+    "aisha: if every school has the same numbers I stop believing any of it",
+    "ben: nothing, not for me, maybe for Ohio State kids",
+    "kayla: real numbers and real spots, or don't post both",
+    "dev: real numbers per campus, and one joke, or don't post it"
+   ],
+   "flattest": [
+    "maya: beat 2: is it 143 at every school? feels fake",
+    "jordan: beat 2: the exact same numbers as Austin, I stop believing any of it",
+    "priya: beat 1: silent dog with nothing written, zero reason to stay",
+    "marcus: beat 2: identical numbers to UT, makes the whole app look fake",
+    "sofia: beat 2: identical numbers to the last one, feels fake",
+    "tyler: beat 2: identical numbers to UT, feels fake",
+    "aisha: beat 2: every number is the same as the Austin video",
+    "ben: beat 2: it's a map with a number, nothing to watch",
+    "kayla: beat 2: identical numbers make the whole thing seem fake",
+    "dev: beat 2: identical numbers to another campus makes it look fake"
+   ],
+   "funniest": [],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "90% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "90% flat, 9 left here: maya: ohio state, ok show me | jordan: ohio state on my feed, no thanks | priya: random dog looking around, no words on screen, gone | marcus: ohio state, swipe | sofia: didn't i just see this"
+    ],
+    [
+     "beat 3 (polish)",
+     "100% flat, 1 left here: maya: high street yeah i know high street | jordan: 61 places again. these numbers are fake right | priya: street name means nothing to me, I'm at Rutgers | marcus: 61 places again, these numbers are fake | sofia: also 61 places?? these numbers are fake"
+    ],
+    [
+     "beat 2 (polish)",
+     "100% flat, 0 left here: maya: 143 again, every video had this number | jordan: wait, 143 again? same as Austin? | priya: a map and a number, ok cool | marcus: 143 again? same as UT?? | sofia: wait also 143??"
+    ],
+    [
+     "beat 4 (polish)",
+     "100% flat, 0 left here: maya: 27 pizza places, which ones though | jordan: 27 pizza again. copy paste. | priya: pizza count. it's a list read out loud | marcus: 27 pizza again, copy paste | sofia: 27 pizza again, ok this is copy paste"
+    ],
+    [
+     "beat 5 (polish)",
+     "100% flat, 0 left here: maya: numbers | jordan: 34 coffee. yeah it's the same video | priya: coffee count. still no joke | marcus: 34 coffee again, cap | sofia: 34 coffee, same, lol"
+    ],
+    [
+     "beat 6 (polish)",
+     "100% flat, 0 left here: maya: ad | jordan: same dog, same url | priya: happy dog plus website. it's an ad | marcus: plug | sofia: ad line"
+    ],
+    [
+     "punchline",
+     "score 8 under the bar 75: 0% laughed out loud, 0% smiled; funniest moments: "
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 3.0 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "near-ut-austin",
+   "skit": "near-ut-austin",
+   "mode": "text",
+   "viewers": 10,
+   "score": 9.1,
+   "laugh": 0.0,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 0.8,
+   "stay": 0.1,
+   "watched": 0.06,
+   "share": 0.0,
+   "ad": 3.0,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.9,
+     "hit": 0.0,
+     "left": 9,
+     "notes": [
+      "maya: i don't go to ut",
+      "jordan: I go to Michigan. Why would I care about Austin.",
+      "priya: wait, this is the same dog video again",
+      "marcus: wait UT? ok what",
+      "sofia: not my school, swipe",
+      "tyler: not my campus",
+      "aisha: UT Austin, I don't live there. swipe",
+      "ben: same dog, same voice, different school",
+      "kayla: where to eat near UT Austin, swipe",
+      "dev: dog meme plus narrator, instantly reads as an ad"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 2.18,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 1,
+     "notes": [
+      "maya: a number on a map",
+      "jordan: a number. okay.",
+      "priya: 143 again?? same number as Ohio State",
+      "marcus: a map and a number, it's an ad, bye",
+      "sofia: 143 again",
+      "tyler: number",
+      "aisha: just a number",
+      "ben: 143 AGAIN, ok these numbers are fake",
+      "kayla: a number on a map",
+      "dev: a number on a map"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 5.75,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: a street i've never been to",
+      "jordan: street trivia for a city I don't live in",
+      "priya: 61 on the busiest street too? feels made up",
+      "marcus: yeah i know Guad has food",
+      "sofia: street name means nothing to me",
+      "tyler: another number",
+      "aisha: street name means nothing to me",
+      "ben: 61 places, same as Ohio State, lol",
+      "kayla: Guadalupe Street, means nothing to me",
+      "dev: ok Guadalupe is real, locals might care"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 9.47,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: more numbers",
+      "jordan: this is a brochure",
+      "priya: 27 pizza, same as before. copy paste",
+      "marcus: pizza count, who cares",
+      "sofia: pizza count",
+      "tyler: pizza count, who cares",
+      "aisha: pizza count",
+      "ben: 27 pizza again, copy paste",
+      "kayla: 27 pizza places, ok",
+      "dev: pizza count, who asked"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 12.23,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: more numbers",
+      "jordan: coffee count. still a brochure.",
+      "priya: 34 coffee, same again. I don't trust this",
+      "marcus: coffee count, still no joke",
+      "sofia: coffee count",
+      "tyler: coffee count",
+      "aisha: coffee count",
+      "ben: 34 coffee again, I don't trust this",
+      "kayla: 34 coffee shops, ok",
+      "dev: coffee count, same shape as last beat"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 15.9,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: it's a listing",
+      "jordan: happy dog plus url. yeah it's an ad.",
+      "priya: website plug",
+      "marcus: website plug",
+      "sofia: ad line",
+      "tyler: ad",
+      "aisha: happy dog, still an ad",
+      "ben: plug",
+      "kayla: happy dog, still an ad",
+      "dev: here's the plug"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 19.26,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: end card, long gone",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 10.9,
+    "jordan": -4.1,
+    "priya": 10.9,
+    "marcus": 15.3,
+    "sofia": 10.9,
+    "tyler": 10.9,
+    "aisha": 10.9,
+    "ben": 10.9,
+    "kayla": 10.9,
+    "dev": 3.4
+   },
+   "explained": [
+    "maya (yes): there's no joke, it's a list of how many restaurants are near ut.",
+    "jordan (no): There isn't one, it's a list of stats about UT Austin food with a link at the end.",
+    "priya (yes): No joke, same stats video as Ohio State with the name swapped.",
+    "marcus (partly): no joke, it's just stats about food near campus, i think.",
+    "sofia (yes): No joke, it's just stats about food near UT Austin.",
+    "tyler (yes): There's no joke, it's a list of numbers for UT.",
+    "aisha (yes): There's no joke, it's just a list of how many places are near UT Austin.",
+    "ben (yes): No joke, it's the Ohio State video with UT Austin swapped in.",
+    "kayla (yes): There's no joke, it's a list of how many restaurants are near UT.",
+    "dev (partly): There's no joke, it's a list of restaurant counts for one campus."
+   ],
+   "comments": [
+    "priya: why is it 143 at every school lol",
+    "ben: why does every campus have exactly 143 restaurants"
+   ],
+   "changes": [
+    "maya: show me one actual place and what to order, not counts",
+    "jordan: nothing, this isn't a video, it's a flyer",
+    "priya: different real numbers per school, and text on the first frame",
+    "marcus: name an actual spot on Guad people fight about, not counts",
+    "sofia: nothing would make me watch this, it's not for me",
+    "tyler: name an actual place and what to order there",
+    "aisha: it's information, not a video. maybe okay for Austin people only",
+    "ben: use real different numbers, or don't post both",
+    "kayla: show real food from named spots, not counts",
+    "dev: name one weird specific real spot, not totals nobody feels"
+   ],
+   "flattest": [
+    "maya: beat 2: it's just statistics",
+    "jordan: beat 2: it's just numbers read out loud, nothing happens",
+    "priya: beat 2: identical numbers to another campus makes it look fake",
+    "marcus: beat 2: nothing happens, just a number on a map",
+    "sofia: beat 2: it's a spreadsheet read out loud",
+    "tyler: beat 2: it's all stats, nothing happens",
+    "aisha: beat 1: it's for another city, nothing for me",
+    "ben: beat 3: identical numbers make the whole brand look fake",
+    "kayla: beat 2: just numbers, no actual places or food",
+    "dev: beat 4: stats with nothing at stake, pure info dump"
+   ],
+   "funniest": [],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "90% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "90% flat, 9 left here: maya: i don't go to ut | jordan: I go to Michigan. Why would I care about Austin. | priya: wait, this is the same dog video again | marcus: wait UT? ok what | sofia: not my school, swipe"
+    ],
+    [
+     "beat 2 (polish)",
+     "100% flat, 1 left here: maya: a number on a map | jordan: a number. okay. | priya: 143 again?? same number as Ohio State | marcus: a map and a number, it's an ad, bye | sofia: 143 again"
+    ],
+    [
+     "beat 3 (polish)",
+     "100% flat, 0 left here: maya: a street i've never been to | jordan: street trivia for a city I don't live in | priya: 61 on the busiest street too? feels made up | marcus: yeah i know Guad has food | sofia: street name means nothing to me"
+    ],
+    [
+     "beat 4 (polish)",
+     "100% flat, 0 left here: maya: more numbers | jordan: this is a brochure | priya: 27 pizza, same as before. copy paste | marcus: pizza count, who cares | sofia: pizza count"
+    ],
+    [
+     "beat 5 (polish)",
+     "100% flat, 0 left here: maya: more numbers | jordan: coffee count. still a brochure. | priya: 34 coffee, same again. I don't trust this | marcus: coffee count, still no joke | sofia: coffee count"
+    ],
+    [
+     "beat 6 (polish)",
+     "100% flat, 0 left here: maya: it's a listing | jordan: happy dog plus url. yeah it's an ad. | priya: website plug | marcus: website plug | sofia: ad line"
+    ],
+    [
+     "punchline",
+     "score 9 under the bar 75: 0% laughed out loud, 0% smiled; funniest moments: "
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 3.0 of 3: the Scout line or the end card"
+    ]
+   ]
+  },
+  {
+   "id": "scout-notification",
+   "skit": "scout-notification",
+   "mode": "text",
+   "viewers": 10,
+   "score": 32.5,
+   "laugh": 1.0,
+   "laugh_rate": 0.0,
+   "lol": 0.0,
+   "got": 1.0,
+   "stay": 0.4,
+   "watched": 0.23,
+   "share": 0.0,
+   "ad": 2.7,
+   "beats": [
+    {
+     "beat": 1,
+     "from": 0.0,
+     "weak": 0.8,
+     "hit": 0.0,
+     "left": 6,
+     "notes": [
+      "maya: this is the duolingo owl thing but a flame",
+      "jordan: brand acting unhinged like the owl. no.",
+      "priya: who is Scout, why is a flame mad at me",
+      "marcus: company mascot guilt trip, duolingo did it already",
+      "sofia: this is the duolingo owl bit from 2021",
+      "tyler: an app guilting me, no",
+      "aisha: left on read by an app mascot, okay",
+      "ben: this is just the Duolingo owl but a flame",
+      "kayla: left me on read, that's the Duolingo owl joke",
+      "dev: mascot guilt-tripping you, duolingo already owns this"
+     ]
+    },
+    {
+     "beat": 2,
+     "from": 1.73,
+     "weak": 0.7,
+     "hit": 0.3,
+     "left": 0,
+     "notes": [
+      "maya: how are you in my room ok",
+      "jordan: fair question honestly",
+      "priya: ok fair question",
+      "marcus: how are you in my room, fine",
+      "sofia: how are you in my room, fair",
+      "tyler: how are you in my room",
+      "aisha: how are you in my room, fair question",
+      "ben: how are you in my room, fair question",
+      "kayla: how are you in my room, ok",
+      "dev: standard reaction"
+     ]
+    },
+    {
+     "beat": 3,
+     "from": 2.99,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 0,
+     "notes": [
+      "maya: notification bit, seen it",
+      "jordan: six, nine, now. it's the owl joke.",
+      "priya: like a clingy app notification, I get it",
+      "marcus: notification list, slow",
+      "sofia: six then nine, yeah duolingo",
+      "tyler: notification spam, that's literally what I hate",
+      "aisha: like those language app notifications, yes annoying",
+      "ben: six, nine, now, yeah Duolingo did this",
+      "kayla: six, nine, just now, very Duolingo",
+      "dev: six, nine, now, rhythm is ok"
+     ]
+    },
+    {
+     "beat": 4,
+     "from": 5.99,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: i was busy",
+      "jordan: i was busy, fine",
+      "priya: fine",
+      "marcus: i was busy, ok",
+      "sofia: i was busy",
+      "tyler: I was busy",
+      "aisha: I was busy",
+      "ben: ok",
+      "kayla: I was busy",
+      "dev: filler"
+     ]
+    },
+    {
+     "beat": 5,
+     "from": 6.95,
+     "weak": 0.2,
+     "hit": 0.8,
+     "left": 0,
+     "notes": [
+      "maya: cereal over the sink is a callout",
+      "jordan: dry cereal over the sink is specific, good",
+      "priya: dry cereal over the sink is too real",
+      "marcus: dry cereal over the sink is too real",
+      "sofia: dry cereal AGAIN, every video has dry cereal",
+      "tyler: dry cereal over the sink, ok",
+      "aisha: dry cereal over the sink, the cereal again lol",
+      "ben: dry cereal again, that's like the third time",
+      "kayla: dry cereal over the sink, that's specific, fine",
+      "dev: dry cereal over the sink, specific, good"
+     ]
+    },
+    {
+     "beat": 6,
+     "from": 9.79,
+     "weak": 0.9,
+     "hit": 0.1,
+     "left": 4,
+     "notes": [
+      "maya: pause",
+      "jordan: the silent stare is the best part",
+      "priya: silent stare, nothing to read, I'm swiping",
+      "marcus: dead air",
+      "sofia: silent pause, swiped",
+      "tyler: pause",
+      "aisha: silent beat, I'm leaving",
+      "ben: pause, I'm out",
+      "kayla: pause",
+      "dev: silent beat, fine"
+     ]
+    },
+    {
+     "beat": 7,
+     "from": 11.19,
+     "weak": 0.7,
+     "hit": 0.3,
+     "left": 0,
+     "notes": [
+      "maya: 143 again, every video says 143",
+      "jordan: 143 stat again, momentum gone",
+      "priya: and here's the map and the number. ad",
+      "marcus: the 143 thing again",
+      "sofia: 143 of that sink, ok the sink part's cute",
+      "tyler: within walking distance of that sink, little funny",
+      "aisha: map, 'of that sink' is a little cute",
+      "ben: 143 again, every video says 143",
+      "kayla: within a 10-minute walk of that sink, kinda good",
+      "dev: 'of that sink' is a decent tweak on 143"
+     ]
+    },
+    {
+     "beat": 8,
+     "from": 15.3,
+     "weak": 0.0,
+     "hit": 1.0,
+     "left": 0,
+     "notes": [
+      "maya: can you leave lol",
+      "jordan: can you leave, good delivery",
+      "priya: can you leave, kind of cute",
+      "marcus: can you leave lol",
+      "sofia: can you leave lol",
+      "tyler: can you leave, relatable",
+      "aisha: can you leave, I'd say that too",
+      "ben: can you leave, relatable",
+      "kayla: can you leave, relatable",
+      "dev: 'can you leave?' small laugh"
+     ]
+    },
+    {
+     "beat": 9,
+     "from": 16.33,
+     "weak": 0.3,
+     "hit": 0.7,
+     "left": 0,
+     "notes": [
+      "maya: i don't leave i glow is kinda cute",
+      "jordan: I don't leave, I glow. that's brand voice.",
+      "priya: I glow? doesn't land, just a slogan",
+      "marcus: i don't leave i glow is kinda hard",
+      "sofia: i don't leave i glow, kinda iconic",
+      "tyler: I don't leave I glow, trying too hard",
+      "aisha: I don't leave, I glow. okay that's good",
+      "ben: I don't leave I glow, kinda funny ngl",
+      "kayla: I don't leave, I glow, ok that's cute",
+      "dev: 'I don't leave. I glow.' weird enough to work"
+     ]
+    },
+    {
+     "beat": 10,
+     "from": 19.28,
+     "weak": 1.0,
+     "hit": 0.0,
+     "left": 0,
+     "notes": [
+      "maya: logo",
+      "jordan: logo",
+      "priya: logo",
+      "marcus: logo",
+      "sofia: logo",
+      "tyler: logo",
+      "aisha: logo",
+      "ben: logo",
+      "kayla: end card",
+      "dev: end card"
+     ]
+    }
+   ],
+   "joke": "",
+   "per_viewer": {
+    "maya": 24.3,
+    "jordan": 24.3,
+    "priya": 45.5,
+    "marcus": 24.3,
+    "sofia": 44.6,
+    "tyler": 24.3,
+    "aisha": 45.5,
+    "ben": 43.9,
+    "kayla": 24.3,
+    "dev": 24.3
+   },
+   "explained": [
+    "maya (yes): the app mascot stalks you like the duolingo owl because you ignored its notifications.",
+    "jordan (yes): The app mascot is a clingy stalker who shows up because you ignored its notifications.",
+    "priya (yes): The food app is like a clingy notification that shows up in your room and roasts your sad dinner.",
+    "marcus (yes): the app mascot is a clingy stalker because you ignored its notifications.",
+    "sofia (yes): The mascot stalks you like the Duolingo owl because you ignored its notifications.",
+    "tyler (yes): The app mascot is a clingy stalker who won't stop bugging you to eat.",
+    "aisha (yes): The app is like a clingy ex who shows up in your room because you ignored its notifications.",
+    "ben (yes): The mascot stalks you for ignoring its notifications, Duolingo style.",
+    "kayla (yes): The app mascot is a clingy stalker about notifications, like the Duolingo owl.",
+    "dev (yes): The mascot is a clingy stalker who knows your sad eating habits."
+   ],
+   "comments": [
+    "sofia: duolingo owl's cousin",
+    "ben: duolingo owl's cousin",
+    "kayla: duolingo owl's cousin",
+    "dev: duolingo owl's cousin"
+   ],
+   "changes": [
+    "maya: open on the cereal over the sink, mascot shows up later",
+    "jordan: end on can you leave, with Scout just not leaving, no line",
+    "priya: end on the cereal roast, cut the map and the glow line",
+    "marcus: open on the cereal over the sink, cut it to ten seconds",
+    "sofia: make scout unhinged in a new way, not owl copy, and no more dry cereal",
+    "tyler: don't make the brand the annoying one, that's the opposite of what you want",
+    "aisha: cut the silent pause and the map, go straight to 'I don't leave, I glow'",
+    "ben: don't copy Duolingo, and move I glow way earlier",
+    "kayla: open on the cereal over the sink, not left on read",
+    "dev: open on the sink cereal, drop the left-on-read premise entirely"
+   ],
+   "flattest": [
+    "maya: beat 1: first frame is a brand mascot, i'm gone",
+    "jordan: beat 9: I glow is a mascot catchphrase, felt written by marketing",
+    "priya: beat 6: silent stare with sound off is just dead air",
+    "marcus: beat 7: stat in the middle of a bit, momentum gone",
+    "sofia: beat 1: it's a Duolingo ripoff, I clocked it instantly",
+    "tyler: beat 9: 'I glow' means nothing",
+    "aisha: beat 6: silent stare kills it right after a good line",
+    "ben: beat 3: it's a copy of a bit a real brand already owns",
+    "kayla: beat 1: opens on a joke every brand already did",
+    "dev: beat 1: 'you left me on read' is borrowed from Duolingo"
+   ],
+   "funniest": [
+    "maya: beat 8",
+    "jordan: beat 6",
+    "priya: beat 5",
+    "marcus: beat 5",
+    "sofia: beat 9",
+    "tyler: beat 7",
+    "aisha: beat 9",
+    "ben: beat 9",
+    "kayla: beat 9",
+    "dev: beat 9"
+   ],
+   "verdict": "fix",
+   "problems": [
+    [
+     "hook",
+     "60% swiped in the first 1.5 s: change the first line or the first picture"
+    ],
+    [
+     "beat 1",
+     "80% flat, 6 left here: maya: this is the duolingo owl thing but a flame | jordan: brand acting unhinged like the owl. no. | priya: who is Scout, why is a flame mad at me | marcus: company mascot guilt trip, duolingo did it already | sofia: this is the duolingo owl bit from 2021"
+    ],
+    [
+     "beat 6",
+     "90% flat, 4 left here: maya: pause | jordan: the silent stare is the best part | priya: silent stare, nothing to read, I'm swiping | marcus: dead air | sofia: silent pause, swiped"
+    ],
+    [
+     "beat 4 (polish)",
+     "100% flat, 0 left here: maya: i was busy | jordan: i was busy, fine | priya: fine | marcus: i was busy, ok | sofia: i was busy"
+    ],
+    [
+     "beat 3 (polish)",
+     "90% flat, 0 left here: maya: notification bit, seen it | jordan: six, nine, now. it's the owl joke. | priya: like a clingy app notification, I get it | marcus: notification list, slow | sofia: six then nine, yeah duolingo"
+    ],
+    [
+     "beat 2 (polish)",
+     "70% flat, 0 left here: maya: how are you in my room ok | jordan: fair question honestly | priya: ok fair question | marcus: how are you in my room, fine | sofia: how are you in my room, fair"
+    ],
+    [
+     "beat 7 (polish)",
+     "70% flat, 0 left here: maya: 143 again, every video says 143 | jordan: 143 stat again, momentum gone | priya: and here's the map and the number. ad | marcus: the 143 thing again | sofia: 143 of that sink, ok the sink part's cute"
+    ],
+    [
+     "punchline",
+     "score 32 under the bar 75: 0% laughed out loud, 0% smiled; funniest moments: maya: beat 8 | jordan: beat 6 | priya: beat 5 | marcus: beat 5"
+    ],
+    [
+     "nobody would send it",
+     "0% would send it to someone (bar 45%)"
+    ],
+    [
+     "sounds like an ad",
+     "ad feel 2.7 of 3: the Scout line or the end card"
+    ]
+   ]
+  }
+ ]
+}

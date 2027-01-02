@@ -1193,3 +1193,11 @@ card), a PIC beat (the cast in a changed look: skeleton, beard, snow, an empty t
 (car, booth).
 
 Posting changed too: the day's finished batch is shown to the owner for one yes before it is queued in Buffer.
+
+
+## The test audience (from Jan 2 2027)
+
+Every new skit is screened before it can post: `skitlab.py screen <id>`, one sub-agent per viewer, `audience.py tally`,
+rewrite what they say is broken, test again, 3 rewrites at most. `show/audience/SCREENING.md` has the steps and how far to
+trust it; `show/audience/lessons.md` is what it has taught so far (skitlab.py brief prints it). `show.py batch` refuses a
+skit without a pass. The owner's yes on the day's finished videos is still what lets them queue.

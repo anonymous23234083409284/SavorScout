@@ -1,0 +1,199 @@
+{
+ "viewer": "dev",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "barely; menu guy is relatable, label spoils it"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "label already told me the joke. why explain it"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin pose is fine, I know what's coming"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "time card, yep, called it"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "beard is dumb but the window going night is nice"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for a burger. that's the actual joke"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "June's silent stare is the best beat, let it breathe"
+    },
+    {
+     "beat": 7,
+     "feel": "confused",
+     "note": "read it in bed? flame kills the laugh with a plug"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "already gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Guy takes forty minutes with the menu and orders the most default thing there is.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: mascot steps on June's stare and the line doesn't land",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Drop the label, skip the card, and make the order something more absurd than burger, then end on June."
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two people standing, nothing happening, caption repeats dialogue"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "label says exactly what he says, no tension"
+    },
+    {
+     "beat": 2,
+     "feel": "bored",
+     "note": "nothing yet"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "okay, the where-though thing, I've seen this"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever is the real line, delivery is flat"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "time card again"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snowing with the sun still out is kinda funny"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "close on Theo adds nothing"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "it's been six hours. the card literally just said that"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "nope"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They agree to get food but neither will pick, so they stand there until it snows.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: the button just repeats the title card, zero new information",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Open on them already snowed in and let the 'wherever' be a flashback, or give the mascot an actual joke."
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "everyone has this car argument, I recognized it instantly"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "Friday 5pm in a car, I know this fight"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "classic i don't care"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "here it comes"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza, deadpan, yeah that's every friend I have"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 is a bigger swing than minutes later"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "skeletons with cobwebs, same hoodies. seen the meme, still works"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "i literally have a list is okay, still a plug"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Neither friend will pick a place but both veto everything, so they die in the car.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 7: three seconds of mascot after the skeleton laugh deflates it",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Let one skeleton say 'not pizza' again and end there; mascot a half-second tag, not a speech."
+  }
+ ]
+}

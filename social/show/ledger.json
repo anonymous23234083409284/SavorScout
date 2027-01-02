@@ -10,7 +10,8 @@
     "why": "the owner called it decent (Jan 1)",
     "day": "2027-01-01"
    },
-   "reason": "owner: the owner called it decent (Jan 1)"
+   "reason": "owner: the owner called it decent (Jan 1)",
+   "joke": "They can't pick where to eat for so long that they die in the car (DAY 4, skeletons)."
   },
   "nani-video-call": {
    "format": null,
@@ -53,14 +54,16 @@
    "shape": "indecision-timeskip",
    "posts": [],
    "status": "trial",
-   "reason": "waiting for 3 days of numbers"
+   "reason": "waiting for 3 days of numbers",
+   "joke": "He reads the menu for forty minutes, grows a beard, and orders the most basic thing, a burger."
   },
   "six-hours": {
    "format": "picture",
    "shape": "indecision-timeskip",
    "posts": [],
    "status": "trial",
-   "reason": "waiting for 3 days of numbers"
+   "reason": "waiting for 3 days of numbers",
+   "joke": "They say they'll get food after, nobody picks a place, and they stand there until they're snowed on."
   },
   "one-fry": {
    "format": "picture",
@@ -267,6 +270,87 @@
    ],
    "status": "trial",
    "reason": "waiting for 3 days of numbers"
+  },
+  "day-4-r1": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "He vetoes everything, they sit in the car until they die, and even as a skeleton he still says 'Not pizza.'",
+   "from": "day-4"
+  },
+  "forty-minutes-r1": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "He reads the menu for forty minutes, grows a beard, orders a burger, then asks for one more second.",
+   "from": "forty-minutes"
+  },
+  "six-hours-r1": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "Both keep telling the other to pick, six hours pass until they're snowed on, and she still says 'you pick.'",
+   "from": "six-hours"
+  },
+  "day-4-r2": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "They can't pick where to eat until they die in the car, and as skeletons she asks 'Pizza?' and he still says 'Not pizza.'",
+   "from": "day-4"
+  },
+  "forty-minutes-r2": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "He's been 'one sec' for forty minutes (beard), finally orders the most basic burger, then asks for one more second.",
+   "from": "forty-minutes"
+  },
+  "six-hours-r2": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "They've stood there so long they're snowed in, still can't pick, and he vetoes 'wherever'.",
+   "from": "six-hours"
+  },
+  "day-4-r3": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "It's day 4 and they're already skeletons in the car, still doing 'where do you wanna eat / I don't care / not pizza'.",
+   "from": "day-4"
+  },
+  "forty-minutes-r3": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "He reads the menu for forty minutes, grows a beard, orders a burger, then asks for one more second.",
+   "from": "forty-minutes"
+  },
+  "six-hours-r3": {
+   "format": "picture",
+   "shape": "indecision-timeskip",
+   "posts": [],
+   "status": "trial",
+   "reason": "test audience rewrite, not posted",
+   "joke": "They've stood there so long they're snowed in, and the one who said 'wherever' still vetoes the first place named.",
+   "from": "six-hours"
   }
  }
 }

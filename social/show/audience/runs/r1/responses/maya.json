@@ -1,0 +1,100 @@
+{
+ "viewer": "maya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "kids cartoon look, 'i'm starving' is nothing"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "cartoon on a sunny quad, looks like a kids show"},
+    {"beat": 2, "feel": "meh", "note": "ok the where do we eat thing, i know"},
+    {"beat": 3, "feel": "meh", "note": "you pick, yeah that's me and my roommate"},
+    {"beat": 4, "feel": "meh", "note": "i know exactly where this is going"},
+    {"beat": 5, "feel": "bored", "note": "title card just slows it down"},
+    {"beat": 6, "feel": "confused", "note": "snow after six hours? it was sunny lol"},
+    {"beat": 7, "feel": "smile", "note": "deadpan you pick is kinda the only good part"},
+    {"beat": 8, "feel": "cringe", "note": "oh it's an ad, figured"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they can't decide where to eat for so long they get snowed on and still say you pick.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 5: black screen title card, i'm already gone by then",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start on them already covered in snow saying you pick, skip the setup"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' is literally every night"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "where do you wanna eat, ok you have me for a sec"},
+    {"beat": 2, "feel": "smile", "note": "i don't care is so real"},
+    {"beat": 3, "feel": "meh", "note": "pizza?"},
+    {"beat": 4, "feel": "smile", "note": "not pizza. my roommate does this every single time"},
+    {"beat": 5, "feel": "meh", "note": "tacos, same beat again"},
+    {"beat": 6, "feel": "meh", "note": "ok i get it, it's the same joke twice"},
+    {"beat": 7, "feel": "bored", "note": "day 4 card, felt that pause"},
+    {"beat": 8, "feel": "smile", "note": "skeletons, classic, kinda expected it"},
+    {"beat": 9, "feel": "laugh", "note": "skeleton still saying not pizza got me a little"},
+    {"beat": 10, "feel": "meh", "note": "ad logo, whatever"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "the 'i don't care' friend vetoes everything for so long they die in the car and he's still saying not pizza.",
+   "funniest_moment": "beat 9",
+   "flattest_moment": "beat 7: the black day 4 card kills the momentum",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if it wasn't a cartoon"
+   },
+   "comment": "this is literally my roommate",
+   "one_change": "make the veto list longer and faster, and cut straight to skeletons"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "cartoon diner, 'you ready to order' is boring"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "kids cartoon diner, nothing happening"},
+    {"beat": 2, "feel": "meh", "note": "one sec, ok the slow orderer"},
+    {"beat": 3, "feel": "bored", "note": "another black title card"},
+    {"beat": 4, "feel": "confused", "note": "a beard in 40 minutes? feels like a boomer joke"},
+    {"beat": 5, "feel": "meh", "note": "burger, finally"},
+    {"beat": 6, "feel": "meh", "note": "her face is fine but it just sits there"},
+    {"beat": 7, "feel": "smile", "note": "actually one sec is a little funny, i've done that"},
+    {"beat": 8, "feel": "meh", "note": "ad again"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "he takes forever to order, grows a beard, picks, and then takes it back.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 4: the beard gag is old and 40 minutes doesn't fit it",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "lose the beard and title card, show the waiter giving up or leaving"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "viewer": "marcus",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "cartoon ad vibe, two people just standing there, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "two cartoons standing on grass. swipe"},
+    {"beat": 2, "feel": "bored", "note": "yeah for sure. ok and"},
+    {"beat": 3, "feel": "meh", "note": "where though, fine, this is every group chat ever"},
+    {"beat": 4, "feel": "meh", "note": "wherever. yep, seen this bit a thousand times"},
+    {"beat": 5, "feel": "bored", "note": "black screen with no sound, dead air"},
+    {"beat": 6, "feel": "smile", "note": "snowed on lol, in austin? ok kinda funny"},
+    {"beat": 7, "feel": "meh", "note": "close up just sits there, speed it up"},
+    {"beat": 8, "feel": "cringe", "note": "talking fire says the website. ad confirmed"},
+    {"beat": 9, "feel": "bored", "note": "logo card, already gone"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat so they stand there so long they get snowed on.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 5: a second of black screen with no words right when it should hit",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "start on them already buried in snow still saying wherever, cut the title card and the fire guy"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, i don't care, literally my friends"
+   },
+   "left_at": 7.5,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "friday 5pm in the car, yeah i know this fight"},
+    {"beat": 2, "feel": "smile", "note": "i don't care, that's jalen every single time"},
+    {"beat": 3, "feel": "meh", "note": "pizza? ok"},
+    {"beat": 4, "feel": "smile", "note": "not pizza lmao the classic i don't care but"},
+    {"beat": 5, "feel": "meh", "note": "day 4 card, black screen kills the pace"},
+    {"beat": 6, "feel": "laugh", "note": "skeletons in the car bro. that's us"},
+    {"beat": 7, "feel": "cringe", "note": "flame mascot reading the url, gone"},
+    {"beat": 8, "feel": "bored", "note": "already swiped"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "The guy says he doesn't care but shoots down every pick, so they sit in the car until they die.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the skeleton was the punchline, then a mascot ad steps on it",
+   "felt_like_an_ad": 2,
+   "share": {"would": false, "to": "almost my roommates, but the ad ending makes it weird to send"},
+   "comment": "none",
+   "one_change": "end on the skeletons, maybe one skeleton goes not pizza, and put the website in the caption not a talking fire"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "he's still reading the menu, everyone has that friend"
+   },
+   "left_at": 7.5,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "he's still reading the menu. i know exactly who"},
+    {"beat": 2, "feel": "smile", "note": "one sec with the chin hand, that's him"},
+    {"beat": 3, "feel": "meh", "note": "40 minutes later card, dead again"},
+    {"beat": 4, "feel": "smile", "note": "the beard lol that's dramatic"},
+    {"beat": 5, "feel": "laugh", "note": "40 minutes for a BURGER. stop. that's tyler"},
+    {"beat": 6, "feel": "smile", "note": "her face is the right reaction, bit too long"},
+    {"beat": 7, "feel": "cringe", "note": "read it in bed next time? what. plus ad"},
+    {"beat": 8, "feel": "bored", "note": "gone by here"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Your friend takes forty minutes with the menu, grows a beard, and then just orders a burger.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: the fire guy line is weird and explains nothing, killed the burger laugh",
+   "felt_like_an_ad": 2,
+   "share": {"would": true, "to": "the group chat, to clown the guy who always does this, if the ending was cut"},
+   "comment": "@tyler this is you and you know it",
+   "one_change": "cut right after burger plus her face, skip the 40 minutes card and show the beard growing instead"
+  }
+ ]
+}

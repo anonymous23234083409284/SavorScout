@@ -1,0 +1,199 @@
+{
+ "viewer": "sofia",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "flat cartoon diner, reads like a brand ad"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "menu guy premise is fine but i've seen it"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin pose, ok we get it"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "'40 minutes later' card, spongebob did this first"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "40 min for a burger lmao that's the joke"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her deadpan is fine, bit long"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "flame mascot selling me something, 'read it in bed'?? what"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, already gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "he takes forty minutes to read the menu and then just orders a burger, and the flame says look at the menu before you go, i think.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: mascot kills it and the line doesn't land",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop the flame, end on him saying 'burger' with the beard and her face"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' is literally me"
+   },
+   "left_at": 6,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm in the car, yes this is real"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'i don't care' classic lie"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "pizza? here we go"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'not pizza' deadpan is the best part"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "day 4 card... i know where this is going"
+    },
+    {
+     "beat": 6,
+     "feel": "cringe",
+     "note": "skeleton waiting meme is from 2019 babe"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "'i literally have a list' ok mr flame"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "ad end card"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "nobody can decide where to eat so they sit in the car until they die, and the site fixes that.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 6: skeletons are the most predictable payoff ever",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "keep the 'i don't care / not pizza' loop going and escalate, skip skeletons"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "quoted 'we should get food after' feels like a fake plan"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "the quote label, everyone says this and never goes"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'yeah for sure' = never happening"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "where though, same setup as always"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "'wherever' shrug, ok"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "another 'X hours later' card, tired format"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snow is a slightly fresher twist than skeletons"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "his face is fine but nothing happens"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "flame just says 'it's been six hours', we saw that"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they say they'll get food but can't pick a place so they stand there till it snows.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: the flame just repeats the title card, zero punchline",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "lean into 'we should get food after' as the fake plan everyone makes, that's the joke"
+  }
+ ]
+}

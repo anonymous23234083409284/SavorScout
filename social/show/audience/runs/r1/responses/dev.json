@@ -1,0 +1,204 @@
+{
+ "viewer": "dev",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "static booth, generic line, reads as brand cartoon"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "two stiff cartoons, 'you ready to order,' nothing to hold me"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'one sec' so I already know the time-skip is coming"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "yep, 'X minutes later' card, called it"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "giant beard in forty minutes? scale's off, reads like forty years"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "burger after forty minutes is a fine payoff, small though"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "June's deadpan close-up is the best thing here"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "'actually, one sec' saw it coming, button steps on June's stare"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card, and the app doesn't help pick off a menu anyway"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Theo takes so long to order he grows a beard, finally picks the burger, then takes it back.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the reversal is the most predictable possible button and kills June's deadpan",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on June's deadpan, or have the waiter be a skeleton instead of the beard"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "'I'm starving' on a quad, zero tension"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "flat opener, they're just standing there smiling"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'where?' okay, this is the you-pick bit"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'you pick,' literally every couple ever, I know this one"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "'no, you pick,' no specificity, no escalation"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "time-skip card, expected"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snowed on while the sun's still out, that detail's kinda funny"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "'...you pick' is exactly what I'd guess, no surprise"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo card"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "Neither friend will pick a place, so they stand there until they're buried in snow, still saying 'you pick.'",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: repeating the setup line word for word is the least surprising ending",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "give them escalating specific excuses before the skip, and end on a surprise, not the same line"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "car shot, everyone's had this exact argument"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "the car framing's different, and this question is universal"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'I don't care' — the lie we all tell"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, okay"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the instant 'not pizza' deadpan after 'I don't care,' nice"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "tacos, same rhythm, fine"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "second rejection, rule of three wants a twist on third"
+    },
+    {
+     "beat": 7,
+     "feel": "curious",
+     "note": "'Day 4' in a car is a funnier scale than minutes"
+    },
+    {
+     "beat": 8,
+     "feel": "laugh",
+     "note": "skeletons in the same hoodies, seatbelts on, got me"
+    },
+    {
+     "beat": 9,
+     "feel": "smile",
+     "note": "'not pizza' callback works, but it steps on the skeleton laugh"
+    },
+    {
+     "beat": 10,
+     "feel": "bored",
+     "note": "logo card, expected"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Theo says he doesn't care but vetoes everything, so they sit in the car until they're skeletons, and he's still vetoing.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 6: 'not tacos' is the same beat as 'not pizza,' a third different option would've built it",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "maybe my roommate if the ending hit harder"
+   },
+   "comment": "this is literally me and my roommate every friday",
+   "one_change": "hold the silent skeletons longer, then skeleton June asks 'pizza?' so the veto lands as the answer"
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "viewer": "ben",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "cartoon, menu caption sets up a slow guy bit"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "ok cartoon diner, the caption kinda tells me the joke already"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin pose, yeah he's gonna take forever"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "time skip card, saw that coming"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "beard is decent, would be better if it grew on screen"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "forty minutes for the burger lol, best part"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her deadpan stare works, hold it a bit longer"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "oh it's the mascot. read it in bed? what"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "already gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "partly",
+   "joke_in_my_words": "Guy takes forty minutes with the menu and just orders a burger; the flame part I think means look at menus beforehand on their site, but I'm not sure.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: mascot kills it and the line is confusing",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on june's stare, or have the waiter be a skeleton too, skip the flame talking"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two people talking on grass, nothing happening"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "just talking, no reason to stay"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah for sure, i know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "where though, the classic"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever. predictable"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "another time skip card"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snowing with the sun still out is kinda funny"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "his deadpan is fine, not much there"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "flame just repeats the title card, zero joke"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat so they stand there for six hours until they're snowed in.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: it's been six hours is just restating what we saw",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start with them already buried in snow, then flash back"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, i don't care, too real"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "this is literally me and my friends every friday"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care, the classic lie"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, yeah"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza, the face sells it"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 ok escalating"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons still in the seats lmao, cobwebs are a nice touch"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "i literally have a list is ok but it's the mascot"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "swiped"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Nobody will pick a place so they sit in the car until they die, and the flame is annoyed because it has a whole list.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: brand voice cuts off the skeleton payoff",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "one skeleton says 'not pizza' again, end there"
+  }
+ ]
+}

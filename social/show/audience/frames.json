@@ -1,0 +1,23 @@
+{
+ "_why": "Stills from rendered skits, with no caption on them, that audience.py uses to draw a storyboard of a script that isn't rendered yet (a rewrite between rounds). Each is one frame of a rendered video: 'video' is looked up in the folders in 'videos' (first hit wins), 'n' is the 0-based frame number at 30 fps. 'title' means the frame has the opening label baked in (only for a first beat). Add frames here when a new set or look is rendered.",
+ "videos": ["/mnt/project-files/social-skits/2027-01-02", "../../out/show/{stem}"],
+ "frames": [
+  {"key": "car-two-open", "video": "day-4", "n": 1, "set": "car", "shot": "two", "look": "", "face": "neutral", "title": "Friday, 5 p.m."},
+  {"key": "car-two", "video": "day-4", "n": 36, "set": "car", "shot": "two", "look": "", "face": "neutral"},
+  {"key": "car-two-theo-deadpan", "video": "day-4", "n": 85, "set": "car", "shot": "two", "look": "", "face": "deadpan", "who": "theo"},
+  {"key": "car-two-skeleton", "video": "day-4", "n": 171, "set": "car", "shot": "two", "look": "skeleton"},
+  {"key": "car-scout", "video": "day-4", "n": 216, "set": "car", "shot": "solo", "who": "scout", "look": "", "face": "deadpan"},
+  {"key": "booth-two-open", "video": "forty-minutes", "n": 1, "set": "booth", "shot": "two", "look": "", "face": "neutral", "title": "he's still reading the menu"},
+  {"key": "booth-two-theo-chin", "video": "forty-minutes", "n": 33, "set": "booth", "shot": "two", "look": "", "face": "neutral", "who": "theo", "pose": "chin"},
+  {"key": "booth-two-beard", "video": "forty-minutes", "n": 100, "set": "booth", "shot": "two", "look": "beard", "face": "deadpan"},
+  {"key": "booth-june", "video": "forty-minutes", "n": 174, "set": "booth", "shot": "solo", "who": "june", "look": "", "face": "deadpan"},
+  {"key": "booth-scout", "video": "forty-minutes", "n": 210, "set": "booth", "shot": "solo", "who": "scout", "look": "", "face": "deadpan"},
+  {"key": "quad-two-open", "video": "six-hours", "n": 1, "set": "quad", "shot": "two", "look": "", "face": "happy", "title": "\"we should get food after\""},
+  {"key": "quad-two", "video": "six-hours", "n": 42, "set": "quad", "shot": "two", "look": "", "face": "neutral"},
+  {"key": "quad-two-june-shrug", "video": "six-hours", "n": 98, "set": "quad", "shot": "two", "look": "", "face": "neutral", "who": "june", "pose": "shrug"},
+  {"key": "quad-two-snow", "video": "six-hours", "n": 160, "set": "quad", "shot": "two", "look": "snow", "face": "deadpan"},
+  {"key": "quad-theo-snow", "video": "six-hours", "n": 204, "set": "quad", "shot": "solo", "who": "theo", "look": "snow", "face": "deadpan"},
+  {"key": "quad-scout", "video": "six-hours", "n": 233, "set": "quad", "shot": "solo", "who": "scout", "look": "", "face": "deadpan"},
+  {"key": "end", "video": "day-4", "n": 322, "set": "*", "shot": "end"}
+ ]
+}

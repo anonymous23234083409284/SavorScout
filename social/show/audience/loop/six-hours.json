@@ -1,0 +1,87 @@
+{
+ "skit": "six-hours",
+ "rounds": [
+  {
+   "version": "six-hours-v0",
+   "session": "base-2",
+   "day": "2027-01-02",
+   "changed": "rendered original (Jan 1)",
+   "score": 29.7,
+   "laugh_rate": 0.0,
+   "got": 0.95,
+   "verdict": "fix",
+   "problems": [
+    "hook",
+    "beat 1",
+    "beat 8",
+    "beat 2 (polish)",
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "beat 7 (polish)",
+    "beat 4 (polish)",
+    "punchline",
+    "nobody would send it",
+    "sounds like an ad"
+   ]
+  },
+  {
+   "version": "six-hours-r1",
+   "session": "r1",
+   "day": "2027-01-02",
+   "changed": "Scout line cut; new lines 'I'm starving' / 'You pick' / 'No, you pick'; ends on June '...you pick.'",
+   "score": 30.6,
+   "laugh_rate": 0.0,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "hook",
+    "beat 2",
+    "beat 4 (polish)",
+    "beat 1 (polish)",
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "beat 7 (polish)",
+    "punchline",
+    "nobody would send it",
+    "sounds like an ad"
+   ]
+  },
+  {
+   "version": "six-hours-r2",
+   "session": "r2",
+   "day": "2027-01-02",
+   "changed": "cold open snowed in; 'So where do you wanna eat?' 'Wherever.' 'Not there.'",
+   "score": 39.8,
+   "laugh_rate": 0.0,
+   "got": 0.7,
+   "verdict": "fix",
+   "problems": [
+    "beat 3 (polish)",
+    "beat 2",
+    "beat 4",
+    "beat 1",
+    "punchline",
+    "nobody would send it",
+    "sounds like an ad"
+   ]
+  },
+  {
+   "version": "six-hours-r3",
+   "session": "r3",
+   "day": "2027-01-02",
+   "changed": "a place is named so 'Not there.' makes sense ('Tacos?'); label says 6 hours",
+   "score": 52.0,
+   "laugh_rate": 0.1,
+   "got": 0.95,
+   "verdict": "fix",
+   "problems": [
+    "beat 4 (polish)",
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "punchline",
+    "nobody would send it",
+    "sounds like an ad"
+   ]
+  }
+ ]
+}

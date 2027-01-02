@@ -1,0 +1,106 @@
+# THE SCRIPT BANK, file 6: rewrites from the test audience (pipeline/audience.py, from Jan 2 2027).
+#
+# Each script here is a version of one in file 5, changed because the test audience said where it fell flat.
+# The id is the original's id plus -r1, -r2 ... ; show/audience/loop/<original>.json keeps every round: what the
+# panel said, what changed and the scores. What the Jan 2 panel (session base-1) said about all three:
+#   - Scout reading "Savor Scout dot net" kills the joke: 9 or 10 of 10 went flat on that beat and called it an
+#     ad. The site stays on screen as the small tag; nobody says it out loud.
+#   - The title cards sat a full second on a dark screen; shorter.
+#   - The end card is dead time; shorter.
+# END <seconds> sets the end card's length (new in show.py for this file).
+
+== day-4-r1 | picture | june,theo | car | Friday, 5 p.m. | when nobody in the car will pick where to eat
+J 2 > Where do you wanna eat?
+T 2 > I don't care.
+J 2 > Pizza?
+T deadpan 2 > Not pizza.
+J 2 > Tacos?
+T deadpan 2 > Not tacos.
+CARD DAY 4 0.8
+PIC skeleton 1.4
+T deadpan 2 hold=0.5 > Not pizza.
+END 0.7
+
+== forty-minutes-r1 | picture | theo,june | booth | Friday, 7 p.m. | when your friend reads the whole menu and orders the first thing
+J 2 > You ready to order?
+T chin 2 > One sec.
+CARD 40 MINUTES LATER 0.9
+PIC beard 1.3 T
+T happy 2 > I'll get the burger.
+! J deadpan 1.0
+T chin 2 hold=0.4 > Actually, one sec.
+END 0.7
+
+== six-hours-r1 | picture | june,theo | quad | after class | when the group says "let's get food" and nobody picks
+T 2 > I'm starving.
+J 2 > Same. Where?
+T shrug 2 > You pick.
+J 2 > No, you pick.
+CARD 6 HOURS LATER 0.9
+PIC snow 1.4
+J deadpan 2 hold=0.5 > ...you pick.
+END 0.7
+
+# Round 2 (session r1 said): Day 4 r1 beat Day 4 (71 vs 66, 7 of 10 viewers higher) and the skeleton saying
+# "Not pizza." was the funniest beat for 7 of 10, but the "Tacos?" round was flat for 9 of 10 ("same beat again").
+# Forty minutes r1 lost half its viewers in the first second once the "he's still reading the menu" label went,
+# and the time card was flat for 9 of 10. Six hours r1 still lost 9 of 10 in the first second; 6 of 10 said, in
+# their own words, to open on the two of them already snowed in.
+
+== day-4-r2 | picture | june,theo | car | Friday, 5 p.m. | when nobody in the car will pick where to eat
+J 2 > Where do you wanna eat?
+T 2 > I don't care.
+J 2 > Pizza?
+T deadpan 2 > Not pizza.
+CARD DAY 4 0.8
+PIC skeleton 1.6
+J 2 > ...Pizza?
+T deadpan 2 hold=0.5 > Not pizza.
+END 0.7
+
+== forty-minutes-r2 | picture | theo,june | booth | "one sec" (40 minutes ago) | when your friend reads the whole menu and orders the first thing
+PIC beard 1.0 T
+J deadpan 2 > Ready?
+T happy 2 > I'll get the burger.
+! J deadpan 0.9
+T chin 2 hold=0.4 > Actually, one sec.
+END 0.7
+
+== six-hours-r2 | picture | june,theo | quad | "let's get food after class" | when the group says "let's get food" and nobody picks
+PIC snow 1.0
+T deadpan 2 > So where do you wanna eat?
+J deadpan 2 > Wherever.
+T deadpan 2 hold=0.5 > Not there.
+END 0.7
+
+# Round 3 (session r2 said): Day 4 r2 scored below r1 (59 vs 71, 0 of 10 higher); 4 of 10 said the skeletons are
+# the best part and arrive too late, so r3 opens on them. Forty minutes r2 didn't beat the original (49 vs 52):
+# the beard didn't read without the clean-shaven "One sec." before it, so r3 is r1 with the original label back.
+# Six hours r2 was the first version to keep viewers (80% stayed, 40 vs 30), but 4 of 10 said "Not there" makes
+# no sense when nobody named a place; r3 names one, and the label says how long it's been.
+
+== day-4-r3 | picture | june,theo | car | DAY 4 | when nobody in the car will pick where to eat
+PIC skeleton 1.0
+J 2 > ...Where do you wanna eat?
+T 2 > I don't care.
+J 2 > Pizza?
+T deadpan 2 hold=0.5 > Not pizza.
+END 0.7
+
+== forty-minutes-r3 | picture | theo,june | booth | he's still reading the menu | when your friend reads the whole menu and orders the first thing
+J 2 > You ready to order?
+T chin 2 > One sec.
+CARD 40 MINUTES LATER 0.9
+PIC beard 1.3 T
+T happy 2 > I'll get the burger.
+! J deadpan 1.0
+T chin 2 hold=0.4 > Actually, one sec.
+END 0.7
+
+== six-hours-r3 | picture | june,theo | quad | 6 hours after "let's get food" | when the group says "let's get food" and nobody picks
+PIC snow 1.0
+T deadpan 2 > So where do you wanna eat?
+J deadpan 2 > Wherever.
+T 2 > Tacos?
+J deadpan 2 hold=0.5 > Not there.
+END 0.7

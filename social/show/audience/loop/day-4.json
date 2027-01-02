@@ -1,0 +1,68 @@
+{
+ "skit": "day-4",
+ "rounds": [
+  {
+   "version": "day-4-v0",
+   "session": "base-2",
+   "day": "2027-01-02",
+   "changed": "rendered original (Jan 1); base-2 = same panel rules as the rounds",
+   "score": 66.4,
+   "laugh_rate": 0.9,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "beat 7",
+    "beat 3 (polish)",
+    "sounds like an ad"
+   ]
+  },
+  {
+   "version": "day-4-r1",
+   "session": "r1",
+   "day": "2027-01-02",
+   "changed": "Scout's spoken 'Savor Scout dot net' line cut; a Tacos round added; skeleton Theo says 'Not pizza.'; shorter card and end card",
+   "score": 71.0,
+   "laugh_rate": 0.8,
+   "got": 1.0,
+   "verdict": "pass",
+   "problems": [
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "beat 6 (polish)",
+    "beat 2 (polish)"
+   ]
+  },
+  {
+   "version": "day-4-r2",
+   "session": "r2",
+   "day": "2027-01-02",
+   "changed": "Tacos round cut; skeleton June asks '...Pizza?' before 'Not pizza.'",
+   "score": 59.1,
+   "laugh_rate": 0.9,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "beat 3 (polish)",
+    "beat 1",
+    "beat 2 (polish)",
+    "punchline"
+   ]
+  },
+  {
+   "version": "day-4-r3",
+   "session": "r3",
+   "day": "2027-01-02",
+   "changed": "cold open on the skeletons; the whole exchange happens as skeletons",
+   "score": 66.8,
+   "laugh_rate": 0.8,
+   "got": 1.0,
+   "verdict": "fix",
+   "problems": [
+    "beat 4 (polish)",
+    "beat 3 (polish)",
+    "beat 5 (polish)",
+    "sounds like an ad"
+   ]
+  }
+ ]
+}

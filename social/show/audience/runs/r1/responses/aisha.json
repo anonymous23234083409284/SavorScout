@@ -1,0 +1,100 @@
+{
+ "viewer": "aisha",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "literally me and my friends every friday"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok relatable, everyone asks this question"},
+    {"beat": 2, "feel": "meh", "note": "classic i don't care, I know where this goes"},
+    {"beat": 3, "feel": "meh", "note": "pizza, yes predictable"},
+    {"beat": 4, "feel": "smile", "note": "his flat face is kind of funny"},
+    {"beat": 5, "feel": "meh", "note": "same pattern again"},
+    {"beat": 6, "feel": "bored", "note": "ok I get it, move faster"},
+    {"beat": 7, "feel": "curious", "note": "day 4? wait what happens"},
+    {"beat": 8, "feel": "laugh", "note": "skeletons lol they died in the car"},
+    {"beat": 9, "feel": "smile", "note": "still saying not pizza as skeleton, cute"},
+    {"beat": 10, "feel": "meh", "note": "oh it's an app ad"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat for so long that they die in the car and he still says not pizza.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 6: second round of food names felt like repeating",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "cut the tacos round and get to skeletons faster"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two cartoon people, starving, nothing new"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "generic cartoon, I'd swipe"},
+    {"beat": 2, "feel": "meh", "note": "same where question"},
+    {"beat": 3, "feel": "meh", "note": "you pick, yeah yeah"},
+    {"beat": 4, "feel": "meh", "note": "I know this argument already"},
+    {"beat": 5, "feel": "curious", "note": "6 hours later, ok some twist"},
+    {"beat": 6, "feel": "confused", "note": "snow? but sun is still there, weird"},
+    {"beat": 7, "feel": "smile", "note": "tired you pick is a little funny"},
+    {"beat": 8, "feel": "meh", "note": "ad again"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They argue about who picks for so long that it snows on them and they still say you pick.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 6: snow with sunny sky looks like a mistake, not a joke",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "make the time jump look crazier, night or they look old"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "diner booth, I know someone who orders slow"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "ok diner, who is slow here"},
+    {"beat": 2, "feel": "smile", "note": "one sec, my friend says this every time"},
+    {"beat": 3, "feel": "curious", "note": "40 minutes, came fast, good"},
+    {"beat": 4, "feel": "laugh", "note": "the beard lol, so long"},
+    {"beat": 5, "feel": "smile", "note": "40 minutes for just burger haha"},
+    {"beat": 6, "feel": "smile", "note": "her face is exactly how I look"},
+    {"beat": 7, "feel": "laugh", "note": "actually one sec, noo he is the worst"},
+    {"beat": 8, "feel": "meh", "note": "app ad, fine"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long to order he grows a huge beard, picks the basic burger, then changes his mind again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 8: end card, nothing funny there",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my classmate who takes forever to order"
+   },
+   "comment": "this is literally you @",
+   "one_change": "nothing, maybe waiter also has a beard"
+  }
+ ]
+}

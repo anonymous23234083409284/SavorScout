@@ -1,0 +1,174 @@
+{
+ "viewer": "kayla",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads is weird enough, barely stayed"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "confused",
+     "note": "why is it snowing with the sun out? oh, they're waiting"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "after class, ok so this is a college thing"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "wherever, classic, waiting for the veto"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not there lol, but the same guy asked, kinda backwards"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "campus app, not for me"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "partly",
+   "joke_in_my_words": "They've been standing there so long deciding that they're covered in snow, and they still veto each other.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 1: snow plus bright sun, took me a sec to get they'd been waiting",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "the person who said wherever should be the one who says not there, and make it clearly hours later, like dark out"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "the huge beard and 40 minutes ago, I know that friend"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why does he have a beard to the table"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec 40 minutes ago, literally my friend Dana"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes for a burger, ok"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "her dead stare is the best part"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "actually one sec, yeah I saw it coming"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "campus again"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He took so long ordering he grew a beard, finally picks the burger, then takes it back again.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 3: burger is the most obvious order, a weird pick would be funnier",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "maybe my friend who does this, but probably not"
+   },
+   "comment": "none",
+   "one_change": "hold on her face longer after 'actually one sec', or have the waiter walk away forever"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "car on a Friday, where do you wanna eat, this is us"
+   },
+   "left_at": null,
+   "rewatch": true,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "friday 5pm in the car, exactly our group chat"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "i don't care, the biggest lie ever told"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, fair"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza. of course"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 omg"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons in the same seats, I laughed"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "still trying pizza as a skeleton"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "not pizza again, good but I knew it was coming"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "near your campus, I'm not in college"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They never agree on where to eat so they literally die in the car, and he's still saying not pizza.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 9: end card says campus, makes it feel like an ad for students",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "my friends group chat when we're planning Friday dinner"
+   },
+   "comment": "this is literally us every friday",
+   "one_change": "the skeleton line should flip, like skeleton Theo says 'pizza?' and June says 'not pizza'"
+  }
+ ]
+}

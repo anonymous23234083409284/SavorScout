@@ -1,0 +1,174 @@
+{
+ "viewer": "sofia",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two deadpan cartoons, nothing moving, reads brand"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "long beard is kinda cute but barely noticed it"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "label is tiny, couldn't read it without squinting"
+    },
+    {
+     "beat": 3,
+     "feel": "confused",
+     "note": "he does not look happy lol same face"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "zoom on her stare, ok, the 'bro' face"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "'actually one sec' is the only real joke, relatable"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo. yeah figured"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "he's taken so long to order he grew a beard and he still isn't ready.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 3: no reaction, face doesn't change, nothing happens",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on the beard being ridiculous, like waiter aging too, make it escalate"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "'where do you wanna eat' is literally every friday"
+   },
+   "left_at": 5,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "ok this is me and my roommate every day"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "'i don't care' the classic lie"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, sure"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "his face going flat is good actually"
+    },
+    {
+     "beat": 5,
+     "feel": "cringe",
+     "note": "DAY 4 card... oh no i know where this goes"
+    },
+    {
+     "beat": 6,
+     "feel": "cringe",
+     "note": "skeleton waiting meme is from 2019, swiped"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "'...pizza?' as skeletons is kinda cute ngl"
+    },
+    {
+     "beat": 8,
+     "feel": "smile",
+     "note": "still not pizza even dead, ok that part's fine"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they argue so long about where to eat they die in the car and he still says not pizza.",
+   "funniest_moment": "beat 8",
+   "flattest_moment": "beat 6: skeleton meme is so old, i've seen it a thousand times",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop the skeletons, give the time-skip a new twist nobody's done"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "they're covered in snow while it's sunny, weird, curious"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why are they snowed in with the sun out lol"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "oh they've been standing there since class, got it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'wherever' expected"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'not there' is real, my friend does that"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "logo already? that was fast"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they said let's get food after class and stood there so long it snowed on them, still undecided.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 3: 'wherever' is the line everyone's heard",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "the sun is out why is it snowing 😭",
+   "one_change": "one more unexpected beat after 'not there', it ends right when it gets going"
+  }
+ ]
+}

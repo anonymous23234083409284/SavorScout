@@ -1,0 +1,174 @@
+{
+ "viewer": "jordan",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, sun out, dead faces"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "why are they snowed on in sunshine. ok i'll wait"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "the tiny label explains it, couldn't even read it"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. yeah, heard that one"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "he asked, she said wherever, he vetoes. kinda dumb-good"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "and it's an ad. figured"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "they've been stuck deciding where to eat so long they got snowed on, and it's still the wherever/not-there loop.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 3: 'wherever' is the most predictable line possible",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop the label, let the snow do it, and hold an awkward silence before 'not there'"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two smiling cartoons in a car, looks like an ad"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "generic smiley cartoon, friday 5pm. swipe"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "i don't care. sure"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "his face going flat is the first good thing"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4 card, ok something's happening"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons in the same seats, just sitting there. good"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "skeleton saying pizza again, quietly. nice"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "said it already, skeletons already showed it"
+    },
+    {
+     "beat": 9,
+     "feel": "meh",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "they're so bad at picking food that they starve to skeletons and are still doing pizza/not pizza.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: nothing weird on screen, i'm gone before the skeletons",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "open on the skeletons, then cut back; or end on skeleton silence instead of 'not pizza'"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "guy has a giant beard in a diner, deadpan"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "huge beard, no explanation, good start"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "label spells out the joke, and it's too small"
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "oh he's finally ordering. burger. ok"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "close on her dead stare. this is the best part"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "actually one sec. of course he does"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "logo, fine, at least it's fast"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "partly",
+   "joke_in_my_words": "he's taken so long to order he grew a beard, picks, then stalls again; not sure why he has the beard and not her.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 2: the '40 minutes ago' label explains what the beard already showed",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "hold her stare a beat longer and cut the label; maybe the waiter or she has the beard"
+  }
+ ]
+}

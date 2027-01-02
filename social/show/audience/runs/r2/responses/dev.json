@@ -1,0 +1,174 @@
+{
+ "viewer": "dev",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "two cartoon faces staring, beard reads as hair, label too tiny"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "didn't clock it's a beard, thought it was long hair"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "oh, 40 minutes ago, it's a beard. ok. label's too small"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "says 'happy' but his face is identical, nothing changed"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "June's dead stare close-up is the best bit"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "saw 'actually one sec' coming the second he ordered"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He's taken so long to order he grew a beard, finally picks, then says 'one sec' again.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 5: the reversal is the most predictable possible button",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Open on him clean-shaven saying 'one sec', hard cut to the huge beard so the beard IS the reveal, and end on a button I can't guess, like the waiter has a beard too."
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads is weird enough to stay"
+   },
+   "left_at": 4,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow on heads but sunny and green grass? confusing"
+    },
+    {
+     "beat": 2,
+     "feel": "confused",
+     "note": "label doesn't say how long, so snow doesn't read as time"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "'wherever', the setup I've seen a thousand times"
+    },
+    {
+     "beat": 4,
+     "feel": "confused",
+     "note": "wait, nobody suggested anything. 'not there' where? wrong guy says it"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "partly",
+   "joke_in_my_words": "I think they've stood there so long deciding it snowed on them, and the 'wherever / not there' thing, but the lines are in the wrong order so it doesn't work.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 4: 'not there' has no 'there', and the person who asked says it, so the joke is broken",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "Fix the logic: one says 'wherever', other names a place, first says 'not there'. And make the world actually winter (grey sky, no sun, snow drifts) with a time stamp so the snow reads as hours passing."
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "'Friday, 5 p.m.' stamp promises a time jump"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "timestamp means something's gonna jump, I'm in"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "'I don't care', standard"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, fine"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "flat 'not pizza' after 'I don't care' is honest"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "big DAY 4 card kind of tells me the twist"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons, same hoodies, still in the car. good"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "skeleton still hopefully offering pizza is the real laugh"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "repeating 'not pizza' steps on it, I said it in my head"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They argue about where to eat so long they die in the car, and they're still doing it as skeletons.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 8: the exact repeat is the line I already predicted, it kills the skeleton laugh",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody, close though, maybe my sketch group chat if the ending hit"
+   },
+   "comment": "day 4 and already skeletons is crazy",
+   "one_change": "Cut the DAY 4 card to a tiny corner stamp so the skeletons are a real surprise, and end on June's '...Pizza?' with a beat of silence, or give Theo a new last line instead of the repeat."
+  }
+ ]
+}

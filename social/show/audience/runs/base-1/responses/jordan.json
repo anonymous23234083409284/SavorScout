@@ -1,0 +1,90 @@
+{
+ "viewer": "jordan",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "clip-art cartoon, nothing line, looks like a brand"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "corporate cartoon people. already thumb moving."},
+    {"beat": 2, "feel": "bored", "note": "normal sentence said normally. nothing here."},
+    {"beat": 3, "feel": "meh", "note": "ok, the where-to-eat thing. seen it a thousand times."},
+    {"beat": 4, "feel": "meh", "note": "wherever. yeah. I know where this goes."},
+    {"beat": 5, "feel": "bored", "note": "a title card. a full second of nothing. dead."},
+    {"beat": 6, "feel": "smile", "note": "snow on them is kind of good, actually."},
+    {"beat": 7, "feel": "smile", "note": "the blank stare is the best part. hold it longer."},
+    {"beat": 8, "feel": "cringe", "note": "flame says the URL then explains the joke. no."},
+    {"beat": 9, "feel": "bored", "note": "logo card. gone."}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They couldn't decide where to eat so long they got snowed in standing there.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: it's been six hours, yes, the card literally said that",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "cut the flame talking, just end on the snowy stare in silence"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "same cartoon guys, label gives the joke away"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "top text already told me the joke. why watch."},
+    {"beat": 2, "feel": "meh", "note": "one sec. sure."},
+    {"beat": 3, "feel": "bored", "note": "another 'later' card. same format as last one."},
+    {"beat": 4, "feel": "meh", "note": "beard. it's the snow again but a beard."},
+    {"beat": 5, "feel": "smile", "note": "forty minutes for the burger. that's kind of real."},
+    {"beat": 6, "feel": "smile", "note": "her flat face after burger is the actual joke."},
+    {"beat": 7, "feel": "cringe", "note": "read it in bed next time. mascot scolding me. pass."},
+    {"beat": 8, "feel": "bored", "note": "logo."}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes forever on the menu and then just orders a burger.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 1: the label says he's still reading the menu before anything happens",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "no label, no time card, let the waiter stand there in silence, end on her face"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": false,
+    "why": "where do you wanna eat, i don't care. oldest bit alive"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "bored", "note": "friday 5pm, where do you wanna eat. I've seen this."},
+    {"beat": 2, "feel": "meh", "note": "i don't care. classic. too classic."},
+    {"beat": 3, "feel": "meh", "note": "pizza. waiting for the turn."},
+    {"beat": 4, "feel": "smile", "note": "'not pizza' after 'I don't care' is honest. small laugh."},
+    {"beat": 5, "feel": "bored", "note": "third title card. full second of dark screen again."},
+    {"beat": 6, "feel": "meh", "note": "skeletons. it's the snow and the beard again."},
+    {"beat": 7, "feel": "cringe", "note": "'I literally have a list' is the best flame line, still ad."},
+    {"beat": 8, "feel": "bored", "note": "logo card."}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They say they don't care, reject everything, and die in the car still deciding.",
+   "funniest_moment": "beat 4",
+   "flattest_moment": "beat 5: dead title card, the one slow beat that loses me",
+   "felt_like_an_ad": 3,
+   "share": {"would": false, "to": "nobody"},
+   "comment": "none",
+   "one_change": "keep going with vetoes past the awkward point, skip the time-skip gag"
+  }
+ ]
+}

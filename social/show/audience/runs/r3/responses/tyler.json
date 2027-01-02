@@ -1,0 +1,94 @@
+{
+ "viewer": "tyler",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "guy who won't order, I deal with that daily"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "wait is she the server or his friend? kinda confusing"},
+    {"beat": 2, "feel": "smile", "note": "the 'one sec' guy. every table has one"},
+    {"beat": 3, "feel": "meh", "note": "40 minutes later card, seen it a million times"},
+    {"beat": 4, "feel": "smile", "note": "beard is dumb but ok, got a little exhale"},
+    {"beat": 5, "feel": "smile", "note": "40 minutes for a burger. yeah that's real"},
+    {"beat": 6, "feel": "meh", "note": "her stare is fine, bit long"},
+    {"beat": 7, "feel": "laugh", "note": "actually one sec, I've lived this. small laugh"},
+    {"beat": 8, "feel": "meh", "note": "logo, whatever, swiping"}
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Dude takes forty minutes to pick the most basic thing on the menu and then still goes 'actually, one sec'.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 3: the '40 minutes later' card is the oldest move, dead air",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "coworkers at the burger place, maybe"
+   },
+   "comment": "this is table 12 every friday",
+   "one_change": "make her clearly the server with an apron or notepad, it hits way harder from the waiter side"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads, kinda weird"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "curious", "note": "why are they covered in snow, and it's sunny"},
+    {"beat": 2, "feel": "smile", "note": "oh six hours deciding. ok I get it"},
+    {"beat": 3, "feel": "meh", "note": "wherever, yeah, classic"},
+    {"beat": 4, "feel": "meh", "note": "tacos, I know where this goes"},
+    {"beat": 5, "feel": "meh", "note": "not there. knew it. seen this joke so many times"},
+    {"beat": 6, "feel": "bored", "note": "logo, done"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been standing there so long deciding where to eat they got snowed on, and she still shoots down every idea after saying wherever.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: 'wherever / not there' is the most overdone food joke there is",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "the snow is the funny part, do something with it, not the same wherever-not-there line everyone uses"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "skeletons in a car, I get it instantly"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {"beat": 1, "feel": "smile", "note": "skeletons still in the car lol"},
+    {"beat": 2, "feel": "smile", "note": "day 4 and still asking, ok"},
+    {"beat": 3, "feel": "meh", "note": "i don't care, predictable"},
+    {"beat": 4, "feel": "meh", "note": "pizza, yeah"},
+    {"beat": 5, "feel": "smile", "note": "not pizza, coming from a skeleton is kinda funny"},
+    {"beat": 6, "feel": "meh", "note": "logo"}
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They sat in the car so long deciding where to eat that they died, and they still can't pick.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 3: 'I don't care' then shooting stuff down, I saw it coming",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on something new, like one skeleton finally says 'fine, pizza' and they're closed"
+  }
+ ]
+}

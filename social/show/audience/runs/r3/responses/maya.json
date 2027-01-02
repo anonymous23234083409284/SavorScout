@@ -1,0 +1,174 @@
+{
+ "viewer": "maya",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "silent cartoon, looks like a kids show, gone"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "snow on their heads is kinda funny but it's silent"
+    },
+    {
+     "beat": 2,
+     "feel": "curious",
+     "note": "ok the 6 hours label is literally my roommate and me"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever, yeah, i've heard this exact joke a million times"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "tacos, i know what's coming"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "not there. called it. no twist at all"
+    },
+    {
+     "beat": 6,
+     "feel": "cringe",
+     "note": "and it's an ad lol"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been deciding where to eat so long they got snowed on, and she still says wherever then shoots down tacos.",
+   "funniest_moment": "beat 1",
+   "flattest_moment": "beat 5: 'not there' is the most predictable line ever, no payoff",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "put the 6 hours label and talking on the very first frame, and end on something i didn't see coming instead of 'not there'"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "skeletons waiting in a car, that's a meme i know"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "skeletons in the car lmao ok what happened"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "day 4 and still asking where to eat, that's us"
+    },
+    {
+     "beat": 3,
+     "feel": "smile",
+     "note": "i don't care, i say this every single time"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "pizza, ok"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "not pizza. knew it. kinda wanted more"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "oh it's an app ad"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They sat in the car so long deciding where to eat that they died, and they still can't pick.",
+   "funniest_moment": "beat 2",
+   "flattest_moment": "beat 5: 'not pizza' is the ending i guessed from the start",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe my roommate if the ending hit"
+   },
+   "comment": "none",
+   "one_change": "the ending needs a twist, like one skeleton finally picks a place and it's closed, or they order dominos to the car"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "he's still reading the menu is so real"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "my friend literally does this every time we go out"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "one sec lol the chin pose"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "40 minutes later card, spongebob did this already"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is dumb but i snorted a little"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "the burger. 40 minutes for the burger. ok"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "her face is exactly my face at him"
+    },
+    {
+     "beat": 7,
+     "feel": "laugh",
+     "note": "actually one sec NO that's so him"
+    },
+    {
+     "beat": 8,
+     "feel": "meh",
+     "note": "ad card, whatever"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes 40 minutes to pick the most basic burger and then changes his mind again.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 3: the black title card is dead air, i almost swiped",
+   "felt_like_an_ad": 1,
+   "share": {
+    "would": true,
+    "to": "group chat, tagging the friend who does this"
+   },
+   "comment": "@ my friend this is you",
+   "one_change": "skip the long title card, just jump straight to the beard, and make the waiter show up old too"
+  }
+ ]
+}

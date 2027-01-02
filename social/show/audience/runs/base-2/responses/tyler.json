@@ -1,0 +1,199 @@
+{
+ "viewer": "tyler",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": true,
+    "why": "guy still reading the menu, I deal with that every shift"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "lol this is literally table six every night"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "\"one sec\" means fifteen minutes, every time"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "time skip card, seen it, fine"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "forty minutes for a burger. that's so real"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her face is fine, could've just ended there"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "oh it's an ad. and read what in bed?"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "already gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Dude stares at the menu for 40 minutes, grows a beard, then just orders the burger like everyone does.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 7: the flame kills it, and 'read it in bed' doesn't make sense for a menu at the table",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody, maybe coworkers if it was told from the server's side"
+   },
+   "comment": "the burger after 40 min is too real",
+   "one_change": "make June the server standing there with the pad, and end on the burger, no flame"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "two cartoon kids saying get food, nothing happening yet"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "cartoon brand thing, I'd swipe here"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "yeah for sure, ok"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "here we go, the where-though thing"
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever. I know exactly where this is going"
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "six hours later, called it"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snow on them is a little funny I guess"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "just staring, nothing"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "flame just says it's been six hours. yeah, we saw"
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't decide where to eat so they stand there until it snows on them.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 8: the flame just repeats the title card, there's no joke in it",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "give the flame an actual punchline, or have one of them finally say a place and it's closed"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "where do you wanna eat, I don't care, I've lived this"
+   },
+   "left_at": 8,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "Friday 5pm in a car, yeah this is me"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "\"I don't care\" and then he'll care about everything"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "pizza, obviously"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "not pizza lol, the face sells it"
+    },
+    {
+     "beat": 5,
+     "feel": "curious",
+     "note": "day 4?? ok"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons still in the car, that got me"
+    },
+    {
+     "beat": 7,
+     "feel": "meh",
+     "note": "flame's line is ok, but it's clearly the ad part"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, swiping"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "Classic 'I don't care / not pizza' fight that never ends, so they die in the car.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the flame talking right after the skeletons kills the momentum",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "maybe my roommate since we literally do this, but probably not"
+   },
+   "comment": "not pizza 💀",
+   "one_change": "let the skeletons hang for a sec longer and have one skeleton say 'not pizza' again"
+  }
+ ]
+}

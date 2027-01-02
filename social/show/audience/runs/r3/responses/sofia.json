@@ -1,0 +1,174 @@
+{
+ "viewer": "sofia",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "static clip-art cartoon, nothing moving, looks like an ad"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "flat vector people just staring, giving corporate explainer video"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "chin pose ok but i already know where this goes"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "spongebob time card but not the spongebob voice. why"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "ok the beard is kinda funny ngl"
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "40 minutes for a BURGER lmao the most basic order"
+    },
+    {
+     "beat": 6,
+     "feel": "meh",
+     "note": "her deadpan stare is fine, the office cam bit"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "actually one sec is the real punchline, i know this guy"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "and there's the logo, yep it was an ad"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "He takes so long reading the menu he grows a beard, picks the most basic burger, then takes it back and wants another sec.",
+   "funniest_moment": "beat 5",
+   "flattest_moment": "beat 3: 'x minutes later' card is the most overdone transition ever",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "start on the beard guy saying 'one sec' so i see the payoff in the first second"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": false,
+    "why": "skeleton waiting meme, that's like 2019 facebook"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "cringe",
+     "note": "skeletons waiting. my uncle would send me this"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "day 4 is at least a little specific i guess"
+    },
+    {
+     "beat": 3,
+     "feel": "bored",
+     "note": "i don't care, the oldest where-to-eat joke there is"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "pizza, obviously"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "not pizza. yeah called it word for word"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo. skip"
+    }
+   ],
+   "laugh": 0,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been stuck deciding where to eat so long they died, and they're still doing the 'i don't care / not that' thing.",
+   "funniest_moment": "none",
+   "flattest_moment": "beat 1: skeleton waiting is a dead meme and it's the opener",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "lose the skeletons entirely, and the 'i don't care/not that' exchange needs a twist i can't predict"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "snow piled on their heads with the sun out, lol"
+   },
+   "left_at": 3,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "curious",
+     "note": "snow hats in full sunshine is a cute visual"
+    },
+    {
+     "beat": 2,
+     "feel": "smile",
+     "note": "6 hours after let's get food, ok that's relatable"
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "wherever. oh it's this joke"
+    },
+    {
+     "beat": 4,
+     "feel": "bored",
+     "note": "tacos, she'll say no"
+    },
+    {
+     "beat": 5,
+     "feel": "meh",
+     "note": "not there. knew it, zero surprise"
+    },
+    {
+     "beat": 6,
+     "feel": "bored",
+     "note": "logo again"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They've been standing outside so long deciding food that they're snowed in, and it's still 'wherever' then 'not there'.",
+   "funniest_moment": "beat 2",
+   "flattest_moment": "beat 5: the 'not there' ending is exactly what i guessed",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "keep the snow, but the ending needs to be something dumber, like she picks the place they're already standing in front of"
+  }
+ ]
+}

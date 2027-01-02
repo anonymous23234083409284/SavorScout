@@ -1,0 +1,199 @@
+{
+ "viewer": "jordan",
+ "videos": [
+  {
+   "video": "Video 1",
+   "hook": {
+    "stay": false,
+    "why": "cartoon brand thing, 'we should get food' is nothing"
+   },
+   "left_at": 1,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "bored",
+     "note": "the label just repeats what he's saying. gone."
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "standard."
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "I know exactly where this goes."
+    },
+    {
+     "beat": 4,
+     "feel": "meh",
+     "note": "wherever. yep, the indecisive bit."
+    },
+    {
+     "beat": 5,
+     "feel": "bored",
+     "note": "a full second of title card is a long time"
+    },
+    {
+     "beat": 6,
+     "feel": "smile",
+     "note": "snow is kind of good, them just standing there"
+    },
+    {
+     "beat": 7,
+     "feel": "smile",
+     "note": "his dead stare is the best part"
+    },
+    {
+     "beat": 8,
+     "feel": "cringe",
+     "note": "flame says the URL then says six hours. I saw that."
+    },
+    {
+     "beat": 9,
+     "feel": "bored",
+     "note": "logo card, swiping"
+    }
+   ],
+   "laugh": 1,
+   "got_it": "yes",
+   "joke_in_my_words": "They can't pick a place so they stand there until they're buried in snow.",
+   "funniest_moment": "beat 7",
+   "flattest_moment": "beat 8: the flame explains the joke I just watched, plus reads a URL",
+   "felt_like_an_ad": 3,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "end on his snowy deadpan stare with no words, cut the flame talking entirely"
+  },
+  {
+   "video": "Video 2",
+   "hook": {
+    "stay": true,
+    "why": "fast, 'I don't care' lands in a second"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "oldest bit there is, but it's quick"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "I don't care. sure."
+    },
+    {
+     "beat": 3,
+     "feel": "curious",
+     "note": "pizza? okay, waiting for it"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "'not pizza' deadpan is actually good. that's the guy."
+    },
+    {
+     "beat": 5,
+     "feel": "smile",
+     "note": "Day 4 is a nice jump, card drags a bit"
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "skeletons still in the car seats, fair"
+    },
+    {
+     "beat": 7,
+     "feel": "cringe",
+     "note": "the flame saying 'dot net' out loud kills it"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "end card, I'm already scrolling"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "They argue about where to eat for so long they die in the car.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: three seconds of mascot reading a URL after the real ending",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "hold the skeletons longer in silence and cut straight to a tiny logo, no flame"
+  },
+  {
+   "video": "Video 3",
+   "hook": {
+    "stay": true,
+    "why": "barely. label gives it away, but the window went dark"
+   },
+   "left_at": null,
+   "rewatch": false,
+   "beats": [
+    {
+     "beat": 1,
+     "feel": "meh",
+     "note": "the label tells me the joke before it happens"
+    },
+    {
+     "beat": 2,
+     "feel": "meh",
+     "note": "one sec, chin hand. okay."
+    },
+    {
+     "beat": 3,
+     "feel": "meh",
+     "note": "title card again"
+    },
+    {
+     "beat": 4,
+     "feel": "smile",
+     "note": "the beard is dumb in a good way"
+    },
+    {
+     "beat": 5,
+     "feel": "laugh",
+     "note": "forty minutes and he picks the burger. perfect."
+    },
+    {
+     "beat": 6,
+     "feel": "laugh",
+     "note": "her stare is the joke. should end right here."
+    },
+    {
+     "beat": 7,
+     "feel": "confused",
+     "note": "read it in bed? read what? also the URL again"
+    },
+    {
+     "beat": 8,
+     "feel": "bored",
+     "note": "logo, gone"
+    }
+   ],
+   "laugh": 2,
+   "got_it": "yes",
+   "joke_in_my_words": "He reads the menu so long he grows a beard and then just orders a burger.",
+   "funniest_moment": "beat 6",
+   "flattest_moment": "beat 7: the flame's line doesn't make sense and comes after the ending",
+   "felt_like_an_ad": 2,
+   "share": {
+    "would": false,
+    "to": "nobody"
+   },
+   "comment": "none",
+   "one_change": "drop the top label and end on June's stare, silence, cut"
+  }
+ ]
+}
